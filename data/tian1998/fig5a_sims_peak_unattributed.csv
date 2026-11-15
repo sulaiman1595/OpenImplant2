@@ -1,0 +1,5 @@
+# Tian et al. 1998 fig5a, curve sims_peak_unattributed (P 50 keV, 2e15 cm^-2, (100) Si; tilt/rot 0/0 (1/0 in panel b) and 7/30); digitised by validation/phase5a/digitise.py
+depth_um,log10_conc,err_depth_um,err_log10
+0.12378,19.5047,0.00178,0.0253
+0.13073,19.3009,0.00178,0.0253
+0.13773,19.0971,0.00178,0.0253
