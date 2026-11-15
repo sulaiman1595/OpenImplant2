@@ -33,6 +33,15 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    channel-stopping phase (new stopping option, OFF by default; metric and data of Phase 5f). If no:
    decide with the user whether to use a labelled substitute density (free-atom Hartree-Fock, or a fit
    to Golovchenko et al. 1982).
+0b. (2026-11-15 afternoon) The user added two files to refs/ (both untracked, not committed):
+   - `StoppingPowerandRangeofHeavyIonsinSolids.docx` = 18 scanned pages of Randhawa and Virk, Radiat.
+     Meas. 26, 541 (1996), stopping formulas for track detectors: NOT relevant (no Si charge density).
+   - `SRIM-The Stopping and Range of Ions in Matter (...) (z-library...).pdf`: NOT OPENED. The file
+     name shows an unauthorised source (project rule: no unauthorised copies). The user was asked how
+     to proceed. Authorised route: the book is sold through Lulu (link on srim.org "SRIM Textbook").
+     srim.org's free sample page shows the needed material is in Ch. 2 (Hartree-Fock / Moruzzi-Janak-
+     Williams solid-state atoms, pp. 2-16 to 2-25) and Ch. 3 (p. 3-8). Do not read the file unless the
+     user confirms he holds it legitimately.
 1. Two other files still hold page 1 only ("A compact model ...", and the space-named 2-D / 3-D file,
    whose full version exists under the underscore name): low priority.
 2. Check on the page image: beam divergence "at most 0.5 deg" (Park 1991 p. 3; Lim 1995).
