@@ -758,3 +758,43 @@ normal incidence and into it at 7/30; 40 nm randomises 35 keV boron but not 80 k
 still channels. Magnitudes are not tested (figures not digitised). By eye only, not a measurement:
 the paper's 80 keV 0/0 bare profile reaches 1e17 near 0.75 um; ours at 0.56 um, the on-axis deficit
 already known from Phases 5a and 5f.
+
+# VALIDATION - Phase 5j (SRIM textbook heavy-ion recipe for boron; fitted screening length read), 2026-11-16
+
+A diagnosis, no code change. Scripts and logs in validation/phase5j. Corrects Phase 5h, point 2:
+the fitted screening length IS given, as curves (SRIM textbook Figs. 3-24 and 3-25), not as numbers.
+
+1. Fig. 3-24 (scan, PDF page 123) read by pixel analysis (read_fig324.py): plot frame from the drawn
+   lines, checked on the minor ticks (every 0.1, within 0.001). The first straight piece, read where
+   no data symbols touch it (q = 0.03-0.08, 44 columns, rms 0.0004): Lambda Z1^(1/3) = 0.836 - 0.868 q
+   for nitrogen (factor 1.04 printed); extended, it meets the separately fitted kink at q = 0.648,
+   0.276. Generic curve (divided by 1.04): 0.803 - 0.830 q for q < 0.648. Brandt-Kitagawa Eq. 3-31
+   gives 0.49 at q = 0.15; the fitted curve 0.68: about 1.4x, as Phase 5h said would be needed.
+   The unit of Lambda is not printed; Bohr radii are taken (as in Eq. 3-31). The agreement at
+   200-300 keV below supports that choice; it is not an independent check.
+2. Fig. 3-25 (read_fig325.py): value axis from the right-frame ticks (every 0.25, one not drawn) and
+   labels; Z axis from the ticks every 10. Check: nitrogen reads 1.039 (printed 1.04). Boron: 1.005.
+3. The book's recipe (pp. 3-28 to 3-38; book_recipe.py) against SRIM-2013 (lunasrim), boron in Si,
+   VF = 0.974 V0 (SRIM's value), f_B = 1.005, crossover to slow-ion scaling at V1 = VF / Z1^(2/3)
+   (summary on p. 3-38, step 4: 30.3 keV for B-11) with S ~ V^0.75 below it:
+| E (keV) | 5 | 15 | 30 | 35 | 50 | 80 | 100 | 150 | 200 | 300 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| gamma (book) | 0.361 | 0.361 | 0.361 | 0.362 | 0.365 | 0.371 | 0.375 | 0.385 | 0.395 | 0.414 |
+| S book / S SRIM-2013 | 1.05 | 0.91 | 0.77 | 0.75 | 0.75 | 0.80 | 0.85 | 0.95 | 1.00 | 1.02 |
+   The book reproduces SRIM-2013 at 200-300 keV but is 20-25 % low at 30-80 keV. That is not a
+   reading error: the two are different algorithms at these energies. SRIM-2013 (lunasrim
+   stopping.py lines 121-134) takes heavy ions from scaled helium stopping and, below 2 keV/u (22 keV
+   for B-11), scales it as E^0.5 (proportional to velocity); the book scales as V^0.75 below its
+   crossover and uses Brandt-Kitagawa above it. (Earlier in this session the crossover was said to be
+   about 94 keV; the script uses 30.3 keV from the p. 3-38 criterion; p. 3-37 lists three criteria.)
+4. A position-dependent charge state does not help (book_recipe.py, last table): gamma with the
+   local Fermi velocity of the channel background (0.1193 e/A^3, VF = 0.806) is 0.365-0.375 against
+   0.361-0.371 with SRIM's VF; with Cai's 0.060 e/A^3 reading 0.38. The factor (V0/VF)^2 / 2 cancels
+   the VF in the logarithm, so gamma barely moves (and moves up, not down, in the channel).
+Conclusion: the charge-state route cannot supply the missing channel contrast. The book's gamma
+(0.36) explains most of the gap between Cai's formulas (0.26) and SRIM (0.40), and would put random
+stopping at about 0.75-0.8 of SRIM at 35-80 keV, similar to what Cai's own curves imply off axis
+(Phase 5h, 11-17 % too deep). density_charge='srim' remains the option with SRIM's random stopping.
+Also settled: the 1980 handbook in refs/ is Volume 5 (Ziegler, "Handbook of Stopping Cross-Sections
+for Energetic Ions in All Elements", 200 keV/amu - 2 GeV/amu); it has no Brandt-Kitagawa treatment.
+The ZBL 1985 book (Volume 1, "The Stopping and Range of Ions in Solids") is a different book.

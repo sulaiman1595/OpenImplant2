@@ -208,3 +208,14 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   (Lambda about 1.5x Brandt-Kitagawa). The ZBL 1985 book or the SRIM-85 source code would have it.
 - Why our run of Cai's recipe stops less than Cai's own UT-MARLOWE curves (+28 % deeper off axis,
   +44 % on axis): unexplained; needs UT-MARLOWE details (code or manual).
+
+## Phase 5j (2026-11-16)
+- Corrects Phase 5h: SRIM's fitted screening length is printed as curves (SRIM textbook Figs. 3-24,
+  3-25) and was read here (VALIDATION.md, Phase 5j). Still not printed as numbers.
+- Which slow-ion crossover SRIM's book recipe uses: p. 3-37 lists three criteria (y_r < 0.13, and two
+  more garbled by the scan), p. 3-38 gives V1 < VF / Z1^(2/3). The script uses the p. 3-38 one.
+- SRIM-2013's own heavy-ion algorithm at 2-30 keV/u (helium scaling, E^0.5 below 2 keV/u) is not
+  described in any text we hold; lunasrim is the only description (code).
+- Still missing for channel stopping: a sourced channel contrast stronger than the local proton
+  stopping gives (axis / random 0.88). Candidates: Crystal-TRIM's impact-parameter term (Posselt,
+  papers not held), UT-MARLOWE manual / code, Hobler 1995 (J. Appl. Phys. 77, 3697).

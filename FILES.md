@@ -652,3 +652,6 @@ Total files listed below: 589
 | `validation/phase5h/electron_count.py` (+ log) | diagnostic: stopping with Cai's 0.798-electron readings of the silicon density |
 | `validation/phase5i/METRIC.md` | Phase 5i metric (screen-oxide trends of Park et al. 1991), fixed before any run |
 | `validation/phase5i/screen_oxide.py` (+ log, json) | Phase 5i gate: implant_si through 0-40 nm oxide at 0/0 and 7/30, 35 and 80 keV (runs cached in validation/phase5i/runs, not in git) |
+| `validation/phase5j/read_fig324.py` (+ log) | reads the fitted screening-length curve of SRIM textbook Fig. 3-24 from the scan |
+| `validation/phase5j/read_fig325.py` (+ log) | reads the per-ion screening-length factors of Fig. 3-25 (nitrogen check, boron value) |
+| `validation/phase5j/book_recipe.py` (+ log) | SRIM textbook heavy-ion recipe for boron in Si against SRIM-2013; gamma with local Fermi velocities |

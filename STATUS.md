@@ -269,3 +269,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - With the default code, all five trends stated in the paper are reproduced at both levels: thinner
   vs thicker oxide at 0/0 (shallower) and 7/30 (deeper, the "paradox"), randomisation by 40 nm at
   35 keV but not 80 keV, residual channeling vs amorphous silicon. Magnitudes not tested.
+
+### Phase 5j - SRIM textbook heavy-ion recipe for boron (branch phase5j-book-charge)
+- No code change. The fitted screening length of the SRIM textbook (Figs. 3-24, 3-25, read by pixel
+  analysis, checked on the printed nitrogen factor) gives boron gamma = 0.36 (Cai's formulas 0.26,
+  SRIM-2013 0.40); the book reproduces SRIM-2013 at 200-300 keV but is 20-25 % low at 30-80 keV
+  (different algorithms there). A local Fermi velocity changes gamma by < 2 %: the charge-state
+  route gives no channel contrast. The 1980 handbook in refs/ is Volume 5, not the ZBL 1985 book.

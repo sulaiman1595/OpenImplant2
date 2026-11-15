@@ -213,3 +213,20 @@ Not in git (IEEE Xplore downloads). sha256 prefixes in brackets.
    pair potential, eq. 8). No transport or stopping model of use here.
 5. Yousaf, Bradley, ICOPS 2021, "P3I: a simulation code for PIII dose prediction" [585c5a566ed02a14].
    One-page abstract on plasma-immersion sheath dynamics. Not relevant.
+
+## SRIM textbook, pages 3-35 to 3-38 (PDF pages 122-125) - read 2026-11-16 (Phase 5j)
+- Figs. 3-22 / 3-23: empirical q versus y_r for Ne-U and for Be-F (light ions use the same formalism).
+- Fig. 3-24: empirical screening length Lambda Z1^(1/3) versus q for nitrogen (factor 1.04): a straight
+  line from about 0.84 at q = 0 down to 0.28 at q = 0.65, up to 0.32, flat to 0.82, down to 0 at 1.
+- Fig. 3-25: per-ion correction factor versus Z1 (about 1.1 for Li, 1.0 for B, 1.04 for N, dip to
+  0.8 near Z = 11-12, about 0.9 for heavy ions); Xe anomalous.
+- p. 3-37: slow ions: velocity-proportional stopping below about V0 / Z1^(2/3), three criteria
+  listed (a) y_r < 0.13 (b), (c) partly unreadable; for 3 < Z1 < 19 in Z2 = 6, 14, 32: S ~ V^0.75.
+- p. 3-38, summary: H from fitted coefficients; He from H via its effective charge; heavy ions from
+  H by Brandt-Kitagawa with q (Eq. 3-41), Lambda (fitted), gamma (Eq. 3-33); step 4: below
+  V1 = VF / Z1^(2/3) velocity-proportional (S ~ V^0.75 for 3 < Z1 < 19 in C, Si, Ge).
+## Ziegler 1980 handbook (Volume 5), heavy-ion effective charge (pp. 9-12) - read 2026-11-16
+- Eq. 13: Z_HI / Z_H = 1 - exp(-A) [1.034 - 0.1777 exp(-0.08114 Z1)], A = B + 0.0378 sin(pi B / 2),
+  B = 0.886 (E / 25 M1)^(1/2) / Z1^(2/3) (E keV, M1 amu); stated accurate to 5 % for Z1 = 6-92,
+  above 0.2 MeV/amu. Not applicable to boron at implant energies. The book covers 0.2 MeV/amu to
+  2 GeV/amu.

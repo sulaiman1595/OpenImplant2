@@ -133,6 +133,7 @@ python validation/phase5g/random_stopping.py; python validation/phase5g/compare_
 bash validation/phase5g/run_all.sh                 # Phase 5g: pytest, default-path regression, comparison
 python validation/phase5h/extract_cai_sim.py; python validation/phase5h/gamma_parts.py; python validation/phase5h/electron_count.py   # Phase 5h diagnosis
 python validation/phase5i/screen_oxide.py        # Phase 5i: screen-oxide trends (Park 1991), about 1.5 h
+python validation/phase5j/read_fig324.py; python validation/phase5j/read_fig325.py; python validation/phase5j/book_recipe.py   # Phase 5j
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.
