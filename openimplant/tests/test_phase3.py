@@ -155,3 +155,34 @@ def test_density_stopping():
     # on axis the channeled ions lose less: deeper than with the default stopping
     on0 = C.simulate_si('B', 15, tilt=0, n_ions=1600, thickness=20000).stopped()[:, 0].mean()
     assert r.stopped()[:, 0].mean() > on0 * 0.98
+
+
+def test_hobler_murthy_partition():
+    # Phase 5k: IMSIL boron set (Hobler and Murthy 2000) and the partition of the SRIM stopping
+    with pytest.raises(ValueError):
+        C.simulate_si('B', 15, n_ions=8, thickness=2000, stopping='hobler_srim')            # table must be chosen
+    with pytest.raises(KeyError):
+        C.simulate_si('As', 15, n_ions=8, thickness=2000, stopping='hobler', hobler_table='imsil')   # boron only
+    with pytest.raises(ValueError):
+        C.simulate_si('B', 15, n_ions=8, thickness=2000, stopping='hobler', hobler_table='imsil', hobler_energy_unit='keV')
+    with pytest.raises(ValueError):                                # Bethe-Bloch interpolation not coded: refuse
+        C.simulate_si('B', 1000, n_ions=8, thickness=2000, stopping='hobler', hobler_table='imsil')
+    k, a, y, q, u = C.hobler_setup(5, 11.009, 14, None, None, 'imsil')
+    assert abs(k / C.lindhard_k(5, 11.009, 14) - 1.5) < 1e-12 and (y, q, u) == (0.15, 0.11, 1.0)
+    assert abs(a - 0.8 * 0.8854 * 0.529 / (5 ** 0.23 + 14 ** 0.23) / 0.3) < 1e-12
+    # Bethe-Bloch form (Hoessinger eqs. 3.135-3.137): negligible at 80 keV, a third at 2 MeV
+    assert abs(C.hobler_se_ratio(5, 11.009, 14, 8e4, k, 0.9) - 1) < 0.005
+    assert 0.6 < C.hobler_se_ratio(5, 11.009, 14, 2e6, k, 0.9) < 0.8
+    # with a non-local fraction of 1 the partition of the SRIM stopping IS the default path, bit for bit
+    C.HOBLER_TABLES['_unit'] = {5: (1.0, 1.0, 1.0, 0.0)}
+    try:
+        r0 = C.simulate_si('B', 15, tilt=0, n_ions=640, thickness=20000)
+        r1 = C.simulate_si('B', 15, tilt=0, n_ions=640, thickness=20000, stopping='hobler_srim', hobler_table='_unit',
+                           hobler_column='f', hobler_energy_unit='eV')
+        assert np.array_equal(r0.FIN, r1.FIN)
+    finally:
+        del C.HOBLER_TABLES['_unit']
+    # energy balance, and channeled ions go deeper than with the default stopping
+    r = C.simulate_si('B', 15, tilt=0, n_ions=1600, thickness=20000, stopping='hobler_srim', hobler_table='imsil')
+    assert abs(r.energy_balance()[1] - 15000.0) < 1e-6
+    assert r.stopped()[:, 0].mean() > C.simulate_si('B', 15, tilt=0, n_ions=1600, thickness=20000).stopped()[:, 0].mean()

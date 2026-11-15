@@ -1,0 +1,15 @@
+boron in silicon: k_L = 1.3000 eV^(1/2) A^2; IMSIL set: k/k_L = 1.50, a = 0.3805 A, x_nl = 0.15 E^0.11 (E in eV), c = 0.9
+theses table read as "f, eV" (Phase 5f candidate): k/k_L = 1.75, a = 0.2140 A, x_nl = 0.05 E^0.23
+
+  E keV |  S_L/SRIM   S_e/S_L S_e/SRIM |   x_nl (k/kL)x_nl theses f,eV |  axis/random  theses f,eV
+     15 |     1.074    0.9998    1.074 |  0.432      0.648      0.799 |        0.700        0.506
+     35 |     0.959    0.9993    0.958 |  0.474      0.711      0.971 |        0.722        0.595
+     80 |     1.015    0.9974    1.012 |  0.519      0.779      1.174 |        0.746        0.701
+(axis/random of the SRIM-normalised density variants of Phase 5g: 0.88 cai_G, 0.94 klein_F)
+
+kernel check, random stopping conserved by the partition (B 35 keV, tilt 23 / twist 17, lattice positions
+randomised with sigma_vib = 1 A, pmax = a, 6400 ions): mean depth
+   srim (default)   mean depth  1193.2 +-  5.7 A
+   K2 hobler_srim   mean depth  1200.9 +-  5.7 A
+   ratio K2 / srim: 1.0065 +- 0.0067
+   (this tests the sum of the non-local share, the local terms of the partners met and the average over p > pmax)

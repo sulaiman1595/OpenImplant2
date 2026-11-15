@@ -56,6 +56,23 @@ HA_PER_BOHR_TO_EV_PER_A = 27.211386 / BOHR
 
 
 @njit(cache=True)
+def srim_stop(e, STOP, EA, grid_g, grid_eg):
+    """SRIM stopping of the ion in the crystal layer (eV/A) at energy e (eV): the table lookup of
+    trim_kernel.eloss without straggling (emode 3, local part)"""
+    if e < 0.001:
+        e = 0.001
+    k = int(np.floor(np.log(e) / grid_g)) + 1
+    if k > 999:
+        k = 999
+    if k < 1:
+        k = 1
+    a = EA[k - 1]
+    b = grid_eg * a
+    s0 = STOP[0, 0, k - 1]
+    return s0 + ((STOP[0, 0, k] - s0) * (e - a)) / (b - a)
+
+
+@njit(cache=True)
 def ed_density(fx, fy, fz, a_lat, BASIS, EDEN):
     """electron density (e/A^3) at the fractional cell position (fx, fy, fz): muffin-tin table of the
     lattice atom whose sphere contains the point (the spheres touch, so at most one), else background"""
@@ -209,7 +226,7 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_la
     start = np.zeros(2, np.int64)
     start[0] = rs[0]
     start[1] = rs[1]
-    tail_nl = (1.0 + pmax / a_scr) * np.exp(-pmax / a_scr) if emode == 1 else 0.0
+    tail_nl = (1.0 + pmax / a_scr) * np.exp(-pmax / a_scr) if (emode == 1 or emode == 3) else 0.0
     for ion in range(n):
         rs[0] = start[0]
         rs[1] = start[1]
@@ -415,6 +432,14 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_la
                     de = ed_loss(e, px, py, pz, dx, dy, dz, l_used, a_lat, BASIS, thickness, EDEN)
                     if de > e:
                         de = e
+                elif emode == 3:
+                    # Hobler's partition (Hobler and Murthy 2000, eq. 3) of the SRIM stopping: the non-local
+                    # share of the SRIM loss (table, straggling as in the default) over the free flight
+                    x_nl = y_nl * (e / e_unit) ** q_nl
+                    if x_nl > 1.0:
+                        x_nl = 1.0
+                    e, de, strag = eloss(spc, e, l_used * (x_nl + (1.0 - x_nl) * tail_nl), 0, STOP, EA, LAY, M1000,
+                                         grid_g, grid_eg, rs)
                 else:
                     x_nl = y_nl * (e / e_unit) ** q_nl
                     if x_nl > 1.0:
@@ -595,6 +620,11 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_la
                         if x_nl > 1.0:
                             x_nl = 1.0
                         eloc += (1.0 - x_nl) * kse * se / (6.283185307179586 * a_scr * a_scr) * np.exp(-p / a_scr)
+                    elif emode == 3 and spc == 0:
+                        x_nl = y_nl * (e / e_unit) ** q_nl
+                        if x_nl < 1.0:
+                            eloc += ((1.0 - x_nl) * srim_stop(e, STOP, EA, grid_g, grid_eg) / ndens
+                                     / (6.283185307179586 * a_scr * a_scr) * np.exp(-p / a_scr))
                     # damage estimate of this recoil: TRIM's modified Kinchin-Pease (as Phase 1)
                     if tt > 0 and spc == 0:
                         eps = c724 * tt

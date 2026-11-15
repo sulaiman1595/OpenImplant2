@@ -41,7 +41,29 @@ HOBLER_SI_HOE = {5: (1.750, 0.450, 0.050, 0.230), 7: (1.6861, 0.436, 0.318, 0.11
                  9: (1.6119, 0.607, 0.000, 0.000), 15: (1.267, 0.421, 0.025, 0.145),
                  33: (1.132, 0.306, 0.024, 0.299), 49: (1.100, 0.300, 0.500, 0.000),
                  51: (1.100, 0.300, 0.500, 0.000)}
-HOBLER_TABLES = {'wittmann': HOBLER_SI, 'hoessinger': HOBLER_SI_HOE}
+# IMSIL's default parameters for boron in silicon as printed by Hobler and Murthy, Proc. IIT 2000,
+# p. 209, ref. [55]: k/k_L = 1.5, c = 0.9, x_nl(1 eV) = 0.15, q = 0.11, f = 0.8 (read in full, equations on
+# the page image).  CALIBRATION of IMSIL, boron only (R5).  Here f IS the screening pre-factor of
+# a = f a_ZBL / 0.3 (their eq. 4) and E IS in eV, so no reading has to be chosen for this table.
+# (k/k_L, f, x_nl at 1 eV, q); c is kept separately.
+HOBLER_IMSIL = {5: (1.5, 0.8, 0.15, 0.11)}
+HOBLER_IMSIL_C = {5: 0.9}
+HOBLER_TABLES = {'wittmann': HOBLER_SI, 'hoessinger': HOBLER_SI_HOE, 'imsil': HOBLER_IMSIL}
+
+
+def bethe_bloch_hobler(z1, m1, z2, e_ev):
+    """'Modified Bethe-Bloch' stopping (eV A^2 per atom) used in the Hobler model, as printed by
+    Hoessinger, diss. TU Wien, eqs. 3.135-3.137 (LaTeX source of node44.html read 2026-11-16):
+    S_eb = 8 pi Z1^2 e^4 / (I0 eps_b) ln(eps_b + 1 + 5 / eps_b), eps_b = 4 E (m_e / (M1 m_0)) / (Z2 I0),
+    I0 = 12 + 7 / Z2 (Z2 < 13) or 9.76 + 58.5 Z2^-1.19 (Z2 >= 13), in eV.  e^2 = 14.39964 eV A."""
+    i0 = 12.0 + 7.0 / z2 if z2 < 13 else 9.76 + 58.5 * z2 ** -1.19
+    eps = 4.0 * e_ev / (1822.888486 * m1) / (z2 * i0)
+    return 8.0 * np.pi * z1 * z1 * 14.39964 ** 2 / (i0 * eps) * np.log(eps + 1.0 + 5.0 / eps)
+
+
+def hobler_se_ratio(z1, m1, z2, e_ev, k, c):
+    """S_e / S_L of Hobler and Murthy eq. 1, S_e = (S_L^-c + S_B^-c)^(-1/c), S_L = k sqrt(E)"""
+    return (1.0 + (k * np.sqrt(e_ev) / bethe_bloch_hobler(z1, m1, z2, e_ev)) ** c) ** (-1.0 / c)
 
 
 def debye_amplitude(temperature, theta_d, mass):
@@ -82,6 +104,10 @@ def hobler_setup(z1, m1, z2, column_is, energy_unit, table='wittmann'):
     if z1 not in tab:
         raise KeyError('no Hobler parameters for Z1 = %d in the %s table' % (z1, table))
     kcorr, col, y_nl, q = tab[z1]
+    if table == 'imsil':                                   # the source fixes both readings
+        if column_is not in (None, 'f') or energy_unit not in (None, 'eV'):
+            raise ValueError("hobler_table='imsil': the column is f and the energy unit is eV (Hobler and Murthy 2000)")
+        column_is, energy_unit = 'f', 'eV'
     a_u = 0.8854 * 0.529 / (z1 ** 0.23 + z2 ** 0.23)       # Wittmann eq. 3.14
     a = col * a_u / 0.3 if column_is == 'f' else col
     return kcorr * lindhard_k(z1, m1, z2), a, y_nl, q, {'eV': 1.0, 'keV': 1000.0}[energy_unit]
@@ -231,13 +257,22 @@ class Setup(object):
             raise ValueError(rules)
         emode, kse, a_scr, y_nl, q_nl, e_unit = 0, 0.0, 1.0, 0.0, 0.0, 1.0
         EDEN = np.zeros(CK.ED_HDR + 1)
-        if stopping == 'hobler':
-            if hobler_column not in ('f', 'a') or hobler_energy_unit not in ('eV', 'keV') or hobler_table not in HOBLER_TABLES:
-                raise ValueError("stopping='hobler' is UNVERIFIED: choose hobler_column ('f' or 'a'), "
-                                 "hobler_energy_unit ('eV' or 'keV') and hobler_table ('wittmann' or 'hoessinger') "
-                                 "explicitly; see MISSING.md")
-            emode = 1
+        if stopping in ('hobler', 'hobler_srim'):
+            # 'hobler': S_e = k sqrt(E) (Lindhard, corrected);  'hobler_srim': the same local / non-local
+            # partition applied to the SRIM stopping (a construction of this code, Phase 5k)
+            if hobler_table not in HOBLER_TABLES or (hobler_table != 'imsil' and (
+                    hobler_column not in ('f', 'a') or hobler_energy_unit not in ('eV', 'keV'))):
+                raise ValueError("stopping='%s': choose hobler_table ('imsil': boron, Hobler and Murthy 2000; or "
+                                 "'wittmann' / 'hoessinger', UNVERIFIED, which also need hobler_column ('f' or 'a') "
+                                 "and hobler_energy_unit ('eV' or 'keV')) explicitly; see MISSING.md" % stopping)
+            emode = 1 if stopping == 'hobler' else 3
             kse, a_scr, y_nl, q_nl, e_unit = hobler_setup(z1, m1, z2, hobler_column, hobler_energy_unit, hobler_table)
+            if stopping == 'hobler' and hobler_table == 'imsil':
+                # the kernel has S_e = S_L only; refuse where the Bethe-Bloch interpolation (eq. 1) matters
+                r = hobler_se_ratio(z1, m1, z2, energy_kev * 1000.0, kse, HOBLER_IMSIL_C[z1])
+                if abs(r - 1.0) > 0.01:
+                    raise ValueError("stopping='hobler', table 'imsil': at %g keV the Bethe-Bloch interpolation changes "
+                                     "S_e by %.1f %%; only S_e = S_L is coded (valid within 1 %%)" % (energy_kev, 100 * (r - 1)))
         elif stopping == 'density':
             emode = 2
             EDEN = density_setup(z1, m1, density_correction, density_charge, density_bracket, density_rs0, density_table)
