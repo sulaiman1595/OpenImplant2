@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-16, Phase 5l merged and pushed; 14 more papers read (notes pushed).
+Last updated: 2026-11-16, Phase 5m (phosphorus; no candidate passed) merged and pushed.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -38,10 +38,14 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
 0a. 14 more files in refs/IEEE read on 2026-11-16 (refs/IEEE_PAPERS_NOTES.md, last section). New:
    IMSIL phosphorus set (Herzog 1995), an earlier boron set (Hobler and Poetzl 1991), independent
    on-axis boron data <100> / <111> at 17-150 keV (Hobler ESSDERC 90, scans).
-   NEXT candidates: (i) Phase 5m: phosphorus with the IMSIL set against the Cai phosphorus paper
-   (arXiv physics/9901057, open; figures probably vector) - add P to hobler_table='imsil', METRIC
-   first; (ii) digitise Hobler ESSDERC 90 Fig. 6 (<100>, 17-150 keV) as an independent check of the
-   boron preset; (iii) the dose-dependent re-runs with the preset (second item below).
+   Phase 5m DONE (VALIDATION.md): IMSIL phosphorus set added to hobler_table='imsil' (OFF by default);
+   against the Cai phosphorus SIMS (second-hand, divergence unknown) NO candidate passes the pre-set
+   rule; P1 gets the channelled tail and the off-axis profile right, misses the first level at 15 and
+   50 keV. No phosphorus preset.
+   NEXT candidates: (i) digitise Herzog 1995 Fig. 1 (P 25 keV [100], 7 deg; conditions stated; the
+   data the P set was fitted to in IMSIL) as the proper phosphorus test; (ii) digitise Hobler ESSDERC
+   90 Fig. 6 (boron <100>, 17-150 keV) as an independent check of the boron preset; (iii) the
+   dose-dependent re-runs with the boron preset (item below).
    - <110>: Phase 5l DONE as a diagnosis (VALIDATION.md): with K1 the <110> channelled ions are 30-40 %
      too deep against Cai Fig. 2; not the metric, not divergence. Blocked on independent <110> data
      (user asked 2026-11-16 for Hobler et al., J. Appl. Phys. 77, 3697 (1995)). A (110) wafer

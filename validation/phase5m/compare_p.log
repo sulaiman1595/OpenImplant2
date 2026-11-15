@@ -1,0 +1,165 @@
+=== row: divergence 0 deg
+   run P 15 keV 0/0 srim           div 0: 2 s
+   run P 15 keV 0/0 P1_imsil       div 0: 2 s
+   run P 15 keV 0/0 P2_imsil_srim  div 0: 2 s
+fig1 15 keV 0/0 1e13 (decision) | levels used [1, 2, 3] of [1, 2, 3] | SIMS depth (A): 670 1281 1810
+   srim              601 +- 11  (-10.4 %)   1129 +- 9   (-11.9 %)   1483 +- 17  (-18.1 %)
+   P1_imsil          577 +- 9   (-13.9 %)   1077 +- 16  (-15.9 %)   1564 +- 24  (-13.6 %)
+   P2_imsil_srim     587 +- 9   (-12.4 %)   1102 +- 8   (-14.0 %)   1637 +- 8   ( -9.5 %)
+   run P 50 keV 0/0 srim           div 0: 5 s
+   run P 50 keV 0/0 P1_imsil       div 0: 5 s
+   run P 50 keV 0/0 P2_imsil_srim  div 0: 6 s
+fig2 50 keV 0/0 1e13 (decision) | levels used [1, 2] of [1, 2] | SIMS depth (A): 3129 4469
+   srim             2961 +- 12  ( -5.3 %)   3674 +- 14  (-17.8 %)
+   P1_imsil         2632 +- 102 (-15.9 %)   4187 +- 45  ( -6.3 %)
+   P2_imsil_srim    2597 +- 14  (-17.0 %)   4587 +- 13  ( +2.6 %)
+   run P 100 keV 0/0 srim           div 0: 8 s
+   run P 100 keV 0/0 P1_imsil       div 0: 10 s
+   run P 100 keV 0/0 P2_imsil_srim  div 0: 11 s
+fig3 100 keV 0/0 1e13 (decision) | levels used [1, 2, 3] of [1, 2, 3] | SIMS depth (A): 5218 6982 8090
+   srim             5527 +- 101 ( +5.9 %)   5786 +- 22  (-17.1 %)   5947 +- 8   (-26.5 %)
+   P1_imsil         6480 +- 438 (+24.2 %)   7537 +- 89  ( +7.9 %)   8051 +- 38  ( -0.5 %)
+   P2_imsil_srim    6186 +- 252 (+18.6 %)   8473 +- 48  (+21.4 %)   9364 +- 23  (+15.7 %)
+   run P 100 keV 10/15 srim           div 0: 5 s
+   run P 100 keV 10/15 P1_imsil       div 0: 5 s
+   run P 100 keV 10/15 P2_imsil_srim  div 0: 5 s
+fig6 100 keV 10/15 1e13 (veto) | levels used [1, 2, 3] of [1, 2, 3] | SIMS depth (A): 1935 2429 2873
+   srim             2092 +- 14  ( +8.1 %)   2553 +- 21  ( +5.1 %)   3011 +- 159 ( +4.8 %)   FITS
+   P1_imsil         1954 +- 19  ( +0.9 %)   2331 +- 24  ( -4.0 %)   2854 +- 16  ( -0.6 %)   FITS
+   P2_imsil_srim    2062 +- 13  ( +6.6 %)   2554 +- 46  ( +5.2 %)   3188 +- 36  (+11.0 %)
+fig2 50 keV 0/0 3e13 (reported) | levels used [1, 2, 3] of [1, 2, 3, 4, 5, 6] | SIMS depth (A): 1838 3119 4337
+   srim             2961 +- 12  (+61.2 %)   3674 +- 14  (+17.8 %)   3894 +- 45  (-10.2 %)
+   P1_imsil         2632 +- 102 (+43.2 %)   4187 +- 45  (+34.2 %)   4873 +- 23  (+12.4 %)
+   P2_imsil_srim    2597 +- 14  (+41.3 %)   4587 +- 13  (+47.0 %)   5676 +- 216 (+30.9 %)
+fig3 100 keV 0/0 3e13 (reported) | levels used [1, 2, 3] of [1, 2, 3, 4, 5, 6] | SIMS depth (A): 3541 5258 7440
+   srim             5527 +- 101 (+56.1 %)   5786 +- 22  (+10.0 %)   5947 +- 8   (-20.1 %)
+   P1_imsil         6480 +- 438 (+83.0 %)   7537 +- 89  (+43.3 %)   8051 +- 38  ( +8.2 %)
+   P2_imsil_srim    6186 +- 252 (+74.7 %)   8473 +- 48  (+61.2 %)   9364 +- 23  (+25.9 %)
+   run P 200 keV 0/0 srim           div 0: 14 s
+   run P 200 keV 0/0 P1_imsil       div 0: 17 s
+   run P 200 keV 0/0 P2_imsil_srim  div 0: 18 s
+fig4 200 keV 0/0 3e13 (reported) | levels used [1, 2, 3] of [1, 2, 3, 4, 5] | SIMS depth (A): 6935 9815 12246
+   srim             8227 +- 28  (+18.6 %)   8462 +- 11  (-13.8 %)   8563 +- 17  (-30.1 %)
+   P1_imsil        10933 +- 31  (+57.6 %)  11941 +- 15  (+21.7 %)  12348 +- 10  ( +0.8 %)
+   P2_imsil_srim   12179 +- 395 (+75.6 %)  13431 +- 58  (+36.8 %)  14228 +- 66  (+16.2 %)
+   run P 200 keV 8/18 srim           div 0: 8 s
+   run P 200 keV 8/18 P1_imsil       div 0: 8 s
+   run P 200 keV 8/18 P2_imsil_srim  div 0: 9 s
+fig7 200 keV 8/18 3e13 (reported) | levels used [1, 2, 3, 4] of [1, 2, 3, 4, 5, 6] | SIMS depth (A): 3535 4324 5175 6172
+   srim             3798 +- 14  ( +7.4 %)   4384 +- 15  ( +1.4 %)   5140 +- 16  ( -0.7 %)   6395 +- 18  ( +3.6 %)   FITS
+   P1_imsil         3475 +- 50  ( -1.7 %)   4149 +- 15  ( -4.1 %)   4709 +- 255 ( -9.0 %)   6931 +- 731 (+12.3 %)
+   P2_imsil_srim    3737 +- 31  ( +5.7 %)   4401 +- 22  ( +1.8 %)   5147 +- 226 ( -0.5 %)   6367 +- 654 ( +3.2 %)   FITS
+=== row: divergence 0.5 deg
+   run P 15 keV 0/0 srim           div 0.5: 2 s
+   run P 15 keV 0/0 P1_imsil       div 0.5: 2 s
+   run P 15 keV 0/0 P2_imsil_srim  div 0.5: 2 s
+fig1 15 keV 0/0 1e13 (decision) | levels used [1, 2, 3] of [1, 2, 3] | SIMS depth (A): 670 1281 1810
+   srim              617 +- 10  ( -8.0 %)   1110 +- 11  (-13.4 %)   1477 +- 24  (-18.4 %)
+   P1_imsil          581 +- 9   (-13.4 %)   1083 +- 10  (-15.4 %)   1562 +- 94  (-13.7 %)
+   P2_imsil_srim     581 +- 7   (-13.3 %)   1098 +- 7   (-14.3 %)   1629 +- 18  (-10.0 %)
+   run P 50 keV 0/0 srim           div 0.5: 5 s
+   run P 50 keV 0/0 P1_imsil       div 0.5: 5 s
+   run P 50 keV 0/0 P2_imsil_srim  div 0.5: 5 s
+fig2 50 keV 0/0 1e13 (decision) | levels used [1, 2] of [1, 2] | SIMS depth (A): 3129 4469
+   srim             2807 +- 13  (-10.3 %)   3613 +- 15  (-19.1 %)
+   P1_imsil         2507 +- 12  (-19.9 %)   3993 +- 119 (-10.7 %)
+   P2_imsil_srim    2489 +- 68  (-20.4 %)   4314 +- 25  ( -3.5 %)
+   run P 100 keV 0/0 srim           div 0.5: 8 s
+   run P 100 keV 0/0 P1_imsil       div 0.5: 9 s
+   run P 100 keV 0/0 P2_imsil_srim  div 0.5: 10 s
+fig3 100 keV 0/0 1e13 (decision) | levels used [1, 2, 3] of [1, 2, 3] | SIMS depth (A): 5218 6982 8090
+   srim             5212 +- 24  ( -0.1 %)   5664 +- 13  (-18.9 %)   5871 +- 21  (-27.4 %)
+   P1_imsil         5132 +- 317 ( -1.6 %)   6901 +- 46  ( -1.2 %)   7728 +- 169 ( -4.5 %)   FITS
+   P2_imsil_srim    5309 +- 32  ( +1.8 %)   7505 +- 18  ( +7.5 %)   8842 +- 18  ( +9.3 %)   FITS
+   run P 100 keV 10/15 srim           div 0.5: 5 s
+   run P 100 keV 10/15 P1_imsil       div 0.5: 5 s
+   run P 100 keV 10/15 P2_imsil_srim  div 0.5: 5 s
+fig6 100 keV 10/15 1e13 (veto) | levels used [1, 2, 3] of [1, 2, 3] | SIMS depth (A): 1935 2429 2873
+   srim             2101 +- 13  ( +8.6 %)   2564 +- 9   ( +5.6 %)   3231 +- 328 (+12.5 %)
+   P1_imsil         1948 +- 15  ( +0.7 %)   2403 +- 20  ( -1.0 %)   2957 +- 91  ( +3.0 %)   FITS
+   P2_imsil_srim    2092 +- 9   ( +8.1 %)   2580 +- 21  ( +6.2 %)   3208 +- 14  (+11.7 %)
+fig2 50 keV 0/0 3e13 (reported) | levels used [1, 2, 3, 4] of [1, 2, 3, 4, 5, 6] | SIMS depth (A): 1838 3119 4337 5165
+   srim             2807 +- 13  (+52.8 %)   3613 +- 15  (+15.8 %)   3877 +- 5   (-10.6 %)   3938 +- 76  (-23.8 %)
+   P1_imsil         2507 +- 12  (+36.4 %)   3993 +- 119 (+28.0 %)   4801 +- 95  (+10.7 %)   5251 +- 25  ( +1.7 %)
+   P2_imsil_srim    2489 +- 68  (+35.5 %)   4314 +- 25  (+38.3 %)   5343 +- 18  (+23.2 %)   6017 +- 17  (+16.5 %)
+fig3 100 keV 0/0 3e13 (reported) | levels used [1, 2, 3] of [1, 2, 3, 4, 5, 6] | SIMS depth (A): 3541 5258 7440
+   srim             5212 +- 24  (+47.2 %)   5664 +- 13  ( +7.7 %)   5871 +- 21  (-21.1 %)
+   P1_imsil         5132 +- 317 (+44.9 %)   6901 +- 46  (+31.2 %)   7728 +- 169 ( +3.9 %)
+   P2_imsil_srim    5309 +- 32  (+49.9 %)   7505 +- 18  (+42.7 %)   8842 +- 18  (+18.8 %)
+   run P 200 keV 0/0 srim           div 0.5: 13 s
+   run P 200 keV 0/0 P1_imsil       div 0.5: 14 s
+   run P 200 keV 0/0 P2_imsil_srim  div 0.5: 16 s
+fig4 200 keV 0/0 3e13 (reported) | levels used [1, 2, 3] of [1, 2, 3, 4, 5] | SIMS depth (A): 6935 9815 12246
+   srim             8001 +- 29  (+15.4 %)   8379 +- 10  (-14.6 %)   8491 +- 25  (-30.7 %)
+   P1_imsil         8338 +- 1358 (+20.2 %)  10797 +- 12  (+10.0 %)  11604 +- 21  ( -5.2 %)
+   P2_imsil_srim    8749 +- 715 (+26.2 %)  12386 +- 681 (+26.2 %)  13286 +- 308 ( +8.5 %)
+   run P 200 keV 8/18 srim           div 0.5: 9 s
+   run P 200 keV 8/18 P1_imsil       div 0.5: 8 s
+   run P 200 keV 8/18 P2_imsil_srim  div 0.5: 9 s
+fig7 200 keV 8/18 3e13 (reported) | levels used [1, 2, 3, 4, 5] of [1, 2, 3, 4, 5, 6] | SIMS depth (A): 3535 4324 5175 6172 7323
+   srim             3768 +- 26  ( +6.6 %)   4433 +- 134 ( +2.5 %)   5155 +- 28  ( -0.4 %)   6037 +- 493 ( -2.2 %)   6975 +- 219 ( -4.8 %)   FITS
+   P1_imsil         3508 +- 32  ( -0.8 %)   4024 +- 67  ( -6.9 %)   4905 +- 57  ( -5.2 %)   6287 +- 87  ( +1.9 %)   7783 +- 214 ( +6.3 %)   FITS
+   P2_imsil_srim    3762 +- 8   ( +6.4 %)   4437 +- 11  ( +2.6 %)   5437 +- 10  ( +5.1 %)   7094 +- 335 (+14.9 %)   9175 +- 0   (+25.3 %)
+=== row: divergence 1 deg
+   run P 15 keV 0/0 srim           div 1: 2 s
+   run P 15 keV 0/0 P1_imsil       div 1: 2 s
+   run P 15 keV 0/0 P2_imsil_srim  div 1: 2 s
+fig1 15 keV 0/0 1e13 (decision) | levels used [1, 2, 3] of [1, 2, 3] | SIMS depth (A): 670 1281 1810
+   srim              597 +- 11  (-11.0 %)   1086 +- 11  (-15.2 %)   1413 +- 15  (-21.9 %)
+   P1_imsil          557 +- 6   (-16.9 %)   1044 +- 10  (-18.5 %)   1473 +- 16  (-18.6 %)
+   P2_imsil_srim     571 +- 8   (-14.8 %)   1079 +- 13  (-15.8 %)   1561 +- 17  (-13.7 %)
+   run P 50 keV 0/0 srim           div 1: 4 s
+   run P 50 keV 0/0 P1_imsil       div 1: 5 s
+   run P 50 keV 0/0 P2_imsil_srim  div 1: 5 s
+fig2 50 keV 0/0 1e13 (decision) | levels used [1, 2] of [1, 2] | SIMS depth (A): 3129 4469
+   srim             2269 +- 303 (-27.5 %)   3373 +- 10  (-24.5 %)
+   P1_imsil         2029 +- 128 (-35.1 %)   3575 +- 105 (-20.0 %)
+   P2_imsil_srim    2186 +- 16  (-30.1 %)   3743 +- 11  (-16.2 %)
+   run P 100 keV 0/0 srim           div 1: 7 s
+   run P 100 keV 0/0 P1_imsil       div 1: 8 s
+   run P 100 keV 0/0 P2_imsil_srim  div 1: 8 s
+fig3 100 keV 0/0 1e13 (decision) | levels used [1, 2, 3] of [1, 2, 3] | SIMS depth (A): 5218 6982 8090
+   srim             4093 +- 97  (-21.5 %)   5528 +- 133 (-20.8 %)   5749 +- 10  (-28.9 %)
+   P1_imsil         3499 +- 160 (-32.9 %)   5857 +- 127 (-16.1 %)   7284 +- 350 (-10.0 %)
+   P2_imsil_srim    3775 +- 353 (-27.6 %)   6394 +- 9   ( -8.4 %)   8049 +- 289 ( -0.5 %)
+   run P 100 keV 10/15 srim           div 1: 5 s
+   run P 100 keV 10/15 P1_imsil       div 1: 5 s
+   run P 100 keV 10/15 P2_imsil_srim  div 1: 5 s
+fig6 100 keV 10/15 1e13 (veto) | levels used [1, 2, 3] of [1, 2, 3] | SIMS depth (A): 1935 2429 2873
+   srim             2123 +- 23  ( +9.7 %)   2636 +- 16  ( +8.5 %)   3479 +- 105 (+21.1 %)
+   P1_imsil         1963 +- 22  ( +1.4 %)   2448 +- 28  ( +0.8 %)   3188 +- 20  (+11.0 %)
+   P2_imsil_srim    2114 +- 13  ( +9.2 %)   2595 +- 11  ( +6.8 %)   3532 +- 16  (+23.0 %)
+fig2 50 keV 0/0 3e13 (reported) | levels used [1, 2, 3, 4] of [1, 2, 3, 4, 5, 6] | SIMS depth (A): 1838 3119 4337 5165
+   srim             2269 +- 303 (+23.5 %)   3373 +- 10  ( +8.1 %)   3719 +- 93  (-14.3 %)   3948 +- 11  (-23.6 %)
+   P1_imsil         2029 +- 128 (+10.4 %)   3575 +- 105 (+14.6 %)   4563 +- 52  ( +5.2 %)   4944 +- 13  ( -4.3 %)
+   P2_imsil_srim    2186 +- 16  (+18.9 %)   3743 +- 11  (+20.0 %)   4863 +- 288 (+12.1 %)   5740 +- 17  (+11.1 %)
+fig3 100 keV 0/0 3e13 (reported) | levels used [1, 2, 3] of [1, 2, 3, 4, 5, 6] | SIMS depth (A): 3541 5258 7440
+   srim             4093 +- 97  (+15.6 %)   5528 +- 133 ( +5.1 %)   5749 +- 10  (-22.7 %)
+   P1_imsil         3499 +- 160 ( -1.2 %)   5857 +- 127 (+11.4 %)   7284 +- 350 ( -2.1 %)
+   P2_imsil_srim    3775 +- 353 ( +6.6 %)   6394 +- 9   (+21.6 %)   8049 +- 289 ( +8.2 %)
+   run P 200 keV 0/0 srim           div 1: 11 s
+   run P 200 keV 0/0 P1_imsil       div 1: 12 s
+   run P 200 keV 0/0 P2_imsil_srim  div 1: 14 s
+fig4 200 keV 0/0 3e13 (reported) | levels used [1, 2, 3] of [1, 2, 3, 4, 5] | SIMS depth (A): 6935 9815 12246
+   srim             6585 +- 14  ( -5.1 %)   8050 +- 25  (-18.0 %)   8345 +- 50  (-31.9 %)
+   P1_imsil         5393 +- 14  (-22.2 %)   9112 +- 150 ( -7.2 %)  10643 +- 368 (-13.1 %)
+   P2_imsil_srim    5950 +- 20  (-14.2 %)   9881 +- 63  ( +0.7 %)  12038 +- 1051 ( -1.7 %)
+   run P 200 keV 8/18 srim           div 1: 9 s
+   run P 200 keV 8/18 P1_imsil       div 1: 8 s
+   run P 200 keV 8/18 P2_imsil_srim  div 1: 9 s
+fig7 200 keV 8/18 3e13 (reported) | levels used [1, 2, 3, 4] of [1, 2, 3, 4, 5, 6] | SIMS depth (A): 3535 4324 5175 6172
+   srim             3858 +- 30  ( +9.1 %)   4538 +- 7   ( +4.9 %)   5398 +- 18  ( +4.3 %)   6926 +- 934 (+12.2 %)
+   P1_imsil         3534 +- 23  ( -0.0 %)   4138 +- 48  ( -4.3 %)   5101 +- 163 ( -1.4 %)   6692 +- 207 ( +8.4 %)   FITS
+   P2_imsil_srim    3770 +- 29  ( +6.7 %)   4418 +- 58  ( +2.2 %)   5502 +- 543 ( +6.3 %)   7634 +- 2098 (+23.7 %)
+
+fits per row (decision: 15 / 50 / 100 keV on axis | veto: 100 keV 10/15)
+srim           div 0: nnn | Y
+srim           div 0.5: nnn | n
+srim           div 1: nnn | n
+P1_imsil       div 0: nnn | Y
+P1_imsil       div 0.5: nnY | Y
+P1_imsil       div 1: nnn | n
+P2_imsil_srim  div 0: nnn | n
+P2_imsil_srim  div 0.5: nnY | n
+P2_imsil_srim  div 1: nnn | n
+RESULT: no candidate passes in any row

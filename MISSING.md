@@ -251,3 +251,11 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   (1995), also MRS 279 (1993) 165) are still not held; they appear to disagree with Cai's <110> SIMS.
 - The Lim / Tasch paper "An accurate and efficient model for boron implants through thin oxide
   layers" is not held (the file of that name contains a different paper).
+
+## Phase 5m (2026-11-16)
+- Phosphorus data with stated conditions. The Cai phosphorus curves are second-hand digitisations
+  with unknown divergence / oxide; the original data are Wilson, J. Appl. Phys. 60, 2797 (1986) and
+  Schreutelkamp et al., NIM B 55, 615 (1991). Herzog et al. (ESSDERC 95, held) have 25 keV phosphorus
+  along [100], [110] and at 7 deg with IMSIL fits: scans, not digitised - the natural next data set.
+- Why 15 keV phosphorus on axis is 10-18 % too shallow with every stopping (default included): not
+  investigated (oxide, interatomic potential, SIMS).

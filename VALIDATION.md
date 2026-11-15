@@ -897,3 +897,46 @@ data together (other measurements than Cai's; not held), and the alignment of Ca
 not stated. Needed: an independent <110> boron data set with stated alignment (Hobler et al.,
 J. Appl. Phys. 77, 3697 (1995); Wilson's channelling profiles). The emulation itself differs from a
 real (110) wafer only at the surface.
+
+# VALIDATION - Phase 5m (phosphorus with the IMSIL set against the Cai phosphorus SIMS), 2026-11-16
+
+New: phosphorus in hobler_table='imsil' (Herzog et al., ESSDERC 95: k = 1.3 k_L, f = 0.55, y_nl = 0.26
+eV^-0.05, q = 0.05; CALIBRATION of IMSIL; OFF by default; no kernel change). Data: Cai et al., arXiv
+physics/9901057, SIMS curves from the PDF vector paths (data/cai1999p; extract_cai_p.py), themselves
+digitised by Cai from Wilson 1986 and Schreutelkamp 1991; divergence, oxide and temperature of the
+experiments unknown. Metric validation/phase5m/METRIC.md, committed (68af992) with the code, the
+curves and predisclosure.log before any comparison. compare_p.py, log compare_p.log (+ json); 51,200
+ions per run, implant_si(oxide 16 A, no damage, 300 K); rows: divergence 0 / 0.5 / 1.0 deg.
+Candidates: srim; P1 = stopping='hobler', table 'imsil'; P2 = stopping='hobler_srim', table 'imsil'.
+
+Depth error per level (k = 1, 2, 3), 1e13 cm^-2 curves:
+| curve | row | srim | P1 imsil | P2 imsil on SRIM |
+|---|---|---|---|---|
+| 15 keV on axis | 0 | -10, -12, -18 % | -14, -16, -14 % | -12, -14, -10 % |
+| | 0.5 | -8, -13, -18 % | -13, -15, -14 % | -13, -14, -10 % |
+| 50 keV on axis | 0 | -5, -18 % | -16, -6 % | -17, +3 % |
+| | 0.5 | -10, -19 % | -20, -11 % | -20, -4 % |
+| 100 keV on axis | 0 | +6, -17, -27 % | +24, +8, -1 % | +19, +21, +16 % |
+| | 0.5 | 0, -19, -27 % | -2, -1, -5 % (fits) | +2, +8, +9 % (fits) |
+| 100 keV 10/15 | 0 | +8, +5, +5 % (fits) | +1, -4, -1 % (fits) | +7, +5, +11 % |
+| | 0.5 | +9, +6, +13 % | +1, -1, +3 % (fits) | +8, +6, +12 % |
+At 1.0 deg every candidate is 10-35 % too shallow on axis.
+
+RESULT by the rule fixed beforehand: NO candidate passes (none fits the three on-axis curves and the
+off-axis curve in one row). P1 at 0.5 deg fits 100 keV on axis and off axis and misses 15 keV (-13 to
+-15 %) and 50 keV (-20, -11 %). Nothing is recommended or preset for phosphorus.
+What the numbers show, without changing that verdict:
+- The deepest level, which the channel stopping controls, is far better with P1 than with the
+  default: -14 / -6 / -1 % at 15 / 50 / 100 keV (row 0) against -18 / -18 / -27 %; reported 200 keV
+  (3e13, no damage simulated): +1 % against -30 %.
+- Off axis P1 is within 4 % at all levels (srim +5 to +8 %): its higher random stopping (1.13-1.26 x
+  SRIM) does not hurt there.
+- The misses are at the first level (the shoulder between the random peak and the channelled part),
+  which is the level most sensitive to the unknown divergence and oxide, and at 15 keV, where all
+  three candidates including srim are 10-18 % too shallow at every level: at 15 keV phosphorus is
+  dominated by nuclear stopping, so that deficit is not an electronic-stopping matter (not
+  investigated: oxide thickness, interatomic potential, the digitised SIMS).
+- P2 is too deep on axis at 100 keV in row 0 (+16 to +21 %) and worse than P1 off axis.
+Reported only (3e13 cm^-2, simulated without damage): first levels 40-80 % too deep on axis in row 0
+for P1 / P2 (damage and dechanneling missing), deepest level within about 10 % for P1.
+pytest 73 passed (validation/phase5m/pytest.log); kernel unchanged in this phase.

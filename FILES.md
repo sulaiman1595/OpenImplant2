@@ -664,3 +664,7 @@ Total files listed below: 589
 | `validation/phase5l/shapes.py` (+ log) | <110>: profile shapes of SIMS, Cai's simulation and our runs at fixed depths |
 | `validation/phase5l/divergence_110.py` (+ log) | <110>: effect of beam divergence, vibration amplitude and oxide on the deep plateau |
 | `validation/phase5l/axis_110.py` (+ log) | stopping on the <100> and <110> axes relative to random with the IMSIL boron set |
+| `validation/phase5m/extract_cai_p.py` (+ log), `list_paths.py` | phosphorus curves of Cai et al. (arXiv physics/9901057) from the PDF vector paths |
+| `data/cai1999p/` | those curves: SIMS, Cai's BCA and MD simulations, per figure; extract.json |
+| `validation/phase5m/METRIC.md`, `predisclosure.py` (+ log) | Phase 5m metric and pre-comparison stopping numbers |
+| `validation/phase5m/compare_p.py` (+ log, json), `pytest.log` | phosphorus candidates against the SIMS curves, three divergence rows (runs cached in validation/phase5m/runs, not in git) |

@@ -297,3 +297,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Not a metric artefact and not beam divergence: with the IMSIL boron set this engine's <110>
   channelled ions go 30-40 % deeper than in Cai's SIMS; <100> and 7/30 fit. Open; needs independent
   <110> data (MISSING.md). The preset 'boron_imsil' carries this caveat.
+
+### Phase 5m - phosphorus with the IMSIL set (branch phase5m-phosphorus)
+- IMSIL's phosphorus parameters (Herzog et al. 1995) added to hobler_table='imsil' (OFF by default).
+  Against the Cai phosphorus SIMS (digitised second-hand; divergence unknown) no candidate passes
+  the pre-set rule. P1 gets the channelled tail right (deepest level -14 / -6 / -1 % at 15 / 50 /
+  100 keV; default -18 / -18 / -27 %) and the off-axis profile within 4 %, but misses the first
+  level at 15 and 50 keV. Not a preset; phosphorus stays unvalidated.

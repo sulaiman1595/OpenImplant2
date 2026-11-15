@@ -77,7 +77,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (72 tests)
+  tests/                pytest suite (73 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -110,7 +110,7 @@ Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
 
 ## Tests and gates
 ```
-python -m pytest openimplant/tests -q                    # 72 tests, about 1.5-2 min on 2 cores
+python -m pytest openimplant/tests -q                    # 73 tests, about 1.5-2 min on 2 cores
 python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
 python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
 python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
@@ -137,6 +137,7 @@ python validation/phase5j/read_fig324.py; python validation/phase5j/read_fig325.
 bash validation/phase5k/run_all.sh                 # Phase 5k: tests, regression, Hobler-Murthy candidates vs SIMS (about 40 min)
 python validation/phase5k/compare_hobler.py 51200 div0.5   # sensitivity rows: div0.5, div1.0, tilt0.5
 python validation/phase5l/shapes.py; python validation/phase5l/divergence_110.py; python validation/phase5l/axis_110.py   # Phase 5l (<110> diagnosis)
+python validation/phase5m/extract_cai_p.py; python validation/phase5m/predisclosure.py; python validation/phase5m/compare_p.py   # Phase 5m (phosphorus), about 45 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.
