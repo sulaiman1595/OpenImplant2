@@ -36,8 +36,13 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
 0. DONE (2026-11-16): the user chose K1 as the recommended boron setting: `preset='boron_imsil'`
    (crystal.PRESETS). Defaults unchanged (the preset is not switched on by default).
 0a. NEXT: the <110> item below (announced to the user). Candidates (no new source needed):
-   - <110>: real (110) wafer orientation in the engine, then re-test Cai Fig. 2 (emulation gives
-     32-66 % too deep with K1 / K2; never verified).
+   - <110> (Phase 5l, first): Cai Fig. 2 comes out 32-66 % too deep with K1 / K2. Start with a
+     diagnosis, not a kernel change: (a) compare profile SHAPES (where is C_max in SIMS and in the
+     simulation: random peak or channelled peak? the metric levels hang on C_max); (b) divergence /
+     tilt rows for <110>; (c) the emulation (tilt 45 / twist 45 through the (100) face, depth along
+     the beam) differs from a real (110) wafer only at the surface (entry plane, oxide path), so
+     check dechanneling in the wide [110] channel (vibrations, pmax, partner search) before adding a
+     (110) wafer orientation. Fix a METRIC before comparing variants.
    - Re-run the dose-dependent comparisons (Phase 5a Tian curves, Phase 5b KADM, Park 1991 trends)
      with K1 / K2 to see what the better channel stopping does to the damage-model conclusions.
    - Phosphorus and arsenic: IMSIL parameters are only in figures of Hobler and Murthy; numbers are
