@@ -14,7 +14,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
 
 ## Git
 - GitHub (private): sulaiman1595/OpenImplant2. `master` = 911d46f (through Phase 5f), pushed.
-- Local, NOT merged or pushed: `sources-ieee-notes` (notes on the IEEE papers, .gitignore, docs).
+- Local, NOT merged or pushed: `sources-ieee-notes` (notes on the IEEE papers, .gitignore, docs, this
+  file). Current branch: `sources-ieee-notes`. Merge and push only when the user says so.
 - The user says "Merge and push" at the end of each phase; merges are fast-forward; push the branch too.
 
 ## State of work
@@ -25,6 +26,11 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
   on branch `sources-ieee-notes`; PDFs are not in git, refs/IEEE/ is ignored).
 
 ## Next steps
+0. (2026-11-15, just before a usage limit) The user says the full Klein, Park, Tasch IEDM 1990 PDF is
+   now saved in refs/IEEE/. NOT yet opened. First action of the next session: check it has 4 pages
+   (pypdfium2), read it in full (text layer first; page images only for equations and Fig. 1), add it
+   to refs/IEEE_PAPERS_NOTES.md / SOURCES.md / MISSING.md, and report whether the local
+   electron-density stopping model can be coded from it. Then the steps below.
 1. Ask the user to re-save three files that hold page 1 only (see the notes file), above all Klein,
    Park, Tasch, IEDM 1990 (UT-MARLOWE local electron-density stopping + damage).
 2. Check on the page image: beam divergence "at most 0.5 deg" (Park 1991 p. 3; Lim 1995).
