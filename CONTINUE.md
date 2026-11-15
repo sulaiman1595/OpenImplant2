@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15, after Phase 5f and the first pass through refs/IEEE.
+Last updated: 2026-11-15 evening, during Phase 5g step 2 (comparison running).
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -33,21 +33,37 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    channel-stopping phase (new stopping option, OFF by default; metric and data of Phase 5f). If no:
    decide with the user whether to use a labelled substitute density (free-atom Hartree-Fock, or a fit
    to Golovchenko et al. 1982).
-0b. Phase 5g is IN PROGRESS on branch `phase5g-density-stopping` (on top of `sources-ieee-notes`).
-   Step 1 DONE and committed: silicon electron density (validation/phase5g, data/silicon_density;
-   VALIDATION.md "Phase 5g step 1"). Adopted table: data/silicon_density/si_hfs_latter_superposition.csv
-   (muffin-tin radius 1.1758 A, background 0.1193 e/A^3 = Cai's printed 0.119).
-   Step 2 TO DO (waiting for the user's go): new stopping option in crystal_kernel, OFF by default:
-   - along each free flight, electronic loss = integral of (Z1*)^2 S_p(v, r_s(x)) dx with the local
-     density = sum over nearby lattice atoms of the muffin-tin density, else the background;
-   - formulas: Klein 1990 eqs. 1-6; charge state: Cai 1999 eqs. 5, 8-11 (v_r, y_r, q, Lambda);
-   - explicit choices where sources differ: proton stopping correction Klein F(r_s) or Cai G(r_s);
-     effective charge with the local r_s (Klein) or the mean r_s0 (Cai, 1.109 A = CALIBRATION);
-     bracket squared (Cai) or not (Klein as printed);
-   - default 'srim' path must stay bit for bit (re-run gate3, gate4, determinism vs validation/pc_run);
-   - then METRIC first, test on data/cai1999 with the Phase 5f metric (validation/phase5f).
+0b. Phase 5g is IN PROGRESS on branch `phase5g-density-stopping` (on top of `sources-ieee-notes`;
+   neither is merged or pushed). State on 2026-11-15, evening:
+   - Step 1 DONE, committed: silicon electron density (validation/phase5g, data/silicon_density;
+     VALIDATION.md "Phase 5g step 1").
+   - Step 2 CODED, committed: stopping='density' in crystal.py / crystal_kernel.py (OFF by default):
+     density_correction 'cai_G' | 'klein_F'; density_charge 'mean' (needs density_rs0, Cai 1.109 A) |
+     'local' | 'srim' (this code's SRIM-normalised construction, no fitted parameter);
+     density_bracket 'squared' | 'linear'. New unit test test_density_stopping. Metric file
+     validation/phase5g/METRIC.md was committed BEFORE the comparison: do not edit it silently.
+   - Findings so far (validation/phase5g/random_stopping.log): proton part and density are right
+     (cell-averaged proton stopping within 0-7 % of SRIM at 1-5 keV); the printed effective-charge
+     formulas give boron 0.44-0.76x (squared) or 1.6-2.1x (linear) the SRIM stopping for random motion;
+     SRIM implies Z*^2 = 3.9-4.4 for boron. SRIM-normalised variants change the on-axis depth by only
+     +2.5 % (cai_G) / +0.8 % (klein_F) for B 15 keV; SIMS needs 11-22 %.
+   - RUNNING when this was written: `bash validation/phase5g/run_all.sh` (pytest -> pytest.log;
+     regress_determinism.log, regress_gate3.log, regress_gate4.log; then compare_density.py ->
+     compare_density.log / .json; runs cached in validation/phase5g/runs, not in git).
+     NEXT SESSION, first: check that validation/phase5g/compare_density.log ends with a "DECISION:"
+     line; if not, run `python validation/phase5g/compare_density.py` again (cached runs are reused).
+     Then: (a) compare the three regress_*.log files with validation/pc_run (determinism.log) and
+     validation/pc_run/errors (gate3.log, gate4.log): they must be identical apart from run times;
+     gate3 passes hobler_table explicitly; (b) pytest.log must end with "70 passed";
+     (c) write the result into VALIDATION.md / STATUS.md / MISSING.md / PROVENANCE.md / SOURCES.md /
+     FILES.md / CLAUDE.md (test count 70, new commands), update this file, commit, report to the user.
+     Expected outcome (stated in METRIC.md): no candidate chosen.
+   - Open after 5g: the effective charge of slow boron. The proton part works; what is missing is a
+     sourced charge-state description that gives the SRIM stopping for random motion AND a strong
+     enough reduction in the channel. Check lunasrim's heavy-ion effective charge (stopping.py, the
+     SRIM-2013 algorithm) as a sourced alternative to the printed Brandt-Kitagawa formulas.
    Books supplied by the user (SRIM textbook, Ziegler handbook) are read for the relevant pages; notes
-   at the end of refs/IEEE_PAPERS_NOTES.md; the files are not in git.
+   at the end of refs/IEEE_PAPERS_NOTES.md; the files are in .gitignore.
 1. Two other files still hold page 1 only ("A compact model ...", and the space-named 2-D / 3-D file,
    whose full version exists under the underscore name): low priority.
 2. Check on the page image: beam divergence "at most 0.5 deg" (Park 1991 p. 3; Lim 1995).
