@@ -102,3 +102,7 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - Not digitisable from the figures: the Fig. 10(a) tails beyond 0.125 um, the Fig. 2(a) 5e14 tail
   beyond 0.125 um, the peak regions of Figs. 4(a) and 5(a) per tilt, Fig. 1(a) between 0.066 and
   0.088 um. BF2 (Fig. 7) not digitised: the crystal engine has no molecular-ion entry.
+- Phase 5a result: Q1-Q2 not decidable from Tian 1998 Fig. 10(b) (unstated broadening dominates);
+  Q3 not decidable. Needed to go further: Hobler et al. 1995 (parameter meaning), or SIMS data with
+  stated beam divergence and depth resolution. RBS panels and thickness figures of Tian 1998 not
+  digitised (KADM amorphisation comparison still open).

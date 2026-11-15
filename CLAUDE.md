@@ -118,6 +118,8 @@ python validation/phase4/gate_cascades.py
 python validation/phase4/gate_kadm.py                    # about 15 min on 2 cores
 python benchmarks/bench.py 1 8 16
 python validation/phase5a/digitise.py            # Phase 5a: re-digitise the Tian 1998 SIMS curves
+python validation/phase5a/compare.py decision    # then: veto, consistency (about 45 min in all, 16 threads)
+python validation/phase5a/gate5a.py
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

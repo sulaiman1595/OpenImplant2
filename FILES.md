@@ -621,3 +621,5 @@ Total files listed below: 589
 | `validation/phase5a/METRIC.md` | comparison metric and decision rule, fixed before the comparison |
 | `validation/phase5a/regress/` | earlier gates re-run after the Phase 5a code changes |
 | `data/tian1998/` | digitised SIMS curves (CSV) and per-figure calibration (JSON) |
+| `validation/phase5a/compare.py`, `compare_*.log`, `compare_*.json` | simulations against the SIMS curves per METRIC.md (decision, veto, consistency stages) |
+| `validation/phase5a/gate5a.py`, `gate5a.log` | Gate 5a |

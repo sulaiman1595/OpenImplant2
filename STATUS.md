@@ -82,10 +82,18 @@ Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (ne
   As buried layer at 3e13 (Tian ~1e14), P at 1e14 (~3e14), B at 1e15 (~7e15).
 - 65 unit tests pass (python -m pytest openimplant/tests -q).
 
-### Phase 5a - SIMS comparison (IN PROGRESS, branch phase5a-sims)
-- Done: inventory of Tian Figs. 1-11; 19 SIMS curves digitised from 7 figures (all calibrations
-  pass); concentration errors fixed; Hoessinger table option; METRIC.md written before any
-  comparison. Waiting for the user's review of METRIC.md before simulations start.
+### Phase 5a - SIMS comparison with Tian 1998 (branch phase5a-sims), Gate 5a PASSED
+- 19 SIMS curves digitised from 7 figures (calibration checks pass); metric fixed and committed
+  before any comparison; 282 runs; every compared level has >= 20 ions beyond it.
+- Result: no Hobler reading chosen (none fits within 3 sigma; unstated broadening dominates).
+  Established: default SRIM stopping ends the on-axis B 80 keV profile 19-24 % too shallow;
+  readings "f, keV" and "a, eV" are excluded; the surviving two ("a, keV", "f, eV") make off-axis
+  boron 7-9 % too shallow, so neither can replace SRIM stopping outright. As 50 keV tails too
+  short for every candidate. Defaults unchanged.
+- New finding: implant_kadm profiles are 16-32 % too shallow at 8e15 (B) and 5e14 (As), where the
+  statistical dose model fits boron within errors. Candidate cause (not verified): interstitials
+  add scattering atoms while vacancies stay lattice atoms.
+- Not done: amorphisation against the RBS data (not digitised); Q3, Q4.
 
 ## Not done (in the order it should be tackled)
 1. Electronic stopping inside channels (the largest accuracy gap; channel tails too short,
@@ -161,6 +169,8 @@ Unverified:
   developer; the notice itself is UNKNOWN / not decided).
 
 ## Next milestone
+After Phase 5a: (1) find why implant_kadm profiles are too shallow at high dose; (2) channel
+stopping needs Hobler 1995 or SIMS data with stated beam conditions.  Earlier text:
 Channel electronic stopping from a source that can be read in full (item 1), then re-run
 Gates 3a, 3b/4a, 4c and compare B / As channel tails with the SIMS in Tian et al.
 If the source cannot be obtained: item 3 (digitise Tian's figures) is the alternative.

@@ -1,0 +1,16 @@
+PASS digitisation residuals (depth <= 1 % of range, concentration <= 5 %) | fig10a 0.04 % / x1.031; fig10b 0.14 % / x1.046; fig1a 0.12 % / x1.013; fig2a 0.04 % / x1.022; fig4a 0.28 % / x1.026; fig5a 0.31 % / x1.036; fig9a 0.25 % / x1.048
+PASS every compared level: >= 20 ions beyond it, errors present | 829 level comparisons; fewest ions beyond a level 22
+PASS METRIC.md committed before the first comparison | METRIC 211657d, first result eaaeb41; METRIC.md commits: ['211657d']
+PASS stopping='hobler' refuses without column, unit and table | 
+     decision curve fig10b B 80 keV 0/0 1e13: chi2 (max |z|) per candidate and row
+     a_eV   nominal    5627.7 ( 53.1)  div0.5    6410.9 ( 55.7)  div1.0    7335.6 ( 58.1)  tilt0.5    6938.9 ( 57.6)
+     a_keV  nominal     364.5 ( 15.9)  div0.5     928.1 ( 20.0)  div1.0    2029.0 ( 26.4)  tilt0.5    1634.2 ( 28.8)
+     f_eV   nominal    1291.6 ( 23.2)  div0.5     544.4 ( 15.4)  div1.0     194.0 ( 13.2)  tilt0.5     366.5 ( 12.1)
+     f_keV  nominal  160119.2 (291.2)  div0.5   21178.4 (143.2)  div1.0    1074.3 ( 22.4)  tilt0.5   10275.2 ( 89.8)
+     srim   nominal    6400.8 ( 56.2)  div0.5    6646.7 ( 57.1)  div1.0    6949.0 ( 57.7)  tilt0.5    6646.0 ( 57.0)
+INFO rule 1 (every |z| < 3 on the decision curve, nominal row): satisfied by no candidate
+INFO lowest chi2 in the nominal row: a_keV (364.5); it is div0.5: f_eV, div1.0: f_eV, tilt0.5: f_eV in the other rows
+INFO default srim on the decision curve: level 1: 5420 vs 6660 A (-19 %, z -29), level 2: 5523 vs 7098 A (-22 %, z -49), level 3: 5590 vs 7356 A (-24 %, z -56)
+DECISION: the data do not decide Q1-Q2: no variant chosen (rule 1 fails for every candidate); defaults unchanged
+PASS decision follows METRIC.md | no preset created
+GATE 5a PASSED
