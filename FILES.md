@@ -668,3 +668,6 @@ Total files listed below: 589
 | `data/cai1999p/` | those curves: SIMS, Cai's BCA and MD simulations, per figure; extract.json |
 | `validation/phase5m/METRIC.md`, `predisclosure.py` (+ log) | Phase 5m metric and pre-comparison stopping numbers |
 | `validation/phase5m/compare_p.py` (+ log, json), `pytest.log` | phosphorus candidates against the SIMS curves, three divergence rows (runs cached in validation/phase5m/runs, not in git) |
+| `validation/phase5n/digitise_herzog.py` (+ log), `overlays/` | digitiser of the lowest-dose SIMS curves of Herzog et al. 1995 Fig. 1 (panels a, c, d); overlays for inspection |
+| `data/herzog1995/` | those curves and digitise.json (frame, axis calibration, coverage) |
+| `validation/phase5n/METRIC.md`, `compare_herzog.py` (+ log, json) | Phase 5n metric and comparison (runs cached in validation/phase5n/runs, not in git) |

@@ -894,7 +894,8 @@ compared with Cai's SIMS (deepest ions about 30-40 % too deep at 15 keV), while 
 Cai's data show a smaller difference between the two channels than the model's local term gives.
 Not decided which is at fault: Hobler and Murthy state the model was calibrated on [110] and [100]
 data together (other measurements than Cai's; not held), and the alignment of Cai's (110) wafers is
-not stated. Needed: an independent <110> boron data set with stated alignment (Hobler et al.,
+not stated. (Phase 5n: for phosphorus this engine reproduces the [110] range of Herzog's SIMS with the
+published parameters in the same emulation, which points away from the engine.) Needed: an independent <110> boron data set with stated alignment (Hobler et al.,
 J. Appl. Phys. 77, 3697 (1995); Wilson's channelling profiles). The emulation itself differs from a
 real (110) wafer only at the surface.
 
@@ -940,3 +941,43 @@ What the numbers show, without changing that verdict:
 Reported only (3e13 cm^-2, simulated without damage): first levels 40-80 % too deep on axis in row 0
 for P1 / P2 (damage and dechanneling missing), deepest level within about 10 % for P1.
 pytest 73 passed (validation/phase5m/pytest.log); kernel unchanged in this phase.
+
+# VALIDATION - Phase 5n (phosphorus 25 keV against the Herzog et al. SIMS), 2026-11-16
+
+No code change. Data: Herzog et al., ESSDERC 95, Fig. 1, lowest-dose SIMS curves of panels a (7 deg),
+c ([100]) and d ([110], (110) wafer) digitised from the scan (digitise_herzog.py; axes from the tick
+marks, residuals <= 0.0009 um and <= 0.007 decades; SIMS polyline separated from the paper's
+simulation staircase by stroke direction; overlays inspected; data/herzog1995). The flat tops are not
+digitised, so levels are absolute concentrations. Metric validation/phase5n/METRIC.md, committed
+(2d49006) before any comparison. compare_herzog.py, log compare_herzog.log (+ json); 51,200 ions;
+implant_si with the stated doses; rows for the two things the paper does not state (oxide, divergence).
+
+Depth error at the levels (c: 3e17, 1e17; a: 3e17, 1e17, 3e16; d: 1e17, 3e16 cm^-3):
+| row | candidate | c [100] | a 7 deg | d [110] (emulated) |
+|---|---|---|---|---|
+| oxide 0, damage on | srim | +15, -15 % | +4, -3, -14 % | -40, -44 % |
+| | P1 imsil | +13, -2 % | +4, -1, -5 % (fits) | +5, +1 % (fits) |
+| | P2 imsil on SRIM | +14, +3 % | +4, +4, -2 % (fits) | -28, +23 % |
+| oxide 10 A, damage on | srim | -13, -25 % | -5, -8, -17 % | -42, -45 % |
+| | P1 imsil | -15, -23 % | -7, -9, -12 % | -48, -2 % |
+| | P2 imsil on SRIM | -14, -20 % | -4, -6, -7 % (fits) | -54, +9 % |
+| oxide 20 A, damage on | P1 imsil | -30, -36 % | -13, -16, -16 % | -63, -26 % |
+| oxide 10 A, div 0.5, damage on | P1 imsil | -17, -23 % | -8, -9, -11 % | -50, -3 % |
+| oxide 10 A, no damage (reported) | P1 imsil | +14, -2 % | +8, +10, -2 % (fits) | +6, +1 % (fits) |
+
+RESULT by the rule fixed beforehand: NO candidate passes (none fits panel c and panel a in one row).
+P1 without oxide fits panel a and misses panel c at its upper level only (+13 %; the 1e17 level is
+within 2 %); with 10 A oxide it is 15-23 % too shallow on panel c. The two rows bracket the data.
+25 keV phosphorus turns out to be very sensitive to both unstated quantities in this engine: a
+10 A oxide alone lowers the mean depth on axis by 29 %, the damage at 1.5e13 alone by 23 % (12,800-ion
+check: 1324 A -> 943 A and -> 1017 A). No phosphorus preset.
+
+The <110> diagnostic (stated beforehand: within 10 % at both levels = "reproduces"): P1 reproduces
+panel d in the rows without oxide (+5 %, +1 %; also without damage +6 %, +1 %). The END of the
+channelled plateau (3e16 level, 5961 A in the SIMS) is within 3 % in every row with 0 or 10 A oxide
+(+0.7, -1.9, -3.2, +0.7 %); the 1e17 level fails with oxide because the plateau then sinks below
+1e17, i.e. the fraction channelled is too small, not the range. The default srim stopping ends
+40-45 % too shallow. So, for the data the model was calibrated on, this engine's <110> range with the
+published parameters is right, in the same emulation that Phase 5l used. That moves the open boron
+<110> question (K1 30-40 % deeper than Cai's SIMS) away from the engine and the emulation and
+towards those boron data or the boron parameters; it does not settle it (different ion).

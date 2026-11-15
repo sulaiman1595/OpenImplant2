@@ -259,3 +259,11 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   along [100], [110] and at 7 deg with IMSIL fits: scans, not digitised - the natural next data set.
 - Why 15 keV phosphorus on axis is 10-18 % too shallow with every stopping (default included): not
   investigated (oxide, interatomic potential, SIMS).
+
+## Phase 5n (2026-11-16)
+- Native oxide (or surface cleaning) and beam divergence of the Herzog et al. phosphorus implants:
+  "further details" are in Hobler et al., J. Appl. Phys. 77, 3697 (1995), not held. They decide
+  whether P1 passes: no oxide and 10 A bracket the [100] data.
+- IMSIL's damage settings for these runs (f_rec = 0.8, N_sat = N_Si) differ from this code's MCIMPL
+  constants for phosphorus (f_rec = 1.0, N_sat = 2e22 cm^-3; de-channeling probability 2C / 2e22);
+  not explored (it would be a new comparison with its own metric).

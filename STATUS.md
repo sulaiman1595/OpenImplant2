@@ -304,3 +304,11 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   the pre-set rule. P1 gets the channelled tail right (deepest level -14 / -6 / -1 % at 15 / 50 /
   100 keV; default -18 / -18 / -27 %) and the off-axis profile within 4 %, but misses the first
   level at 15 and 50 keV. Not a preset; phosphorus stays unvalidated.
+
+### Phase 5n - phosphorus 25 keV against Herzog et al. (branch phase5n-herzog-phosphorus)
+- Three lowest-dose SIMS curves digitised from the scan (data/herzog1995). No candidate passes the
+  pre-set rule: the IMSIL set (P1) fits the 7-deg profile and the [110] profile without oxide but
+  misses one level of the [100] profile (+13 %); with 10 A oxide it is 15-23 % too shallow there.
+  25 keV phosphorus is very sensitive to the unstated oxide and to damage at 1.5e13.
+- <110>: with P1 the end of the [110] channelled plateau is within 3 % of the SIMS (default srim:
+  40-45 % too shallow). The engine's <110> range is therefore right for the model's calibration data.

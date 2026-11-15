@@ -1,0 +1,128 @@
+=== row ox0 (oxide 0 A, divergence 0 deg, damage True)
+   run c srim           ox0            3 s
+   run c P1_imsil       ox0            3 s
+   run c P2_imsil_srim  ox0            4 s
+panel c (decision) | levels used ['3e+17', '1e+17'] of ['3e+17', '1e+17'] | SIMS depth (A): 1636 2688
+   srim             1876 +- 13  (+14.7 %)   2280 +- 10  (-15.2 %)
+   P1_imsil         1854 +- 21  (+13.3 %)   2648 +- 51  ( -1.5 %)
+   P2_imsil_srim    1857 +- 37  (+13.5 %)   2768 +- 11  ( +3.0 %)
+   run a srim           ox0            2 s
+   run a P1_imsil       ox0            2 s
+   run a P2_imsil_srim  ox0            2 s
+panel a (veto) | levels used ['3e+17', '1e+17', '3e+16'] of ['3e+17', '1e+17', '3e+16'] | SIMS depth (A): 1005 1429 1951
+   srim             1043 +- 10  ( +3.8 %)   1389 +- 9   ( -2.8 %)   1681 +- 15  (-13.9 %)
+   P1_imsil         1047 +- 9   ( +4.3 %)   1418 +- 12  ( -0.8 %)   1852 +- 26  ( -5.1 %)   FITS
+   P2_imsil_srim    1049 +- 10  ( +4.4 %)   1481 +- 28  ( +3.6 %)   1909 +- 20  ( -2.2 %)   FITS
+   run d srim           ox0            4 s
+   run d P1_imsil       ox0            6 s
+   run d P2_imsil_srim  ox0            6 s
+panel d (diagnostic) | levels used ['1e+17', '3e+16'] of ['1e+17', '3e+16'] | SIMS depth (A): 5527 5961
+   srim             3300 +- 2   (-40.3 %)   3359 +- 2   (-43.6 %)
+   P1_imsil         5808 +- 9   ( +5.1 %)   6000 +- 6   ( +0.7 %)   FITS
+   P2_imsil_srim    3971 +- 243 (-28.2 %)   7340 +- 19  (+23.1 %)
+=== row ox10 (oxide 10 A, divergence 0 deg, damage True)
+   run c srim           ox10           2 s
+   run c P1_imsil       ox10           3 s
+   run c P2_imsil_srim  ox10           3 s
+panel c (decision) | levels used ['3e+17', '1e+17'] of ['3e+17', '1e+17'] | SIMS depth (A): 1636 2688
+   srim             1430 +- 18  (-12.6 %)   2030 +- 16  (-24.5 %)
+   P1_imsil         1395 +- 10  (-14.7 %)   2074 +- 31  (-22.9 %)
+   P2_imsil_srim    1409 +- 12  (-13.9 %)   2153 +- 23  (-19.9 %)
+   run a srim           ox10           2 s
+   run a P1_imsil       ox10           2 s
+   run a P2_imsil_srim  ox10           2 s
+panel a (veto) | levels used ['3e+17', '1e+17', '3e+16'] of ['3e+17', '1e+17', '3e+16'] | SIMS depth (A): 1005 1429 1951
+   srim              959 +- 9   ( -4.6 %)   1310 +- 14  ( -8.3 %)   1626 +- 16  (-16.7 %)
+   P1_imsil          938 +- 6   ( -6.6 %)   1300 +- 11  ( -9.0 %)   1717 +- 14  (-12.0 %)
+   P2_imsil_srim     968 +- 6   ( -3.7 %)   1339 +- 21  ( -6.3 %)   1808 +- 23  ( -7.3 %)   FITS
+   run d srim           ox10           3 s
+   run d P1_imsil       ox10           4 s
+   run d P2_imsil_srim  ox10           4 s
+panel d (diagnostic) | levels used ['1e+17', '3e+16'] of ['1e+17', '3e+16'] | SIMS depth (A): 5527 5961
+   srim             3225 +- 3   (-41.6 %)   3299 +- 5   (-44.7 %)
+   P1_imsil         2857 +- 49  (-48.3 %)   5847 +- 25  ( -1.9 %)
+   P2_imsil_srim    2538 +- 73  (-54.1 %)   6485 +- 56  ( +8.8 %)
+=== row ox20 (oxide 20 A, divergence 0 deg, damage True)
+   run c srim           ox20           2 s
+   run c P1_imsil       ox20           2 s
+   run c P2_imsil_srim  ox20           2 s
+panel c (decision) | levels used ['3e+17', '1e+17'] of ['3e+17', '1e+17'] | SIMS depth (A): 1636 2688
+   srim             1160 +- 16  (-29.1 %)   1740 +- 21  (-35.3 %)
+   P1_imsil         1151 +- 17  (-29.7 %)   1716 +- 36  (-36.2 %)
+   P2_imsil_srim    1182 +- 10  (-27.7 %)   1783 +- 19  (-33.7 %)
+   run a srim           ox20           2 s
+   run a P1_imsil       ox20           2 s
+   run a P2_imsil_srim  ox20           2 s
+panel a (veto) | levels used ['3e+17', '1e+17', '3e+16'] of ['3e+17', '1e+17', '3e+16'] | SIMS depth (A): 1005 1429 1951
+   srim              906 +- 5   ( -9.8 %)   1211 +- 19  (-15.3 %)   1620 +- 28  (-16.9 %)
+   P1_imsil          877 +- 6   (-12.7 %)   1204 +- 11  (-15.7 %)   1644 +- 48  (-15.7 %)
+   P2_imsil_srim     913 +- 6   ( -9.2 %)   1251 +- 12  (-12.4 %)   1732 +- 42  (-11.2 %)
+   run d srim           ox20           3 s
+   run d P1_imsil       ox20           3 s
+   run d P2_imsil_srim  ox20           3 s
+panel d (diagnostic) | levels used ['1e+17', '3e+16'] of ['1e+17', '3e+16'] | SIMS depth (A): 5527 5961
+   srim             3143 +- 11  (-43.1 %)   3250 +- 7   (-45.5 %)
+   P1_imsil         2052 +- 37  (-62.9 %)   4404 +- 526 (-26.1 %)
+   P2_imsil_srim    1995 +- 51  (-63.9 %)   4516 +- 93  (-24.2 %)
+=== row ox10_div0.5 (oxide 10 A, divergence 0.5 deg, damage True)
+   run c srim           ox10_div0.5    2 s
+   run c P1_imsil       ox10_div0.5    2 s
+   run c P2_imsil_srim  ox10_div0.5    3 s
+panel c (decision) | levels used ['3e+17', '1e+17'] of ['3e+17', '1e+17'] | SIMS depth (A): 1636 2688
+   srim             1398 +- 13  (-14.6 %)   1947 +- 24  (-27.6 %)
+   P1_imsil         1364 +- 16  (-16.6 %)   2061 +- 15  (-23.3 %)
+   P2_imsil_srim    1412 +- 17  (-13.7 %)   2102 +- 19  (-21.8 %)
+   run a srim           ox10_div0.5    2 s
+   run a P1_imsil       ox10_div0.5    2 s
+   run a P2_imsil_srim  ox10_div0.5    2 s
+panel a (veto) | levels used ['3e+17', '1e+17', '3e+16'] of ['3e+17', '1e+17', '3e+16'] | SIMS depth (A): 1005 1429 1951
+   srim              955 +- 7   ( -4.9 %)   1250 +- 13  (-12.5 %)   1619 +- 28  (-17.0 %)
+   P1_imsil          923 +- 5   ( -8.1 %)   1295 +- 12  ( -9.3 %)   1729 +- 34  (-11.4 %)
+   P2_imsil_srim     947 +- 6   ( -5.8 %)   1309 +- 7   ( -8.4 %)   1806 +- 17  ( -7.4 %)   FITS
+   run d srim           ox10_div0.5    3 s
+   run d P1_imsil       ox10_div0.5    4 s
+   run d P2_imsil_srim  ox10_div0.5    4 s
+panel d (diagnostic) | levels used ['1e+17', '3e+16'] of ['1e+17', '3e+16'] | SIMS depth (A): 5527 5961
+   srim             3217 +- 5   (-41.8 %)   3292 +- 3   (-44.8 %)
+   P1_imsil         2794 +- 46  (-49.5 %)   5772 +- 16  ( -3.2 %)
+   P2_imsil_srim    2605 +- 32  (-52.9 %)   5954 +- 1209 ( -0.1 %)
+=== row ox10_nodamage (oxide 10 A, divergence 0 deg, damage False)
+   run c srim           ox10_nodamage  3 s
+   run c P1_imsil       ox10_nodamage  3 s
+   run c P2_imsil_srim  ox10_nodamage  3 s
+panel c (decision) | levels used ['3e+17', '1e+17'] of ['3e+17', '1e+17'] | SIMS depth (A): 1636 2688
+   srim             1914 +- 10  (+17.0 %)   2321 +- 9   (-13.7 %)
+   P1_imsil         1871 +- 21  (+14.4 %)   2624 +- 24  ( -2.4 %)
+   P2_imsil_srim    1862 +- 119 (+13.9 %)   2790 +- 32  ( +3.8 %)
+   run a srim           ox10_nodamage  2 s
+   run a P1_imsil       ox10_nodamage  2 s
+   run a P2_imsil_srim  ox10_nodamage  2 s
+panel a (veto) | levels used ['3e+17', '1e+17', '3e+16'] of ['3e+17', '1e+17', '3e+16'] | SIMS depth (A): 1005 1429 1951
+   srim             1106 +- 12  (+10.1 %)   1469 +- 8   ( +2.8 %)   1774 +- 12  ( -9.1 %)
+   P1_imsil         1088 +- 14  ( +8.3 %)   1571 +- 10  ( +9.9 %)   1912 +- 17  ( -2.0 %)   FITS
+   P2_imsil_srim    1085 +- 11  ( +8.1 %)   1620 +- 14  (+13.4 %)   2059 +- 24  ( +5.6 %)
+   run d srim           ox10_nodamage  4 s
+   run d P1_imsil       ox10_nodamage  6 s
+   run d P2_imsil_srim  ox10_nodamage  7 s
+panel d (diagnostic) | levels used ['1e+17', '3e+16'] of ['1e+17', '3e+16'] | SIMS depth (A): 5527 5961
+   srim             3305 +- 3   (-40.2 %)   3361 +- 3   (-43.6 %)
+   P1_imsil         5869 +- 9   ( +6.2 %)   6003 +- 5   ( +0.7 %)   FITS
+   P2_imsil_srim    6881 +- 31  (+24.5 %)   7364 +- 9   (+23.5 %)
+
+fits per row: panel c (decision) | panel a (veto) | panel d (diagnostic, emulated <110>)
+srim           ox0            n | n | n
+srim           ox10           n | n | n
+srim           ox20           n | n | n
+srim           ox10_div0.5    n | n | n
+srim           ox10_nodamage  n | n | n
+P1_imsil       ox0            n | Y | Y
+P1_imsil       ox10           n | n | n
+P1_imsil       ox20           n | n | n
+P1_imsil       ox10_div0.5    n | n | n
+P1_imsil       ox10_nodamage  n | Y | Y
+P2_imsil_srim  ox0            n | Y | n
+P2_imsil_srim  ox10           n | Y | n
+P2_imsil_srim  ox20           n | n | n
+P2_imsil_srim  ox10_div0.5    n | Y | n
+P2_imsil_srim  ox10_nodamage  n | n | n
+RESULT: no candidate passes in any row
