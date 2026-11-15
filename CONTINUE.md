@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15 evening, during Phase 5g step 2 (comparison running).
+Last updated: 2026-11-15 evening, Phase 5g comparison finished, write-up pending.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -47,17 +47,20 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
      formulas give boron 0.44-0.76x (squared) or 1.6-2.1x (linear) the SRIM stopping for random motion;
      SRIM implies Z*^2 = 3.9-4.4 for boron. SRIM-normalised variants change the on-axis depth by only
      +2.5 % (cai_G) / +0.8 % (klein_F) for B 15 keV; SIMS needs 11-22 %.
-   - RUNNING when this was written: `bash validation/phase5g/run_all.sh` (pytest -> pytest.log;
-     regress_determinism.log, regress_gate3.log, regress_gate4.log; then compare_density.py ->
-     compare_density.log / .json; runs cached in validation/phase5g/runs, not in git).
-     NEXT SESSION, first: check that validation/phase5g/compare_density.log ends with a "DECISION:"
-     line; if not, run `python validation/phase5g/compare_density.py` again (cached runs are reused).
-     Then: (a) compare the three regress_*.log files with validation/pc_run (determinism.log) and
-     validation/pc_run/errors (gate3.log, gate4.log): they must be identical apart from run times;
-     gate3 passes hobler_table explicitly; (b) pytest.log must end with "70 passed";
-     (c) write the result into VALIDATION.md / STATUS.md / MISSING.md / PROVENANCE.md / SOURCES.md /
-     FILES.md / CLAUDE.md (test count 70, new commands), update this file, commit, report to the user.
-     Expected outcome (stated in METRIC.md): no candidate chosen.
+   - RUN FINISHED (2026-11-15 evening), logs committed: pytest 70 passed; determinism, gate3, gate4
+     identical to validation/pc_run apart from run times (default path unchanged);
+     validation/phase5g/compare_density.log ends with
+     "DECISION: no candidate chosen; defaults unchanged". Depth errors against SIMS (mean on axis /
+     mean off axis): srim -16.8 % / -3.1 %; the four "squared" printed variants +52 % / +21 to +47 %;
+     the four "linear" ones -41 to -46 % / -30 to -36 %; SRIM-normalised cai_G -11.3 % / -2.9 %,
+     klein_F -14.9 % / -3.1 %. So: the printed charge-state formulas fail both ways; the
+     SRIM-normalised variant keeps the off-axis agreement and removes about a third of the on-axis
+     deficit (cai_G), not enough to fit.
+     STILL TO DO for Phase 5g: write this into VALIDATION.md / STATUS.md / MISSING.md / PROVENANCE.md /
+     SOURCES.md / FILES.md / CLAUDE.md (test count 70; commands: python validation/phase5g/
+     silicon_density.py, random_stopping.py, compare_density.py, bash validation/phase5g/run_all.sh),
+     commit, report to the user in plain words with a small table, then wait for "Merge and push"
+     (fast-forward master through sources-ieee-notes and phase5g-density-stopping; push all three).
    - Open after 5g: the effective charge of slow boron. The proton part works; what is missing is a
      sourced charge-state description that gives the SRIM stopping for random motion AND a strong
      enough reduction in the channel. Check lunasrim's heavy-ion effective charge (stopping.py, the

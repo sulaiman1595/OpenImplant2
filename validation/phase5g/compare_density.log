@@ -1,0 +1,153 @@
+   run fig1 15 keV srim             4 s
+   run fig1 15 keV G_mean_squ       18 s
+   run fig1 15 keV G_mean_lin       9 s
+   run fig1 15 keV G_local_squ      16 s
+   run fig1 15 keV G_local_lin      9 s
+   run fig1 15 keV F_mean_squ       18 s
+   run fig1 15 keV F_mean_lin       9 s
+   run fig1 15 keV F_local_squ      17 s
+   run fig1 15 keV F_local_lin      9 s
+   run fig1 15 keV G_srimnorm       8 s
+   run fig1 15 keV F_srimnorm       9 s
+fig1 decision B 15 keV | levels used [1, 2] of [1, 2, 3] | SIMS depth (A): 2260 2689
+   srim               2014 +- 8   (-10.9 %)   2178 +- 5   (-19.0 %)
+   G_mean_squ         2500 +- 41  (+10.6 %)   3566 +- 26  (+32.6 %)
+   G_mean_lin         1398 +- 3   (-38.2 %)   1455 +- 1   (-45.9 %)
+   G_local_squ        2345 +- 34  ( +3.8 %)   3405 +- 13  (+26.6 %)
+   G_local_lin        1404 +- 5   (-37.9 %)   1548 +- 3   (-42.4 %)
+   F_mean_squ         2602 +- 21  (+15.1 %)   3702 +- 57  (+37.7 %)
+   F_mean_lin         1389 +- 1   (-38.5 %)   1437 +- 1   (-46.6 %)
+   F_local_squ        2372 +- 29  ( +4.9 %)   3547 +- 28  (+31.9 %)
+   F_local_lin        1413 +- 7   (-37.5 %)   1543 +- 2   (-42.6 %)
+   G_srimnorm         2066 +- 16  ( -8.6 %)   2302 +- 6   (-14.4 %)
+   F_srimnorm         2018 +- 6   (-10.7 %)   2219 +- 8   (-17.5 %)
+   run fig1 35 keV srim             7 s
+   run fig1 35 keV G_mean_squ       36 s
+   run fig1 35 keV G_mean_lin       17 s
+   run fig1 35 keV G_local_squ      35 s
+   run fig1 35 keV G_local_lin      16 s
+   run fig1 35 keV F_mean_squ       38 s
+   run fig1 35 keV F_mean_lin       16 s
+   run fig1 35 keV F_local_squ      38 s
+   run fig1 35 keV F_local_lin      18 s
+   run fig1 35 keV G_srimnorm       16 s
+   run fig1 35 keV F_srimnorm       16 s
+fig1 decision B 35 keV | levels used [1, 2, 3] of [1, 2, 3] | SIMS depth (A): 3949 4280 4533
+   srim               3496 +- 5   (-11.5 %)   3579 +- 6   (-16.4 %)   3664 +- 10  (-19.2 %)
+   G_mean_squ         6135 +- 41  (+55.4 %)   7157 +- 12  (+67.2 %)   7533 +- 8   (+66.2 %)
+   G_mean_lin         2281 +- 2   (-42.2 %)   2337 +- 2   (-45.4 %)   2374 +- 3   (-47.6 %)
+   G_local_squ        5628 +- 149 (+42.5 %)   7175 +- 89  (+67.6 %)   8189 +- 22  (+80.6 %)
+   G_local_lin        2407 +- 12  (-39.0 %)   2587 +- 4   (-39.6 %)   2675 +- 5   (-41.0 %)
+   F_mean_squ         6294 +- 16  (+59.4 %)   7089 +- 35  (+65.6 %)   7390 +- 272 (+63.0 %)
+   F_mean_lin         2251 +- 2   (-43.0 %)   2295 +- 1   (-46.4 %)   2326 +- 1   (-48.7 %)
+   F_local_squ        5650 +- 264 (+43.1 %)   7159 +- 69  (+67.3 %)   8282 +- 233 (+82.7 %)
+   F_local_lin        2408 +- 6   (-39.0 %)   2545 +- 5   (-40.5 %)   2612 +- 6   (-42.4 %)
+   G_srimnorm         3722 +- 9   ( -5.8 %)   3870 +- 12  ( -9.6 %)   3955 +- 6   (-12.7 %)
+   F_srimnorm         3580 +- 6   ( -9.3 %)   3690 +- 6   (-13.8 %)   3776 +- 11  (-16.7 %)
+   run fig1 80 keV srim             12 s
+   run fig1 80 keV G_mean_squ       68 s
+   run fig1 80 keV G_mean_lin       26 s
+   run fig1 80 keV G_local_squ      63 s
+   run fig1 80 keV G_local_lin      26 s
+   run fig1 80 keV F_mean_squ       68 s
+   run fig1 80 keV F_mean_lin       26 s
+   run fig1 80 keV F_local_squ      65 s
+   run fig1 80 keV F_local_lin      26 s
+   run fig1 80 keV G_srimnorm       26 s
+   run fig1 80 keV F_srimnorm       26 s
+fig1 decision B 80 keV | levels used [1, 2] of [1, 2] | SIMS depth (A): 6648 7082
+   srim               5399 +- 5   (-18.8 %)   5510 +- 6   (-22.2 %)
+   G_mean_squ        11015 +- 34  (+65.7 %)  11790 +- 16  (+66.5 %)
+   G_mean_lin         3525 +- 3   (-47.0 %)   3590 +- 2   (-49.3 %)
+   G_local_squ       10937 +- 86  (+64.5 %)  12767 +- 26  (+80.3 %)
+   G_local_lin        3779 +- 9   (-43.2 %)   3995 +- 6   (-43.6 %)
+   F_mean_squ        10985 +- 65  (+65.2 %)  11563 +- 342 (+63.3 %)
+   F_mean_lin         3469 +- 2   (-47.8 %)   3518 +- 2   (-50.3 %)
+   F_local_squ       10938 +- 17  (+64.5 %)  12626 +- 397 (+78.3 %)
+   F_local_lin        3750 +- 12  (-43.6 %)   3925 +- 9   (-44.6 %)
+   G_srimnorm         5801 +- 8   (-12.7 %)   5985 +- 5   (-15.5 %)
+   F_srimnorm         5548 +- 5   (-16.5 %)   5680 +- 5   (-19.8 %)
+   run fig3 15 keV srim             3 s
+   run fig3 15 keV G_mean_squ       12 s
+   run fig3 15 keV G_mean_lin       7 s
+   run fig3 15 keV G_local_squ      10 s
+   run fig3 15 keV G_local_lin      6 s
+   run fig3 15 keV F_mean_squ       12 s
+   run fig3 15 keV F_mean_lin       7 s
+   run fig3 15 keV F_local_squ      11 s
+   run fig3 15 keV F_local_lin      7 s
+   run fig3 15 keV G_srimnorm       6 s
+   run fig3 15 keV F_srimnorm       6 s
+fig3 veto B 15 keV | levels used [1, 2, 3, 4] of [1, 2, 3, 4] | SIMS depth (A): 1014 1315 1666 2120
+   srim               1058 +- 8   ( +4.4 %)   1320 +- 11  ( +0.4 %)   1602 +- 11  ( -3.9 %)   1896 +- 13  (-10.6 %)
+   G_mean_squ         1347 +- 8   (+32.8 %)   1766 +- 20  (+34.3 %)   2237 +- 14  (+34.3 %)   2657 +- 16  (+25.4 %)
+   G_mean_lin          825 +- 4   (-18.7 %)   1012 +- 7   (-23.0 %)   1174 +- 6   (-29.5 %)   1283 +- 20  (-39.5 %)
+   G_local_squ        1191 +- 7   (+17.4 %)   1508 +- 8   (+14.7 %)   1962 +- 22  (+17.8 %)   2585 +- 17  (+21.9 %)
+   G_local_lin         761 +- 5   (-25.0 %)    946 +- 7   (-28.1 %)   1142 +- 9   (-31.5 %)   1251 +- 11  (-41.0 %)
+   F_mean_squ         1377 +- 10  (+35.8 %)   1777 +- 24  (+35.2 %)   2203 +- 11  (+32.2 %)   2811 +- 14  (+32.6 %)
+   F_mean_lin          841 +- 4   (-17.0 %)   1021 +- 8   (-22.3 %)   1176 +- 11  (-29.4 %)   1300 +- 11  (-38.7 %)
+   F_local_squ        1254 +- 10  (+23.6 %)   1630 +- 19  (+23.9 %)   2098 +- 12  (+25.9 %)   2645 +- 15  (+24.8 %)
+   F_local_lin         801 +- 3   (-21.0 %)    988 +- 9   (-24.9 %)   1175 +- 12  (-29.5 %)   1272 +- 9   (-40.0 %)
+   G_srimnorm         1050 +- 6   ( +3.5 %)   1330 +- 7   ( +1.2 %)   1607 +- 52  ( -3.5 %)   1869 +- 28  (-11.8 %)
+   F_srimnorm         1065 +- 6   ( +5.0 %)   1319 +- 13  ( +0.3 %)   1631 +- 23  ( -2.1 %)   1871 +- 57  (-11.7 %)
+   run fig3 35 keV srim             5 s
+   run fig3 35 keV G_mean_squ       25 s
+   run fig3 35 keV G_mean_lin       12 s
+   run fig3 35 keV G_local_squ      21 s
+   run fig3 35 keV G_local_lin      11 s
+   run fig3 35 keV F_mean_squ       25 s
+   run fig3 35 keV F_mean_lin       12 s
+   run fig3 35 keV F_local_squ      22 s
+   run fig3 35 keV F_local_lin      12 s
+   run fig3 35 keV G_srimnorm       11 s
+   run fig3 35 keV F_srimnorm       11 s
+fig3 veto B 35 keV | levels used [1, 2, 3] of [1, 2, 3] | SIMS depth (A): 2066 2456 2991
+   srim               2011 +- 11  ( -2.6 %)   2337 +- 19  ( -4.8 %)   2756 +- 19  ( -7.8 %)   FITS
+   G_mean_squ         2912 +- 126 (+41.0 %)   3460 +- 15  (+40.9 %)   4096 +- 362 (+36.9 %)
+   G_mean_lin         1456 +- 5   (-29.5 %)   1664 +- 5   (-32.2 %)   1870 +- 13  (-37.5 %)
+   G_local_squ        2434 +- 12  (+17.8 %)   2853 +- 25  (+16.1 %)   3632 +- 228 (+21.4 %)
+   G_local_lin        1330 +- 5   (-35.6 %)   1519 +- 8   (-38.1 %)   1780 +- 18  (-40.5 %)
+   F_mean_squ         2984 +- 36  (+44.4 %)   3603 +- 24  (+46.7 %)   4195 +- 16  (+40.2 %)
+   F_mean_lin         1503 +- 8   (-27.3 %)   1685 +- 14  (-31.4 %)   1870 +- 27  (-37.5 %)
+   F_local_squ        2595 +- 7   (+25.6 %)   3145 +- 21  (+28.0 %)   3725 +- 26  (+24.5 %)
+   F_local_lin        1408 +- 4   (-31.8 %)   1613 +- 11  (-34.3 %)   1870 +- 42  (-37.5 %)
+   G_srimnorm         2042 +- 12  ( -1.2 %)   2360 +- 23  ( -3.9 %)   2741 +- 70  ( -8.4 %)   FITS
+   F_srimnorm         2029 +- 10  ( -1.8 %)   2325 +- 14  ( -5.4 %)   2693 +- 12  (-10.0 %)   FITS
+   run fig3 80 keV srim             9 s
+   run fig3 80 keV G_mean_squ       49 s
+   run fig3 80 keV G_mean_lin       21 s
+   run fig3 80 keV G_local_squ      39 s
+   run fig3 80 keV G_local_lin      19 s
+   run fig3 80 keV F_mean_squ       50 s
+   run fig3 80 keV F_mean_lin       21 s
+   run fig3 80 keV F_local_squ      43 s
+   run fig3 80 keV F_local_lin      20 s
+   run fig3 80 keV G_srimnorm       21 s
+   run fig3 80 keV F_srimnorm       21 s
+fig3 veto B 80 keV | levels used [1, 2, 3] of [1, 2, 3] | SIMS depth (A): 3572 4034 4723
+   srim               3614 +- 14  ( +1.2 %)   4000 +- 13  ( -0.8 %)   4416 +- 58  ( -6.5 %)   FITS
+   G_mean_squ         5847 +- 88  (+63.7 %)   6684 +- 17  (+65.7 %)   7590 +- 17  (+60.7 %)
+   G_mean_lin         2481 +- 3   (-30.6 %)   2707 +- 20  (-32.9 %)   2921 +- 14  (-38.2 %)
+   G_local_squ        4575 +- 26  (+28.1 %)   5139 +- 26  (+27.4 %)   6054 +- 164 (+28.2 %)
+   G_local_lin        2224 +- 7   (-37.8 %)   2450 +- 8   (-39.3 %)   2778 +- 112 (-41.2 %)
+   F_mean_squ         6015 +- 17  (+68.4 %)   6876 +- 31  (+70.5 %)   7588 +- 43  (+60.7 %)
+   F_mean_lin         2552 +- 5   (-28.6 %)   2775 +- 11  (-31.2 %)   3042 +- 8   (-35.6 %)
+   F_local_squ        5042 +- 73  (+41.1 %)   5741 +- 57  (+42.3 %)   6881 +- 382 (+45.7 %)
+   F_local_lin        2385 +- 6   (-33.2 %)   2613 +- 13  (-35.2 %)   2886 +- 20  (-38.9 %)
+   G_srimnorm         3643 +- 12  ( +2.0 %)   4018 +- 15  ( -0.4 %)   4419 +- 14  ( -6.4 %)   FITS
+   F_srimnorm         3657 +- 12  ( +2.4 %)   4016 +- 10  ( -0.5 %)   4396 +- 41  ( -6.9 %)   FITS
+
+fits (every level within +-10 %): on axis 15/35/80 keV | 7/30 15/35/80 keV | mean and worst depth error on axis, off axis
+srim             nnn | nYY | on axis mean -16.8 % worst -22.2 % | off axis mean  -3.1 % worst -10.6 %
+G_mean_squ       nnn | nnn | on axis mean +52.0 % worst +67.2 % | off axis mean +43.6 % worst +65.7 %
+G_mean_lin       nnn | nnn | on axis mean -45.1 % worst -49.3 % | off axis mean -31.2 % worst -39.5 %
+G_local_squ      nnn | nnn | on axis mean +52.3 % worst +80.6 % | off axis mean +21.1 % worst +28.2 %
+G_local_lin      nnn | nnn | on axis mean -41.0 % worst -43.6 % | off axis mean -35.8 % worst -41.2 %
+F_mean_squ       nnn | nnn | on axis mean +52.8 % worst +65.6 % | off axis mean +46.7 % worst +70.5 %
+F_mean_lin       nnn | nnn | on axis mean -45.9 % worst -50.3 % | off axis mean -29.9 % worst -38.7 %
+F_local_squ      nnn | nnn | on axis mean +53.2 % worst +82.7 % | off axis mean +30.6 % worst +45.7 %
+F_local_lin      nnn | nnn | on axis mean -41.5 % worst -44.6 % | off axis mean -32.6 % worst -40.0 %
+G_srimnorm       nnn | nYY | on axis mean -11.3 % worst -15.5 % | off axis mean  -2.9 % worst -11.8 %
+F_srimnorm       nnn | nYY | on axis mean -14.9 % worst -19.8 % | off axis mean  -3.1 % worst -11.7 %
+candidates fitting all six curves in the nominal row: none
+DECISION: no candidate chosen; defaults unchanged
