@@ -26,13 +26,15 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
   on branch `sources-ieee-notes`; PDFs are not in git, refs/IEEE/ is ignored).
 
 ## Next steps
-0. (2026-11-15, just before a usage limit) The user says the full Klein, Park, Tasch IEDM 1990 PDF is
-   now saved in refs/IEEE/. NOT yet opened. First action of the next session: check it has 4 pages
-   (pypdfium2), read it in full (text layer first; page images only for equations and Fig. 1), add it
-   to refs/IEEE_PAPERS_NOTES.md / SOURCES.md / MISSING.md, and report whether the local
-   electron-density stopping model can be coded from it. Then the steps below.
-1. Ask the user to re-save three files that hold page 1 only (see the notes file), above all Klein,
-   Park, Tasch, IEDM 1990 (UT-MARLOWE local electron-density stopping + damage).
+0. DONE: Klein, Park, Tasch 1990 read in full (refs/IEEE_PAPERS_NOTES.md, last section). The local
+   electron-density stopping model is specified by Klein 1990 + Cai 1999 except for the silicon charge
+   distribution rho(r) and muffin-tin radius (ZBL 1985 book; not in lunasrim's SRIM data files). The
+   user was asked whether he can supply it (book pages or SRIM-side data). If yes: plan the
+   channel-stopping phase (new stopping option, OFF by default; metric and data of Phase 5f). If no:
+   decide with the user whether to use a labelled substitute density (free-atom Hartree-Fock, or a fit
+   to Golovchenko et al. 1982).
+1. Two other files still hold page 1 only ("A compact model ...", and the space-named 2-D / 3-D file,
+   whose full version exists under the underscore name): low priority.
 2. Check on the page image: beam divergence "at most 0.5 deg" (Park 1991 p. 3; Lim 1995).
 3. Read in full (text first, images only for equations): the 10-page 2-D / 3-D paper, Obradovic et al.,
    Li et al., the two Micron data papers, the 2024 channeling / co-implant paper; add to the notes.
