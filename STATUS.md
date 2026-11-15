@@ -111,6 +111,13 @@ Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (ne
 - With amorphous_is_si the As layer is 14-45 % too thick at both doses (depending on the measure):
   damage is retained too readily. Cause open. P, B and the other RBS panels not compared.
 
+### Phase 5d - sensitivity of the arsenic amorphous layer (branch phase5d-retention)
+- Kinetic choices (collision radius, cell size, flux, window, temperature) do not move the layer; only
+  Pa does, and not enough. They are not the cause of the excess at 5e14.
+- The normalisation of Tian's amorphisation percentage, which the paper does not state, moves the
+  thickness by 250-300 A; near 30 % of the atom density the model agrees with RBS at both doses. So
+  "damage retained too readily" (Phase 5c) is NOT established; nothing was adopted or changed.
+
 ## Not done (in the order it should be tackled)
 1. Electronic stopping inside channels (the largest accuracy gap; channel tails too short,
    e.g. B 80 keV on axis ends at ~5600 A vs ~7000-7500 A in the SIMS of Tian Fig. 10(b),

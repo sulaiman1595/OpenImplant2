@@ -484,3 +484,33 @@ What this shows:
 - The result depends on the measure by 60-100 A (cells against normalised interstitials, 10 %
   against 5 %); the paper does not fix the normalisation.
 - Only arsenic at two doses is compared; P and B are not (RBS panels not digitised).
+
+# VALIDATION - Phase 5d (what could explain the too-thick arsenic amorphous layer), 2026-11-15
+
+Scripts: validation/phase5d/retention_scan.py, normalisation_scan.py (+ logs). As 50 keV 7/30,
+amorphous_is_si=True, 16 windows. Diagnosis only: nothing fitted, no default changed.
+
+1. One setting changed at a time (thickness by I/0.10N; RBS 338 +- 12 A at 1e14, 562 +- 12 A at 5e14):
+| Setting | 1e14 | 5e14 |
+|---|---|---|
+| baseline (Tian Table I) | 482 +- 15 | 689 +- 11 |
+| Pa 0.26 / Pa 0 | 450 +- 15 / 383 +- 18 | 669 +- 15 / 638 +- 8 |
+| r_c 0.20 a / 0.30 a | 456 +- 28 / 486 +- 32 | 705 +- 16 / 710 +- 17 |
+| amorphisation cell 3a / 4a | 482 +- 12 / 481 +- 16 | 705 +- 7 / 715 +- 13 |
+| flux 1e-5 / 1e-1 A/cm^2 | 498 +- 14 / 493 +- 18 | 703 +- 13 / 713 +- 9 |
+| window 20a | 468 +- 17 | 706 +- 13 |
+| 350 K | 508 +- 21 | 703 +- 7 |
+Only Pa moves the layer, and not enough at 5e14 (638 A with Pa = 0). Collision radius, cell size,
+flux (four decades), window size and temperature have no effect beyond the errors. The kinetic
+choices of this implementation are therefore NOT the cause of the excess at 5e14.
+
+2. The normalisation Tian does not state ("the amorphous concentration" = f x atom density):
+| f | 0.05 | 0.10 | 0.20 | 0.30 | 0.50 | 1.00 |
+|---|---|---|---|---|---|---|
+| 1e14 (RBS 338) | 583 +- 27 | 482 +- 15 | 399 +- 14 | 322 +- 13 (z -0.9) | none | none |
+| 5e14 (RBS 562) | 768 +- 13 | 689 +- 11 | 625 +- 15 | 592 +- 8 (z +2.1) | 531 +- 10 | 449 +- 4 |
+The thickness moves by 250-300 A over the plausible range of f, more than the whole discrepancy.
+With f near 0.3 both doses agree with RBS within about 2 sigma. This is NOT adopted (it would be a
+calibration on two points), but it means: the Phase 5c statement "damage is retained too readily"
+is not established. The data cannot separate an excess of damage from the unstated normalisation.
+What stands: this code's own cell-fraction measure gives 409 +- 11 and 630 +- 11 A (z +4.4, +4.0).

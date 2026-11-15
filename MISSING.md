@@ -120,3 +120,8 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - "The amorphous concentration" Tian normalises the interstitial profile to: value not stated.
 - RBS panels of Figs. 1b, 4b, 9b and the thickness points of Figs. 3, 6, 11: still not digitised.
 - Cause of the excess damage retention (As layer 14-45 % too thick with correct transport): open.
+
+## Phase 5d (2026-11-15)
+- The value of "the amorphous concentration" in Tian's amorphisation percentage decides whether KADM
+  agrees with the RBS layer thickness (f = 0.1: +25 to +45 %; f = 0.3: within 2 sigma). Needed: the UT
+  report [30] of Tian et al., or the UT-MARLOWE manual.
