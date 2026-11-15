@@ -64,6 +64,7 @@ those cases are marked. Abbreviations used below:
 | Implant windows, periodic sideways, n = dose x area | crystal.py : implant_kadm | [TIAN] sect. III | full | 10a x 10a [TIAN] |
 | Oxide on the crystal (amorphous engine then hand-off to the crystal engine) | crystal.py : implant_si | this code's construction from the two validated engines | - | SiO2 density 2.32 g/cm^3 from SRIM's compound dictionary entry "SiO2 - quartz (ICRU-245)" via lunasrim |
 | Target materials, displacement energies for the test matrix | validation/cases.py | [LUNA] material(), api._DISPLACEMENT, _LATTICE | full | as in [LUNA] (25 eV where none listed) |
+| Measured SIMS profiles (digitised) | data/tian1998/*.csv; validation/phase5a/digitise.py | [TIAN] Figs. 1a, 2a, 4a, 5a, 9a, 10a, 10b (inventory: refs/TIAN1998_FIGURES.md) | figures read from the full text, rendered at 300 dpi | axis calibration from tick marks (check residuals <= 0.32 % of the depth range, concentration factor <= 1.048); per-point errors in the CSV |
 
 ## Sources held but not used in the code
 | Source | Status |
@@ -77,5 +78,3 @@ those cases are marked. Abbreviations used below:
 | arXiv physics/9901056, physics/9901054 | NOT opened |
 | SRIM-2013 Pro documents (help files, manuals) | read in Phase 0; contradictions noted in refs/SRIM_DOC_CONTRADICTIONS.md (settled by [LUNA]) |
 | UT-MARLOWE and Crystal-TRIM journal papers | NOT available (paywalled); list in MISSING.md section A |
-
-| Measured SIMS profiles (digitised) | data/tian1998/*.csv; validation/phase5a/digitise.py | [TIAN] Figs. 1a, 2a, 4a, 5a, 9a, 10a, 10b (inventory: refs/TIAN1998_FIGURES.md) | figures read from the full text, rendered at 300 dpi | axis calibration from tick marks (check residuals <= 0.32 % of the depth range, concentration factor <= 1.048); per-point errors in the CSV |
