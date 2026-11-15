@@ -151,3 +151,9 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   Posselt's refs. 13, 14, 20, not in the APL paper.
 - Settled: the Debye amplitude formula (was "garbled in extraction"): Posselt 2003 eq. 2.
 - To do: digitise Cai Figs. 1-3, 5, 6 (vector) and Posselt Figs. 1-2 (raster).
+
+## Phase 5f (2026-11-15)
+- A channel-stopping model that keeps SRIM's stopping for random motion: the modified Oen-Robinson
+  form of Crystal-TRIM (Posselt 1994; Murthy, Posselt, Frei 1996) or the Cai model with the ZBL silicon
+  charge distribution; or the UT-MARLOWE model (papers supplied in refs/IEEE, not yet read).
+- (110) wafers: not available; the <110> comparison is an emulation.

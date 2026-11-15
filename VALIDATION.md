@@ -549,3 +549,49 @@ Reading of the result:
   dechannels much less. gamma = 0.1 and f_rec were fitted with UT-MARLOWE's mechanism and transport
   (CALIBRATION, R5). Coding the encounter as an added atom needs a kernel change (not done).
 - Also not coded: the paper's rule for large single-collision energies (B 80 keV rows marked *).
+
+# VALIDATION - Phase 5f (channel stopping against the Cai et al. boron SIMS curves), 2026-11-15
+
+Data: Cai et al., arXiv physics/9901056, Figs. 1-3, boron 1e13 cm^-2 at 15 / 35 / 80 keV, read from the
+vector paths of the PDF (validation/phase5f/extract_cai.py; log-axis check 0.002 decades; point error =
+half the line width: 8-14 A, 0.005-0.007 decades). Metric validation/phase5f/METRIC.md, committed
+(86e6b28) before any comparison and unchanged. Script compare_cai.py, log compare_cai.log; 120 runs of
+102,400 ions, implant_si(oxide 16 A, no damage, 300 K). Depth (A) where the profile falls to
+C_max x 10^(-k/2); in brackets the difference from SIMS. "Fits" = every level within 10 %.
+
+On axis, <100> 0/0 (DECISION), nominal row:
+| | 15 keV: k = 1, 2, 3 | 35 keV: k = 1, 2, 3 | 80 keV: k = 1, 2 |
+|---|---|---|---|
+| SIMS | 2260, 2689, 2882 | 3949, 4280, 4533 | 6648, 7082 |
+| srim (default) | -11 %, -19 %, -22 % | -11 %, -16 %, -19 % | -19 %, -22 % |
+| hobler a, keV | -12 %, -14 %, -14 % | -2 %, -4 %, -6 % (fits) | -4 %, -6 % (fits) |
+| hobler f, eV | -11 %, +4 %, +12 % | +15 %, +18 %, +18 % | +11 %, +10 % |
+Off axis, 7/30 (VETO), nominal row:
+| | 15 keV: k = 1-4 | 35 keV: k = 1-3 | 80 keV: k = 1-3 |
+|---|---|---|---|
+| SIMS | 1014, 1315, 1666, 2120 | 2066, 2456, 2991 | 3572, 4034, 4723 |
+| srim (default) | +4 %, 0 %, -4 %, -11 % | -2 %, -4 %, -8 % (fits) | +2 %, -1 %, -7 % (fits) |
+| hobler a, keV | -6 %, -9 %, -9 %, -14 % | -13 %, -15 %, -16 % | -9 %, -10 %, -13 % |
+| hobler f, eV | -6 %, -7 %, -1 %, -5 % (fits) | -13 %, -13 %, -15 % | -8 %, -9 %, -12 % |
+("a, eV" behaves like srim on axis and fails everywhere; "f, keV" is far too deep on axis.)
+
+DECISION (METRIC section 4): no candidate fits all six curves; none is chosen; defaults unchanged.
+The sensitivity rows (divergence 0.5 / 1.0 deg, tilt 0.5 deg) do not change this for any candidate.
+
+What is established, now at three energies:
+- Default SRIM stopping: right off axis (within 9 % except the deepest 15 keV level) and 11-22 % too
+  shallow on axis at 15, 35 and 80 keV. The deficit grows towards the end of the profile.
+- The Hobler model as tabulated cannot repair it: every reading that lengthens the channeled range
+  makes the off-axis profiles 6-16 % too shallow, because its random stopping k_corr k_L sqrt(E) is
+  18-25 % above SRIM's for boron (Gate 3). "a, keV" fits on axis at 35 and 80 keV but not at 15 keV.
+- What the data ask for is SRIM's stopping for random motion together with less stopping in the
+  channel: an impact-parameter (or electron-density) dependence normalised to the SRIM value. That is
+  the construction of Crystal-TRIM (C_lambda = 1 with the ZBL stopping, C_el for the impact-parameter
+  dependence; Posselt 2003) and of the Cai model; both formulas are in sources not yet read.
+- Cross-check of the data: for B 80 keV on axis the Cai curve gives 6648 and 7082 A at levels 1 and 2,
+  the Tian Fig. 10(b) curve 6660 and 7098 A (Phase 5a): 0.2 % apart, although one was read from vector
+  paths and the other digitised from a scan. Both papers credit the same group for the SIMS data, so
+  this checks the digitisation, not the measurement.
+Reported only, <110> (beam along [110] of a (100) crystal, an emulation): srim -11 to -25 %; both
+Hobler readings +24 to +83 % (far too deep). Either the emulation or the impact-parameter model fails
+for this wide channel; not investigated.

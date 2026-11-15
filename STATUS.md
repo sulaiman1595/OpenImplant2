@@ -138,6 +138,13 @@ Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (ne
   conditions; SIMS depth accuracy 5-10 %; Debye formula in full (confirms ours).
 - Neither data set is digitised yet.
 
+### Phase 5f - channel stopping against the Cai et al. boron SIMS curves (branch phase5f-cai-sims)
+- Nine curves read exactly from vector paths (B 1e13; 15 / 35 / 80 keV; <100>, <110>, 7/30); metric fixed
+  first; 120 runs. No Hobler reading chosen; defaults unchanged.
+- Established at three energies: SRIM stopping is right off axis and 11-22 % too shallow on axis; every
+  Hobler reading that helps on axis makes off-axis profiles 6-16 % too shallow. Needed: an
+  impact-parameter dependence normalised to SRIM's stopping (Crystal-TRIM / Cai construction).
+
 ## Not done (in the order it should be tackled)
 1. Electronic stopping inside channels (the largest accuracy gap; channel tails too short,
    e.g. B 80 keV on axis ends at ~5600 A vs ~7000-7500 A in the SIMS of Tian Fig. 10(b),

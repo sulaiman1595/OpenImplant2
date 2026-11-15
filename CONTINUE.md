@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15, during Phase 5f.
+Last updated: 2026-11-15, after Phase 5f.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -16,20 +16,17 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
 - GitHub (private): sulaiman1595/OpenImplant2. `master` = commit 10e68d2 (through Phase 5e), pushed.
 - Local, NOT merged or pushed: `sources-cai-posselt` (126b725: Cai 1999 + Posselt 2003 PDFs and notes)
   and on top of it `phase5f-cai-sims` (86e6b28: Cai boron SIMS curves + METRIC.md). Current branch:
-  `phase5f-cai-sims`. Uncommitted: `.gitignore` (adds validation/phase5f/runs/), untracked `refs/IEEE/`.
+  `phase5f-cai-sims`. Untracked: `refs/IEEE/` (the user's papers, not committed).
 - The user says "Merge and push" at the end of each phase; merges are fast-forward; push the branch too.
 
-## In progress: Phase 5f (channel stopping against Cai et al. boron SIMS)
-- Done: nine SIMS curves extracted from vector paths (data/cai1999, validation/phase5f/extract_cai.py);
-  validation/phase5f/METRIC.md committed BEFORE any comparison (do not edit it without saying so).
-- Running or just finished: `python validation/phase5f/compare_cai.py` (120 runs, cached in
-  validation/phase5f/runs, not in git). Output: validation/phase5f/compare_cai.log and .json.
-  If the log does not end with a "DECISION:" line, re-run the command (cached runs are reused).
-- To do: read the DECISION table; write the result into VALIDATION.md / STATUS.md / MISSING.md /
-  FILES.md (and CLAUDE.md commands); commit `.gitignore`, script, log, json; report; wait for
-  "Merge and push".
+## Just finished: Phase 5f (channel stopping against Cai et al. boron SIMS)
+- Result (VALIDATION.md, Phase 5f): no Hobler reading chosen. SRIM stopping right off axis, 11-22 % too
+  shallow on axis at 15 / 35 / 80 keV; Hobler readings that help on axis spoil off-axis profiles.
+  What is needed: impact-parameter dependence normalised to SRIM's stopping (Crystal-TRIM / Cai form).
+- Committed on `phase5f-cai-sims`. Waiting for the user's "Merge and push" (then fast-forward master
+  through `sources-cai-posselt` and `phase5f-cai-sims`, push master and both branches).
 
-## Next after 5f: the 29 papers the user put in refs/IEEE/ (2026-11-15)
+## Next: the 29 papers the user put in refs/IEEE/ (2026-11-15)
 - Not read in full, not committed. One file name is too long for git on Windows (the "Simulation_of_3D_
   Doping_by_Plasma_Immersion..." PDF): ask the user before renaming.
 - Read first (UT-MARLOWE sources listed in MISSING.md section A):

@@ -125,6 +125,7 @@ python benchmarks/bench.py 1 8 16
 python validation/phase5a/digitise.py            # Phase 5a: re-digitise the Tian 1998 SIMS curves
 python validation/phase5a/compare.py decision    # then: veto, consistency (about 45 min in all, 16 threads)
 python validation/phase5a/gate5a.py
+python validation/phase5f/extract_cai.py; python validation/phase5f/compare_cai.py   # Phase 5f, about 35 min
 python validation/phase5b/diagnose.py [amorphous_is_si=True]   # Phase 5b
 python validation/phase5b/kadm_vs_sims.py        # about 15 min
 ```

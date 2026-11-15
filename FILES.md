@@ -634,3 +634,5 @@ Total files listed below: 589
 | `refs/crystal-trim results for P channeling.pdf` | Posselt et al., Appl. Phys. Lett. 83, 545 (2003) (supplied by the user; copyrighted) |
 | `refs/CAI1999_POSSELT2003_NOTES.md` | notes on both papers |
 | `CONTINUE.md` | current state and next steps, for resuming in a new session |
+| `data/cai1999/` | boron SIMS curves of Cai et al. arXiv physics/9901056 Figs. 1-3, from vector paths |
+| `validation/phase5f/` | extract_cai.py, METRIC.md, compare_cai.py (+ log, json), vector_dump.py |
