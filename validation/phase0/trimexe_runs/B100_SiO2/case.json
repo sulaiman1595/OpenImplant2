@@ -1,0 +1,1 @@
+{"ion": "B", "e_kev": 100, "n": 2000, "cascade": 2, "width": 10000, "layers_name": "SiO2", "elems": ["Si", "O"], "dens": 2.2, "stoich": [1, 2], "Ed": [15, 28], "Eb": [2, 3], "Es": [4.7, 2]}

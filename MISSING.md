@@ -1,0 +1,84 @@
+# MISSING
+
+## A. Needs library or publisher access (full text required by rule R3)
+UT-MARLOWE:
+- Klein, Park, Tasch, Appl. Phys. Lett. 57, 2701 (1990)
+- Klein, Park, Tasch, IEEE Trans. Electron Devices 39, 1614 (1992)
+- Yang, Lim, Morris, Tasch, MRS Proc. 316 (1993)
+- Yang, Morris, Tian, Parab, Tasch et al., MRS Proc. 389, 77 (1995)
+- Morris, Obradovic, Yang, Tasch, Rubin, MRS Proc. 438/439 (1996)
+- Wang, Tian, Morris, Obradovic, Balamurugan, Tasch et al., J. Technology CAD (1996), doi 10.1109/TCAD.1996.6449170
+- Tian et al., SISPAD'97, doi 10.1109/sispad.1997.621399 (may be in the free TU Wien archive; not yet located)
+- Chen, Obradovic, Morris, Wang et al., J. Technology CAD (1996) [In, Ge]
+- Obradovic et al., Proc. SPIE 3506 (1998), doi 10.1117/12.323984
+- Chen, Wang, Li, Oak, Shrivastav, Rubin, Tasch, Banerjee, IEEE Trans. Electron Devices 49, 1519 (2002)
+- UT-MARLOWE BF2 and damage papers (OSTI 428180, 621276, 621277, 541114, 638390)
+- UT-MARLOWE user manual
+Crystal-TRIM:
+- Papers [1]-[25] cited in the manual (the manual names the models and gives recommended
+  parameter values, but no equations)
+- Posselt et al. papers on damage accumulation and ultra-shallow profiles (MRS Proc.)
+Other:
+- Oen & Robinson, Nucl. Instrum. Meth. 132, 647 (1976)
+- Hobler, Simionescu, Palmetshofer et al., boron channeling paper (J. Appl. Phys. 1995)
+- Published SIMS profiles (as figures in the papers above) for Gates 3b, 4, 5
+
+## B. Not yet read (free; reading is the first task of the phase that needs them)
+- Hössinger thesis chapters 3 and 4; Bohmayr thesis chapters; the three arXiv papers.
+
+## C. Open technical items for Phase 1
+- lunasrim marks calculation types 4-8 (TRIM.DAT) as untested; no reference exists for
+  them except TRIM.exe itself.
+- lunasrim does not implement auto-save / resume.
+- Compound (bonding) corrections are user input in lunasrim, not derived from Compound.dat.
+- Phase 0 ran in a cloud Linux container on an Intel CPU, not on the target AMD PC. The
+  PC run (lunasrim test suite, expected one-line fallback difference) is still to do.
+
+## D. Consequence for the plan
+Phases 1 and 2 need nothing from this list. Phase 3 (crystal) can start from the free
+TU Wien theses and the Hobler 1991 paper plus the Crystal-TRIM manual. The UT-MARLOWE
+models of Phases 4 and 5 are blocked until section A is supplied.
+
+## Added in Phase 1
+- TRIM calculation types 4-8 (TRIM.DAT driven): not ported; lunasrim itself lists them as untested.
+- EXYZ.txt, COLLISON.txt, LATERAL.txt (per-depth lateral moments) and TRIM-format text outputs from the fast engine.
+- 16-thread benchmark and lunasrim test suite on the Ryzen 7 7700 (AMD): not run; needs the user's PC.
+- Gate 1 at full matrix size and with 2,000+ reference ions for the 10 expensive full-cascade cases.
+
+## Added in Phase 2
+- Dual Pearson fit: the form p = r p_a + (1 - r) p_b is in hand (Hoessinger 3.39) but a fit is not offered: TRIM's amorphous profiles have no channeling tail, so the second curve is undetermined. To be done in Phase 3 on crystalline profiles.
+- Beam divergence: no source for the angular distribution of a real implanter beam. Implemented as a stated input definition (two independent Gaussian angular deviations), OFF by default.
+- Crystal-TRIM manual treatment of molecular ions: not available. Tian et al. 1998 sect. IV-C used instead (dissociation at the surface, energy shared by mass).
+- Pearson types III, V, VI: no curve is produced for moments that fall there (none of the tested TRIM profiles did).
+- Original figures of Hoessinger sect. 2.2.4 (tilt/twist sketch) not seen; the sign of the twist rotation is therefore this code's own choice (documented in engine.beam_directions).
+- mytrim source not yet read.
+- Still missing for Phase 3: Crystal-TRIM papers/manual (Posselt), Hobler's local electronic stopping papers, UT-Marlowe electronic stopping (Morris dissertation, ref. [3] of Tian 1998). Only freely readable sources are used; paywalled papers are not taken from unauthorised copies.
+
+## Added in Phase 3a
+- Electronic stopping inside channels. Three things could not be read: (a) whether the Table 3.3 column headed a_U is the pre-factor f or a length, (b) the unit of E in x_nl = y_nl E^q, (c) which of the two contradicting parameter tables is right for P, As, F. Also eqs. (3.17)/(3.127) and (3.20)/(3.128) are cut off; the code uses the form fixed by normalisation and the textbook Lindhard-Scharff coefficient. Needed: Hobler et al., J. Appl. Phys. 77 (1995) 3697 (ref. [63] of Wittmann), or a screenshot of the equation images img298.png, img307.png of wittmann/node8.html.
+- Electron density of crystalline silicon for the Cai et al. model.
+- MCIMPL's partner-search thresholds as actually applied (see VALIDATION.md).
+- Stopping energy for ions in the crystal: 15 eV is this code's choice.
+- Native / screen oxide on the crystal, germanium (lattice constant and Debye temperature need a source), (110)/(111) wafers, recoil cascades and damage in the crystal, dual-Pearson fit of the crystalline profiles.
+
+## Added in Phase 3b / 4a
+- Tian et al.'s kinetic damage model is not coded. Prerequisite: following every recoil in the crystal (positions of vacancies and interstitials), then the diffusion / reaction step and implant windows.
+- Recombination parameters for species other than B, P, As; which of the two published parameter sets is right; temperature dependence of the amorphisation threshold (mentioned, not given).
+- Boron never amorphises in this model, against about 7e15 cm^-2 reported by Tian et al.; arsenic amorphises a factor 2-10 too early in dose.
+- Ions going back from the crystal into the oxide; damage in the oxide; 2-D/3-D damage.
+- Hoessinger's beam divergence model (eqs. 4.1-4.2) is sourced but not yet coded.
+
+## Added in Phase 4c
+- KADM details not in the paper: how Pa acts, amorphisation cell size, the quench step, the dumbbell placement. The UT thesis/report cited as [30] in Tian et al. would settle them.
+- Defect-dopant complexes, shadow ions, mobile struck interstitials, vacancies as missing lattice atoms.
+- Onset of amorphisation is 3-7x too early in dose (VALIDATION.md Phase 4c).
+- Tian et al. Figs. 1-11 (SIMS and RBS profiles) not digitised: no point-by-point comparison yet.
+
+## Added after the PC run (2026-11-14)
+- Done: lunasrim test suite and 16-thread benchmark on the Ryzen 7 7700 (MISSING C / Phase 1
+  items). Native x87 math is not active on this AMD processor (fallback, as lunasrim documents);
+  the 8 TRIM.exe cases were still line-identical.
+- Not known: which part of the floating-point arithmetic makes the fast engines differ in the
+  last bits between the cloud machine (Intel, Linux) and the PC (AMD, Windows).
+- (Done the same day: errors added to gate3 / gate4 / gate_kadm.) Still without an error: peak
+  damage in gate4 (one damage profile per run; needs repeat runs).

@@ -1,0 +1,23 @@
+>>> phase0_rerun: .venv/Scripts/python.exe validation/pc_run/phase0_rerun.py
+    exit=0 seconds=380
+>>> sequential_46: .venv/Scripts/python.exe validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/ArCuSP/TRIM.IN third_party/LunaSRIM-main/tests/reference/ArGaNSP/TRIM.IN third_party/LunaSRIM-main/tests/reference/ArSi/TRIM.IN third_party/LunaSRIM-main/tests/reference/ArSiFC/TRIM.IN third_party/LunaSRIM-main/tests/reference/ArWLow/TRIM.IN third_party/LunaSRIM-main/tests/reference/AuCKP/TRIM.IN third_party/LunaSRIM-main/tests/reference/AuSiKP/TRIM.IN third_party/LunaSRIM-main/tests/reference/BSiPW/TRIM.IN third_party/LunaSRIM-main/tests/reference/C02backscatonly/TRIM.IN third_party/LunaSRIM-main/tests/reference/C04sputteronly/TRIM.IN third_party/LunaSRIM-main/tests/reference/CSteel8/TRIM.IN third_party/LunaSRIM-main/tests/reference/ColFC/TRIM.IN third_party/LunaSRIM-main/tests/reference/ColFC1/TRIM.IN third_party/LunaSRIM-main/tests/reference/ColFC1comp/TRIM.IN third_party/LunaSRIM-main/tests/reference/ColFC2Lay/TRIM.IN third_party/LunaSRIM-main/tests/reference/ColGas2L/TRIM.IN third_party/LunaSRIM-main/tests/reference/ColKP/TRIM.IN third_party/LunaSRIM-main/tests/reference/ColKPcomp/TRIM.IN third_party/LunaSRIM-main/tests/reference/ColSP/TRIM.IN third_party/LunaSRIM-main/tests/reference/ColSPcomp/TRIM.IN third_party/LunaSRIM-main/tests/reference/ExyzBack/TRIM.IN third_party/LunaSRIM-main/tests/reference/ExyzFCtr/TRIM.IN third_party/LunaSRIM-main/tests/reference/ExyzKP/TRIM.IN third_party/LunaSRIM-main/tests/reference/HKaptonBR/TRIM.IN third_party/LunaSRIM-main/tests/reference/HPbLong/TRIM.IN third_party/LunaSRIM-main/tests/reference/HW/TRIM.IN third_party/LunaSRIM-main/tests/reference/HeArGasW/TRIM.IN third_party/LunaSRIM-main/tests/reference/HeAuC/TRIM.IN third_party/LunaSRIM-main/tests/reference/HeBragg/TRIM.IN third_party/LunaSRIM-main/tests/reference/HeMylarAir/TRIM.IN third_party/LunaSRIM-main/tests/reference/HeN/TRIM.IN third_party/LunaSRIM-main/tests/reference/LiNiWin/TRIM.IN third_party/LunaSRIM-main/tests/reference/NAlGaAsSP/TRIM.IN third_party/LunaSRIM-main/tests/reference/NTaN/TRIM.IN third_party/LunaSRIM-main/tests/reference/NTaNFC/TRIM.IN third_party/LunaSRIM-main/tests/reference/NeSiGlance/TRIM.IN third_party/LunaSRIM-main/tests/reference/OAlFC/TRIM.IN third_party/LunaSRIM-main/tests/reference/OBoneFC/TRIM.IN third_party/LunaSRIM-main/tests/reference/SiSiO2Si/TRIM.IN third_party/LunaSRIM-main/tests/reference/UAgFCSP/TRIM.IN third_party/LunaSRIM-main/tests/reference/UFeKP/TRIM.IN third_party/LunaSRIM-main/tests/reference/WebAirPMMA/TRIM.IN third_party/LunaSRIM-main/tests/reference/WebKaptonFC/TRIM.IN third_party/LunaSRIM-main/tests/reference/WebSiO2/TRIM.IN third_party/LunaSRIM-main/tests/reference/XeGaAs/TRIM.IN third_party/LunaSRIM-main/tests/reference/XeSiHigh/TRIM.IN
+    exit=0 seconds=53
+>>> make_refs: .venv/Scripts/python.exe validation/phase1/make_refs.py 0 1 100
+    exit=0 seconds=1
+>>> gate1: .venv/Scripts/python.exe validation/phase1/gate1.py 10
+    exit=0 seconds=64
+>>> determinism: .venv/Scripts/python.exe validation/phase1/determinism.py
+    exit=0 seconds=19
+>>> gate2: .venv/Scripts/python.exe validation/phase2/gate2.py
+    exit=0 seconds=4
+>>> gate3: .venv/Scripts/python.exe validation/phase3/gate3.py
+    exit=0 seconds=35
+>>> gate4: .venv/Scripts/python.exe validation/phase4/gate4.py
+    exit=0 seconds=48
+>>> gate_cascades: .venv/Scripts/python.exe validation/phase4/gate_cascades.py
+    exit=0 seconds=17
+>>> gate_kadm: .venv/Scripts/python.exe validation/phase4/gate_kadm.py
+    exit=0 seconds=256
+>>> bench: .venv/Scripts/python.exe benchmarks/bench.py 1 8 16
+    exit=0 seconds=205
+ALL DONE

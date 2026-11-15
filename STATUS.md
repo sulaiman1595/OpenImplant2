@@ -1,0 +1,152 @@
+# STATUS (2026-11-14)
+
+All numbers below come from the gate logs in validation/ (details in VALIDATION.md).
+Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (next section).
+
+### Run on the user's PC (AMD Ryzen 7 7700, Windows 11) - 2026-11-14
+- Python 3.13 venv `.venv`, same package versions as the cloud machine; lunasrim installed
+  from the frozen copy (the PyPI wheel differs in 3 web files). Logs: validation/pc_run/.
+- pytest 65 passed; lunasrim suite 117 passed, 8 skipped (7 need fastapi, 1 = native x87 math
+  off on AMD, as lunasrim documents); lunasrim re-run on the 8 TRIM.exe cases: 27,262 / 27,262
+  lines identical; ion-by-ion check 46 / 46; Gate 1 1430 tests, 0 beyond 4 sigma, 4 beyond
+  3 sigma; Gates 2, 3a, 3b/4a, 4b, 4c PASSED; 1/4/16 threads identical.
+- Not bit-identical to the cloud machine: amorphous numbers agree to all printed digits,
+  crystal numbers agree within the seed-to-seed spread (VALIDATION.md, PC section). Bit-for-bit
+  checks (R6) must compare runs on the same machine; the PC logs are the new baseline.
+- Speed: x520-x804 lunasrim on 16 threads; 8.9-10.5x the fast engine's 1-thread speed
+  (BENCHMARKS.md).
+- Errors (R7) added to gate3 / gate4 / gate_kadm output (jackknife over ion groups or KADM
+  windows; order statistics for percentiles, with the count of ions beyond each; values
+  unchanged), checked against 10 independent seeds. They show that the B 80 keV 99.9 % depths
+  used for the Hobler / Tian comparison rest on 4 ions, and the KADM As 1e13 / 3e13 99 %
+  depths on 1 and 3 ions.
+
+## Done
+
+### Phase 0 - reference (lunasrim) verified
+- lunasrim 1.0.0 test suite: 125 passed (validation/phase0/lunasrim_tests.log).
+- lunasrim vs TRIM.exe (SRIM-2013 under wine), 8 cases (B, P, As into Si and SiO2,
+  5-1000 keV, quick and full cascades): 27,262 / 27,262 output lines byte-identical
+  (validation/phase0/trimexe_vs_lunasrim*.txt). SR Module tables: 4 identical.
+
+### Phase 1 - fast amorphous engine (TRIM physics, numba, multi-core)
+- Ion by ion (same random numbers): all 46 lunasrim test inputs and all 8 TRIM.exe cases
+  give the same ions (fate identical, positions within 1e-3 relative; 1e-6 for most).
+  5 of the 46 only after switching off EXYZ output in both (EXYZ draws extra random numbers
+  in TRIM; not ported).
+- Statistical gate vs lunasrim, 47 cases (11 ions, 0.5 keV-2 MeV, Si, Ge, SiO2, Si3N4, W,
+  stacks; 0/7/45 deg; types 1, 2, 3), 478,848 reference ions vs 4.79 M fast ions:
+  1430 tests, 0 beyond 4 sigma, 4 beyond 3 sigma (3.9 expected), 0 profiles with p < 0.001.
+  P 300 keV range checked with 2.4 M ions per sample: 0.4 +- 0.9 A difference.
+- Results identical on 1, 4 and 16 threads (sha256).
+- Speed (2 cores): x100-x111 lunasrim per thread, x195-x213 on 2 threads.
+- Ion 0 of parallel mode is exactly TRIM's first ion.
+
+### Phase 2 - TCAD outputs (amorphous)
+- Concentration in cm^-3 for a dose; moments with jackknife errors; Pearson curves;
+  moment tables; tilt/twist; screen oxide; implant sequences; molecular ions (BF2).
+- Gate 2 (18 checks) passed: dose integral exact; Pearson curves return their 4 input
+  moments; twist leaves all depth tallies unchanged and rotates the lateral distribution;
+  BF2 65 keV -> B 14.60 keV, F 25.20 keV, B from BF2 Rp 598.1 +- 2.2 A vs B at 14.60 keV
+  596.0 +- 1.5 A; sequence = sum of steps exactly.
+- Finding: TRIM amorphous profiles are Pearson type I (kurtosis 2.5-3.2), not type IV.
+
+### Phase 3a - perfect (100) silicon crystal, channeling
+- Gate 3 passed: Debye amplitudes 0.0650 / 0.0836 / 0.0905 A vs table 0.065 / 0.083 /
+  0.090; energy balance exact; with the lattice randomised every atom is met once
+  (1.004 +- 0.003) and mean depths equal the amorphous engine within 1.1 % (B, P, As);
+  [100] channeling dip (B 15 keV: 1384 A on axis, 577 A at 10 deg); <110> deeper;
+  temperature dependence (1676 / 1384 / 971 A at 77 / 300 / 900 K); thread independence.
+
+### Phase 3b / 4a - oxide on the crystal, statistical dose model (TU Wien MCIMPL style)
+- Gate passed: identical to Phase 3a without oxide and damage; dose 1e8 = no damage
+  (KS p 0.87); fully damaged = amorphous engine (-1.5 %); dose steps 25/50/100 agree;
+  every ion accounted for with oxide.
+- As 50 keV 5e14: amorphous layer 640 A (Tian 1998: 600 A simulated, 650 A measured);
+  As onset between 1e13 and 5e13 (Tian ~1e14); P onset 1e14-3e14 (Tian ~3e14);
+  B never amorphises (Tian ~7e15).
+
+### Phase 4b - recoil cascades in the crystal
+- Gate passed: ion trajectories identical with / without cascades; energy balance exact;
+  vacancies = interstitials + recoils that left, exactly; randomised lattice: vacancies
+  per ion equal the Kinchin-Pease estimate within 4 % (B 168.8 vs 161.9, P 466.4 vs 468.3,
+  As 859.2 vs 880.3) but are 25 % below TRIM's own full cascades (224.5 / 627.8 / 1161.1);
+  channeled boron makes fewer vacancies (83 vs 186 per ion).
+
+### Phase 4c - kinetic accumulative damage model (Tian et al. 1998)
+- Defect engine: D_V 2.5e-11, D_I 5.3e-13 cm^2/s (paper ~2e-11, 5.5e-13); random walk
+  <r^2> 3053 +- 141 vs 3048 A^2 theory; reaction rules checked one by one.
+- Gate passed: defect bookkeeping exact; thread independence; one ion per window = perfect
+  crystal (KS p 0.32); As 5e14 layer 570 A independent of window size and flux.
+- Against Tian 1998 text: As 5e14 layer 570 A (600 / 650 A). Onset too early:
+  As buried layer at 3e13 (Tian ~1e14), P at 1e14 (~3e14), B at 1e15 (~7e15).
+- 65 unit tests pass (python -m pytest openimplant/tests -q).
+
+## Not done (in the order it should be tackled)
+1. Electronic stopping inside channels (the largest accuracy gap; channel tails too short,
+   e.g. B 80 keV on axis ends at ~5600 A vs ~7000-7500 A in the SIMS of Tian Fig. 10(b),
+   read by eye). Blocked on a source: Hobler et al., J. Appl. Phys. 77 (1995) 3697, or the
+   equation images of Wittmann eqs. 3.17 and 3.20 (img298.png, img307.png on node8.html).
+2. (Done 2026-11-14: run on the user's PC, and errors (R7) added to the crystal gates; see
+   above and VALIDATION.md.) Open: the deep-tail percentiles marked FEW (B 80 keV 99.9 %,
+   KADM As 1e13 / 3e13 99 %) need more ions per run to be meaningful.
+3. KADM onset gap: digitise Tian et al. Figs. 1-11 (SIMS and RBS) and compare point by
+   point; obtain the UT report cited as [30] in Tian for the unstated model details.
+4. Remaining KADM pieces: defect-dopant complexes, shadow ions, mobile struck
+   interstitials, vacancies as missing lattice atoms, oxide on top for implant_kadm.
+5. Germanium crystal, (110)/(111) wafers, compound crystals (need sourced lattice data).
+6. Dual-Pearson fit of crystalline profiles; Hoessinger beam-divergence model (eqs. 4.1-4.2).
+7. Later phases of the original plan, NOT started: Phase 5 (UT-MARLOWE / Hobler / Cai
+   stopping models), Phase 6 (rare-event enhancement / trajectory splitting, 2-D / 3-D
+   structures), Phase 7 (user interface).
+8. TRIM types 4-8, EXYZ / COLLISON / LATERAL outputs and TRIM-format text files in the
+   fast engine.
+9. Full-size Gate 1 matrix and 2000+ reference ions for the 10 thin full-cascade cases.
+10. Read mytrim (third_party/mytrim) as an independent cross-check.
+
+## Known bugs, approximations, shortcuts, unverified items
+Bugs: none known open. (Fixed: energy balance off by 0.8 eV in 15000 when simultaneous
+collisions over-asked energy; transfers are now scaled together.)
+
+Approximations and shortcuts (choices of this code, not from a source):
+- Crystal partner search: rule "every atom ahead, previous partners excluded" instead of
+  Hoessinger's 0.05a / 0.15a / 30 deg thresholds, which as extracted lose 62 % of close
+  collisions in this implementation.
+- Crystal: SRIM stopping everywhere (no channel reduction); stop energy 15 eV; pmax 2.35 A
+  for all ions (Hobler 1991 value for boron).
+- Cascades in the crystal: no binding energy; stop at 15 eV; replacement rule adapted from
+  TRIM; no surface binding (atoms leaving are not a sputtering yield).
+- Oxide on the crystal: ions scattered back into the oxide are not followed; no oxide damage.
+- Statistical dose model: 1-D damage on 100 bins; parameters calibrated in another simulator;
+  B, P, As only.
+- KADM: random hop directions; how Pa acts is my construction; amorphisation cell 2a;
+  struck interstitials do not move; vacancies remain lattice atoms for later ions; a single
+  interstitial is one atom at its position (paper: dumbbell); defects leaving the depth are
+  removed; default flux 1e-3 A/cm^2.
+- Fast amorphous engine: float64 (TRIM uses float32 / x87); in parallel mode the stale
+  first-recoil energy of TRIM is reset every 64 ions.
+- Beam divergence: Gaussian, not sourced; OFF by default. Twist sign: my choice.
+- Ions start in the crystal at x = -0.5 a at a random lateral position in one unit cell
+  (in KADM: in the whole window).
+
+Unverified:
+- Hobler local / non-local stopping (coded, locked; 4 readings give 5700-17800 A for the
+  same case).
+- Partner-search thresholds of Hoessinger 4.4.1.2 as actually applied by MCIMPL.
+- Whether TRIM's vacancy count or this engine's (25 % lower) is closer to reality.
+- Lindhard-Scharff coefficient form (textbook; original paper not read).
+- Why the fast engines differ in the last bits between Intel/Linux and AMD/Windows (likely
+  the math library; not investigated).
+
+## Open questions
+- What the Wittmann Table 3.3 column "a_U" is (pre-factor f or a length) and the unit of E
+  in x_nl = y_nl E^q; which of the contradicting tables (Wittmann 3.3 vs Hoessinger 4.1) is
+  right for P, As, F.
+- Why KADM amorphises 3-7x too early in dose (candidates in VALIDATION.md Phase 4c).
+- Licensing notice for distributing SRIM-derived data (user stated he is a SRIM.org
+  developer; the notice itself is UNKNOWN / not decided).
+
+## Next milestone
+Channel electronic stopping from a source that can be read in full (item 1), then re-run
+Gates 3a, 3b/4a, 4c and compare B / As channel tails with the SIMS in Tian et al.
+If the source cannot be obtained: item 3 (digitise Tian's figures) is the alternative.

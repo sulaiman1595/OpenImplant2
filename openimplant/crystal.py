@@ -1,0 +1,413 @@
+"""Phase 3a: implantation into single-crystal silicon (perfect crystal, no
+damage accumulation).  See kernels/crystal_kernel.py for the model and
+PROVENANCE.md / MISSING.md for what is sourced, what is not.
+"""
+import time
+import numpy as np
+import numba
+from scipy import integrate
+
+import lunasrim
+from lunasrim import data_files
+from lunasrim.api import _DISPLACEMENT, _LATTICE
+from lunasrim.srim import Element, Ion, Layer, Target as LTarget, TRIM
+from lunasrim.trim_setup import TrimTarget
+
+from . import rng as _rng
+from .engine import beam_directions
+from .kernels import crystal_kernel as CK
+
+# Silicon: diamond structure, lattice constant 5.4307 A (Hoessinger diss., sect. 2.3.1)
+A_SI = 5.4307
+# diamond structure = fcc with a two-atom basis (0,0,0), (1/4,1/4,1/4): 8 atoms per cubic cell
+BASIS_DIAMOND = np.array([[0, 0, 0], [0, .5, .5], [.5, 0, .5], [.5, .5, 0],
+                          [.25, .25, .25], [.25, .75, .75], [.75, .25, .75], [.75, .75, .25]], dtype=np.float64)
+# Debye temperature of silicon: 490 K from channeling experiments, the value
+# used in MCIMPL-II (Wittmann diss., Table 3.1; others listed: 645 K, 450 K)
+THETA_D_SI = 490.0
+
+# Hobler electronic stopping parameters for silicon, Wittmann diss. Table 3.3:
+# (k_corr, 'a_U' column, y_nl, q).  UNVERIFIED use, see hobler_setup().
+HOBLER_SI = {5: (1.75, 0.450, 0.050, 0.230), 7: (1.6861, 0.4364, 0.3177, 0.1101),
+             8: (1.55, 0.099, 3.193e-5, 0.97), 9: (0.9, 0.6586, 0.08, 0.0),
+             14: (1.4, 0.4, 0.12, 0.1), 15: (1.2674, 0.4212, 0.1447, 0.0253),
+             32: (1.15, 0.3, 0.3, 0.0), 33: (1.1316, 0.3056, 0.2991, 0.0243),
+             49: (1.1, 0.3, 0.5, 0.0), 51: (1.1, 0.3, 0.5, 0.0), 54: (1.1, 0.3, 0.5, 0.0)}
+
+
+def debye_amplitude(temperature, theta_d, mass):
+    """one-dimensional rms thermal displacement (A):
+    sigma = 12.1 A sqrt(K) * sqrt((Phi(x)/x + 1/4) / (M2 Theta_D)),  x = Theta_D / T,
+    Phi(x) = (1/x) int_0^x t dt / (exp(t) - 1)          (Hoessinger diss. eqs. 3.140-3.142;
+    the page text is garbled there; this form reproduces all three amplitudes of
+    Wittmann Table 3.1: 0.065, 0.083, 0.090 A for 645, 490, 450 K at 300 K)"""
+    x = theta_d / temperature
+    phi = integrate.quad(lambda t: t / np.expm1(t) if t > 0 else 1.0, 0.0, x)[0] / x
+    return 12.1 * np.sqrt((phi / x + 0.25) / (mass * theta_d))
+
+
+def lindhard_k(z1, m1, z2):
+    """Lindhard-Scharff coefficient: S_e = k sqrt(E), S_e in eV A^2, E in eV, M1 in amu.
+    k = 8 pi hbar a0 sqrt(2) Z1^(7/6) Z2 / ((Z1^(2/3) + Z2^(2/3))^(3/2) sqrt(M1))
+    (Wittmann eq. 3.20, whose middle factor is cut off in the page text; the Z2 is
+    the textbook Lindhard-Scharff form)"""
+    hbar = 6.582119569e-16                 # eV s
+    a0 = 0.529177                          # A
+    amu = 931.49410242e6 / (2.99792458e18) ** 2     # eV s^2 / A^2
+    return 8 * np.pi * hbar * a0 * np.sqrt(2.0) / np.sqrt(amu) * z1 ** (7.0 / 6.0) * z2 / (
+        (z1 ** (2.0 / 3.0) + z2 ** (2.0 / 3.0)) ** 1.5 * np.sqrt(m1))
+
+
+def hobler_setup(z1, m1, z2, column_is, energy_unit):
+    """Parameters of the local / non-local model.  Two things could not be
+    read from the sources and must be chosen by the caller:
+      column_is   'f' -> the Table 3.3 column headed a_U is the screening
+                  pre-factor f of a = f a_U / 0.3;  'a' -> it is a itself (A)
+      energy_unit 'eV' or 'keV': unit of E in x_nl = y_nl E^q
+    """
+    if z1 not in HOBLER_SI:
+        raise KeyError('no Hobler parameters for Z1 = %d in Wittmann Table 3.3' % z1)
+    kcorr, col, y_nl, q = HOBLER_SI[z1]
+    a_u = 0.8854 * 0.529 / (z1 ** 0.23 + z2 ** 0.23)       # Wittmann eq. 3.14
+    a = col * a_u / 0.3 if column_is == 'f' else col
+    return kcorr * lindhard_k(z1, m1, z2), a, y_nl, q, {'eV': 1.0, 'keV': 1000.0}[energy_unit]
+
+
+# Damage accumulation, statistical model of MCIMPL (TU Wien):
+#   Frenkel pairs per recoil: modified Kinchin-Pease, Hoessinger eqs. 3.143-3.147
+#       E_nu = E / (1 + k_d g(eps)), g = 3.4008 eps^(1/6) + 0.40244 eps^(3/4) + eps,
+#       k_d = 0.1337 Z^(2/3) / M^(1/2), eps = 0.0115 Z^(-7/3) E; kappa = 0.8, E_d = 15 eV (Wittmann)
+#   stable pairs: nu_st = nu_gen f_rec (1 - N_V / N_sat)          Wittmann eqs. 3.31-3.34
+#   parameters f_rec, N_sat (cm^-3) for silicon                    Wittmann Table 3.4
+#   (Hoessinger Table 3.5 has 0.125 / 1.0 / 2.0 and a 4 times stronger saturation term)
+#   de-channeling: a partner is placed at random with probability
+#       (rho_V + rho_I) / rho_a, 1 above rho_a = 2e22 cm^-3        Hoessinger eq. 3.174, sect. 4.4.4
+RECOMB_SI = {5: (0.139, 4e21), 15: (1.0, 2e22), 33: (2.1, 5e22)}
+RHO_AMORPH = 2e22
+
+
+class Setup(object):
+    """everything that does not change from ion to ion"""
+
+    def __init__(self, ion, energy_kev, thickness, temperature=300.0, theta_d=THETA_D_SI, pmax=2.35,
+                 e_stop=15.0, rules='once', stopping='srim', hobler_column=None, hobler_energy_unit=None,
+                 sigma_vib=None, damage_constants='trim', cascades=False, e_disp=15.0):
+        z1, m1 = lunasrim.resolve_ion(ion)
+        z2 = 14
+        m2 = lunasrim.material('Si').elements[0][2]
+        self.z1, self.m1, self.z2, self.m2 = z1, m1, z2, m2
+        ndens = 8.0 / A_SI ** 3
+        density = ndens * m2 / 0.6022                 # g/cm3 giving TRIM's N = lattice density
+        el = {Element(z2, m2): {'stoich': 1, 'E_d': _DISPLACEMENT.get(z2, 25), 'lattice': _LATTICE,
+                                'surface': data_files.atomdata(z2).heat_sublimation}}
+        ti = TRIM(LTarget([Layer(el, density=density, width=float(thickness), name='Si')]),
+                  Ion(z1, energy=energy_kev * 1000.0, mass=m1), number_ions=1, calculation=1).trim_input()
+        t = TrimTarget(ti)
+        f = float
+        LAY = np.zeros((1, 11))
+        LAY[0] = [f(t.depth[0]), f(t.L0[0]), f(t.L0pi[0]), f(t.N[0]), f(t.eps_fac[0]), f(t.emin_fac[0]),
+                  f(t.a_ion[0]), f(t.bohr[0]), f(t.strag_low[0]), f(t.c724[0]), f(t.c728[0])]
+        STOP = np.array(t.stop, dtype=np.float64)
+        grid_g = f(t.grid_g)
+        grid_eg = float(np.exp(grid_g))
+        EA = grid_eg ** np.arange(1001, dtype=np.float64)
+        M1000 = np.array([f(v) for v in t.mass1000])
+        PEPS = np.array(t.pair_eps, dtype=np.float64).reshape(2, 2)
+        PA = np.array(t.pair_a, dtype=np.float64).reshape(2, 2)
+        PM = np.array(t.pair_m, dtype=np.float64).reshape(2, 2)
+        PKIN = np.array(t.pair_kin, dtype=np.float64).reshape(2, 2)
+        a = A_SI
+        if sigma_vib is None:
+            sigma_vib = debye_amplitude(temperature, theta_d, m2)
+        if rules == 'once':
+            lmin, dmin, cmin = 1e-9, 0.0, -2.0
+        elif rules == 'mcimpl-as-read':
+            lmin, dmin, cmin = 0.05 * a, 0.15 * a, float(np.cos(np.deg2rad(30.0)))
+        else:
+            raise ValueError(rules)
+        emode, kse, a_scr, y_nl, q_nl, e_unit = 0, 0.0, 1.0, 0.0, 0.0, 1.0
+        if stopping == 'hobler':
+            if hobler_column not in ('f', 'a') or hobler_energy_unit not in ('eV', 'keV'):
+                raise ValueError("stopping='hobler' is UNVERIFIED: choose hobler_column ('f' or 'a') and "
+                                 "hobler_energy_unit ('eV' or 'keV') explicitly; see MISSING.md")
+            emode = 1
+            kse, a_scr, y_nl, q_nl, e_unit = hobler_setup(z1, m1, z2, hobler_column, hobler_energy_unit)
+        elif stopping != 'srim':
+            raise ValueError(stopping)
+        if damage_constants == 'trim':          # as Phase 1 (TRIM's quick damage)
+            c724, c728, ga, gb, ed = f(t.c724[0]), f(t.c728[0]), 0.4, 3.4, f(t.ed[1])
+        else:                                   # 'mcimpl': Hoessinger eqs. 3.144-3.147, E_d = 15 eV
+            c724, c728, ga, gb, ed = 0.0115 * z2 ** (-7.0 / 3.0), 0.1337 * z2 ** (2.0 / 3.0) / np.sqrt(m2), 0.40244, 3.4008, 15.0
+        self.ga, self.gb = ga, gb
+        self.cascades = bool(cascades)
+        self.thickness = float(thickness)
+        self.e0 = float(t.e0)
+        self.args = (float(t.e0), float(e_stop), a, BASIS_DIAMOND * a, float(thickness),
+                     lmin, 0.95 * a, float(pmax), dmin, 0.10 * a, cmin, float(sigma_vib), 50_000_000,
+                     STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
+                     emode, float(kse), float(a_scr), float(y_nl), float(q_nl), float(e_unit), ndens,
+                     c724, c728, ed, float(thickness) / 100.0, int(bool(cascades)), float(e_disp))
+        self.kadm_args = (0, np.zeros(16), 1, 1.0, 0.0, 0)
+        self.info = {'sigma_vib_A': float(sigma_vib), 'pmax_A': float(pmax), 'e_stop_eV': e_stop,
+                     'stopping': stopping, 'atom_density_per_A3': ndens, 'lattice_constant_A': a,
+                     'temperature_K': temperature, 'srim_Se_eV_per_A_at_E0': float(STOP[0, 0, 998]),
+                     'hobler': (kse, a_scr, y_nl, q_nl, e_unit), 'damage_constants': damage_constants,
+                     'cascades': bool(cascades), 'e_disp_eV': e_disp}
+
+    def run(self, dirs_sim, energies, seed_state, first_ion, PD=None, threads=None, chunk=64):
+        """dirs_sim[n,3]: directions in the simulation frame; energies[n] (eV, <= 0: ion skipped).
+        first_ion: index of the first ion in the whole run (selects its random stream).
+        -> FIN (crystal frame converted to simulation frame), T[chunks,3,100], S[chunks,:]"""
+        n = len(energies)
+        r2 = 1.0 / np.sqrt(2.0)
+        ysim = np.array([0.0, r2, -r2])
+        zsim = np.array([0.0, r2, r2])
+        DC = dirs_sim[:, :1] * np.array([1.0, 0.0, 0.0]) + dirs_sim[:, 1:2] * ysim + dirs_sim[:, 2:3] * zsim
+        if threads is not None:
+            numba.set_num_threads(int(threads))
+        if first_ion % chunk:
+            raise ValueError('batches must start at a multiple of the chunk size')
+        nchunk = (n + chunk - 1) // chunk
+        s1, s2 = seed_state
+        seeds = np.empty((nchunk, 2), np.int64)
+        for c in range(nchunk):
+            seeds[c] = _rng.stream_start(s1, s2, first_ion + c * chunk)
+        j1, j2 = _rng.jump_multipliers()
+        T = np.zeros((nchunk, 9, 100))
+        S = np.zeros((nchunk, CK.NCS))
+        FIN = np.zeros((n, 5))
+        if PD is None:
+            PD = np.zeros(100)
+        CK.run_crystal_chunks(nchunk, chunk, n, seeds, j1, j2, np.ascontiguousarray(DC),
+                              np.ascontiguousarray(energies, dtype=np.float64), np.ascontiguousarray(PD),
+                              self.ga, self.gb, *self.args, *self.kadm_args, T, S, FIN)
+        yc, zc = FIN[:, 1].copy(), FIN[:, 2].copy()
+        FIN[:, 1] = r2 * (yc - zc)
+        FIN[:, 2] = r2 * (yc + zc)
+        return FIN, T, S
+
+
+class CrystalResult(object):
+    def __init__(self, FIN, T, S, n, chunk, seconds, threads, thickness, info):
+        self.FIN, self.T, self.S = FIN, T, S
+        self.n_ions, self.chunk, self.seconds, self.threads = n, chunk, seconds, threads
+        self.thickness, self.info = thickness, info
+
+    def stopped(self):
+        return self.FIN[self.FIN[:, 4] == 0]
+
+    def energy_balance(self):
+        """per ion (eV): nuclear, electronic non-local, electronic local, residual, exit; and their sum"""
+        s = self.S.sum(axis=0) / self.n_ions
+        nuc = s[CK.C_PHON] if self.info.get('cascades') else s[CK.C_ENUC]
+        parts = [nuc, s[CK.C_EELEC_NL], s[CK.C_EELEC_LOC], s[CK.C_ERESID], s[CK.C_EEXIT]]
+        return parts, sum(parts)
+
+
+def simulate_si(ion, energy_kev, tilt=0.0, twist=0.0, n_ions=2000, thickness=1.0e7, divergence=0.0,
+                threads=None, chunk=64, seed=(0, 0), **kw):
+    """Ions into bare, perfect (100) silicon (no oxide, no damage).  Result coordinates:
+    x depth, y perpendicular to the primary flat, z parallel to it ([011], Hoessinger
+    sect. 2.2.4); tilt/twist as in engine.beam_directions.  Keywords of Setup:
+    temperature, theta_d, sigma_vib (large value = randomised lattice, a test device),
+    pmax (default 2.35 A, Hobler et al. 1991), e_stop (15 eV, this code's choice),
+    rules ('once' | 'mcimpl-as-read'), stopping ('srim' | 'hobler' = UNVERIFIED)."""
+    st = Setup(ion, energy_kev, thickness, **kw)
+    n = int(n_ions)
+    s = _rng.default_seeds(*seed)
+    D = beam_directions(n, tilt, twist, divergence, s)[:, :3]
+    t0 = time.perf_counter()
+    FIN, T, S = st.run(D, np.full(n, st.e0), s, 0, threads=threads, chunk=chunk)
+    return CrystalResult(FIN, T, S, n, chunk, time.perf_counter() - t0, numba.get_num_threads(), st.thickness, st.info)
+
+
+class ImplantSiResult(object):
+    """FIN[ion]: depth below the top surface (A), y, z, E, status (0 stopped, 1 backscattered,
+    2 left through the back); depth grid of 100 bins over the crystal for the damage."""
+
+    def __init__(self, **kw):
+        self.__dict__.update(kw)
+
+    def stopped_depths(self):
+        return self.FIN[self.FIN[:, 4] == 0][:, 0]
+
+    def concentration(self, edges, nb=20):
+        """atoms/cm^3 and standard error (batches of ions) on depth bins `edges` (A from the top surface)"""
+        idx = np.array_split(np.arange(len(self.FIN)), nb)
+        w = np.diff(edges) * 1e-8
+        per = np.array([np.histogram(self.FIN[i][self.FIN[i][:, 4] == 0][:, 0], edges)[0] / len(i) for i in idx])
+        return self.dose * per.mean(axis=0) / w, self.dose * per.std(axis=0, ddof=1) / np.sqrt(nb) / w
+
+    def amorphous_layers(self):
+        """[(top, bottom)] in A from the top surface where rho_V + rho_I >= rho_a"""
+        am = 2 * self.frenkel >= RHO_AMORPH
+        out, start = [], None
+        for k in range(100):
+            if am[k] and start is None:
+                start = k
+            if (not am[k] or k == 99) and start is not None:
+                end = k if not am[k] else k + 1
+                out.append((self.oxide + start * self.binw, self.oxide + end * self.binw))
+                start = None
+        return out
+
+
+def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=None, oxide=0.0,
+               damage=True, f_rec=None, n_sat=None, n_batches=50, threads=None, chunk=64, seed=(0, 0),
+               divergence=0.0, **kw):
+    """Implant `dose` (cm^-2) into (100) silicon, optionally through an amorphous SiO2 layer
+    of thickness `oxide` (A), with damage accumulation (see RECOMB_SI above).
+
+    Oxide: the ions are first run through the oxide with the Phase 1 (TRIM) engine; those
+    leaving its back enter the crystal with their energy, direction and lateral position.
+    Ions scattered back out of the crystal are counted as backscattered (they are not
+    followed in the oxide again).
+    Damage: the dose is applied in `n_batches` steps; within a step all ions see the same
+    damage.  Each simulated ion stands for dose / n_ions real ions per cm^2.
+    depth: thickness of the simulated crystal (A) = range of the damage grid (100 bins).
+    """
+    n = int(n_ions)
+    if n % (n_batches * chunk):
+        raise ValueError('n_ions must be a multiple of n_batches * chunk = %d' % (n_batches * chunk))
+    if depth is None:
+        raise ValueError('give depth (A): thickness of the simulated crystal and of the damage grid')
+    st = Setup(ion, energy_kev, depth, damage_constants='mcimpl', **kw)
+    s = _rng.default_seeds(*seed)
+    D = beam_directions(n, tilt, twist, divergence, s)
+    E = np.full(n, st.e0)
+    lat = np.zeros((n, 2))
+    FINALL = np.zeros((n, 5))
+    pre = np.zeros(n, dtype=bool)
+    if oxide > 0:
+        from . import engine
+        from .validation import cases
+        ti = cases.trim_input(ion, energy_kev, [('SiO2', float(oxide))], 1, tilt, float(oxide))
+        ro = engine.simulate(ti, n_ions=n, threads=threads, chunk=chunk, seed=s, twist=twist, divergence=divergence)
+        F = ro.FIN
+        through = F[:, 4] == 2
+        # back to the oxide / silicon interface along the exit direction
+        back = (F[:, 0] - oxide) / np.where(through, F[:, 5], 1.0)
+        lat[:, 0] = np.where(through, F[:, 1] - back * F[:, 6], 0.0)
+        lat[:, 1] = np.where(through, F[:, 2] - back * F[:, 7], 0.0)
+        D = np.where(through[:, None], F[:, 5:8], D[:, :3])
+        E = np.where(through, F[:, 3], 0.0)
+        pre = ~through
+        FINALL[pre] = F[pre][:, :5]
+    D = np.ascontiguousarray(D[:, :3])
+    z1 = st.z1
+    if damage:
+        if f_rec is None or n_sat is None:
+            if z1 not in RECOMB_SI:
+                raise KeyError('no recombination parameters for Z1 = %d (Wittmann Table 3.4 has B, P, As); '
+                               'give f_rec and n_sat' % z1)
+            f_rec, n_sat = RECOMB_SI[z1]
+    binw = st.thickness / 100.0
+    C = np.zeros(100)                      # stable Frenkel pairs / cm^3 (N_V = N_I = C)
+    gen = np.zeros(100)
+    nb = n // n_batches
+    w = dose / n / (binw * 1e-8)           # cm^-3 per defect of one simulated ion in one bin
+    hist = []
+    t0 = time.perf_counter()
+    Ts, Ss = [], []
+    for b in range(n_batches):
+        sl = slice(b * nb, (b + 1) * nb)
+        PD = np.minimum(2 * C / RHO_AMORPH, 1.0) if damage else np.zeros(100)
+        FIN, T, S = st.run(D[sl], E[sl], s, b * nb, PD=PD, threads=threads, chunk=chunk)
+        Ts.append(T)
+        Ss.append(S)
+        ent = FIN[:, 4] != 9
+        FIN[:, 0] += oxide
+        FIN[:, 1] += lat[sl, 0]
+        FIN[:, 2] += lat[sl, 1]
+        blk = FINALL[sl]
+        blk[ent] = FIN[ent]
+        if damage:
+            g = T[:, 2, :].sum(axis=0) * w
+            gen += g
+            # d C / d G = f_rec (1 - C / N_sat), integrated over the step
+            C = n_sat - (n_sat - C) * np.exp(-f_rec * g / n_sat)
+            hist.append(C.copy())
+    return ImplantSiResult(FIN=FINALL, T=np.concatenate(Ts), S=np.concatenate(Ss), dose=float(dose), n_ions=n,
+                           oxide=float(oxide), binw=binw, depth_grid=oxide + binw * (np.arange(100) + 0.5),
+                           frenkel=C, generated=gen, history=hist, info=st.info, f_rec=f_rec, n_sat=n_sat,
+                           seconds=time.perf_counter() - t0, entered=int((~pre).sum()))
+
+
+# ---------------------------------------------------------------------------
+# Kinetic accumulative damage model (Tian et al., IEEE TED 45 (1998) 1226)
+# Table I: E_d 15 eV, amorphisation at 10 % of the atom density, Em 0.45 / 0.55 eV,
+# r0 = 0.4 a, r_c = 0.24 a (0.20 a for B), Pa = 0.52 (As, BF2), 0.4 (P, Si), 0 (B).
+# r_c and Pa are fitted per species in the paper: CALIBRATION.
+KADM_TABLE = {33: (0.24, 0.52), 15: (0.24, 0.40), 14: (0.24, 0.40), 5: (0.20, 0.0)}
+
+
+class KadmResult(object):
+    def __init__(self, **kw):
+        self.__dict__.update(kw)
+
+    def per_cm3(self, row):
+        """depth profile of a final-state tally row (6 interstitials, 7 vacancies) in cm^-3"""
+        return self.T.sum(0)[row] / (self.n_windows * self.window_area_cm2 * self.binw * 1e-8)
+
+    def amorphous_fraction(self):
+        return self.T.sum(0)[8] / self.n_windows
+
+    def amorphous_depth(self, level=0.5):
+        """depth (A) down to which the amorphous fraction stays at or above `level` (0 if none)"""
+        f = self.amorphous_fraction()
+        if f[0] < level:
+            return 0.0
+        k = 0
+        while k < 100 and f[k] >= level:
+            k += 1
+        return k * self.binw
+
+    def amorphous_layers(self, level=0.5):
+        """[(top, bottom)] in A where the amorphous fraction is >= level (buried layers included)"""
+        f = self.amorphous_fraction() >= level
+        out, start = [], None
+        for k in range(101):
+            if k < 100 and f[k] and start is None:
+                start = k
+            if (k == 100 or not f[k]) and start is not None:
+                out.append((start * self.binw, k * self.binw))
+                start = None
+        return out
+
+    def stopped_depths(self):
+        return self.FIN[self.FIN[:, 4] == 0][:, 0]
+
+
+def implant_kadm(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_windows=32, depth=3000.0, flux=1e-3,
+                 window_cells=10, temperature=300.0, r_c=None, pa=None, kcap=3_000_000, amorph_cell=2.0,
+                 maxhops=2_000_000_000, threads=None, seed=(0, 0), divergence=0.0, **kw):
+    """Implant `dose` (cm^-2) into bare (100) silicon with the kinetic accumulative damage
+    model.  Each implant window (window_cells x window_cells lattice constants, periodic
+    sideways) receives n = dose x area real ions, one after another, with defect diffusion
+    for dt = 1 / (6.25e18 flux area) between them (Tian eq. 3; flux in A/cm^2).
+    The default flux 1e-3 A/cm^2 gives the 0.5 ms of the paper's footnote 1 (which says
+    1 A/cm^2; eq. 3 gives 0.5 ms for 1e-3 A/cm^2).  n_windows independent windows."""
+    z1 = lunasrim.resolve_ion(ion)[0]
+    if r_c is None or pa is None:
+        if z1 not in KADM_TABLE:
+            raise KeyError('Tian et al. Table I covers As, BF2, P, Si, B; give r_c and pa')
+        r_c = KADM_TABLE[z1][0] if r_c is None else r_c
+        pa = KADM_TABLE[z1][1] if pa is None else pa
+    from .kernels import kadm as KD
+    area = (window_cells * A_SI * 1e-8) ** 2
+    nper = int(round(dose * area))
+    if nper < 1:
+        raise ValueError('dose x window area = %.3g ions: use larger windows (window_cells)' % (dose * area))
+    st = Setup(ion, energy_kev, depth, temperature=temperature, cascades=True, e_disp=15.0, **kw)
+    G = KD.geometry(A_SI, depth, window_cells=window_cells, r0=0.4, pa=pa, temperature=temperature,
+                    amorph_cell=amorph_cell)
+    dt = 1.0 / (6.25e18 * flux * area)
+    st.kadm_args = (1, G, int(kcap), float(r_c) * A_SI, float(dt), int(maxhops))
+    n = nper * n_windows
+    s = _rng.default_seeds(*seed)
+    D = beam_directions(n, tilt, twist, divergence, s)[:, :3]
+    t0 = time.perf_counter()
+    FIN, T, S = st.run(D, np.full(n, st.e0), s, 0, threads=threads, chunk=nper)
+    return KadmResult(FIN=FIN, T=T, S=S, n_windows=n_windows, ions_per_window=nper, window_area_cm2=area,
+                      binw=st.thickness / 100.0, depth=st.thickness, dose=float(dose), dt=dt, r_c=r_c, pa=pa,
+                      seconds=time.perf_counter() - t0, info=st.info, n_ions=n)

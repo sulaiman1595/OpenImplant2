@@ -1,0 +1,615 @@
+# FILES
+
+Every file in the project with a one-line description.
+Two folders are third-party copies, not created by us, and are listed as folders only:
+- `third_party/LunaSRIM-main/` - lunasrim 1.0.0, the frozen SRIM-2013 reference (never edit; hashes in third_party/lunasrim-1.0.0.files.sha256)
+- `third_party/mytrim/` - mytrim (Idaho National Laboratory, LGPL 2.1), downloaded, not read, not used
+
+Not included (from earlier in the chat, superseded): the OpenImplant 0.1/0.2 prototype, the PySRIM Phase 0 notes, the SRIM-2013 package itself and its wine set-up.
+
+Total files listed below: 589
+
+| File | Description |
+|---|---|
+| `FILES.md` | this list |
+| `BENCHMARKS.md` | speed measurements (2-core cloud machine) |
+| `CLAUDE.md` | handoff: what the project is, rules, structure, how to run and test |
+| `INVENTORY.md` | Phase 0 report: contents of lunasrim and SRIM package, hashes, what is verified |
+| `MISSING.md` | sources and details still missing, by phase (sections A-D partly from Phase 0) |
+| `PROVENANCE.md` | every physics item -> source -> status; deliberate differences from the reference |
+| `README.md` | short install and usage examples per phase |
+| `SOURCES.md` | handoff: table model -> code -> source -> read? -> parameter values |
+| `SOURCES_SEARCH_LOG.md` | earlier source-search notes (Phases 0-3), partly out of date |
+| `STATUS.md` | handoff: done / not done / known issues / open questions / next milestone |
+| `VALIDATION.md` | all gate results, Phases 1-4c |
+| `benchmarks/bench.py` | speed benchmark vs lunasrim |
+| `benchmarks/bench_cloud_2core.log` | benchmark result on the 2-core cloud machine |
+| `examples/As_Si_moments.csv` | demo output: As in Si moment table vs energy and tilt |
+| `examples/BF2_65keV_1e15.csv` | demo output: B and F concentration profiles |
+| `examples/phase2_demo.log` | output of the demo |
+| `examples/phase2_demo.py` | demo: BF2 implant through oxide, As moment table |
+| `openimplant/__init__.py` | package entry: simulate, Target, Result, version |
+| `openimplant/__main__.py` | command line: python -m openimplant run TRIM.IN |
+| `openimplant/crystal.py` | Phases 3-4: silicon crystal setup, simulate_si, implant_si, implant_kadm, Debye, Hobler (unverified) |
+| `openimplant/engine.py` | amorphous engine wrapper: Target, Result (tallies + errors), beam_directions, simulate |
+| `openimplant/io.py` | writes summary.json, profiles.csv, ions.csv |
+| `openimplant/rng.py` | TRIM's random generator seeds and jump-ahead (one stream per ion) |
+| `openimplant/tcad.py` | Phase 2: concentration, moments, Pearson, molecular ions, sequences, moment tables |
+| `openimplant/kernels/__init__.py` | package marker |
+| `openimplant/kernels/crystal_kernel.py` | numba crystal transport, cascades, damage and KADM coupling |
+| `openimplant/kernels/kadm.py` | numba defect store, diffusion, reactions, amorphisation (Tian 1998) |
+| `openimplant/kernels/trim_kernel.py` | numba port of the TRIM transport loop (types 1, 2, 3) |
+| `openimplant/tests/__init__.py` | package marker |
+| `openimplant/tests/test_phase1.py` | tests: RNG, ion-by-ion vs lunasrim (46 inputs), threads, types 4-8 refused |
+| `openimplant/tests/test_phase2.py` | tests: tilt/twist directions, BF2 split, Pearson, dose integral |
+| `openimplant/tests/test_phase3.py` | tests: Debye, channeling, every-atom-once, implant_si, cascades, KADM bookkeeping |
+| `openimplant/validation/__init__.py` | package marker |
+| `openimplant/validation/cases.py` | Gate 1 test matrix and TRIM input builder |
+| `openimplant/validation/compare.py` | statistical two-sample tests between runs; single-run errors (jackknife, order statistics, KADM amorphous depth) for the crystal gates |
+| `openimplant/validation/reference.py` | runs the untouched lunasrim engine and collects its tallies |
+| `refs/Cms.pdf` | Crystal-TRIM manual |
+| `refs/Mori2013_JSAP_28p-G7-2_abstract.pdf` | Mori and Koike 2013 abstract (supplied by the user) |
+| `refs/SRIM_DOC_CONTRADICTIONS.md` | Phase 0 notes on contradictions inside SRIM documents |
+| `refs/Tian1998_KADM_IEEE_TED45_1226.pdf` | Tian et al. 1998 full text (supplied by the user) |
+| `third_party/lunasrim-1.0.0.files.sha256` | sha256 of every lunasrim file (proves it is untouched) |
+| `validation/phase2_determinism_after_change.log` | Phase 1 hashes unchanged after the Phase 2 kernel change |
+| `validation/phase0/compare.py` | compares lunasrim and TRIM.exe output files line by line |
+| `validation/phase0/lunasrim_tests.log` | lunasrim test suite result (125 passed) |
+| `validation/phase0/trimexe_vs_lunasrim.txt` | Phase 0 summary of lunasrim vs TRIM.exe |
+| `validation/phase0/trimexe_vs_lunasrim_8cases.txt` | per-file comparison of the 8 cases |
+| `validation/phase0/lunasrim_runs/run_one.sh` | runs lunasrim on one TRIM.exe reference case |
+| `validation/phase0/lunasrim_runs/As100_Si/TRIM.IN` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si/log.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si/out/E2RECOIL.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si/out/IONIZ.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si/out/LATERAL.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si/out/NOVAC.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si/out/PHONON.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si/out/RANGE.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si/out/RANGE_3D.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si/out/TDATA.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si/out/VACANCY.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si_KP/TRIM.IN` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si_KP/log.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si_KP/out/E2RECOIL.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si_KP/out/IONIZ.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si_KP/out/LATERAL.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si_KP/out/NOVAC.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si_KP/out/PHONON.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si_KP/out/RANGE.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si_KP/out/RANGE_3D.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si_KP/out/TDATA.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As100_Si_KP/out/VACANCY.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As5_Si/TRIM.IN` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As5_Si/log.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As5_Si/out/E2RECOIL.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As5_Si/out/IONIZ.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As5_Si/out/LATERAL.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As5_Si/out/NOVAC.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As5_Si/out/PHONON.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As5_Si/out/RANGE.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As5_Si/out/RANGE_3D.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As5_Si/out/TDATA.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/As5_Si/out/VACANCY.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B1000_Si_KP/TRIM.IN` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B1000_Si_KP/log.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B1000_Si_KP/out/E2RECOIL.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B1000_Si_KP/out/IONIZ.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B1000_Si_KP/out/LATERAL.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B1000_Si_KP/out/NOVAC.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B1000_Si_KP/out/PHONON.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B1000_Si_KP/out/RANGE.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B1000_Si_KP/out/RANGE_3D.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B1000_Si_KP/out/TDATA.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B1000_Si_KP/out/VACANCY.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_Si/TRIM.IN` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_Si/log.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_Si/out/E2RECOIL.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_Si/out/IONIZ.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_Si/out/LATERAL.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_Si/out/NOVAC.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_Si/out/PHONON.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_Si/out/RANGE.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_Si/out/RANGE_3D.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_Si/out/TDATA.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_Si/out/VACANCY.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_SiO2/TRIM.IN` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_SiO2/log.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_SiO2/out/E2RECOIL.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_SiO2/out/IONIZ.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_SiO2/out/LATERAL.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_SiO2/out/NOVAC.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_SiO2/out/PHONON.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_SiO2/out/RANGE.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_SiO2/out/RANGE_3D.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_SiO2/out/TDATA.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B100_SiO2/out/VACANCY.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B10_Si/TRIM.IN` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B10_Si/log.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B10_Si/out/E2RECOIL.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B10_Si/out/IONIZ.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B10_Si/out/LATERAL.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B10_Si/out/NOVAC.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B10_Si/out/PHONON.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B10_Si/out/RANGE.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B10_Si/out/RANGE_3D.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B10_Si/out/TDATA.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/B10_Si/out/VACANCY.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/P100_Si/TRIM.IN` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/P100_Si/log.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/P100_Si/out/E2RECOIL.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/P100_Si/out/IONIZ.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/P100_Si/out/LATERAL.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/P100_Si/out/NOVAC.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/P100_Si/out/PHONON.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/P100_Si/out/RANGE.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/P100_Si/out/RANGE_3D.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/P100_Si/out/TDATA.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/lunasrim_runs/P100_Si/out/VACANCY.txt` | lunasrim output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/E2RECOIL.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/IONIZ.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/LATERAL.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/NOVAC.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/PHONON.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/RANGE.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SR.IN` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/TDATA.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/TRIM.IN` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/TRIMAUTO` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/TRIMAUTO.TXT` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/VACANCY.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/case.json` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/done.json` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Outputs/RANGE_3D.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Outputs/SRIM Outputs.rtf` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/E2RECOIL.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/IONIZ.SAV` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/Ioniz3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/NOVAC.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/NoVac3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/PHONON.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/Phonon3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/Range3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/Recoil3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/SPUTTER.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/SRIM Restore.rtf` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/STOPPING.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/TDATA.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/TRIMIN.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/VACANCY.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/Vac3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/XRANGE.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/YZRADIAL#.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si/SRIM Restore/YZRANGE#.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/E2RECOIL.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/IONIZ.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/LATERAL.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/NOVAC.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/PHONON.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/RANGE.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SR.IN` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/TDATA.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/TRIM.IN` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/TRIMAUTO` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/TRIMAUTO.TXT` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/VACANCY.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/case.json` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/done.json` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Outputs/RANGE_3D.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Outputs/SRIM Outputs.rtf` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/E2RECOIL.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/IONIZ.SAV` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/Ioniz3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/NOVAC.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/NoVac3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/PHONON.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/Phonon3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/Range3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/Recoil3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/SPUTTER.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/SRIM Restore.rtf` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/STOPPING.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/TDATA.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/TRIMIN.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/VACANCY.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/Vac3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/XRANGE.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/YZRADIAL#.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As100_Si_KP/SRIM Restore/YZRANGE#.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/E2RECOIL.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/IONIZ.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/LATERAL.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/NOVAC.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/PHONON.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/RANGE.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SR.IN` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/TDATA.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/TRIM.IN` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/TRIMAUTO` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/TRIMAUTO.TXT` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/VACANCY.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/case.json` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/done.json` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Outputs/RANGE_3D.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Outputs/SRIM Outputs.rtf` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/E2RECOIL.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/IONIZ.SAV` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/Ioniz3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/NOVAC.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/NoVac3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/PHONON.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/Phonon3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/Range3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/Recoil3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/SPUTTER.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/SRIM Restore.rtf` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/STOPPING.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/TDATA.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/TRIMIN.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/VACANCY.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/Vac3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/XRANGE.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/YZRADIAL#.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/As5_Si/SRIM Restore/YZRANGE#.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/E2RECOIL.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/IONIZ.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/LATERAL.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/NOVAC.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/PHONON.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/RANGE.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SR.IN` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/TDATA.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/TRIM.IN` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/TRIMAUTO` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/TRIMAUTO.TXT` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/VACANCY.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/case.json` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/done.json` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Outputs/RANGE_3D.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Outputs/SRIM Outputs.rtf` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/E2RECOIL.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/IONIZ.SAV` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/Ioniz3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/NOVAC.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/NoVac3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/PHONON.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/Phonon3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/Range3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/Recoil3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/SPUTTER.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/SRIM Restore.rtf` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/STOPPING.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/TDATA.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/TRIMIN.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/VACANCY.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/Vac3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/XRANGE.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/YZRADIAL#.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B1000_Si_KP/SRIM Restore/YZRANGE#.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/E2RECOIL.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/IONIZ.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/LATERAL.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/NOVAC.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/PHONON.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/RANGE.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SR.IN` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/TDATA.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/TRIM.IN` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/TRIMAUTO` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/TRIMAUTO.TXT` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/VACANCY.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/case.json` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/done.json` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Outputs/RANGE_3D.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Outputs/SRIM Outputs.rtf` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/E2RECOIL.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/IONIZ.SAV` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/Ioniz3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/NOVAC.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/NoVac3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/PHONON.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/Phonon3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/Range3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/Recoil3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/SPUTTER.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/SRIM Restore.rtf` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/STOPPING.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/TDATA.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/TRIMIN.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/VACANCY.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/Vac3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/XRANGE.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/YZRADIAL#.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_Si/SRIM Restore/YZRANGE#.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/E2RECOIL.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/IONIZ.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/LATERAL.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/NOVAC.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/PHONON.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/RANGE.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SR.IN` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/TDATA.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/TRIM.IN` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/TRIMAUTO` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/TRIMAUTO.TXT` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/VACANCY.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/case.json` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/done.json` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Outputs/RANGE_3D.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Outputs/SRIM Outputs.rtf` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/E2RECOIL.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/IONIZ.SAV` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/Ioniz3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/NOVAC.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/NoVac3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/PHONON.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/Phonon3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/Range3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/Recoil3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/SPUTTER.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/SRIM Restore.rtf` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/STOPPING.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/TDATA.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/TRIMIN.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/VACANCY.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/Vac3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/XRANGE.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/YZRADIAL#.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B100_SiO2/SRIM Restore/YZRANGE#.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/E2RECOIL.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/IONIZ.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/LATERAL.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/NOVAC.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/PHONON.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/RANGE.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SR.IN` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/TDATA.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/TRIM.IN` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/TRIMAUTO` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/TRIMAUTO.TXT` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/VACANCY.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/case.json` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/done.json` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Outputs/RANGE_3D.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Outputs/SRIM Outputs.rtf` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/E2RECOIL.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/IONIZ.SAV` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/Ioniz3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/NOVAC.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/NoVac3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/PHONON.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/Phonon3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/Range3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/Recoil3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/SPUTTER.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/SRIM Restore.rtf` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/STOPPING.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/TDATA.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/TRIMIN.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/VACANCY.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/Vac3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/XRANGE.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/YZRADIAL#.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/B10_Si/SRIM Restore/YZRANGE#.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/E2RECOIL.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/IONIZ.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/LATERAL.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/NOVAC.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/PHONON.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/RANGE.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SR.IN` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/TDATA.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/TRIM.IN` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/TRIMAUTO` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/TRIMAUTO.TXT` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/VACANCY.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/case.json` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/done.json` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Outputs/RANGE_3D.txt` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Outputs/SRIM Outputs.rtf` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/E2RECOIL.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/IONIZ.SAV` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/Ioniz3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/NOVAC.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/NoVac3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/PHONON.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/Phonon3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/Range3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/Recoil3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/SPUTTER.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/SRIM Restore.rtf` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/STOPPING.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/TDATA.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/TRIMIN.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/VACANCY.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/Vac3D.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/XRANGE.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/YZRADIAL#.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase0/trimexe_runs/P100_Si/SRIM Restore/YZRANGE#.sav` | TRIM.exe (SRIM-2013) output of one Phase 0 reference case |
+| `validation/phase1/bias_probe.log` | result of the bias probe |
+| `validation/phase1/bias_probe.py` | 2.4 M-ion samples to settle the P 300 keV range question |
+| `validation/phase1/determinism.log` | determinism result |
+| `validation/phase1/determinism.py` | checks identical results on 1/4/16 threads |
+| `validation/phase1/gate1.log` | Gate 1 result |
+| `validation/phase1/gate1.py` | Gate 1: statistical comparison fast engine vs lunasrim |
+| `validation/phase1/make_refs.log` | reference-run log (part 1) |
+| `validation/phase1/make_refs.py` | makes the lunasrim reference runs of the Gate 1 matrix |
+| `validation/phase1/make_refs_b.log` | reference-run log (part 2) |
+| `validation/phase1/pytest.log` | test run during Phase 1 |
+| `validation/phase1/recheck.py` | independent repeat of a case flagged in Gate 1 |
+| `validation/phase1/recheck_KP_P300_Si.log` | repeat of P 300 keV |
+| `validation/phase1/recheck_KP_Sb100_Si.log` | repeat of Sb 100 keV |
+| `validation/phase1/sequential_46.log` | ion-by-ion result, 46 lunasrim inputs |
+| `validation/phase1/sequential_8.log` | ion-by-ion result, 8 TRIM.exe cases |
+| `validation/phase1/sequential_P100.log` | ion-by-ion result, P 100 keV case |
+| `validation/phase1/sequential_check.py` | ion-by-ion check vs lunasrim (first version) |
+| `validation/phase1/sequential_check_v2.py` | ion-by-ion check vs lunasrim (EXYZ switched off) |
+| `validation/phase1/streams_check.log` | result of the streams check |
+| `validation/phase1/streams_check.py` | sequential vs per-ion random streams, high statistics |
+| `validation/phase1/gate1/FC_Ar20_Ge.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/FC_As100_W_SiO2_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/FC_As10_Si_7deg.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/FC_As40_SiO2_Si_45deg.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/FC_B200_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/FC_B30_SiO2.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/FC_B5_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/FC_He10_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/FC_P20_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/FC_Sb30_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/FC_Si15_Si3N4.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/FC_Xe50_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_Ar100_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_As150_W_SiO2_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_As2_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_As40_SiO2.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_As500_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_As50_Si_7deg.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_As80_Ge.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_B100_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_B100_W_SiO2_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_B10_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_B15_SiO2_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_B1_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_B2000_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_B20_SiO2.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_B30_Si_45deg.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_B40_Ge_7deg.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_Ge20_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_H200_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_H5_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_He2000_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_He50_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_In150_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_P100_SiO2_Si_7deg.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_P300_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_P30_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_P50_Si3N4.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_Sb100_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_Si60_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/KP_Xe300_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/ML_Ar0p5_W.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/ML_Ar1_Si.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/ML_Ar2_Si_45deg.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/ML_As3_Si_7deg.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/ML_B1_SiO2.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/ML_Xe5_Ge.json` | Gate 1 test records for one case (name = case) |
+| `validation/phase1/gate1/_summary.json` | Gate 1 summary per case |
+| `validation/phase1/refs/FC_Ar20_Ge.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/FC_Ar20_Ge.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/FC_As100_W_SiO2_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/FC_As100_W_SiO2_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/FC_As10_Si_7deg.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/FC_As10_Si_7deg.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/FC_As40_SiO2_Si_45deg.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/FC_As40_SiO2_Si_45deg.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/FC_B200_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/FC_B200_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/FC_B30_SiO2.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/FC_B30_SiO2.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/FC_B5_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/FC_B5_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/FC_He10_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/FC_He10_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/FC_P20_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/FC_P20_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/FC_Sb30_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/FC_Sb30_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/FC_Si15_Si3N4.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/FC_Si15_Si3N4.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/FC_Xe50_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/FC_Xe50_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_Ar100_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_Ar100_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_As150_W_SiO2_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_As150_W_SiO2_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_As2_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_As2_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_As40_SiO2.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_As40_SiO2.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_As500_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_As500_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_As50_Si_7deg.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_As50_Si_7deg.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_As80_Ge.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_As80_Ge.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_B100_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_B100_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_B100_W_SiO2_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_B100_W_SiO2_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_B10_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_B10_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_B15_SiO2_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_B15_SiO2_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_B1_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_B1_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_B2000_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_B2000_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_B20_SiO2.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_B20_SiO2.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_B30_Si_45deg.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_B30_Si_45deg.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_B40_Ge_7deg.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_B40_Ge_7deg.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_Ge20_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_Ge20_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_H200_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_H200_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_H5_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_H5_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_He2000_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_He2000_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_He50_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_He50_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_In150_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_In150_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_P100_SiO2_Si_7deg.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_P100_SiO2_Si_7deg.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_P300_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_P300_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_P30_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_P30_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_P50_Si3N4.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_P50_Si3N4.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_Sb100_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_Sb100_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_Si60_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_Si60_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/KP_Xe300_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/KP_Xe300_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/ML_Ar0p5_W.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/ML_Ar0p5_W.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/ML_Ar1_Si.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/ML_Ar1_Si.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/ML_Ar2_Si_45deg.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/ML_Ar2_Si_45deg.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/ML_As3_Si_7deg.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/ML_As3_Si_7deg.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/ML_B1_SiO2.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/ML_B1_SiO2.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase1/refs/ML_Xe5_Ge.TRIM.IN` | TRIM input of one Gate 1 reference case |
+| `validation/phase1/refs/ML_Xe5_Ge.npz` | lunasrim reference tallies of one Gate 1 case |
+| `validation/phase2/gate2.log` | Gate 2 result |
+| `validation/phase2/gate2.py` | Gate 2: TCAD outputs consistency |
+| `validation/phase3/gate3.log` | Gate 3a result |
+| `validation/phase3/gate3.py` | Gate 3a: perfect crystal, channeling |
+| `validation/phase4/gate4.log` | Gate 3b/4a result |
+| `validation/phase4/gate4.py` | Gate 3b/4a: oxide on the crystal, statistical dose model |
+| `validation/phase4/gate_cascades.log` | Gate 4b result |
+| `validation/phase4/gate_cascades.py` | Gate 4b: recoil cascades in the crystal |
+| `validation/phase4/gate_kadm.log` | Gate 4c result |
+| `validation/phase4/gate_kadm.py` | Gate 4c: kinetic accumulative damage model |
+| `validation/phase4/kadm_boron_sensitivity.log` | boron onset vs flux and cell size |
+| `validation/phase4/kadm_series.npz` | saved KADM dose-series profiles (As, P, B) |
+
+## Added by the PC run (2026-11-14)
+| File | Description |
+|---|---|
+| `.venv/` | Python 3.13 virtual environment used on the user's PC (not part of the source) |
+| `validation/pc_run/run_all.sh` | runs every gate and the benchmark on the PC, one log per step |
+| `validation/pc_run/phase0_rerun.py` | runs lunasrim on the 8 TRIM.exe inputs and compares line by line |
+| `validation/pc_run/phase0/` | lunasrim outputs of that re-run |
+| `validation/pc_run/seed_spread.py` | seed spread of the crystal-gate numbers that moved most between machines |
+| `validation/pc_run/*.log`, `timings.txt` | PC logs of pytest, lunasrim tests, every gate, seed spread, benchmark |
+| `validation/pc_run/gate1_json/`, `kadm_series.npz` | PC outputs of gate1.py and gate_kadm.py (cloud versions kept in place) |
+| `validation/pc_run/error_check.py`, `error_check_orderstat.py`, `error_check_amorph.py` (+ .log) | error methods of the crystal gates checked against 10 independent seeds |
+| `validation/pc_run/errors/` | crystal gates and pytest re-run after the errors were added (run.sh, logs, kadm_series.npz) |

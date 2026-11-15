@@ -1,0 +1,7 @@
+machine: AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD | logical cores: 16 | numba 0.68.1
+case                                    reference fast  1 thr (speed-up)  fast  8 thr (speed-up)  fast 16 thr (speed-up)
+B 30 keV Si, quick (KP)               546.4 ions/s     39090 ions/s (x   72)     266493 ions/s (x  488)     398211 ions/s (x  729)
+As 50 keV Si 7 deg, quick (KP)        504.4 ions/s     37192 ions/s (x   74)     243950 ions/s (x  484)     378449 ions/s (x  750)
+P 20 keV Si, full cascades             19.9 ions/s      1454 ions/s (x   73)      10176 ions/s (x  512)      15031 ions/s (x  757)
+As 100 keV Si, full cascades            4.3 ions/s       330 ions/s (x   77)       2278 ions/s (x  531)       3452 ions/s (x  804)
+Ar 2 keV Si 45 deg, monolayer         112.2 ions/s      6532 ions/s (x   58)      40652 ions/s (x  362)      58346 ions/s (x  520)

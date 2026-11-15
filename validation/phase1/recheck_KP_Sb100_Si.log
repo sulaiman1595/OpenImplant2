@@ -1,0 +1,25 @@
+KP_Sb100_Si recheck: ref 16384 fast 327680 {'tests': 24, 'beyond_3sigma': 0, 'beyond_4sigma': 0, 'expected_3sigma': np.float64(0.06479510551824448), 'profiles_below_0.001': 0}
+  range (A)                          ref 556.071 +- 1.3   fast 556.616 +- 0.29   z +0.41  p 0.681
+  lateral |y| (A)                    ref 96.3865 +- 0.62   fast 96.4832 +- 0.14   z +0.15  p 0.879
+  radial (A)                         ref 151.598 +- 0.66   fast 151.723 +- 0.15   z +0.18  p 0.854
+  <x^2> (A^2)                        ref 336113 +- 1.6e+03   fast 337268 +- 3.5e+02   z +0.72  p 0.47
+  <y^2> (A^2)                        ref 15170.1 +- 1.9e+02   fast 15196.1 +- 42   z +0.13  p 0.896
+  <x^3> (A^3)                        ref 2.18639e+08 +- 1.6e+06   fast 2.20191e+08 +- 3.5e+05   z +0.96  p 0.335
+  vacancies/ion                      ref 1766.89 +- 0.31   fast 1766.89 +- 0.071   z -0.01  p 0.992
+  ionization by ions (eV/ion)        ref 6664.68 +- 18   fast 6674.65 +- 4.3   z +0.53  p 0.593
+  ionization by recoils (eV/ion)     ref 27007.7 +- 22   fast 26996.7 +- 5.1   z -0.48  p 0.634
+  phonons by ions (eV/ion)           ref 369.02 +- 0.83   fast 369.737 +- 0.18   z +0.84  p 0.4
+  phonons by recoils (eV/ion)        ref 61026.2 +- 11   fast 61027.2 +- 2.4   z +0.09  p 0.931
+  energy to recoils (eV/ion)         ref 92708.4 +- 19   fast 92697.5 +- 4.5   z -0.55  p 0.58
+  ioniz_ions                         p 0.593
+  ioniz_recoils                      p 0.835
+  phonon_ions                        p 0.563
+  phonon_recoils                     p 0.808
+  e2recoil_ions                      p 0.619
+  vac_first                          p 0.557
+  range_ions                         p 0.0522
+  e2recoil_1                         p 0.616
+  vac_1                              p 0.849
+  KS stopped x                       p 0.662
+  KS stopped y                       p 0.44
+  KS stopped z                       p 0.959

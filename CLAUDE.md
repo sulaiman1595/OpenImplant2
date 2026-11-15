@@ -1,0 +1,126 @@
+# CLAUDE.md - OpenImplant 2
+
+## What this is
+A standalone Python ion-implantation simulator. It reproduces SRIM-2013 / TRIM physics
+(amorphous targets) on many cores, and extends it with single-crystal silicon,
+channeling and dose effects in the style of Crystal-TRIM and UT-MARLOWE.
+
+The open-source package **lunasrim 1.0.0** (a verified bit-exact Python port of TRIM.exe
+and SR Module) is kept **untouched** in `third_party/LunaSRIM-main` as the exact SRIM-2013
+reference. Our engine (`openimplant/`) is built next to it and is checked against it.
+
+Goals, in order:
+1. Accuracy first. Nothing made up: every equation and parameter traces to a source
+   that was actually read (SOURCES.md).
+2. Same physics as SRIM-2013 where SRIM applies (amorphous targets), proven statistically.
+3. Crystal, channeling and dose effects from published models (TU Wien MCIMPL theses,
+   Hobler et al., Tian et al. / UT-MARLOWE), each step validated before the next.
+4. Speed (numba, multi-core) without changing results.
+
+## Rules (from the project prompt; keep them)
+- R1 Never modify `third_party/LunaSRIM-main` (lunasrim). It is the frozen reference.
+  `third_party/lunasrim-1.0.0.files.sha256` lists its file hashes.
+- R2 Zero fabrication. Every equation and parameter must trace to a published source
+  listed in SOURCES.md, with the place where it is used in the code.
+- R3 Abstracts are not sources. Only text that was read in full (or the specific section
+  read) counts. Say which.
+- R4 If a detail is missing from every source we have read, write it into STATUS.md /
+  MISSING.md as missing. Never guess it. If code needs a value anyway, it must be a
+  clearly labelled choice of this code, an explicit user input, or refuse to run
+  (example: `stopping='hobler'` refuses unless both unreadable choices are given).
+- R5 Fitted parameters from a paper are labelled CALIBRATION and valid only for the
+  species / conditions they were fitted for.
+- R6 New physics options are OFF by default; switching them off must reproduce the
+  previous results bit for bit (every gate re-checks this).
+- R7 Every reported number carries a statistical error (batches / jackknife).
+- Work one phase at a time: build, run its gate (validation script + log), update
+  VALIDATION.md / PROVENANCE.md / MISSING.md / STATUS.md, then STOP and report.
+- Paywalled papers are not taken from unauthorised copies.
+
+## Folder structure
+```
+CLAUDE.md               this file
+STATUS.md               done / not done / known issues / next milestone
+SOURCES.md              source table (model -> code -> reference -> read? -> values)
+SOURCES_SEARCH_LOG.md   earlier search notes (Phase 0-3), URLs, what was reachable (partly stale)
+FILES.md                every file in the project with a one-line description
+README.md               short usage examples
+INVENTORY.md            Phase 0 report (what lunasrim / SRIM contain, sha256 of the inputs)
+PROVENANCE.md           every physics item -> source -> status, deliberate differences
+VALIDATION.md           all gate results, per phase
+BENCHMARKS.md           speed measurements (2-core cloud machine only)
+MISSING.md              sources and details still missing, per phase
+openimplant/            the simulator (package)
+  __init__.py           exports simulate, Target, Result
+  __main__.py           command line: python -m openimplant run TRIM.IN ...
+  engine.py             amorphous (TRIM) engine wrapper: Target (arrays from lunasrim's
+                        TrimTarget), Result (tallies, errors), beam_directions (tilt,
+                        twist, divergence), simulate()
+  rng.py                TRIM's L'Ecuyer generator with jump-ahead: one stream per ion
+  io.py                 summary.json / profiles.csv / ions.csv writer
+  tcad.py               Phase 2: dose -> cm^-3, moments, Pearson curves, molecular ions,
+                        implant sequences, moment tables
+  crystal.py            Phases 3-4: (100) silicon crystal. Setup, simulate_si (perfect
+                        crystal), implant_si (oxide + statistical dose model),
+                        implant_kadm (kinetic accumulative damage model), Debye amplitude,
+                        Lindhard k, Hobler parameters (UNVERIFIED)
+  kernels/trim_kernel.py   numba port of lunasrim TrimEngine (types 1, 2, 3)
+  kernels/crystal_kernel.py numba crystal transport: lattice partner search, simultaneous
+                        collisions, thermal vibration, recoil cascades, damage hooks
+  kernels/kadm.py       numba defect store, hopping, reactions, amorphisation (Tian 1998)
+  validation/cases.py   Gate 1 test matrix -> lunasrim TrimInput
+  validation/reference.py runs the untouched lunasrim engine and collects its tallies
+  validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
+                        errors for the crystal gates (jackknife, order statistics)
+  tests/                pytest suite (65 tests)
+validation/             gate scripts and their logs, per phase (phase0 ... phase4)
+benchmarks/bench.py     speed vs lunasrim
+examples/               Phase 2 demo script and its outputs
+refs/                   PDFs and notes we hold (Tian 1998 full text, Crystal-TRIM manual,
+                        Mori 2013 abstract, SRIM document contradictions)
+third_party/            LunaSRIM-main (frozen reference), mytrim (INL, not read, not used)
+```
+
+## Environment used
+Python 3.13.18, numba 0.68.1, numpy 2.5.3, scipy 1.18.1, lunasrim 1.0.0 (PyPI sdist,
+sha256 9b2ac99b60380f3bad384208bdedacdfb991268e103f348e1976e344cb59afed).
+Developed on a 2-core Linux cloud machine (Intel). The user's PC (Windows, Ryzen 7 7700,
+32 GB) has NOT been used yet.
+
+## Install
+```
+pip install numpy numba scipy lunasrim==1.0.0
+```
+(or `pip install ./third_party/LunaSRIM-main`; do not edit it). Run everything from the
+repository root so that `import openimplant` finds the package.
+
+## Run
+```
+python -m openimplant run path/to/TRIM.IN -n 100000 -t 16 -o out      # amorphous, fast mode
+python -m openimplant run path/to/TRIM.IN --sequential                 # random numbers as TRIM
+python examples/phase2_demo.py                                          # TCAD outputs demo
+```
+Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
+`openimplant.crystal.simulate_si / implant_si / implant_kadm`).
+
+## Tests and gates
+```
+python -m pytest openimplant/tests -q                    # 65 tests, about 1.5-2 min on 2 cores
+python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
+python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
+python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
+python validation/phase1/gate1.py 10                     # statistical gate vs lunasrim (about 4 min)
+python validation/phase1/determinism.py                  # 1/4/16 threads identical
+python validation/phase2/gate2.py
+python validation/phase3/gate3.py
+python validation/phase4/gate4.py
+python validation/phase4/gate_cascades.py
+python validation/phase4/gate_kadm.py                    # about 15 min on 2 cores
+python benchmarks/bench.py 1 8 16
+```
+After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
+new option off they must give the same numbers / hashes as before.
+
+## How a phase was run in this project
+The user asks for a detailed prompt, sends it back, then says "go". Each phase ends with
+a gate, updated documents, a zip, and a STOP for review.

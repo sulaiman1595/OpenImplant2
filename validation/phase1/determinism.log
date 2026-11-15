@@ -1,0 +1,13 @@
+KP_As50_Si_7deg         20000 ions  threads  1  sha256 46897c223b8ed6351146
+KP_As50_Si_7deg         20000 ions  threads  4  sha256 46897c223b8ed6351146
+KP_As50_Si_7deg         20000 ions  threads 16  sha256 46897c223b8ed6351146
+FC_P20_Si                3000 ions  threads  1  sha256 323fcba506dd283a603a
+FC_P20_Si                3000 ions  threads  4  sha256 323fcba506dd283a603a
+FC_P20_Si                3000 ions  threads 16  sha256 323fcba506dd283a603a
+ML_Ar2_Si_45deg          3000 ions  threads  1  sha256 a64faa4541a46963471d
+ML_Ar2_Si_45deg          3000 ions  threads  4  sha256 a64faa4541a46963471d
+ML_Ar2_Si_45deg          3000 ions  threads 16  sha256 a64faa4541a46963471d
+FC_As100_W_SiO2_Si        600 ions  threads  1  sha256 1d40ce73945a09640c01
+FC_As100_W_SiO2_Si        600 ions  threads  4  sha256 1d40ce73945a09640c01
+FC_As100_W_SiO2_Si        600 ions  threads 16  sha256 1d40ce73945a09640c01
+IDENTICAL ON 1/4/16 THREADS

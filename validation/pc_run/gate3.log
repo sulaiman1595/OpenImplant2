@@ -1,0 +1,34 @@
+PASS Debye amplitudes at 300 K | computed 0.0650 0.0836 0.0905 A, table 0.065 0.083 0.090
+INFO lattice | a = 5.4307 A, 8 atoms/cell, N = 4.9949e+22 cm^-3 (Hoessinger Table 2.2 prints 5.02e22), nearest neighbour 2.352 A
+PASS energy balance | nuclear 7850.3 + electronic 7031.7 + residual 10.4 + carried out 107.6 = 15000.000000 eV of 15000
+PASS randomised lattice: collision rates | collisions closer than 0.5 A per unit path / (N pi p^2) = 1.004 +- 0.003; atoms met per unit path / (N pi pmax^2) = 1.0014
+INFO thresholds of Hoessinger 4.4.1.2 as extracted | close-collision ratio 0.38, mean depth 1184 A at 7/30 deg: they lose close collisions here, not used
+PASS randomised lattice vs amorphous TRIM engine, B 15 keV | mean depth 561.3 vs 569.1 A (-1.4 +- 0.7 %), straggling 255.9 vs 250.2 A
+PASS randomised lattice vs amorphous TRIM engine, P 30 keV | mean depth 409.5 vs 412.4 A (-0.7 +- 0.7 %), straggling 190.0 vs 184.2 A
+PASS randomised lattice vs amorphous TRIM engine, As 50 keV | mean depth 365.5 vs 369.9 A (-1.2 +- 0.6 %), straggling 142.8 vs 138.1 A
+     tilt scan B 15 keV (twist 30): tilt, close-collision ratio, mean depth, 99 % depth
+       0.0  0.342 +- 0.001    1387    2208
+       0.5  0.365 +- 0.001    1344    2182
+       1.0  0.427 +- 0.002    1264    2117
+       2.0  0.635 +- 0.002    1036    2030
+       3.0  0.863 +- 0.003     842    1902
+       4.0  1.003 +- 0.003     710    1626
+       5.0  1.054 +- 0.003     657    1566
+       7.0  1.104 +- 0.003     589    1450
+      10.0  1.122 +- 0.003     579    1358
+      15.0  1.113 +- 0.003     574    1358
+PASS [100] axial channeling dip | on axis: close collisions 0.34 of random, depth 1387 A; at 10 deg: 1.12, 579 A
+PASS <110> channel deeper than <100> (path length) | beam along [110] (tilt 45, twist 45): close collisions 0.10, mean path 2093 A vs 1387 A along [100]
+PASS temperature dependence of channeling | 77 K: sigma 0.056 A, depth 1673 A, 300 K: sigma 0.084 A, depth 1387 A, 900 K: sigma 0.140 A, depth 970 A
+PASS same result on 1 and 2 threads | 450c5f9f05a89b8b
+     Hobler model (Wittmann Table 3.3), random stopping k_corr k_L sqrt(E) N / SRIM-2013:
+     B   5 keV: 1.25   20 keV: 1.25   80 keV: 1.18   300 keV: 1.32
+     P   5 keV: 1.23   20 keV: 1.23   80 keV: 1.15   300 keV: 1.16
+     As  5 keV: 1.59   20 keV: 1.60   80 keV: 1.60   300 keV: 1.38
+     B 80 keV on axis (tilt 0), depth percentiles 50 / 90 / 99.9 % (A); Tian 1998 Fig. 10(b), SIMS at 1e13 cm^-2: profile ends near 7000-7500 A (read by eye)
+     srim, non-local only     4688   5237   5620
+     hobler f, eV             5513   7094   8084
+     hobler f, keV            7781  13321  17856
+     hobler a, eV             4550   5291   5693
+     hobler a, keV            5093   6212   6799
+GATE 3a PASSED

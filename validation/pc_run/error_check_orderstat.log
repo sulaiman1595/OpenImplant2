@@ -1,0 +1,38 @@
+seeds: 10
+case                                               quantity          mean   seed sd   mean jk   ratio
+simulate_si B 15 keV tilt 0 (gate3 scan)           mean            1374.9       8.3       8.6    1.03
+simulate_si B 15 keV tilt 0 (gate3 scan)           99 %            2186.3       9.9      11.3    1.15
+simulate_si B 15 keV tilt 0 (gate3 scan)           99.9 %          2279.8      17.3      20.7    1.20
+    (3 s)
+simulate_si B 80 keV tilt 0 (gate3 Hobler)         50 %            4670.0      16.7      15.4    0.92
+simulate_si B 80 keV tilt 0 (gate3 Hobler)         90 %            5247.9       7.9       7.2    0.90
+simulate_si B 80 keV tilt 0 (gate3 Hobler)         99.9 %          5588.7      22.3      24.0    1.08
+    (9 s)
+implant_si As 50 keV 1e12 (gate4)                  mean             385.2       1.9       2.9    1.54
+implant_si As 50 keV 1e12 (gate4)                  99 %            1299.1      66.7      50.4    0.76
+implant_si As 50 keV 1e12 (gate4)                  99.9 %          2237.5     150.4     130.5    0.87
+    (11 s)
+implant_si As 50 keV 1e13 (gate4)                  mean             398.4       2.6       2.6    0.99
+implant_si As 50 keV 1e13 (gate4)                  99 %            1169.5      40.8      41.8    1.02
+implant_si As 50 keV 1e13 (gate4)                  99.9 %          1957.8     108.0     146.7    1.36
+    (12 s)
+implant_si As 50 keV 5e14 (gate4)                  mean             392.7       2.1       1.8    0.86
+implant_si As 50 keV 5e14 (gate4)                  99 %             787.7       9.5       9.9    1.04
+implant_si As 50 keV 5e14 (gate4)                  99.9 %          1028.2      73.1      63.6    0.87
+    (12 s)
+implant_kadm As 50 keV 1e13 (gate_kadm)            99 %            1352.3     367.2     332.2    0.90
+implant_kadm As 50 keV 1e13 (gate_kadm)            amorph. to         0.0       0.0       0.0     nan
+    (6 s)
+implant_kadm As 50 keV 3e13 (gate_kadm)            99 %            1088.3     285.7     128.9    0.45
+implant_kadm As 50 keV 3e13 (gate_kadm)            amorph. to         0.0       0.0       0.0     nan
+    (8 s)
+implant_kadm As 50 keV 5e14 (gate_kadm)            99 %             657.8      17.4      13.9    0.80
+implant_kadm As 50 keV 5e14 (gate_kadm)            amorph. to       582.0      15.5      14.6    0.94
+    (38 s)
+implant_kadm P 80 keV 2e14 (gate_kadm, 16 windows) 99 %            2155.1      99.5      91.4    0.92
+implant_kadm P 80 keV 2e14 (gate_kadm, 16 windows) amorph. to      1362.0      29.0      41.3    1.43
+    (15 s)
+implant_kadm B 15 keV 3e15 (gate_kadm, 8 windows)  99 %            1146.9      17.2      18.2    1.06
+implant_kadm B 15 keV 3e15 (gate_kadm, 8 windows)  amorph. to       774.0      19.0      19.1    1.01
+    (36 s)
+ratio jackknife / seed sd: median 0.99, range 0.45 - 1.54 over 23 quantities

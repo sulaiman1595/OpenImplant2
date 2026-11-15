@@ -1,0 +1,24 @@
+PASS defects added = defects left + 2 x recombinations + lost at surface and back | 308233 = 128052 + 128390 + 2 x 25805 + 181 + 0
+PASS same result on 1 and 2 threads | 
+PASS low dose (one ion per window): same depths as the perfect crystal | KS p = 0.321, 8000 ions
+     As 50 keV 7/30: dose, ions/window, amorphous to (A) [50 % level], 99 % depth (A), remaining I and V per ion, I+V recombined / generated, s
+     1e+13     3      0    823      594    596   0.33   3
+     3e+13     9      0    924      586    588   0.28   5
+     5e+13    15    420    868      586    588   0.24   6
+     1e+14    29    510    847      562    564   0.17   9
+     2e+14    59    540    716      482    483   0.11   15
+     5e+14   147    570    646      343    344   0.07   31
+     P 80 keV 7/30: dose, ions/window, amorphous to (A) [50 % level], 99 % depth (A), remaining I and V per ion, I+V recombined / generated, s
+     1e+14    29      0   2423      646    646   0.33   6
+     2e+14    59   1320   2072      654    654   0.24   11
+     3e+14    88   1440   2060      632    632   0.19   16
+     6e+14   177   1560   1923      542    542   0.13   29
+     1e+15   295   1560   1815      456    457   0.10   49
+     B 15 keV 7/30: dose, ions/window, amorphous to (A) [50 % level], 99 % depth (A), remaining I and V per ion, I+V recombined / generated, s
+     1e+15   295    600   1289       75     76   0.50   7
+     3e+15   885    810   1177       78     79   0.30   19
+     7e+15  2064    810   1046       63     63   0.19   55
+PASS As: amorphous layer grows with dose and tail shrinks | 
+INFO Tian 1998 text | As 50 keV threshold about 1e14 cm^-2, 5e14 cm^-2: 600 A (UT-Marlowe) / 650 A (reflectometry); P threshold about 3e14; B amorphous at about 7e15 (medium current)
+INFO sensitivity As 5e14 | amorphous to 570 A (10a windows), 570 A (20a windows), 570 A (flux 1e-5 A/cm^2 instead of 1e-3)
+GATE 4c PASSED

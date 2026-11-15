@@ -1,0 +1,318 @@
+# VALIDATION - Phase 1 (fast SRIM-equivalent engine)
+
+Reference = lunasrim 1.0.0, untouched (third_party/), itself byte-identical to TRIM.exe
+(SRIM-2013) on 8 cases (Phase 0). All logs and per-test numbers are in validation/phase1/.
+
+## A. Ion-by-ion equivalence (sequential mode)
+With the random numbers used exactly as TRIM uses them, the fast kernel must give the same
+ions one after another. Script: validation/phase1/sequential_check_v2.py.
+
+| Set | Inputs | Result |
+|---|---|---|
+| lunasrim's own test inputs (types 1, 2, 3; gases, 8-element targets, plot windows, 0-85 deg, 100 eV - 200 MeV) | 46 | 41 identical as shipped; the other 5 switch on EXYZ.txt output, which makes TRIM draw extra random numbers. That output option is not ported; with it off in both engines all 5 are identical. |
+| Cached TRIM.exe cases (B, P, As into Si and SiO2, 5-1000 keV) | 8 | 8 identical (see sequential_8.log, sequential_P100.log), up to 3000 ions each |
+
+"Identical" = same fate (stopped / backscattered / transmitted) for every ion and final
+positions equal to better than 1e-3 relative (1e-6 for all but 3 long-range inputs, where
+float64-vs-x87 rounding grows along paths of up to 0.5 mm). Depth tallies agree to 1e-4 or
+better except SiSiO2Si (1.1e-2, 16 vs 18 sputtered atoms in 150 ions): recoil energies are
+float32 in TRIM and float64 here, so single low-energy recoils can end differently.
+
+## B. Statistical equivalence (parallel mode, one random stream per ion)
+Script: validation/phase1/gate1.py; tests in openimplant/validation/compare.py.
+47 cases; reference 478,848 ions (1.09 core-hours), fast engine 4,788,480 ions (227 s).
+
+- Ions B, P, As, Sb, In, Ge, Si, H, He, Ar, Xe; 0.5 keV - 2 MeV; targets Si, Ge, SiO2, Si3N4,
+  W, SiO2/Si, W/SiO2/Si; 0, 7 and 45 degrees; 29 quick (Kinchin-Pease), 12 full-cascade,
+  6 monolayer cases.
+- Per case: 20+ scalars (range and its moments, lateral, radial, vacancies, displacements,
+  replacements, interstitials, sputtering yield and energy per element, backscattered and
+  transmitted fraction and energy, the four energy-loss totals, energy to recoils), every
+  depth profile (ionization, phonons, energy to recoils, vacancies, replacements, ion and
+  recoil ranges; permutation chi-square), Kolmogorov-Smirnov tests on final ion x, y, z.
+
+| Criterion | Result |
+|---|---|
+| tests run | 1430 |
+| beyond 4 sigma | 0 |
+| beyond 3 sigma | 4 (3.9 expected by chance; probability of 4 or more = 0.54) |
+| profiles with p < 0.001 | 0 |
+| all 1430 p-values against a uniform distribution (KS) | p = 0.066, median p = 0.48 |
+
+Three of the four 3-sigma results were in one case (KP_P300_Si: ionization by ions and by
+recoils and energy to recoils, which are one correlated quantity), the fourth in KP_Sb100_Si.
+Both were repeated with new independent samples (recheck_*.log): no deviation. Because a
+second, smaller check again leaned the same way for the P range (streams_check.log,
+z = -2.1), it was settled with 2.4 million ions per sample (bias_probe.log):
+sequential 3859.94 +- 0.68 and 3859.96 +- 0.66 A, per-ion streams 3859.53 +- 0.67 and
+3859.59 +- 0.59 A. Difference 0.4 +- 0.9 A: chance, not a bias.
+
+## C. Determinism
+validation/phase1/determinism.py: 4 cases (quick, full cascade, monolayer, 3-layer full
+cascade) give bit-identical arrays (sha256) on 1, 4 and 16 threads. Result depends on
+(seed, chunk size), never on thread count.
+
+## D. Unit tests
+openimplant/tests: 51 passed (random sequence identical to the reference generator,
+jump-ahead equals stepping, all 46 inputs ion by ion, thread independence, first ion of
+parallel mode = TRIM's first ion, types 4-8 refused).
+
+## Where this falls short of the Phase 1 prompt - stated plainly
+1. The matrix is a designed subset (47 cases), not every combination of 11 ions x energies
+   x 6 targets x 3 types x 3 angles. Limit: the reference is slow and this machine has 2 cores.
+2. Ten full-cascade references have fewer than the 2,000 ions asked for (192 - 1,280), so
+   their tests are less sensitive. They are backed by A (identical ions) rather than by B.
+3. TRIM types 4-8 (TRIM.DAT input) are not ported; the engine refuses them.
+4. EXYZ.txt and COLLISON.txt outputs and the 2-D lateral arrays (LATERAL.txt per depth) are
+   not produced by the fast engine. TRIM-format text files are not written; output is
+   summary.json / profiles.csv / ions.csv with a standard error on every number.
+5. In parallel mode the "stale first-recoil energy" of TRIM (see PROVENANCE.md) is reset
+   every 64 ions. No effect was detectable in B.
+6. Nothing was run on the Ryzen 7 7700; see BENCHMARKS.md.
+
+# VALIDATION - Phase 2 (TCAD outputs, amorphous)
+Script validation/phase2/gate2.py, log gate2.log: 18 checks, all passed.
+
+| Check | Result |
+|---|---|
+| Adding per-ion beam direction to the kernel left Phase 1 unchanged | same sha256 as Phase 1 for all 4 determinism cases on 1/4/16 threads; 56 unit tests pass |
+| Integral of concentration = dose x stopped fraction | exact for As 50 keV / SiO2 / Si 7 deg, B 10 keV, P 100 keV 45 deg (losses: 0 %, 2.65 +- 0.08 % and 1.54 +- 0.06 % backscattered) |
+| Pearson curve returns the four moments it is built from | yes for the three TRIM profiles (all Pearson type I, bounded), for a synthetic type IV and for the Gaussian limit |
+| Twist (35 deg, 30 deg tilt) | depth distribution and all 21 depth tallies statistically unchanged; lateral distribution equals the untwisted one rotated by 35 deg (KS p = 0.83 / 0.011 / 0.47) |
+| Divergence 0 | bit-identical to no divergence |
+| BF2 65 keV | B 14.60 keV, F 25.20 keV each; F dose = 2 x B dose; B from BF2 = B implanted at 14.60 keV (Rp 598.1 +- 2.2 vs 596.0 +- 1.5 A) |
+| Sequence of two implants | equals the sum of the two steps exactly |
+| TCAD moments | equal the Phase 1 engine range and straggling for the same run |
+
+Not validated because there is nothing to validate against yet: absolute agreement with
+measured (SIMS) profiles. In real crystalline silicon these amorphous-target profiles lack
+the channeling tail and all dose dependence; that is Phases 3 and 4.
+A finding worth knowing: TRIM's amorphous profiles are not Pearson IV. Their kurtosis
+(2.5-3.2) is below the type IV region, so they are type I (bounded) curves.
+
+# VALIDATION - Phase 3a (perfect silicon crystal, no damage accumulation)
+Script validation/phase3/gate3.py, log gate3.log. All checks passed; 60 unit tests pass.
+
+| Check | Result |
+|---|---|
+| Thermal vibration amplitude (Debye) | 0.0650 / 0.0836 / 0.0905 A for 645 / 490 / 450 K at 300 K; Wittmann Table 3.1: 0.065 / 0.083 / 0.090 |
+| Energy balance per ion | nuclear + electronic + residual + carried out = 15000.000000 eV of 15000 |
+| Every atom met once (lattice randomised with 1 A displacements) | close collisions per unit path / (N pi p^2) = 1.004 +- 0.003; atoms per unit path = 1.0014 of N pi pmax^2 |
+| Randomised lattice against the Phase 1 amorphous engine | mean depth B 15 keV -0.5 +- 0.7 %, P 30 keV -1.1 +- 0.7 %, As 50 keV -1.1 +- 0.6 % |
+| [100] axial channeling, B 15 keV, 300 K | on axis: close collisions 0.34 of random, mean depth 1384 A; half-dip near 2 deg; 7-15 deg: 1.10-1.13 of random, depth 571-586 A (amorphous engine: 569 A at 23 deg) |
+| <110> channel | close collisions 0.10 of random, mean path 2098 A (vs 1384 A along [100]) |
+| Temperature | on-axis depth 1676 / 1384 / 971 A at 77 / 300 / 900 K |
+| Threads | identical arrays on 1 and 2 threads |
+
+What this does NOT show
+- Agreement with measured profiles. With SRIM's stopping applied uniformly, channeled ions
+  lose as much energy as in a random direction: B 80 keV on axis ends at 5600 A, while the
+  SIMS curve of Tian 1998 Fig. 10(b) (1e13 cm^-2) ends near 7000-7500 A as read by eye from
+  the figure. Channeling tails are therefore too shallow by roughly 20-25 % for that case.
+- The Hobler local / non-local model that would fix this is coded but UNVERIFIED: its four
+  possible readings give 5700, 6800, 8100 and 17800 A for the same case, and its random
+  stopping comes out 1.15-1.6 times SRIM's. Not usable until the original paper is read.
+- The partner-search thresholds of Hoessinger 4.4.1.2, as I could extract them, lose 62 % of
+  the close collisions in this implementation (ratio 0.38), so a simpler rule is used that
+  passes the "every atom once" test. Either my reading of the page is incomplete or MCIMPL
+  applies them differently.
+- Only (100) silicon, bare surface. No native or screen oxide on the crystal, no Ge, no other
+  wafer orientations, no damage (every ion sees a perfect crystal, so no dose dependence).
+
+# VALIDATION - Phase 3b / 4a (oxide on the crystal, dose-dependent damage)
+Script validation/phase4/gate4.py, log gate4.log. All checks passed; 63 unit tests pass.
+The Phase 3a gate was rerun after the kernel changes: same numbers, same hash.
+
+| Check | Result |
+|---|---|
+| No oxide, no damage | identical, ion for ion, to the Phase 3a engine |
+| Vanishing dose (1e8 cm^-2) | same depth distribution as without damage (KS p = 0.87) |
+| All partners placed at random (fully damaged) | mean depth 392.8 vs 398.7 A in the amorphous engine (-1.5 %) |
+| As 50 keV, 7/30 deg, dose series | 99.9 % depth 2259 A at 1e12 -> 986 A at 2e15 cm^-2; amorphous layer: none at 1e13, 360 A at 5e13, 480 A at 1e14, 640 A at 5e14, 760 A at 2e15 |
+| Number of dose steps 25 / 50 / 100 | same amorphous layer (640 A), 99 % depth 789 / 786 / 791 A |
+| Oxide, B 15 keV on axis | mean depth below the oxide 1380 / 1069 / 742 / 502 / 247 A for 0 / 15 / 50 / 200 / 600 A of oxide; every ion accounted for |
+
+Against the numbers stated in Tian et al. 1998 (their text, not their figures)
+| Quantity | Tian 1998 | this model |
+|---|---|---|
+| As 50 keV, 5e14 cm^-2: amorphous layer | 600 A (UT-Marlowe), 650 A (differential reflectometry) | 640 A |
+| As: threshold dose for amorphisation | about 1e14 cm^-2 | between 1e13 and 5e13 (too early) |
+| P 80 keV: threshold dose | about 3e14 cm^-2 | between 1e14 and 3e14 |
+| B: amorphisation | at about 7e15 cm^-2 (medium beam current) | never: damage saturates at 0.4 of the threshold |
+Depth grid is 40 A (As, B) or 80 A (P) per bin, so layer thicknesses carry that resolution.
+
+What this is and is not
+- It is the statistical damage model of the TU Wien simulator (Kinchin-Pease defects,
+  recombination factor, saturation, random placement of partners in damaged crystal), with
+  the published parameters for B, P, As in silicon. It is NOT the kinetic model of Tian et al.:
+  no defect diffusion, clustering, amorphous pockets, implant windows.
+- Its parameters were calibrated in a simulator with a different electronic stopping model,
+  and the two theses give different values (f_rec 0.125/1.0/2.0 vs 0.139/1.0/2.1, and a
+  saturation term four times stronger in the older one). The later set (Wittmann) is used.
+- One-dimensional damage (depth only); each simulated ion stands for dose / n_ions real ions.
+- Oxide: ions scattered back from the crystal into the oxide are counted as backscattered
+  and not followed further; damage in the oxide is ignored.
+- Still only B, P, As (others need f_rec and N_sat from the user), (100) silicon, and the
+  channel-stopping deficiency of Phase 3a remains.
+
+# VALIDATION - Phase 4b (recoil cascades in the crystal)
+Script validation/phase4/gate_cascades.py, log gate_cascades.log. All checks passed; 64 unit
+tests pass; the Phase 3a gate still gives the same numbers and hash with cascades off.
+
+| Check | Result |
+|---|---|
+| Ion trajectories with and without cascades | identical arrays (the recoils are followed after the ion, so they use later random numbers) |
+| Energy balance, B 15 keV / As 50 keV | 15000.0000 of 15000 eV; 50000.0000 of 50000 eV |
+| Vacancies = interstitials + recoils that left the crystal | exact (B: 185.7 = 185.5 + 0.2 per ion; As: 915.9 = 914.0 + 1.9) |
+| Randomised lattice: vacancies per ion against the Kinchin-Pease estimate for the same ions | B 15 keV 168.8 vs 161.9 (1.04); P 30 keV 466.4 vs 468.3 (1.00); As 50 keV 859.2 vs 880.3 (0.98) |
+| Same, against TRIM's own full cascades (Phase 1 engine, Ed 15 eV) | 0.74-0.75: TRIM counts 224.5 / 627.8 / 1161.1 |
+| Channeling | boron 15 keV makes 83 vacancies on axis, 186 at 10 deg tilt; vacancies lie deeper on axis (mean 947 vs 387 A) |
+| Threads | identical on 1 and 2 threads |
+A first version failed the energy balance by 0.8 eV in 15000: when several simultaneous
+collisions together asked for more energy than the projectile had, the recoils kept their
+full shares. All transfers of such a step are now scaled down together.
+
+What is sourced and what is a choice
+- A lattice atom receiving more than 15 eV is displaced, leaves a vacancy and is followed;
+  it becomes an interstitial where it stops (Hoessinger eqs. 3.152-3.153, 3.162; 15 eV:
+  Wittmann, Tian et al. Table I).
+- Choices of this code, not from a source: no binding energy is subtracted from the recoil;
+  particles stop at 15 eV; a silicon recoil that stops where it has just displaced an atom
+  takes that site (TRIM's replacement rule); atoms leaving the surface need no surface
+  binding energy, so the count of atoms leaving is not a sputtering yield.
+- The 25 % gap to TRIM's full-cascade count is not resolved. TRIM stops recoils at 1 eV,
+  subtracts a 3 eV binding energy and has the bookkeeping behaviours listed in PROVENANCE.md;
+  this engine agrees with the Kinchin-Pease estimate instead. Which is closer to reality is
+  not something these tests can say.
+- Each ion still sees a perfect lattice (or, in implant_si, the statistical damage level):
+  defects of earlier ions are not yet individual objects. That is the Tian model, next.
+
+# VALIDATION - Phase 4c (kinetic accumulative damage model, Tian et al. 1998)
+Scripts validation/phase4/gate_kadm.py (log gate_kadm.log), kadm_boron_sensitivity.log.
+All gate checks passed; 65 unit tests pass; Phase 3a and 4b gates unchanged with the model off.
+
+Defect engine on its own
+| Check | Result |
+|---|---|
+| Diffusivities at 300 K from eqs. (1)-(2) | D_V 2.5e-11, D_I 5.3e-13 cm^2/s; paper: about 2e-11 and 5.5e-13 |
+| Time between cascades, eq. (3), 10a x 10a, 1e-3 A/cm^2 | 0.54 ms (paper footnote: 0.5 ms, but it says 1 A/cm^2, which eq. (3) turns into 0.5 us) |
+| Random walk | <r^2> after 2 ms = 3053 +- 141 A^2, d^2 nu t = 3048 A^2 |
+| Reactions | I+V -> 0; I+I -> I2; V+I2 -> mobile I; no reaction at 9 A; recombination across the periodic boundary |
+
+In the implant
+| Check | Result |
+|---|---|
+| Defects added = defects left + 2 x recombinations + lost at surface and back | exact (308233 = 128052 + 128390 + 2 x 25805 + 181 + 0) |
+| Threads | identical on 1 and 2 |
+| One ion per window | same depth distribution as the perfect crystal (KS p = 0.32, 8000 ions) |
+| Window 10a vs 20a; flux 1e-3 vs 1e-5 A/cm^2 (As 5e14) | amorphous layer 570 A in all three |
+
+Against Tian et al. 1998 (numbers stated in the text; layers = depth range >= 50 % amorphous cells,
+not the paper's extrapolation method)
+| Quantity | Tian 1998 | this model |
+|---|---|---|
+| As 50 keV 5e14: amorphous layer | 600 A (UT-Marlowe), 650 A (reflectometry) | 0-570 A |
+| As: start of amorphisation | about 1e14 | buried layer at 3e13, surface layer 420 A at 5e13 |
+| P 80 keV: start of amorphisation | about 3e14 | buried layer at 1e14 |
+| B 15 keV: amorphisation | about 7e15 (medium current) | already at 1e15 (0-600 A) |
+Pattern: the layer thickness at high dose is right; the onset comes a factor 3 (As, P) to 7 or
+more (B) too early in dose. Boron was tested further: lower flux and 5a cells reduce the
+surviving defects (75 -> 33 pairs per ion) but a buried region still passes 50 % at 1e15.
+Each B ion leaves about 75 vacancy-interstitial pairs that survive the 0.5 ms between cascades.
+
+Likely causes, none confirmed:
+- this engine makes about 25 % fewer displacements than TRIM but has no binding energy and
+  stops particles at 15 eV; UT-Marlowe's own cascade numbers are not known;
+- how Pa acts is not stated in the paper; the rule used here is my construction;
+- the size of the amorphisation cells is not given (2a used; 5a tested);
+- the paper treats the quench phase only "approximately" and does not say how;
+- the dechanneling and cascades use SRIM stopping, not UT-Marlowe's.
+What would settle it: UT-Marlowe damage profiles (Tian Figs. 1-11) compared point by point,
+which needs the figures digitised, or the KADM details from the UT thesis cited as [30].
+
+# VALIDATION - run on the user's PC (2026-11-14)
+
+Machine: AMD Ryzen 7 7700 (8 cores / 16 threads), 32 GB, Windows 11. Python 3.13 venv
+(`.venv`) with numpy 2.5.3, numba 0.68.1, scipy 1.18.1, pytest 9.2.0, lunasrim 1.0.0.
+lunasrim was installed from a copy of third_party/LunaSRIM-main, because the PyPI wheel
+differs from the frozen copy in three web files (lunasrim/web/static/app.js, index.html,
+style.css; no physics file). Installed package and frozen copy both match all 32 hashes of
+third_party/lunasrim-1.0.0.files.sha256. Everything below: validation/pc_run/ (run_all.sh
+runs all of it; timings.txt).
+
+| Check | Result on the PC | Same as cloud? |
+|---|---|---|
+| openimplant pytest | 65 passed (57 s) | yes |
+| lunasrim test suite | 117 passed, 8 skipped (58 s) | 125 passed on cloud; skips: 7 need fastapi (web server, not installed), 1 = native x87 math not active (see below) |
+| Phase 0 re-run: lunasrim run here on the 8 TRIM.IN, compared with TRIM.exe | 27,262 / 27,262 lines identical (phase0_rerun.py) | yes |
+| Phase 1 ion by ion (sequential_check_v2, 46 cases) | all 46: same fate and positions within 1e-3 (43 of 46 with every ion within 1e-6); maxrel and tallies identical to the cloud digits | yes (the cloud log phase1/sequential_46.log was written by the older sequential_check.py, before EXYZ was switched off) |
+| Gate 1 (47 cases, 1430 tests) | 0 beyond 4 sigma, 4 beyond 3 sigma, 0 profiles p < 0.001 | every printed number identical apart from speed |
+| Determinism 1/4/16 threads | identical on this PC | the hashes differ from the cloud hashes (below) |
+| Gate 2 | PASSED | identical log |
+| Gate 3a, 3b/4a, 4b, 4c | all PASSED | numbers differ statistically (below) |
+
+lunasrim x87 math: `vbmath.NATIVE` is False on this AMD processor. lunasrim then uses its
+pure-Python fallback, as its documentation describes (validation.md of lunasrim: native
+routines are used only where they reproduce the Intel values). The 46 lunasrim reference
+cases still pass and the 8 TRIM.exe cases are still line-identical.
+
+Machine dependence of the fast engines (new finding): with the same seeds, the PC does not
+give bit-identical results to the cloud machine (Intel, Linux).
+- Amorphous engine: determinism hashes differ, but every number printed by Gate 1, Gate 2
+  and the ion-by-ion check is identical to the digits shown; the differences are in the last
+  bits (likely the math library: glibc on Linux, the Microsoft runtime on Windows; not
+  investigated further).
+- Crystal engine: channeled trajectories amplify last-bit differences, so the crystal gates
+  give different, statistically equivalent numbers. validation/pc_run/seed_spread.py ran the
+  six quantities that moved most over 10 seeds; cloud and PC values agree within the
+  seed-to-seed spread (|z| = 0.26, 0.41, 0.53, 0.59, 1.01, 2.09). Seed spread
+  (1 sd) of quantities the gate logs print without an error (rule R7): KADM As 50 keV 99 %
+  depth 367 A at 1e13 and 286 A at 3e13 cm^-2; implant_si As 1e12 99.9 % depth 150 A.
+- Consequence for rule R6 ("off must reproduce previous results bit for bit"): bit-for-bit
+  comparisons are valid only on the same machine. The PC hashes in
+  validation/pc_run/determinism.log and the PC gate logs are the baseline for future
+  changes made on this PC.
+
+## Errors added to the crystal gates (rule R7), 2026-11-14 (PC)
+
+gate3.py, gate4.py and gate_kadm.py printed depth percentiles, means, straggling, KADM
+amorphous depths, defect counts and recombined fractions without an error. They now print
+`value +- 1-sigma error`, and every depth percentile is followed by `[k]`, the number of ions
+beyond it (`[k FEW]` when k < 5: the error is then unreliable). The errors are computed after
+the simulation from the same arrays; the gates' random numbers, values and PASS conditions
+are unchanged (checked number by number against the earlier PC logs; the only difference is
+one more digit on the recombined fraction). Helpers: openimplant/validation/compare.py.
+
+| Quantity | Error method | Groups |
+|---|---|---|
+| mean depth, straggling | delete-one-group jackknife (as tcad._jackknife) | 20 interleaved ion groups (perfect crystal, statistical dose model: ions independent given the damage) |
+| depth percentiles | order statistics: the number of values below the true q-quantile is Binomial(n, q), so ranks n q -+ sqrt(n q (1-q)) bracket it; error = half that interval | all ions |
+| KADM I, V per ion, recombined fraction | delete-one-group jackknife | KADM windows (independent; ions in one window share damage) |
+| KADM amorphous depth | jackknife over windows of the 50 % crossing interpolated between bin centres, combined with the rounding of the printed bin-edge value, variance binw^2/12; 0 when there is no surface layer | KADM windows |
+| peak damage (gate4) | none: one damage profile per run | stated in the gate output |
+
+Checked against 10 independent seeds on the PC (ratio = mean error inside a run / seed sd;
+the sd from 10 seeds is itself uncertain by about +-24 %):
+- validation/pc_run/error_check.log (jackknife for everything): median 0.94, range 0.37-1.67
+  over 23 quantities.
+- validation/pc_run/error_check_orderstat.log (order statistics for percentiles, as the gates
+  now use): median 0.99, range 0.45-1.54. The order-statistic error tracks the seeds better
+  than the jackknife for the 99.9 % depths.
+- Low outlier, both methods: KADM As 3e13 99 % depth (ratio 0.45). The run has only 288 ions,
+  so the 99 % depth is about the 3rd deepest ion; the gate marks it FEW.
+- validation/pc_run/error_check_amorph.log: the binned amorphous depth's jackknife is mostly 0
+  (leaving one window out rarely moves it a bin). The interpolated crossing's jackknife matches
+  its own seed sd (8 / 7, 33 / 22, 17 / 12, 13 / 14 A); adding the bin rounding gives
+  12 / 37 / 24 / 15 A against the binned seed sd 15.5 / 29 / 29 / 19 A (ratios 0.77, 1.28,
+  0.83, 0.81).
+
+What the errors show:
+- Gate 3a, B 80 keV on axis, 99.9 % depths: [4 FEW] ions beyond them. The Hobler comparison
+  with the Tian SIMS end of profile rests on 4 ions per row; the 50 % and 90 % depths are
+  well determined (+-9 to 84 A).
+- Gate 4c, As 1e13 and 3e13, 99 % depth (1097 +- 137, 1334 +- 129 A): 1 and 3 ions beyond
+  them. The tail shapes at these doses are not resolved by 96 or 288 ions.
+- Gate 3b/4a, As 99.9 % depths: 7 ions beyond them; errors 27-311 A.
+- Gate 4c amorphous depths: +-10 to 56 A. The As 5e14 layer is 600 +- 10 A (Tian: 600 A
+  simulated, 650 A measured).
+Logs: validation/pc_run/errors/ (gate3.log, gate4.log, gate_kadm.log, pytest.log: 65 passed).

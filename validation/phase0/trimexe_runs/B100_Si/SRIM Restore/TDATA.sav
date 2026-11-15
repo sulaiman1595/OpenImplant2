@@ -1,0 +1,41 @@
+============================================================
+                 Saved DATA File for TRIM                   
+       Changes will Modify Continued TRIM Calculations      
+============================================================
+TRIM  Version  Number  /  Calculation Name 
+"SRIM-2013.00"    "B (100) into Si"
+ION DATA:At.Numb, Mass(amu), Energy (keV) , Angle to Target
+          5     11.0090  1.0000E+02    00.0
+ION NUMB: Current, Total, AutoSave, Transmitted, Backscattered 
+        3000 3000  3001    0    6
+CURRENT ION: Energy(eV),  Depth (X,Y,Z), Trajectory: Cos(X,Y,Z), Sin(X)
+7.01992E-01 3.53534E+03 -9.37558E+02 -3.62399E+02 -0.744779 -0.018213 -0.667062 0.667311
+ION AVGS:  Range,      Straggling,   Vacancies/Ion
+        3.1807E+03   7.7461E+02   6.2114E+02
+ION SUMS:  Range,Straggling,(Vacancies,Replacements,Interstitials)/Ang.
+9.52299E+006  3.20862E+010  1.12323E+014  4.04961E+017  1.86341E+004  1.57634E+003  2.02062E+004  4.20000E+002
+Ion Y-Z Lateral Data :  Range, Straggling, Kurtosis, Radial Dev.
+2.24489E+006  2.59698E+009  3.51809E+006  5.18862E+009
+1.17505E+003  5.93524E+002  7.49798E+002  9.31340E+002  3.53505E+003
+Cascade Type, FileFLAGS: Sputter, Ranges, Backscatter, Transmit, Collisions, Random Seeds(2)
+  2 0 1 0 0 0 0 1065497315 1903472199
+TGT DATA: ------- Numb.Elements, Numb.Layers -----------------
+                       1           1
+TGT DATA: Atomic Numb, Mass,  Disp., Binding, Surf. Energy(eV)
+ 14           28.0860       15.00         2.00          4.70
+TGT Layers: Name      Width(A),    Depth(A), Density(g/cm3), Stoichiometry (Tgt.Atoms)
+    "Si" 1.0000E+04         1.0000E+04    2.3212E+00 1.00000E+00
+Lowest E,  Ed(min)  (eV)
+ 1             15 
+Total Sputtered Atoms and Energy (eV)     (Target Atoms 1 - 1  )
+    4.200E+002 3.203E+005 
+Plot Display Start Depth (A), End Depth(A), Depth Resolution (Ang.)
+ 0             10000         100 
+Plotting Colors from TRIM.CFG
+ 16777215      255           6             65535         255           16777215      0             16711680      255           8388608       65280         16776960 
+ 16777215  4227327  15982183  16744703  16777088  13159423  16760769  8421376  6422724  8388736  4755857  9408399  16777215 
+ 255  837122  16417654  12519886  13814035  9673727  16711680  65280  12615935  16716287  8700353  12566463  255 
+Collision Plots and Plot Positions
+ 0             0             0             0             0             200           0             0             0             162           0             0 
+Animated Collison Plot Position
+ 2865          2935          3005          3075 

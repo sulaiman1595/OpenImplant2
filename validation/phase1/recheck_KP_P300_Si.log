@@ -1,0 +1,27 @@
+KP_P300_Si recheck: ref 16384 fast 327680 {'tests': 26, 'beyond_3sigma': 0, 'beyond_4sigma': 0, 'expected_3sigma': np.float64(0.07019469764476485), 'profiles_below_0.001': 0}
+  range (A)                          ref 3870.71 +- 8   fast 3856.88 +- 1.8   z -1.69  p 0.0917
+  lateral |y| (A)                    ref 790.831 +- 4.3   fast 790.628 +- 1   z -0.05  p 0.964
+  radial (A)                         ref 1239.51 +- 4.7   fast 1242.19 +- 1.1   z +0.55  p 0.583
+  <x^2> (A^2)                        ref 1.59984e+07 +- 6e+04   fast 1.59003e+07 +- 1.3e+04   z -1.61  p 0.108
+  <y^2> (A^2)                        ref 978233 +- 9.9e+03   fast 980619 +- 2.4e+03   z +0.24  p 0.814
+  <x^3> (A^3)                        ref 6.92156e+10 +- 3.6e+08   fast 6.86702e+10 +- 7.9e+07   z -1.47  p 0.143
+  vacancies/ion                      ref 2494.81 +- 3.2   fast 2498.46 +- 0.72   z +1.12  p 0.263
+  backscattered fraction             ref 0.000183105 +- 0.00011   fast 0.00010376 +- 1.8e-05   z -0.81  p 0.418
+  backscattered energy (eV/ion)      ref 2.30994 +- 1.9   fast 1.13991 +- 0.25   z -0.90  p 0.368
+  ionization by ions (eV/ion)        ref 162027 +- 2.5e+02   fast 161752 +- 60   z -1.07  p 0.287
+  ionization by recoils (eV/ion)     ref 44228.2 +- 1.5e+02   fast 44368 +- 36   z +0.90  p 0.367
+  phonons by ions (eV/ion)           ref 842.079 +- 1.6   fast 840.516 +- 0.34   z -0.97  p 0.332
+  phonons by recoils (eV/ion)        ref 86257.1 +- 1.1e+02   fast 86382.4 +- 25   z +1.12  p 0.265
+  energy to recoils (eV/ion)         ref 136672 +- 2.5e+02   fast 136950 +- 60   z +1.07  p 0.284
+  ioniz_ions                         p 0.51
+  ioniz_recoils                      p 0.943
+  phonon_ions                        p 0.498
+  phonon_recoils                     p 0.958
+  e2recoil_ions                      p 0.969
+  vac_first                          p 0.489
+  range_ions                         p 0.395
+  e2recoil_1                         p 0.97
+  vac_1                              p 0.953
+  KS stopped x                       p 0.0143
+  KS stopped y                       p 0.931
+  KS stopped z                       p 0.624

@@ -1,0 +1,11 @@
+KP_P300_Si                 600000 ions each | range seq 3861.63 +- 1.3  par 3857.85 +- 1.3  z -2.06 | tests 29 >3s 3 >4s 0 | worst KS stopped x p=0.0019
+KP_Sb100_Si                400000 ions each | range seq 557.358 +- 0.26  par 556.459 +- 0.26  z -2.45 | tests 24 >3s 0 >4s 0 | worst energy to recoils (eV/ion) p=0.0043
+KP_B30_Si_45deg            800000 ions each | range seq 848.31 +- 0.45  par 848.164 +- 0.45  z -0.23 | tests 29 >3s 0 >4s 0 | worst ioniz_recoils p=0.054
+KP_B100_W_SiO2_Si          400000 ions each | range seq 2602.96 +- 1.4  par 2602.64 +- 1.4  z -0.16 | tests 29 >3s 0 >4s 0 | worst <y^2> (A^2) p=0.12
+KP_H5_Si                   800000 ions each | range seq 762.837 +- 0.33  par 762.84 +- 0.33  z +0.01 | tests 29 >3s 0 >4s 0 | worst ionization by recoils (eV/ion) p=0.025
+FC_B5_Si                    60000 ions each | range seq 229.223 +- 0.47  par 228.308 +- 0.45  z -1.40 | tests 37 >3s 0 >4s 0 | worst sputtered/ion p=0.045
+FC_As10_Si_7deg             40000 ions each | range seq 128.395 +- 0.22  par 128.658 +- 0.22  z +0.83 | tests 34 >3s 0 >4s 0 | worst ioniz_recoils p=0.099
+FC_B30_SiO2                 20000 ions each | range seq 1186.35 +- 3  par 1184.81 +- 2.9  z -0.37 | tests 42 >3s 0 >4s 0 | worst replacements/ion p=0.013
+ML_Ar2_Si_45deg             60000 ions each | range seq 38.8811 +- 0.092  par 38.9253 +- 0.088  z +0.35 | tests 37 >3s 0 >4s 0 | worst replacements/ion p=0.11
+ML_Ar0p5_W                 300000 ions each | range seq 11.1179 +- 0.014  par 11.1052 +- 0.014  z -0.65 | tests 37 >3s 0 >4s 0 | worst vac_first p=0.083
+TOTAL {'tests': 327, 'beyond_3sigma': 3, 'beyond_4sigma': 0, 'expected_3sigma': np.float64(0.8828333126860809)}

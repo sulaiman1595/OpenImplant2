@@ -1,0 +1,4 @@
+KP_P300_Si seq 2400000 333333 range 3859.94 +- 0.68 straggling 1012.12 +- 0.47 lateral 791.307 +- 0.37 vacancies 2497.18 +- 0.27 ionz_i 161868.5 ionz_r 44299.52
+KP_P300_Si seq 2400000 1111 range 3859.96 +- 0.66 straggling 1010.43 +- 0.49 lateral 791.343 +- 0.4 vacancies 2496.96 +- 0.28 ionz_i 161892.7 ionz_r 44283.73
+KP_P300_Si par 2400000 5555 range 3859.53 +- 0.67 straggling 1012.14 +- 0.58 lateral 791.992 +- 0.41 vacancies 2497.2 +- 0.27 ionz_i 161872.7 ionz_r 44294.31
+KP_P300_Si par 2400000 777777 range 3859.59 +- 0.59 straggling 1011.37 +- 0.49 lateral 791.578 +- 0.37 vacancies 2497.47 +- 0.25 ionz_i 161858.3 ionz_r 44298.64

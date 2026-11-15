@@ -1,0 +1,5 @@
+case                            binned        sd    interp        sd   mean jk   jk/sd
+As 50 keV 5e14, 32 windows       582.0      15.5     583.3       6.6       8.2    0.53    per-run jk: 6 13 8 6 11 6 9 7 8 8
+P 80 keV 2e14, 16 windows       1362.0      29.0    1358.6      22.0      32.7    1.13    per-run jk: 54 18 22 32 32 47 42 36 38 8
+P 80 keV 6e14, 16 windows       1542.0      29.0    1540.1      12.4      16.9    0.58    per-run jk: 14 13 27 20 15 22 10 28 13 7
+B 15 keV 3e15, 8 windows         774.0      19.0     774.2      14.0      12.7    0.67    per-run jk: 13 13 49 11 12 6 6 6 4 7

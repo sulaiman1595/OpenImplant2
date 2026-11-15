@@ -1,0 +1,79 @@
+# SOURCES
+
+Every equation and parameter in the code, where it is used, where it comes from, and how
+much of the source was read. "Read (web extraction)" means the web page was read through a
+text extraction: equation images were not seen and some equations came through cut off;
+those cases are marked. Abbreviations used below:
+
+- **[LUNA]** J. Skowronski, *lunasrim* 1.0.0 (Python port of SRIM-2013 TRIM.exe and SR Module,
+  MIT licence; bundled SRIM data under SRIM terms), PyPI (year: UNKNOWN). Code and docs read
+  in full in Phase 0; shown byte-identical to TRIM.exe on 8 cases (27,262 / 27,262 lines).
+- **[SRIM]** J. F. Ziegler, SRIM-2013 (TRIM.exe, SRModule.exe), www.srim.org. Used only as an
+  oracle (runs under wine); its source code was not available.
+- **[TIAN]** S. Tian, M. F. Morris, S. J. Morris, B. Obradovic, G. Wang, A. F. Tasch, C. M. Snell,
+  "A Detailed Physical Model for Ion Implant Induced Damage in Silicon", IEEE Trans. Electron
+  Devices 45 (6), 1226-1238, 1998. Full text (refs/Tian1998_KADM_IEEE_TED45_1226.pdf), read.
+- **[HOE]** A. Hoessinger, PhD dissertation, TU Wien (MCIMPL simulator),
+  https://www.iue.tuwien.ac.at/phd/hoessinger/ . Title and year: UNKNOWN (not recorded in
+  this project). Sections read (web extraction): 2.2.4, 2.3.1, 3.1.1, 3.3.3.3, 3.3.4,
+  3.3.5.1, 3.3.5.3-3.3.5.5, 4.3, 4.4.1.2, 4.4.2, 4.4.3, 4.4.4.
+- **[WIT]** R. Wittmann, PhD dissertation, TU Wien, https://www.iue.tuwien.ac.at/phd/wittmann/ .
+  Title and year: UNKNOWN (not recorded). Read (web extraction): sect. 1.4 (node6),
+  ch. 3 (node8) incl. Tables 3.1-3.4.
+- **[HOB91]** G. Hobler, H. Poetzl, L. Gong, H. Ryssel, "Two-Dimensional Monte Carlo Simulation
+  of Boron Implantation in Crystalline Silicon", SISDEP 4, 1991,
+  https://in4.iue.tuwien.ac.at/pdfs/sisdep1991/pdfs/Hobler_41.pdf . Read (extraction; equations
+  garbled).
+- **[HS99]** A. Hoessinger, S. Selberherr, "Accurate Three-Dimensional Simulation of Damage
+  Caused by Ion Implantation", Proc. MSM 1999,
+  https://briefs.techconnect.org/wp-content/volumes/MSM99/pdf/T2203.pdf . Read (extraction).
+
+## Table
+
+| Model or equation | Used in code (file : function) | Source | Read | Parameter values used, and where from |
+|---|---|---|---|---|
+| Whole TRIM transport loop: free flight path rules, layer/surface handling, ion start | kernels/trim_kernel.py : run_ions, flight_path | [LUNA] trim.TrimEngine (_run_ion, flight_path, _layer_boundary, _surface), port of [SRIM] | full | pi = 3.1415926, L0 = N^(-1/3), all as in [LUNA] trim_setup.TrimTarget |
+| Nuclear scattering: ZBL universal screening, MAGIC formula, lab angles, energy transfer | trim_kernel : magic, new_direction; also crystal_kernel | [LUNA] trim.TrimEngine.magic / new_direction | full | screening 0.18175/3.1998, 0.50986/0.94229, 0.28022/0.4029, 0.02817/0.20162; MAGIC constants 0.99229, 0.011615, 0.0071222, 9.3066, 14.813; a = 0.8853 x 0.5292 / (Z1^0.23 + Z2^0.23) - all [LUNA] |
+| Electronic stopping tables (SRIM-2013) and straggling (Bohr / low-energy form) | trim_kernel : eloss; tables built by lunasrim.trim_setup.TrimTarget (engine.Target, crystal.Setup) | [LUNA] (SRIM-2013 data and SR Module algorithm) | full | 1000-point log grid, tables, Bohr 177 Z1 sqrt(Z2 N) as in [LUNA] |
+| Kinchin-Pease (TRIM quick mode), full cascades, monolayer mode, tallies, replacement rule | trim_kernel : run_ions (KP block), full_cascade, tally_ion_path | [LUNA] trim.TrimEngine.on_kinchin_pease, full_cascade, on_* hooks | full | Ed default 20 eV (or input), Eb 2-3 eV, Es per element, 1 eV cut-off, as in [LUNA] |
+| Random numbers: L'Ecuyer combined generator | trim_kernel : rnd ; rng.py | [LUNA] rng.TrimRandom | full | 40014 / 2147483563, 40692 / 2147483399, seeds 16381 / 12345 [LUNA] |
+| Jump-ahead (one stream per ion) | rng.py : stream_start, jump_multipliers | modular exponentiation of the same generator (mathematics) | n/a | 2^32 draws per ion: this code's choice |
+| Statistical comparison tests (z, permutation chi2, KS) | validation/compare.py | standard statistics (scipy.stats) | n/a | thresholds 3 / 4 sigma, p < 0.001: from the project prompt |
+| Range moments Rp, sigma, skewness, kurtosis | tcad.py : Component.moments, _moments4 | [HOE] eqs. 3.3-3.7 | web extraction | none |
+| Pearson differential equation and coefficients a, b0, b1, b2, A | tcad.py : pearson | [HOE] sect. 3.1.1 eqs. 3.16, 3.18-3.22 | web extraction; b0 showed gamma^2 where sigma^2 is needed (settled by dimensions + numerical check); type conditions 3.23-3.29 and closed forms 3.30-3.32 cut off, NOT used | none |
+| Tilt and twist; primary flat along [011] for (100) | engine.py : beam_directions; crystal.py : Setup.run (frame) | [HOE] sect. 2.2.4 | web extraction (figure not seen) | sign of the twist rotation: this code's choice |
+| Beam divergence (Gaussian, two angles) | engine.py : beam_directions | NONE (input definition) | - | default 0 (OFF). [HOE] eqs. 4.1-4.2 give a different, sourced model: NOT coded |
+| Molecular ions: dissociation at the surface, E_atom = m_atom/m_molecule x E0 | tcad.py : molecule_energies | [TIAN] sect. IV-C | full | masses: SRIM default ion masses via lunasrim.resolve_ion |
+| Silicon: diamond lattice, a = 5.4307 A, 8 atoms per cubic cell | crystal.py : A_SI, BASIS_DIAMOND | [HOE] sect. 2.3.1 (a); basis positions: standard crystallography | web extraction | a = 5.4307 A [HOE]; N = 8/a^3 = 4.995e22 cm^-3 (Hoessinger Table 2.2 prints 5.02e22) |
+| Thermal vibration: Gaussian, Debye amplitude, displacement perpendicular to the motion | crystal.py : debye_amplitude; crystal_kernel : run_crystal_ions | [HOE] eqs. 3.139-3.142 (garbled in extraction), sect. 4.4.1.2; [WIT] Table 3.1 | web extraction | Theta_D = 490 K [WIT] Table 3.1; constant 12.1 = sqrt(3 hbar^2/(amu k_B)) in A K^1/2 amu^1/2 (standard Debye form); reproduces [WIT] amplitudes 0.065 / 0.083 / 0.090 A |
+| Lattice collision-partner search, simultaneous collisions, free flight = largest accepted | crystal_kernel : run_crystal_ions | [HOE] sect. 4.4.1.2 | web extraction | simultaneous interval 0.10 a [HOE]; lmax 0.95 a [HOE]; thresholds 0.05 a / 0.15 a / 30 deg [HOE] available as rules='mcimpl-as-read' but NOT default (see STATUS) |
+| Maximum impact parameter | crystal.py : Setup (pmax) | [HOB91] | extraction | 2.35 A (boron in Si in [HOB91]; used for all ions) |
+| Asymptotic collisions; momentum transfers of simultaneous collisions added; energy conserved by scaling | crystal_kernel : run_crystal_ions | [HOB91]; [HOE] sect. 4.4.2 | extraction | none |
+| Electronic stopping in the crystal | crystal_kernel (emode 0) | [LUNA] SRIM table, same as amorphous | full | KNOWN DEFICIENCY: no reduction in channels |
+| Hobler local / non-local electronic stopping (UNVERIFIED, off) | crystal.py : hobler_setup, lindhard_k; crystal_kernel (emode 1) | [WIT] eqs. 3.16-3.23, Table 3.3; [HOE] sect. 3.3.3.3, 4.4.3, Table 4.1 | web extraction; eqs. 3.17 and 3.20 (and 3.127, 3.128) cut off | Table 3.3 [WIT]: B (1.75, 0.450, 0.050, 0.230), N, O, F, Si, P (1.2674, 0.4212, 0.1447, 0.0253), Ge, As (1.1316, 0.3056, 0.2991, 0.0243), In, Sb, Xe; Lindhard-Scharff k: textbook form (Lindhard and Scharff paper NOT read). [HOE] Table 4.1 contradicts for P, As, F. a_U = 0.8854 x 0.529 / (Z1^0.23 + Z2^0.23) [WIT] eq. 3.14 |
+| Damage per recoil, modified Kinchin-Pease: E_nu = E/(1 + k_d g(eps)), g, k_d, eps; N_d | crystal_kernel (KP block, damage_constants='mcimpl') | [HOE] eqs. 3.143-3.147 (3.143 middle cases cut off) ; [WIT] eqs. 3.28-3.30 | web extraction | g = 3.4008 eps^(1/6) + 0.40244 eps^(3/4) + eps; k_d = 0.1337 Z^(2/3)/M^(1/2); eps = 0.0115 Z^(-7/3) E [HOE]; kappa 0.8, E_d 15 eV [WIT] |
+| Statistical recombination: stable = generated x f_rec x (1 - N_V/N_sat) | crystal.py : implant_si, RECOMB_SI | [WIT] eqs. 3.31-3.34, Table 3.4 | web extraction | f_rec / N_sat (cm^-3): B 0.139 / 4e21, P 1.0 / 2e22, As 2.1 / 5e22 [WIT] Table 3.4 (CALIBRATION, other simulator). [HOE] Table 3.5 differs (0.125 / 1.0 / 2.0, and unit cm^-2 printed) |
+| De-channeling: partner placed at random with probability (rho_V + rho_I)/rho_a, 1 above | crystal_kernel (PD); crystal.py : implant_si | [HOE] eq. 3.174 (first branch cut off, reconstructed), sect. 4.4.4; [HS99] eq. 2 | web extraction | rho_a = 2e22 cm^-3 [HOE] sect. 3.3.5.4 and 4.4.4 |
+| Follow-each-recoil cascades in the crystal: displacement above E_d leaves a vacancy; recoil followed; interstitial where it stops | crystal_kernel (fer = 1) | [HOE] eqs. 3.152-3.153, 3.162 | web extraction | E_d = 15 eV [TIAN] Table I, [WIT]. No binding energy, stop at 15 eV, replacement rule (adapted from [LUNA]): this code's choices |
+| Kinetic accumulative damage model: hopping nu = nu0 exp(-Em/kT), D = d^2 nu/6, d = sqrt(3)/4 a | kernels/kadm.py : geometry, k_diffuse | [TIAN] eqs. 1-2, Table I | full | nu0 = 1e13 /s; Em_V 0.45 eV, Em_I 0.55 eV [TIAN] |
+| Time between cascades in an implant window | crystal.py : implant_kadm | [TIAN] eq. 3 | full | 6.25e18 charges/C [TIAN]; flux = user input, default 1e-3 A/cm^2 (reproduces the 0.5 ms of [TIAN] footnote 1, whose own flux value is inconsistent with eq. 3) |
+| Reaction radius n^(1/3) r0; recombination, clustering, special cases; surface sink | kadm.py : k_react, k_diffuse | [TIAN] sect. II-C | full | r0 = 0.4 a [TIAN] Table I |
+| Amorphisation at 10 % of the atom density | kadm.py : k_amorphize; geometry | [TIAN] sect. II-D, Table I | full | 10 % [TIAN]; cell = cube of 2a: this code's choice (not given) |
+| Amorphous-pocket probability Pa | kadm.py : k_react | [TIAN] sect. II-D, Table I (values only) | full | As 0.52, BF2 0.52, P 0.4, Si 0.4, B 0 [TIAN] (CALIBRATION). How Pa acts: this code's construction |
+| De-channeling by interstitials and clusters (sphere radius n^(1/3) r_c), amorphous regions random | crystal_kernel (kadm block) | [TIAN] sect. II-E eq. 4, Table I | full | r_c = 0.24 a (B: 0.20 a) [TIAN] (CALIBRATION) |
+| Implant windows, periodic sideways, n = dose x area | crystal.py : implant_kadm | [TIAN] sect. III | full | 10a x 10a [TIAN] |
+| Oxide on the crystal (amorphous engine then hand-off to the crystal engine) | crystal.py : implant_si | this code's construction from the two validated engines | - | SiO2 density 2.32 g/cm^3 from SRIM's compound dictionary entry "SiO2 - quartz (ICRU-245)" via lunasrim |
+| Target materials, displacement energies for the test matrix | validation/cases.py | [LUNA] material(), api._DISPLACEMENT, _LATTICE | full | as in [LUNA] (25 eV where none listed) |
+
+## Sources held but not used in the code
+| Source | Status |
+|---|---|
+| Crystal-TRIM manual, refs/Cms.pdf | read in Phase 0; names models and recommended values but gives no equations; nothing used |
+| K. Mori, H. Koike, "Three-Dimensional Monte Carlo ion implantation for new material development", JSAP Spring Meeting 2013, 28p-G7-2 (refs/) | one-page abstract; nothing usable |
+| mytrim (Idaho National Laboratory, LGPL 2.1), third_party/mytrim | downloaded, NOT read, nothing used |
+| J. Cai, C. M. Snell, K. M. Beardmore, N. Groenbech-Jensen, arXiv physics/9901057 (P implantation, single-parameter electronic stopping) | read (extraction), eqs. 1-11 complete, r_s0 = 1.148 A; NOT coded (needs the crystal electron density, not given) |
+| [HOE] sect. 4.3 eqs. 4.1-4.2 (beam divergence) | read; NOT coded |
+| W. Bohmayr, PhD dissertation, TU Wien (1996) | abstract only |
+| arXiv physics/9901056, physics/9901054 | NOT opened |
+| SRIM-2013 Pro documents (help files, manuals) | read in Phase 0; contradictions noted in refs/SRIM_DOC_CONTRADICTIONS.md (settled by [LUNA]) |
+| UT-MARLOWE and Crystal-TRIM journal papers | NOT available (paywalled); list in MISSING.md section A |

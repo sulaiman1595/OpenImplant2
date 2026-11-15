@@ -1,0 +1,7 @@
+As100_Si         casc 2 n 1000 match 1000 firstbad 1000 | T maxrel 4.73e-04 | vac 2183.687/2183.661 disp 2370.513/2370.520 repl 186.826/186.859 sput 2488/2488 B 0/0 T 0/0 | ref 568.7s fast 4.830s
+As100_Si_KP      casc 1 n 3000 match 3000 firstbad 3000 | T maxrel 5.86e-05 | vac 1672.845/1672.845 disp 0.000/0.000 repl 0.000/0.000 sput 0/0 B 0/0 T 0/0 | ref 17.4s fast 0.159s
+As5_Si           casc 2 n 3000 match 3000 firstbad 3000 | T maxrel 1.02e-04 | vac 145.219/145.219 disp 157.812/157.812 repl 12.594/12.594 sput 3869/3869 B 0/0 T 0/0 | ref 103.8s fast 1.092s
+B1000_Si_KP      casc 1 n 3000 match 3000 firstbad 3000 | T maxrel 7.98e-09 | vac 811.752/811.752 disp 0.000/0.000 repl 0.000/0.000 sput 0/0 B 2/2 T 0/0 | ref 21.8s fast 0.228s
+B100_Si          casc 2 n 3000 match 3000 firstbad 3000 | T maxrel 3.67e-04 | vac 621.136/621.136 disp 673.681/673.681 repl 52.545/52.545 sput 420/420 B 6/6 T 0/0 | ref 408.3s fast 4.161s
+B100_SiO2        casc 2 n 2000 match 2000 firstbad 2000 | T maxrel 8.42e-05 | vac 507.068/507.068 disp 520.011/520.011 repl 12.943/12.943 sput 316/316 B 3/3 T 0/0 | ref 289.5s fast 3.288s
+B10_Si           casc 2 n 3000 match 3000 firstbad 3000 | T maxrel 1.34e-04 | vac 171.998/171.998 disp 186.633/186.633 repl 14.635/14.635 sput 1477/1477 B 112/112 T 0/0 | ref 124.0s fast 1.214s

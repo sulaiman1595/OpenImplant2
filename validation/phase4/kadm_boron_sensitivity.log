@@ -1,0 +1,6 @@
+B 15 keV 1e15 cm^-2, 7/30: what moves the boron amorphisation (Tian: none below about 7e15)
+  as gate (2a cells, 1e-3 A/cm^2)  amorphous to  600 A, max amorphous fraction 0.70 | left per ion I 75 V 76 | recombined/generated 0.50 | 7 s
+  flux 1e-5 A/cm^2                 amorphous to    0 A, max amorphous fraction 0.68 | left per ion I 69 V 69 | recombined/generated 0.55 | 7 s
+  flux 1e-6 A/cm^2                 amorphous to    0 A, max amorphous fraction 0.64 | left per ion I 70 V 70 | recombined/generated 0.55 | 8 s
+  cells 5a (= window/2)            amorphous to    0 A, max amorphous fraction 0.78 | left per ion I 39 V 39 | recombined/generated 0.77 | 6 s
+  cells 5a, flux 1e-6              amorphous to    0 A, max amorphous fraction 0.66 | left per ion I 33 V 33 | recombined/generated 0.81 | 8 s

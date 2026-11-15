@@ -1,0 +1,19 @@
+PASS dose integral As 50 keV tilt 7 | integral 3.000000e+15 = dose x stopped fraction 3.000000e+15; lost by backscatter 0.0000 +- 0.0000, transmitted 0.0000
+PASS Pearson type I As 50 keV | in: Rp 397.03 s 140.82 g 0.4739 b 3.0960 | curve: Rp 397.03 s 140.82 g 0.4739 b 3.0960
+PASS dose integral B 10 keV tilt 0 | integral 2.920500e+15 = dose x stopped fraction 2.920500e+15; lost by backscatter 0.0265 +- 0.0008, transmitted 0.0000
+PASS Pearson type I B 10 keV | in: Rp 424.98 s 188.92 g 0.1023 b 2.5693 | curve: Rp 424.98 s 188.92 g 0.1023 b 2.5693
+PASS dose integral P 100 keV tilt 45 | integral 2.953950e+15 = dose x stopped fraction 2.953950e+15; lost by backscatter 0.0154 +- 0.0006, transmitted 0.0000
+PASS Pearson type I P 100 keV | in: Rp 984.92 s 446.15 g 0.1720 b 2.6059 | curve: Rp 984.92 s 446.15 g 0.1720 b 2.6059
+PASS Pearson IV synthetic (gamma 0.5, beta 4.5) | curve: Rp 1000.00 s 200.00 g 0.5000 b 4.500 (4th moment converges slowly: heavy tail)
+PASS Pearson Gaussian limit | Gaussian
+PASS twist 35 deg: depth same, lateral rotated | KS p (x, y rotated back, z rotated back) = 0.832 0.011 0.474
+PASS twist really moves the lateral centroid | mean z 98.1 A with twist, -0.33 A without
+PASS twist: all depth tallies statistically equal | {'tests': 21, 'beyond_3sigma': 0, 'beyond_4sigma': 0, 'expected_3sigma': np.float64(0.056695717328463915), 'profiles_below_0.001': 0}
+PASS divergence 0 = bit-identical | 
+PASS divergence 10 deg widens lateral spread | sigma_y 121.1 -> 126.6 A
+PASS BF2 energy split | B 14.602 keV, F 25.199 keV each (m/M x E0)
+PASS BF2 doses: F = 2 x B | B 9.7960e+14, F 1.9860e+15 atoms/cm2 retained
+PASS B from BF2 = B at 14.60 keV | Rp 598.1 +- 2.2 vs 596.0 +- 1.5 A (z 0.80)
+PASS sequence = sum of steps | max rel diff 0.0e+00
+PASS moments = Phase 1 engine scalars | Rp 1611.5069 / 1611.5069, straggling 551.6664 / 551.6664
+GATE 2 PASSED

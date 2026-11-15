@@ -1,0 +1,10 @@
+KP_B100_W_SiO2_Si          width 6900      ions 12224  101 s
+FC_B5_Si                   width 890       ions  3072  102 s
+FC_P20_Si                  width 1400      ions   832  109 s
+FC_He10_Si                 width 3700      ions  3136  101 s
+FC_B200_Si                 width 13000     ions   448  105 s
+FC_B30_SiO2                width 3600      ions   896  102 s
+FC_As40_SiO2_Si_45deg      width 790       ions   384  113 s
+ML_Ar1_Si                  width 140       ions  8128  100 s
+ML_As3_Si_7deg             width 200       ions  3264  101 s
+ML_B1_SiO2                 width 250       ions  9536  101 s

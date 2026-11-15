@@ -1,0 +1,630 @@
+"""Crystal kernel (Phase 3a): ions in a single-crystal diamond lattice.
+
+What is taken from where (details and open points in PROVENANCE.md):
+  * collision partners searched on the lattice sites ahead of the ion within
+    a maximum impact parameter; those whose planes lie within 0.10 a of the
+    nearest one are treated together; the free flight path is the largest of
+    them; partners are displaced by a Gaussian in the plane perpendicular to
+    the motion (thermal vibration):  Hoessinger, diss. TU Wien, sect. 4.4.1.2
+  * the further thresholds listed there (minimum free flight path 0.05 a,
+    minimum distance 0.15 a, 30 degree rule) are available (lmin, dmin,
+    cos_min_scat) but NOT used by default: as extracted from the page they
+    make this implementation miss most close collisions (Gate 3).  Default:
+    every atom ahead counts and the partners of the previous collision are
+    excluded, which meets every atom once (Gate 3: 1.004 +- 0.003).
+  * scattering treated asymptotically (positions unchanged, momenta
+    changed), simultaneous collisions as separate binary collisions whose
+    momentum transfers are added, energy conservation by scaling:
+        Hoessinger sect. 4.4.2; Hobler et al., SISDEP 4 (1991)
+  * the binary collision itself (universal potential, MAGIC formula) and
+    the electronic stopping table with straggling: TRIM, as in Phase 1
+  * optional local / non-local electronic stopping (Hobler model as given
+    in Wittmann, diss. TU Wien, eqs. 3.16-3.23): UNVERIFIED, off by default.
+No damage accumulation: every ion sees the perfect crystal.
+
+Frame: cubic crystal axes, Angstrom.  The surface is the plane x = 0, the
+crystal fills 0 <= x <= thickness, +x points into the wafer.
+"""
+import numpy as np
+from numba import njit, prange
+
+from .trim_kernel import rnd, eloss, magic, M1, M2
+from . import kadm as KD
+
+# scalar tallies
+(C_NSTOP, C_NBACK, C_NTRANS, C_X, C_X2, C_ENUC, C_EELEC_NL, C_EELEC_LOC, C_ERESID, C_EEXIT,
+ C_NCOLL, C_NSTEP, C_NSIMUL, C_NOPARTNER, C_VAC, C_MAXSTEP, C_PATH, C_NCLOSE,
+ C_PHON, C_NVACF, C_NINTF, C_NREPL, C_NRECOUT, C_QOVF, C_NRECOIL) = range(25)
+C_KADM = 25           # then the KD.NK counters of the damage model, then 3 final counts
+C_KFIN_I, C_KFIN_V, C_KDEFPART = C_KADM + KD.NK, C_KADM + KD.NK + 1, C_KADM + KD.NK + 2
+NCS = C_KADM + KD.NK + 3
+QCAP = 65536       # recoils waiting to be followed, per ion
+MAXC = 512         # candidate partners per step
+
+
+@njit(cache=True)
+def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_lat, BASIS, thickness,
+                     lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
+                     STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
+                     emode, kse, a_scr, y_nl, q_nl, e_unit, ndens,
+                     c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, T, S, FIN):
+    reach = np.sqrt(lmax * lmax + pmax * pmax)
+    pmax2 = pmax * pmax
+    dmin2 = dmin * dmin
+    x_start = -0.5 * a_lat
+    cl = np.zeros(MAXC)
+    cs = np.zeros((MAXC, 3))
+    cid = np.zeros((MAXC, 4), np.int64)
+    prev = np.zeros((MAXC, 4), np.int64)
+    acc = np.zeros(MAXC, np.int64)
+    nq_cap = QCAP if fer == 1 else 1
+    qe = np.zeros(nq_cap)
+    qp = np.zeros((nq_cap, 3))
+    qd = np.zeros((nq_cap, 3))
+    qid = np.zeros((nq_cap, 4), np.int64)
+    # ---- kinetic damage model: one call = one implant window (kadm.py)
+    kc = kcap if kadm == 1 else 1
+    DP = np.zeros((kc, 3))
+    DI = np.zeros((kc, 6), np.int64)
+    KL = np.zeros((3, kc), np.int64)
+    KCNT = np.zeros(4, np.int64)
+    HEAD = np.full(int(KG[KD.G_NX]) * int(KG[KD.G_NY]) * int(KG[KD.G_NZ]) if kadm == 1 else 1, -1, np.int64)
+    nac = int(KG[KD.G_NAX]) * int(KG[KD.G_NAY]) * int(KG[KD.G_NAZ]) if kadm == 1 else 1
+    ACNT = np.zeros(nac, np.int64)
+    AM = np.zeros(nac, np.int64)
+    KS = np.zeros(KD.NK)
+    KS[KD.K_RMAX] = KG[KD.G_R0]
+    nvb = nq_cap if kadm == 1 else 1
+    NV = np.zeros((nvb, 3))
+    NVOK = np.zeros(nvb, np.int64)
+    NI = np.zeros((nvb, 3))
+    wk = KG[KD.G_W]
+    gck = KG[KD.G_GC]
+    r0k = KG[KD.G_R0]
+    start = np.zeros(2, np.int64)
+    start[0] = rs[0]
+    start[1] = rs[1]
+    tail_nl = (1.0 + pmax / a_scr) * np.exp(-pmax / a_scr) if emode == 1 else 0.0
+    for ion in range(n):
+        rs[0] = start[0]
+        rs[1] = start[1]
+        start[0] = (start[0] * jump1) % M1
+        start[1] = (start[1] * jump2) % M2
+        e = E0A[ion]
+        if e <= 0.0:
+            FIN[ion, 4] = 9          # did not enter the crystal (decided by the caller)
+            continue
+        px = x_start
+        lat0 = wk if kadm == 1 else a_lat     # ion enters anywhere in the implant window
+        py = lat0 * rnd(rs)
+        pz = lat0 * rnd(rs)
+        y0 = py
+        z0 = pz
+        dx = DIR[ion, 0]
+        dy = DIR[ion, 1]
+        dz = DIR[ion, 2]
+        nprev = 0
+        small_angle = False
+        spc = 0                 # 0 = the ion, 1 = a silicon recoil
+        nq = 0
+        nnv = 0
+        nni = 0
+        while True:             # the ion first, then its recoils (last in, first out)
+            status = 0
+            steps = 0
+            replaced = False
+            while True:
+                steps += 1
+                if steps > max_steps:
+                    status = 3
+                    S[C_MAXSTEP] += 1
+                    break
+                # ---------------- candidate lattice sites (Hoessinger 4.4.1.2)
+                nc = 0
+                ix0 = int(np.floor((px - reach) / a_lat))
+                ix1 = int(np.floor((px + reach) / a_lat))
+                iy0 = int(np.floor((py - reach) / a_lat))
+                iy1 = int(np.floor((py + reach) / a_lat))
+                iz0 = int(np.floor((pz - reach) / a_lat))
+                iz1 = int(np.floor((pz + reach) / a_lat))
+                if ix0 < 0:
+                    ix0 = 0
+                for ix in range(ix0, ix1 + 1):
+                    for iy in range(iy0, iy1 + 1):
+                        for iz in range(iz0, iz1 + 1):
+                            for b in range(8):
+                                sx = ix * a_lat + BASIS[b, 0]
+                                if sx > thickness:
+                                    continue
+                                sy = iy * a_lat + BASIS[b, 1]
+                                sz = iz * a_lat + BASIS[b, 2]
+                                rx = sx - px
+                                ry = sy - py
+                                rz = sz - pz
+                                l = rx * dx + ry * dy + rz * dz
+                                if l < lmin or l > lmax:
+                                    continue
+                                d2 = rx * rx + ry * ry + rz * rz
+                                if d2 - l * l > pmax2:
+                                    continue
+                                if d2 < dmin2:
+                                    continue
+                                if small_angle:
+                                    skip = False
+                                    for k in range(nprev):
+                                        if prev[k, 0] == ix and prev[k, 1] == iy and prev[k, 2] == iz and prev[k, 3] == b:
+                                            skip = True
+                                            break
+                                    if skip:
+                                        continue
+                                if nc < MAXC:
+                                    cl[nc] = l
+                                    cs[nc, 0] = sx
+                                    cs[nc, 1] = sy
+                                    cs[nc, 2] = sz
+                                    cid[nc, 0] = ix
+                                    cid[nc, 1] = iy
+                                    cid[nc, 2] = iz
+                                    cid[nc, 3] = b
+                                    nc += 1
+                # ---------------- accepted partners and free flight path
+                na = 0
+                if nc == 0:
+                    S[C_NOPARTNER] += 1
+                    l_used = lmax
+                else:
+                    l1 = cl[0]
+                    for k in range(1, nc):
+                        if cl[k] < l1:
+                            l1 = cl[k]
+                    llong = l1
+                    for k in range(nc):
+                        if cl[k] <= l1 + dl_sim and cl[k] > llong:
+                            llong = cl[k]
+                    l_used = llong
+                    for k in range(nc):
+                        if cl[k] <= llong + lmin:
+                            acc[na] = k
+                            na += 1
+                            if cl[k] > l_used:
+                                l_used = cl[k]
+                if kadm == 1 and KCNT[KD.C_HI] > 0 and px + l_used * dx > 0.0:
+                    # ---------------- interstitial atoms left by earlier cascades (Tian et al., sect. II-E)
+                    wy = py - np.floor(py / wk) * wk
+                    wz = pz - np.floor(pz / wk) * wk
+                    rsr = pmax + KS[KD.K_RMAX] * (r_c / r0k)
+                    ext = 0.5 * l_used + rsr
+                    cxm = px + 0.5 * l_used * dx
+                    cym = wy + 0.5 * l_used * dy
+                    czm = wz + 0.5 * l_used * dz
+                    nxk = int(KG[KD.G_NX])
+                    nyk = int(KG[KD.G_NY])
+                    nzk = int(KG[KD.G_NZ])
+                    jx0 = int(np.floor((cxm - ext) / gck))
+                    jx1 = int(np.floor((cxm + ext) / gck))
+                    jy0 = int(np.floor((cym - ext) / gck))
+                    jy1 = int(np.floor((cym + ext) / gck))
+                    jz0 = int(np.floor((czm - ext) / gck))
+                    jz1 = int(np.floor((czm + ext) / gck))
+                    if jx0 < 0:
+                        jx0 = 0
+                    if jx1 > nxk - 1:
+                        jx1 = nxk - 1
+                    if jy1 - jy0 + 1 > nyk:
+                        jy0 = 0
+                        jy1 = nyk - 1
+                    if jz1 - jz0 + 1 > nzk:
+                        jz0 = 0
+                        jz1 = nzk - 1
+                    for jx in range(jx0, jx1 + 1):
+                        for jy in range(jy0, jy1 + 1):
+                            for jz in range(jz0, jz1 + 1):
+                                j = HEAD[(jx * nyk + (jy % nyk)) * nzk + (jz % nzk)]
+                                while j >= 0:
+                                    if DI[j, KD.T_] == 1:
+                                        rx = DP[j, 0] - px
+                                        ry = DP[j, 1] - wy
+                                        rz = DP[j, 2] - wz
+                                        ry -= wk * np.round(ry / wk)
+                                        rz -= wk * np.round(rz / wk)
+                                        nd = DI[j, KD.N_]
+                                        if nd == 1:
+                                            # a single interstitial: one extra atom at its place
+                                            l = rx * dx + ry * dy + rz * dz
+                                            if l > 1e-9 and l <= l_used and (rx * rx + ry * ry + rz * rz) - l * l <= pmax2:
+                                                skip = False
+                                                for k in range(nprev):
+                                                    if prev[k, 3] == -1 and prev[k, 0] == -(j + 1) and prev[k, 1] == 0:
+                                                        skip = True
+                                                        break
+                                                if (not skip) and nc < MAXC and na < MAXC:
+                                                    cl[nc] = l
+                                                    cs[nc, 0] = px + rx
+                                                    cs[nc, 1] = py + ry
+                                                    cs[nc, 2] = pz + rz
+                                                    cid[nc, 0] = -(j + 1)
+                                                    cid[nc, 1] = 0
+                                                    cid[nc, 2] = 0
+                                                    cid[nc, 3] = -1
+                                                    acc[na] = nc
+                                                    na += 1
+                                                    nc += 1
+                                        else:
+                                            # a cluster of nd interstitials: its atoms are placed at
+                                            # random in a sphere of radius nd^(1/3) r_c (eq. 4)
+                                            rcl = r_c * nd ** (1.0 / 3.0)
+                                            lc = rx * dx + ry * dy + rz * dz
+                                            if lc > -rcl and lc < l_used + rcl and (rx * rx + ry * ry + rz * rz) - lc * lc < (pmax + rcl) ** 2:
+                                                npt = nd if nd < 256 else 256
+                                                for ipt in range(npt):
+                                                    rr = rcl * rnd(rs) ** (1.0 / 3.0)
+                                                    czp = 2.0 * rnd(rs) - 1.0
+                                                    php = 6.283185307179586 * rnd(rs)
+                                                    snp = np.sqrt(1.0 - czp * czp)
+                                                    tx = rx + rr * czp
+                                                    ty = ry + rr * snp * np.cos(php)
+                                                    tz = rz + rr * snp * np.sin(php)
+                                                    l = tx * dx + ty * dy + tz * dz
+                                                    if l > 1e-9 and l <= l_used and (tx * tx + ty * ty + tz * tz) - l * l <= pmax2:
+                                                        if nc < MAXC and na < MAXC:
+                                                            cl[nc] = l
+                                                            cs[nc, 0] = px + tx
+                                                            cs[nc, 1] = py + ty
+                                                            cs[nc, 2] = pz + tz
+                                                            cid[nc, 0] = -(j + 1)
+                                                            cid[nc, 1] = 1
+                                                            cid[nc, 2] = 0
+                                                            cid[nc, 3] = -1
+                                                            acc[na] = nc
+                                                            na += 1
+                                                            nc += 1
+                                    j = DI[j, KD.NX_]
+                # ---------------- non-local electronic loss over the free flight path
+                if emode == 0 or spc == 1:
+                    e, de, strag = eloss(spc, e, l_used, 0, STOP, EA, LAY, M1000, grid_g, grid_eg, rs)
+                else:
+                    x_nl = y_nl * (e / e_unit) ** q_nl
+                    if x_nl > 1.0:
+                        x_nl = 1.0
+                    de = ndens * kse * np.sqrt(e) * l_used * (x_nl + (1.0 - x_nl) * tail_nl)
+                    if de > e:
+                        de = e
+                xb = px
+                if xb < 0:
+                    xb = 0.0
+                ib = int(xb / binw)
+                if ib > 99:
+                    ib = 99
+                T[0, ib] += de
+                S[C_EELEC_NL] += de
+                e -= de
+                ox = px
+                oy = py
+                oz = pz
+                px += l_used * dx
+                py += l_used * dy
+                pz += l_used * dz
+                S[C_NSTEP] += 1
+                if ox >= 0:
+                    S[C_PATH] += l_used
+                if px < x_start and dx < 0:
+                    status = 1
+                    break
+                if px > thickness:
+                    status = 2
+                    break
+                if na == 0:
+                    small_angle = False
+                    nprev = 0
+                    if e <= e_stop:
+                        break
+                    continue
+                # ---------------- two unit vectors perpendicular to the motion
+                if abs(dx) < 0.9:
+                    ux = 0.0
+                    uy = -dz
+                    uz = dy
+                else:
+                    ux = dz
+                    uy = 0.0
+                    uz = -dx
+                un = np.sqrt(ux * ux + uy * uy + uz * uz)
+                ux /= un
+                uy /= un
+                uz /= un
+                wx = dy * uz - dz * uy
+                wy = dz * ux - dx * uz
+                wz = dx * uy - dy * ux
+                # ---------------- binary collisions, momentum transfers added
+                se = np.sqrt(e)
+                mx = se * dx
+                my = se * dy
+                mz = se * dz
+                tsum = 0.0
+                eloc = 0.0
+                pdv = PD[ib]
+                ndisp = 0
+                ia_last = 0
+                iv_last = -1
+                nq0 = nq
+                phon_step = 0.0
+                for j in range(na):
+                    k = acc[j]
+                    lattice_site = True
+                    defect_atom = cid[k, 3] < 0
+                    in_amorphous = False
+                    if kadm == 1 and not defect_atom:
+                        in_amorphous = AM[KD.k_acell(cs[k, 0], cs[k, 1], cs[k, 2], KG)] == 1
+                    if defect_atom:
+                        S[C_KDEFPART] += 1
+                        rx = cs[k, 0] - ox
+                        ry = cs[k, 1] - oy
+                        rz = cs[k, 2] - oz
+                        l = rx * dx + ry * dy + rz * dz
+                        qx = rx - l * dx
+                        qy = ry - l * dy
+                        qz = rz - l * dz
+                        p = np.sqrt(qx * qx + qy * qy + qz * qz)
+                    elif in_amorphous or (pdv > 0.0 and rnd(rs) < pdv):
+                        lattice_site = False
+                        # damaged crystal: this partner is placed at random
+                        # (Hoessinger eq. 3.174; Hoessinger & Selberherr 1999 eq. 2)
+                        p = pmax * np.sqrt(rnd(rs))
+                        ph = 6.283185307179586 * rnd(rs)
+                        qx = p * (np.cos(ph) * ux + np.sin(ph) * wx)
+                        qy = p * (np.cos(ph) * uy + np.sin(ph) * wy)
+                        qz = p * (np.cos(ph) * uz + np.sin(ph) * wz)
+                    else:
+                        g = np.sqrt(-2.0 * np.log(rnd(rs)))
+                        ph = 6.283185307179586 * rnd(rs)
+                        g1 = sigma_vib * g * np.cos(ph)
+                        g2 = sigma_vib * g * np.sin(ph)
+                        rx = cs[k, 0] + g1 * ux + g2 * wx - ox
+                        ry = cs[k, 1] + g1 * uy + g2 * wy - oy
+                        rz = cs[k, 2] + g1 * uz + g2 * wz - oz
+                        l = rx * dx + ry * dy + rz * dz
+                        qx = rx - l * dx
+                        qy = ry - l * dy
+                        qz = rz - l * dz
+                        p = np.sqrt(qx * qx + qy * qy + qz * qz)
+                    if p < 1e-9:
+                        p = 1e-9
+                    if p < 0.5 and ox >= 0:
+                        S[C_NCLOSE] += 1          # diagnostic: collisions closer than 0.5 A
+                    psi, phi, rth, rphi, tt = magic(spc, 1, e, p, PEPS, PA, PM, PKIN, rs)
+                    sa = np.sqrt(e - tt) if e > tt else 0.0
+                    cp = np.cos(psi)
+                    sps = np.sin(psi)
+                    # deflection away from the atom: direction -q/p
+                    tmx = sa * (cp * dx - sps * qx / p) - se * dx
+                    tmy = sa * (cp * dy - sps * qy / p) - se * dy
+                    tmz = sa * (cp * dz - sps * qz / p) - se * dz
+                    mx += tmx
+                    my += tmy
+                    mz += tmz
+                    tsum += tt
+                    if fer == 1 and defect_atom:
+                        phon_step += tt       # a struck interstitial stays where it is (simplification)
+                    elif fer == 1:
+                        # follow each recoil: a lattice atom receiving more than the
+                        # displacement energy leaves a vacancy and is followed
+                        if tt > e_disp:
+                            if lattice_site:
+                                ax = ox + rx
+                            else:
+                                ax = ox + cl[k] * dx + qx
+                            ia = int(ax / binw) if ax > 0 else 0
+                            if ia > 99:
+                                ia = 99
+                            tn = np.sqrt(tmx * tmx + tmy * tmy + tmz * tmz)
+                            if nq < nq_cap and tn > 0:
+                                T[3, ia] += 1
+                                S[C_NVACF] += 1
+                                S[C_NRECOIL] += 1
+                                ndisp += 1
+                                ia_last = ia
+                                if kadm == 1 and nnv < nvb:
+                                    if lattice_site:
+                                        NV[nnv, 0] = cs[k, 0]
+                                        NV[nnv, 1] = cs[k, 1]
+                                        NV[nnv, 2] = cs[k, 2]
+                                    else:
+                                        NV[nnv, 0] = ox + cl[k] * dx + qx
+                                        NV[nnv, 1] = oy + cl[k] * dy + qy
+                                        NV[nnv, 2] = oz + cl[k] * dz + qz
+                                    NVOK[nnv] = 1
+                                    iv_last = nnv
+                                    nnv += 1
+                                qe[nq] = tt
+                                if lattice_site:
+                                    qp[nq, 0] = ox + rx
+                                    qp[nq, 1] = oy + ry
+                                    qp[nq, 2] = oz + rz
+                                else:
+                                    qp[nq, 0] = ox + cl[k] * dx + qx
+                                    qp[nq, 1] = oy + cl[k] * dy + qy
+                                    qp[nq, 2] = oz + cl[k] * dz + qz
+                                qd[nq, 0] = -tmx / tn
+                                qd[nq, 1] = -tmy / tn
+                                qd[nq, 2] = -tmz / tn
+                                qid[nq, 0] = cid[k, 0]
+                                qid[nq, 1] = cid[k, 1]
+                                qid[nq, 2] = cid[k, 2]
+                                qid[nq, 3] = cid[k, 3]
+                                nq += 1
+                            else:
+                                S[C_QOVF] += 1
+                                phon_step += tt
+                        else:
+                            phon_step += tt
+                    if emode == 1 and spc == 0:
+                        x_nl = y_nl * (e / e_unit) ** q_nl
+                        if x_nl > 1.0:
+                            x_nl = 1.0
+                        eloc += (1.0 - x_nl) * kse * se / (6.283185307179586 * a_scr * a_scr) * np.exp(-p / a_scr)
+                    # damage estimate of this recoil: TRIM's modified Kinchin-Pease (as Phase 1)
+                    if tt > 0 and spc == 0:
+                        eps = c724 * tt
+                        nu = tt / (1 + c728 * ((eps + ga * eps ** 0.75) + gb * eps ** (1.0 / 6.0)))
+                        if nu >= 2.5 * ed:
+                            T[2, ib] += (0.8 * nu) / (2 * ed)
+                            S[C_VAC] += (0.8 * nu) / (2 * ed)
+                        elif nu >= ed:
+                            T[2, ib] += 1
+                            S[C_VAC] += 1
+                    prev[j, 0] = cid[k, 0]
+                    prev[j, 1] = cid[k, 1]
+                    prev[j, 2] = cid[k, 2]
+                    prev[j, 3] = cid[k, 3]
+                nprev = na
+                S[C_NCOLL] += na
+                if na > 1:
+                    S[C_NSIMUL] += 1
+                mn = np.sqrt(mx * mx + my * my + mz * mz)
+                if tsum > e:
+                    # the binary collisions together ask for more than the projectile has:
+                    # all transfers of this step are scaled down (energy conservation)
+                    fsc = e / tsum
+                    for iq in range(nq0, nq):
+                        qe[iq] *= fsc
+                    phon_step *= fsc
+                    tsum = e
+                S[C_PHON] += phon_step
+                e_new = e - tsum
+                if eloc > e_new:
+                    eloc = e_new
+                e_new -= eloc
+                if spc == 0:
+                    T[1, ib] += tsum
+                    S[C_ENUC] += tsum
+                T[0, ib] += eloc
+                S[C_EELEC_LOC] += eloc
+                if mn > 0:
+                    ndx = mx / mn
+                    ndy = my / mn
+                    ndz = mz / mn
+                    small_angle = (ndx * dx + ndy * dy + ndz * dz) > cos_min_scat
+                    dx = ndx
+                    dy = ndy
+                    dz = ndz
+                e = e_new
+                if e <= e_stop:
+                    if spc == 1 and ndisp > 0:
+                        # replacement (TRIM's rule, lunasrim on_recoil_stop): a silicon recoil
+                        # that stops where it has just displaced an atom takes that site
+                        replaced = True
+                        S[C_NREPL] += 1
+                        S[C_NVACF] -= 1
+                        T[3, ia_last] -= 1
+                        T[5, ia_last] += 1
+                        if kadm == 1 and iv_last >= 0:
+                            NVOK[iv_last] = 0
+                    break
+            if spc == 1:
+                if status == 1 or status == 2:
+                    S[C_NRECOUT] += 1
+                    S[C_EEXIT] += e
+                else:
+                    S[C_ERESID] += e
+                    if not replaced:
+                        S[C_NINTF] += 1
+                        ii = int(px / binw) if px > 0 else 0
+                        if ii > 99:
+                            ii = 99
+                        T[4, ii] += 1
+                        if kadm == 1 and nni < nvb:
+                            NI[nni, 0] = px
+                            NI[nni, 1] = py
+                            NI[nni, 2] = pz
+                            nni += 1
+            elif status == 0:
+                S[C_NSTOP] += 1
+                S[C_X] += px
+                S[C_X2] += px * px
+                S[C_ERESID] += e
+            elif status == 1:
+                S[C_NBACK] += 1
+                S[C_EEXIT] += e
+            elif status == 2:
+                S[C_NTRANS] += 1
+                S[C_EEXIT] += e
+            else:
+                S[C_ERESID] += e
+            if spc == 0:
+                FIN[ion, 0] = px
+                FIN[ion, 1] = py - y0
+                FIN[ion, 2] = pz - z0
+                FIN[ion, 3] = e
+                FIN[ion, 4] = status
+            if nq == 0:
+                break
+            nq -= 1
+            spc = 1
+            e = qe[nq]
+            px = qp[nq, 0]
+            py = qp[nq, 1]
+            pz = qp[nq, 2]
+            dx = qd[nq, 0]
+            dy = qd[nq, 1]
+            dz = qd[nq, 2]
+            prev[0, 0] = qid[nq, 0]      # a recoil does not collide with its own lattice site
+            prev[0, 1] = qid[nq, 1]
+            prev[0, 2] = qid[nq, 2]
+            prev[0, 3] = qid[nq, 3]
+            nprev = 1
+            small_angle = True
+        if kadm == 1:
+            # ---------------- the new defects join the window, then diffusion and reactions
+            for iv in range(nnv):
+                if NVOK[iv] == 1 and NV[iv, 0] >= 0.0 and NV[iv, 0] <= thickness:
+                    jn = KD.k_add(-1, 1, NV[iv, 0], NV[iv, 1], NV[iv, 2], DP, DI, KL, KCNT, HEAD, ACNT, AM, KS, KG)
+                    if jn >= 0 and DI[jn, KD.FZ_] == 0:
+                        KD.k_react(jn, DP, DI, KL, KCNT, HEAD, ACNT, AM, KS, KG, rs)
+            for iv in range(nni):
+                if NI[iv, 0] >= 0.0 and NI[iv, 0] <= thickness:
+                    jn = KD.k_add(1, 1, NI[iv, 0], NI[iv, 1], NI[iv, 2], DP, DI, KL, KCNT, HEAD, ACNT, AM, KS, KG)
+                    if jn >= 0 and DI[jn, KD.FZ_] == 0:
+                        KD.k_react(jn, DP, DI, KL, KCNT, HEAD, ACNT, AM, KS, KG, rs)
+            KD.k_diffuse(dt_ion, maxhops, DP, DI, KL, KCNT, HEAD, ACNT, AM, KS, KG, rs)
+            KD.k_amorphize(DP, DI, KL, KCNT, ACNT, AM, KS, KG)
+    if kadm == 1:
+        # ---------------- final state of the window
+        for i in range(KCNT[KD.C_HI]):
+            if DI[i, KD.T_] != 0:
+                ii = int(DP[i, 0] / binw)
+                if ii > 99:
+                    ii = 99
+                if DI[i, KD.T_] == 1:
+                    T[6, ii] += DI[i, KD.N_]
+                    S[C_KFIN_I] += DI[i, KD.N_]
+                else:
+                    T[7, ii] += DI[i, KD.N_]
+                    S[C_KFIN_V] += DI[i, KD.N_]
+        nay = int(KG[KD.G_NAY]) * int(KG[KD.G_NAZ])
+        for ii in range(100):
+            ia = int(((ii + 0.5) * binw) / KG[KD.G_EA])
+            if ia > int(KG[KD.G_NAX]) - 1:
+                ia = int(KG[KD.G_NAX]) - 1
+            cnt = 0
+            for c in range(nay):
+                cnt += AM[ia * nay + c]
+            T[8, ii] += cnt / nay
+        for i in range(KD.NK):
+            S[C_KADM + i] += KS[i]
+
+
+@njit(cache=True, parallel=True)
+def run_crystal_chunks(nchunk, chunk, n_total, seeds, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_lat, BASIS, thickness,
+                       lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
+                       STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
+                       emode, kse, a_scr, y_nl, q_nl, e_unit, ndens,
+                       c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, T, S, FIN):
+    for c in prange(nchunk):
+        i0 = c * chunk
+        n = min(chunk, n_total - i0)
+        rs = seeds[c].copy()
+        run_crystal_ions(n, rs, jump1, jump2, DIR[i0:i0 + n], E0A[i0:i0 + n], PD, ga, gb, e0, e_stop, a_lat, BASIS, thickness,
+                         lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
+                         STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
+                         emode, kse, a_scr, y_nl, q_nl, e_unit, ndens,
+                         c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, T[c], S[c], FIN[i0:i0 + n])

@@ -1,0 +1,8 @@
+﻿seeds: [(0, 0), (101, 202), (102, 203), (103, 204), (104, 205), (105, 206), (106, 207), (107, 208), (108, 209), (109, 210)]
+quantity                                             mean       sd      min      max      cloud       PC  z(cloud-PC)/(sd*sqrt2)
+gate4 implant_si As 50 keV 1e12, 99 % depth          1299       67     1225     1435       1228     1267  -0.41
+gate4 implant_si As 50 keV 1e12, 99.9 % depth        2238      150     2023     2539       2259     2134  +0.59
+gate4 implant_si As 50 keV 1e13, 99.9 % depth        1958      108     1796     2126       2390     2070  +2.09
+gate_kadm As 50 keV 1e13, 99 % depth                 1352      367      938     1934        823     1097  -0.53
+gate_kadm As 50 keV 3e13, 99 % depth                 1088      286      839     1611        924     1334  -1.01
+gate3 simulate_si B 15 keV tilt 0, mean depth        1375        8     1362     1387       1384     1387  -0.26

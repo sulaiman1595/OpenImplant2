@@ -1,0 +1,14 @@
+PASS B 15 keV: ion trajectories the same with and without cascades | identical arrays
+PASS B 15 keV: energy balance with cascades | below-threshold transfers 3898.6 + electronic 8515.5 + left in stopped particles 2491.7 + carried out 94.2 = 15000.0000 eV of 15000
+PASS B 15 keV: vacancies = interstitials + recoils that left | per ion: 302.4 recoils followed, 185.7 vacancies, 185.5 interstitials, 116.6 replacements, 0.200 left the crystal; 2.71 s for 2000 ions
+PASS As 50 keV: ion trajectories the same with and without cascades | identical arrays
+PASS As 50 keV: energy balance with cascades | below-threshold transfers 18647.5 + electronic 18782.7 + left in stopped particles 12310.8 + carried out 259.0 = 50000.0000 eV of 50000
+PASS As 50 keV: vacancies = interstitials + recoils that left | per ion: 1501.2 recoils followed, 915.9 vacancies, 914.0 interstitials, 585.3 replacements, 1.913 left the crystal; 5.46 s for 1000 ions
+     vacancies per ion, 23/17 deg: crystal engine with lattice randomised (follow each recoil) | TRIM full cascades | TRIM Kinchin-Pease | Kinchin-Pease (MCIMPL constants) in the crystal engine
+PASS B 15 keV: follow-each-recoil vacancies vs Kinchin-Pease estimate for the same ions | 168.8 | 224.5 +- 1.1 (Ed 15 eV, lattice binding 3 eV, stop at 1 eV) | 163.5 | 161.9 ; ratio to Kinchin-Pease 1.04, to TRIM full cascades 0.75
+PASS P 30 keV: follow-each-recoil vacancies vs Kinchin-Pease estimate for the same ions | 466.4 | 627.8 +- 1.1 (Ed 15 eV, lattice binding 3 eV, stop at 1 eV) | 474.1 | 468.3 ; ratio to Kinchin-Pease 1.00, to TRIM full cascades 0.74
+PASS As 50 keV: follow-each-recoil vacancies vs Kinchin-Pease estimate for the same ions | 859.2 | 1161.1 +- 1.6 (Ed 15 eV, lattice binding 3 eV, stop at 1 eV) | 890.9 | 880.3 ; ratio to Kinchin-Pease 0.98, to TRIM full cascades 0.74
+PASS channeled boron makes fewer vacancies | 83.2 on axis, 185.8 at 10 deg tilt
+INFO vacancy depth | mean depth of the vacancies 947 A on axis, 387 A at 10 deg
+PASS same result on 1 and 2 threads (with cascades) | 
+GATE 4b PASSED

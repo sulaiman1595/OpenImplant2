@@ -1,0 +1,7 @@
+machine: x86_64 | logical cores: 2 | numba 0.68.1
+case                                    reference fast  1 thr (speed-up)  fast  2 thr (speed-up)
+B 30 keV Si, quick (KP)               208.1 ions/s     21271 ions/s (x  102)      40576 ions/s (x  195)
+As 50 keV Si 7 deg, quick (KP)        187.7 ions/s     20224 ions/s (x  108)      38327 ions/s (x  204)
+P 20 keV Si, full cascades              7.8 ions/s       819 ions/s (x  105)       1574 ions/s (x  202)
+As 100 keV Si, full cascades            1.6 ions/s       179 ions/s (x  111)        343 ions/s (x  213)
+Ar 2 keV Si 45 deg, monolayer          42.0 ions/s      4213 ions/s (x  100)       8336 ions/s (x  198)

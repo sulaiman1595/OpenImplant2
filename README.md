@@ -1,0 +1,64 @@
+# OpenImplant 2 - Phases 1, 2, 3 and 4
+
+Start with CLAUDE.md (project, rules, commands), STATUS.md (where things stand),
+SOURCES.md (every equation and parameter and its source) and FILES.md (file list).
+
+Fast multi-core engine with TRIM (SRIM-2013) physics, next to the untouched reference
+(third_party/LunaSRIM-main). No crystal, channeling or dose effects yet (Phases 3-4).
+
+Install (Python 3.10+):
+
+    pip install numpy numba scipy lunasrim==1.0.0
+
+Run a TRIM.IN file:
+
+    python -m openimplant run path/to/TRIM.IN -n 100000 -t 16 -o out
+    python -m openimplant run path/to/TRIM.IN --sequential     # random numbers exactly as TRIM
+
+From Python:
+
+    import openimplant as oi
+    r = oi.simulate('TRIM.IN', n_ions=100000, threads=16)
+    r.scalar('range')            # (value, standard error), Angstrom
+    r.profile(r.rows()['vac_1']) # (profile, standard error) per Angstrom per ion
+
+Checks: `python -m pytest openimplant/tests`, `python benchmarks/bench.py 1 8 16`.
+Read VALIDATION.md, BENCHMARKS.md, PROVENANCE.md, MISSING.md.
+
+Phase 2 (dose, cm^-3, moments, Pearson, tilt/twist, molecules, sequences):
+
+    from openimplant import tcad
+    r = tcad.run([('SiO2', 20), 'Si'], tcad.Implant('BF2', 65, 1e15, tilt=7, twist=30), n_ions=100000)
+    depth, C, err = r.concentration('B')        # A, atoms/cm^3, standard error
+    r.components[0].moments()                    # Rp, sigma, skewness, kurtosis, lateral, each with error
+    r.write_csv('profile.csv')
+    tcad.moment_table(['Si'], 'As', [5, 10, 20, 50, 100, 200], tilts=(0, 7), path='table.csv')
+
+See examples/phase2_demo.py. Targets are amorphous: no channeling tail, no dose dependence yet.
+
+Phase 3a (perfect (100) silicon crystal, channeling; no damage, no oxide yet):
+
+    from openimplant import crystal
+    r = crystal.simulate_si('B', 15, tilt=7, twist=30, n_ions=20000, thickness=20000, temperature=300)
+    x = r.stopped()[:, 0]            # depths (A);  r.energy_balance(), r.info
+
+Channel tails are too shallow until the electronic stopping in channels is sourced (see VALIDATION.md).
+
+Dose effects and oxide on (100) silicon (B, P, As):
+
+    r = crystal.implant_si('As', 50, 5e14, tilt=7, twist=30, n_ions=6400, depth=4000, oxide=15)
+    r.amorphous_layers()                 # [(top, bottom)] in A
+    C, err = r.concentration(edges)      # atoms/cm^3 on your depth bins
+    r.depth_grid, r.frenkel              # stable Frenkel pairs / cm^3 versus depth
+
+Recoil cascades in the crystal:
+
+    r = crystal.simulate_si('As', 50, tilt=7, twist=30, n_ions=2000, thickness=6000, cascades=True)
+    r.T.sum(0)[3], r.T.sum(0)[4]         # vacancies and interstitials per depth bin (100 bins)
+
+Kinetic accumulative damage model (Tian et al. 1998; B, P, As, Si):
+
+    r = crystal.implant_kadm('As', 50, 5e14, tilt=7, twist=30, n_windows=32, depth=3000, flux=1e-3)
+    r.amorphous_layers()                 # [(top, bottom)] A, cells >= 50 % amorphous
+    r.per_cm3(6), r.per_cm3(7)           # remaining interstitials / vacancies (cm^-3) on 100 depth bins
+    r.stopped_depths()                   # ion depths, for the dopant profile

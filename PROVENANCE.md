@@ -1,0 +1,118 @@
+# PROVENANCE
+
+Rule: nothing enters the code without a row here. "L:" = lunasrim 1.0.0 file:function.
+"P" = lunasrim docs/physics.md equation number. Status "ported" = in openimplant/kernels/trim_kernel.py, checked ion by ion against the reference (VALIDATION.md A).
+
+## Phase 1: SRIM-equivalent physics (source = the frozen reference)
+| Item | Source | Status |
+|---|---|---|
+| Atomic density N = 0.6022 rho / mean mass; L0 = N^(-1/3) | L: trim_setup.TrimTarget; P 5.1 | ported |
+| Layer mean Z as integer, rounded half-to-even after each element | L: trim_setup.TrimTarget | ported |
+| Screening length 0.8853 x 0.5292 / (Z1^0.23 + Z2^0.23); e^2 = 14.4 (layer) and 14.41 (pair constants) | L: trim_setup.TrimTarget; P eq. 2 | ported |
+| Maximum impact parameter and free flight path | L: trim.TrimEngine.flight_path; P eqs. 16-17 | ported |
+| Path cuts at layer boundaries, surface and plot window; "next two paths randomised" counter | L: trim.TrimEngine._layer_boundary, _surface, cnt518 | ported |
+| Path = L x random (min L0) in full-cascade mode; L in quick mode; L0 in monolayer mode | L: trim.TrimEngine.flight_path; P 5.2 | ported |
+| Impact parameter p = sqrt(R / (pi L N)) | L: trim.TrimEngine._run_ion; P eq. 18 | ported |
+| Scattering: MAGIC for eps <= 10 (Newton, max 14 iterations, 3e-4), closed form for eps > 10; universal potential coefficients | L: trim.TrimEngine.magic; P eqs. 19-21 | ported |
+| Lab angles, recoil angle, energy transfer, direction update | L: trim.TrimEngine.magic, new_direction | ported |
+| Electronic stopping of an element (H, He, Li fits; heavy-ion scaling; Bethe with shell, Barkas, Bloch terms) | L: stopping.electronic_stopping_element, bethe; P eqs. 3-8 | reuse lunasrim to build tables |
+| Phase factor 0.92 and fade-out with velocity; Bragg rule; compound correction | L: stopping.phase_factor, fade_correction; P eqs. 9-10 | reuse lunasrim |
+| Stopping table: 1000 log-spaced energies, 1 eV to E0 + 1 eV, linear interpolation | L: trim_setup.TrimTarget.build_stopping; trim.TrimEngine.eloss | ported |
+| Energy-loss straggling: uniform, Bohr width 177 Z1 sqrt(Z2 N) with relativistic factor, low-energy branch | L: trim.TrimEngine.eloss; P eqs. 22-23 | ported |
+| Ion and recoils followed down to 1 eV | L: trim.TrimEngine (ef = 1) | ported |
+| Quick damage: partition function with 0.01 and 0.1334, modified Kinchin-Pease thresholds, phonon bookkeeping | L: trim.TrimEngine.on_kinchin_pease; P eqs. 24-25 | ported |
+| Full cascades: displacement if T > Ed, recoil energy T - Eb (not within 2 L0 of the surface), recoil flight L0, near-surface impact-parameter changes for Z < 21, 9 L0 surface rule, replacement rule | L: trim.TrimEngine.full_cascade, on_recoil_stop, replacement; P 5.5 | ported |
+| Sputtering: planar barrier E cos^2 >= Es, reflection otherwise | L: trim.TrimEngine.full_cascade, on_recoil_surface; P 5.6 | ported |
+| Default Ed / Eb / Es when missing in TRIM.IN | L: trim_setup.TrimTarget; P 5.6 | ported |
+| 100 depth bins, path split over bins, depth tallies | L: trim.TrimEngine.binfrac, tally_ion_path, on_* ; tally.py | ported (2-D depth x lateral arrays and the sputter-energy histogram are not accumulated) |
+| Range moments | L: trim.TrimEngine.on_ion_stop, ion_stats; output.py | ported |
+| Stopping and range tables (PRAL integration) | L: sr.StoppingTable | call lunasrim, no port planned |
+| TRIM.IN parsing, output file layouts | L: trimin.py, output.py | reuse / mirror |
+
+## TRIM behaviours kept on purpose (they are what TRIM.exe does)
+| Behaviour | Source |
+|---|---|
+| When the ion transfers less than Ed in a cascade mode, the cascade routine still runs with the first-recoil energy left over from the previous cascade (energy sums above 100 %) | L: trim.TrimEngine.full_cascade (re[1] only set if T > Ed) |
+| Ion transfers below Ed are booked as ion phonons and again as recoil phonons when below 1 eV | L: tally_ion_path, on_phonon |
+| `(d + N) / cx` path cut at the window edge (density added to a length) | L: trim.TrimEngine._surface |
+| pi = 3.1415926; e^2 = 14.4 and 14.41 in different places | L: trim_setup |
+| Random state restored after each cascade (types 1-3), so the ion path does not depend on its cascades | L: trim.TrimEngine.recoil |
+
+## Deliberate differences of the fast engine from the reference
+| Difference | Reason | Verified by |
+|---|---|---|
+| float64 everywhere instead of VB Single/Variant typing; standard math instead of x87 | speed; not needed for equivalence | VALIDATION A: same ions one by one |
+| energy-grid powers tabulated instead of recomputed | speed | VALIDATION A |
+| tallies accumulated un-normalised, per chunk of 64 ions | batch errors, thread independence | VALIDATION A, C |
+| parallel mode: ion i starts 2^32 x i draws further along TRIM's own random sequence (jump-ahead by modular exponentiation, openimplant/rng.py); Phase 0 planned counter-based streams, this keeps TRIM's generator instead | thread-count independence; ion 0 = TRIM's first ion | VALIDATION B, C; tests |
+| parallel mode: stale first-recoil energy reset at each chunk | chunks must be independent | VALIDATION B |
+| EXYZ / COLLISON outputs, types 4-8 not ported | out of Phase 1 scope | refused / documented |
+
+## Phase 2: TCAD outputs (openimplant/tcad.py, engine.beam_directions)
+| Item | Source | Status |
+|---|---|---|
+| Concentration = dose x stopped ions per bin / (ions x bin width) | definition | done; error = scatter of 20 batches |
+| Rp, straggling, skewness, kurtosis | Hoessinger diss. eqs. (3.3)-(3.7) | done; jackknife errors |
+| Pearson differential equation and coefficients a, b0, b1, b2, A | Hoessinger diss. eqs. (3.16)-(3.22) | done; curve by direct integration of the equation |
+| Tilt and twist | Hoessinger diss. sect. 2.2.4 | done; axes: x depth, y perpendicular to the primary flat, z parallel to it |
+| Molecular ions: dissociation at the surface, E_atom = m_atom / m_molecule x E0 | Tian et al. 1998, sect. IV-C | done; masses = SRIM default ion masses |
+| Beam divergence | none (input definition) | option, OFF by default |
+| Implant sequences add linearly; no dose effects | consequence of every ion seeing the undamaged target | done; stated in outputs/docs |
+
+## Phase 3a: perfect silicon crystal (openimplant/crystal.py, kernels/crystal_kernel.py)
+| Item | Source | Status |
+|---|---|---|
+| Diamond lattice, a = 5.4307 A, 8 atoms per cell | Hoessinger sect. 2.3.1; basis positions: standard crystallography | done; density set to 8/a^3 for the stopping table too |
+| (100) wafer, primary flat along [011], tilt/twist | Hoessinger sect. 2.2.4 | done |
+| Thermal vibration: Gaussian, Debye amplitude, displaced perpendicular to the motion, 490 K | Hoessinger eqs. 3.139-3.142, sect. 4.4.1.2; Wittmann Table 3.1 | done; reproduces the table |
+| Partner search, simultaneous collisions within 0.10 a, free flight = largest | Hoessinger sect. 4.4.1.2 | done |
+| Extra thresholds (0.05 a, 0.15 a, 30 deg) | same | available, NOT default: fail the every-atom-once test as extracted |
+| "Every atom ahead, previous partners excluded" rule | this code | default; justified by Gate 3 (collision rate 1.004 +- 0.003, depth within 1 % of the amorphous engine) |
+| p_max = 2.35 A | Hobler et al. 1991 | default; results shift by a few % between 2.35 A and a (convergence parameter) |
+| Simultaneous collisions: momentum transfers added, energy conserved | Hobler et al. 1991; Hoessinger sect. 4.4.2 | done |
+| Binary collision, electronic stopping table, straggling | TRIM (Phase 1 functions reused unchanged) | done; stopping is the same in channels as elsewhere (known deficiency) |
+| Damage estimate per recoil | TRIM's modified Kinchin-Pease (Phase 1) | tallied only; no accumulation |
+| Hobler local / non-local stopping, Lindhard-Scharff k, Table 3.3 parameters | Wittmann eqs. 3.16-3.23, Table 3.3 | coded, UNVERIFIED, refuses to run unless the two unreadable choices are given explicitly |
+| Stop energy 15 eV | none | this code's choice |
+
+## Phase 3b / 4a: oxide on the crystal, dose effects (crystal.implant_si)
+| Item | Source | Status |
+|---|---|---|
+| Amorphous oxide on top: Phase 1 (TRIM) engine through the oxide, ions handed to the crystal with energy, direction, lateral position | this code's construction from two validated engines | done; ions returning from the crystal to the oxide are not followed |
+| Frenkel pairs per recoil: E_nu = E/(1 + k_d g), g = 3.4008 e^(1/6) + 0.40244 e^(3/4) + e, k_d = 0.1337 Z^(2/3)/M^(1/2), e = 0.0115 Z^(-7/3) E | Hoessinger eqs. 3.144-3.147 | done |
+| N_d = 0 / 1 / 0.8 E_nu / (2 E_d), E_d = 15 eV | Hoessinger eq. 3.143 (middle cases cut off), Wittmann eqs. 3.28-3.30 as summarised (kappa = 0.8, E_d = 15 eV) | done |
+| Stable pairs nu_gen f_rec (1 - N_V/N_sat); f_rec, N_sat for B, P, As | Wittmann eqs. 3.31-3.34, Table 3.4 | done; CALIBRATION values of another simulator, B/P/As in Si only |
+| Partner placed at random with probability (rho_V + rho_I)/rho_a, 1 above; rho_a = 2e22 cm^-3 | Hoessinger eq. 3.174, sect. 4.4.4; Hoessinger and Selberherr 1999 eq. 2 | done; random placement = impact parameter pmax sqrt(R), random azimuth |
+| Dose applied in steps, d C/d G = f_rec (1 - C/N_sat) integrated per step | this code (exact integral of the cited law) | done; 25/50/100 steps agree |
+| Kinetic accumulative damage model (defect diffusion, clustering, pockets, windows) | Tian et al. 1998 | NOT coded; needs recoil cascades in the crystal first |
+
+## Phase 4b: recoil cascades in the crystal (cascades=True)
+| Item | Source | Status |
+|---|---|---|
+| Displacement above E_d = 15 eV creates a vacancy; the recoil is followed with the same transport as the ion; interstitial where it stops | Hoessinger eqs. 3.152-3.153, 3.162; E_d: Wittmann, Tian et al. 1998 Table I | done |
+| Recoil direction = minus the momentum transfer of that binary collision | momentum conservation | done |
+| Recoil stopping and scattering: SRIM Si-in-Si table, universal potential | TRIM (Phase 1 functions) | done |
+| Replacement: stopping silicon recoil takes the site of the atom it has just displaced | TRIM's rule (lunasrim on_recoil_stop), adapted | done; a choice |
+| No binding energy, stop at 15 eV, no surface binding | none | choices of this code |
+| Scaling of all transfers when simultaneous collisions exceed the projectile energy | energy conservation ("by scaling", Hobler et al. 1991) | done |
+
+## Phase 4c: kinetic accumulative damage model (crystal.implant_kadm, kernels/kadm.py)
+| Item | Source | Status |
+|---|---|---|
+| Only single V and I mobile; nu = 1e13 exp(-Em/kT), Em 0.45 / 0.55 eV; D = d^2 nu / 6, d = sqrt(3)/4 a | Tian et al. 1998 eqs. (1)-(2), Table I | done; event-by-event random walk |
+| dt = 1/(6.25e18 flux area) between cascades in a window | eq. (3) | done; flux is a user input, default 1e-3 A/cm^2 (reproduces the footnote's 0.5 ms; the footnote's own flux value is inconsistent with eq. 3) |
+| Reaction radius n^(1/3) r0, r0 = 0.4 a; recombination, clustering rules, special cases | sect. II-C | done |
+| Surface is a sink | sect. II-C 4) | done |
+| Defect-dopant complexes | sect. II-C 3) | NOT done |
+| Amorphous at 10 % of the atom density per cell; rules stop inside | sect. II-D, Table I | done; cell = cube of 2a (size not given in the paper) |
+| Pa ("amorphous pocket probability") | sect. II-D, Table I values | values used; HOW it acts is my construction: opposite-type encounter freezes the mobile defect with probability Pa |
+| Dechanneling: single interstitial = extra atom; cluster of n = n atoms at random in a sphere n^(1/3) r_c; amorphous region = random collisions | sect. II-E eq. (4), Table I r_c | done; "dumbbell configuration" simplified to one atom at the interstitial position |
+| Implant windows 10a x 10a, periodic sideways, n = dose x area real ions | sect. III | done |
+| Shadow ions | sect. III | NOT done |
+| Random hop directions (paper: lattice sites / tetrahedral-hexagonal path) | none | simplification, same D |
+| Vacancies are not removed from the lattice for later ions | none | simplification |
+| Struck interstitials are not set in motion | none | simplification |
+
+## Later phases
+Rows are added only when a source is in ./refs and has been read (see SOURCES.md, MISSING.md).
+No CALIBRATION parameters exist yet.
