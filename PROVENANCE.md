@@ -129,3 +129,9 @@ No CALIBRATION parameters exist yet.
 | Item | Source | Status |
 |---|---|---|
 | implant_kadm(amorphous_is_si=True): ions in an amorphous cell see amorphous silicon only; interstitials there are not extra partners | Tian et al. 1998 sect. II-E (third dechanneling mechanism), read in full | coded, OFF by default (R6); default (as first coded) departs from the paper here |
+
+## Phase 5e addition
+| Item | Source | Status |
+|---|---|---|
+| implant_si(damage_model='tian1997'): n = 0.8 E/(2 E_d), delta n = n f_rec (1 - N/N_alpha), P = 0.1 N/N_alpha, N_alpha = 10 % of the lattice density, f_rec B 0.08, P 0.4, Si 0.4, As 0.6 | Tian et al., SISPAD 1997, eqs. 1-3, read in full | coded, OFF by default; CALIBRATION values of UT-MARLOWE |
+| its mapping: encounter = lattice partner placed at random; N = displacements on 100 depth bins; amorphous when N >= amorphous_at N_alpha (required input) | this code | choices of this code; the first one is the suspected reason for too little dechanneling (VALIDATION, Phase 5e) |

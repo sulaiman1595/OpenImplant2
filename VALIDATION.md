@@ -514,3 +514,38 @@ With f near 0.3 both doses agree with RBS within about 2 sigma. This is NOT adop
 calibration on two points), but it means: the Phase 5c statement "damage is retained too readily"
 is not established. The data cannot separate an excess of damage from the unstated normalisation.
 What stands: this code's own cell-fraction measure gives 409 +- 11 and 630 +- 11 A (z +4.4, +4.0).
+
+# VALIDATION - Phase 5e (UT-MARLOWE's 1997 statistical damage model as an option), 2026-11-15
+
+Code: implant_si(damage_model='tian1997', amorphous_at=...), OFF by default (crystal.py, block
+"Statistical damage model of UT-MARLOWE 4.0"; source notes refs/TIAN1997_SISPAD_NOTES.md).
+Default path: gate4 and the determinism hashes identical to validation/pc_run apart from run times;
+pytest 69 passed (new: test_tian1997_damage_model, including the closed form of eq. 2).
+Script and log: validation/phase5e/tian1997_vs_data.py, tian1997_vs_data.log. Nothing fitted.
+
+(a) SIMS, Phase 5a metric unchanged, default srim stopping, 64,000 ions, 39 levels compared with both
+dose models:
+| | mcimpl (default) | tian1997, amorphous_at 0.90 / 0.95 / 0.99 |
+|---|---|---|
+| median abs(z) | 3.4 | 6.6 / 10.4 / 6.0 |
+| levels within 3 sigma | 19 | 10 / 11 / 14 |
+- Off-axis boron (B 15 keV 7/30, 5e14-8e15): both models within 3 sigma.
+- Off-axis arsenic tails (50 keV 1e14): mcimpl too shallow (level 6: 1414 vs 2105 A), tian1997 too
+  deep or right depending on amorphous_at (2294 / 2344 / 2096 A): the data are bracketed.
+- Near-axis implants at high dose are far too deep with tian1997: As 50 keV 1e14 1/0 level 3:
+  2887 vs 1271 A; P 80 keV 5e14 0/0 level 2: 4284 vs 2323 A; B 15 keV 8e15 1/0 level 2: 1869 vs 1347 A.
+  Channeling survives the damage: below amorphisation the encounter probability is at most 0.1.
+(b) As 50 keV 7/30 amorphous layer by Tian's measure (100 N/N_alpha, edge 85-25 % extrapolated),
+scatter of 5 seeds: 1e14: 197 +- 6 A (RBS 338 +- 12); 5e14: 475 +- 10 A (RBS 562 +- 12); too thin at
+both doses (KADM with amorphous_is_si: too thick). amorphous_at hardly changes this measure. At 5e13
+the edge fit returns a negative thickness (the profile barely reaches 85 %): no layer.
+
+Reading of the result:
+- As mapped onto this code, the 1997 model does NOT improve on the default dose model; it is not
+  adopted and stays off.
+- The likely reason is the mapping, not shown to be the model: the paper's "defect encountering"
+  puts an interstitial (dumbbell) in the ion's way, an extra scatterer inside the channel; this code
+  instead randomises the position of the lattice partner with the same probability, which
+  dechannels much less. gamma = 0.1 and f_rec were fitted with UT-MARLOWE's mechanism and transport
+  (CALIBRATION, R5). Coding the encounter as an added atom needs a kernel change (not done).
+- Also not coded: the paper's rule for large single-collision energies (B 80 keV rows marked *).

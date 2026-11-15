@@ -629,3 +629,4 @@ Total files listed below: 589
 | `validation/phase5c/rbs_compare.py` (+ log) | KADM amorphisation by Tian's measure against the digitised RBS edges of Fig. 2(b) |
 | `validation/phase5d/retention_scan.py`, `normalisation_scan.py` (+ logs) | sensitivity of the As amorphous layer to model settings and to the unstated normalisation |
 | `refs/TIAN1997_SISPAD_NOTES.md` | notes on Tian et al., SISPAD 1997 (UT-MARLOWE Kinchin-Pease damage model), read from the open TU Wien archive |
+| `validation/phase5e/tian1997_vs_data.py` (+ log), `gate4_default.log`, `determinism.log` | Tian 1997 dose model against SIMS and RBS; default-path regression |

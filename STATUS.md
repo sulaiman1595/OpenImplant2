@@ -123,6 +123,13 @@ Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (ne
   statistical ("Kinchin-Pease") damage model with all its parameters (refs/TIAN1997_SISPAD_NOTES.md).
   Candidate for a sourced second option of implant_si; not coded.
 
+### Phase 5e - UT-MARLOWE's 1997 statistical damage model as an option (branch phase5e-tian1997)
+- implant_si(damage_model='tian1997', amorphous_at=...), OFF by default; default path bit for bit.
+- Against the data, nothing fitted: worse than the default dose model on SIMS (median |z| 6-10 against
+  3.4); near-axis high-dose profiles far too deep (too little dechanneling); As layer too thin against
+  RBS (197 / 475 A against 338 / 562). Not adopted. Suspect: this code's mapping of "encountering a
+  defect" (partner randomised instead of an interstitial added).
+
 ## Not done (in the order it should be tackled)
 1. Electronic stopping inside channels (the largest accuracy gap; channel tails too short,
    e.g. B 80 keV on axis ends at ~5600 A vs ~7000-7500 A in the SIMS of Tian Fig. 10(b),

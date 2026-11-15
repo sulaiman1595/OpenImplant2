@@ -72,7 +72,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (68 tests)
+  tests/                pytest suite (69 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs

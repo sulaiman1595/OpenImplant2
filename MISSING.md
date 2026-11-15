@@ -138,3 +138,8 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   probably the "[30]" material).
 - Note: the TU Wien proceedings archive forbids directory listings; SISPAD 1997 files are named by
   IEEE article number (pdfs/sispad1997/00NNNNNN.pdf), which is how this paper was located.
+
+## Phase 5e (2026-11-15)
+- Tian 1997 model: when a region "reaches" N_alpha (eq. 2 only approaches it); whether N counts pairs
+  or I + V; cell size; the rule for large single-collision energies; how the dumbbell is placed.
+- Not coded: defect encounter as an added interstitial atom in the statistical dose model.

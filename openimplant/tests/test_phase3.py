@@ -114,3 +114,20 @@ def test_kadm_amorphous_is_si():
     assert a.amorphous_fraction().max() > 0.9                 # the layer is amorphous at this dose
     assert share(c) < 0.25 * share(a)
     assert c.stopped_depths().mean() > a.stopped_depths().mean()
+
+
+def test_tian1997_damage_model():
+    kw = dict(tilt=7, twist=30, n_ions=640, depth=3000, n_batches=10)
+    with pytest.raises(ValueError):                           # amorphous_at is not in the paper: required
+        C.implant_si('As', 30, 1e14, damage_model='tian1997', **kw)
+    a = C.implant_si('As', 30, 1e15, **kw)
+    b = C.implant_si('As', 30, 1e15, damage_model='mcimpl', **kw)
+    assert np.array_equal(a.FIN, b.FIN)                        # default unchanged
+    t = C.implant_si('As', 30, 1e15, damage_model='tian1997', amorphous_at=0.95, **kw)
+    assert t.f_rec == 0.6 and abs(t.n_sat - 0.1 * 8 / C.A_SI ** 3 * 1e24) < 1e15
+    assert t.frenkel.max() <= t.n_sat * (1 + 1e-12)           # eq. 2 saturates at N_alpha
+    assert len(t.amorphous_layers()) == 1
+    lo = C.implant_si('As', 30, 1e12, damage_model='tian1997', amorphous_at=0.95, **kw)
+    assert lo.amorphous_layers() == []
+    # closed form of eq. 2 for one bin: N = N_alpha (1 - exp(-f_rec G / N_alpha))
+    assert np.allclose(t.frenkel, t.n_sat * (1 - np.exp(-t.f_rec * t.generated / t.n_sat)), rtol=1e-9)

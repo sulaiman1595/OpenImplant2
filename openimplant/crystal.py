@@ -96,6 +96,30 @@ def hobler_setup(z1, m1, z2, column_is, energy_unit, table='wittmann'):
 RECOMB_SI = {5: (0.139, 4e21), 15: (1.0, 2e22), 33: (2.1, 5e22)}
 RHO_AMORPH = 2e22
 
+# Statistical damage model of UT-MARLOWE 4.0 (Tian et al., SISPAD 1997, pp. 309-312; notes in
+# refs/TIAN1997_SISPAD_NOTES.md), implant_si(damage_model='tian1997'), OFF by default:
+#   n = kappa E / (2 E_d), kappa = 0.8, E_d ~ 15 eV                       eq. (1)
+#   delta n = n f_rec (1 - N / N_alpha)                                    eq. (2)
+#   defect encountering probability P = gamma N / N_alpha, gamma = 0.1     eq. (3)
+#   N_alpha = critical defect density for amorphisation = 10 % of the lattice density;
+#   in an amorphised region N = N_alpha
+#   f_rec fitted per species with UT-MARLOWE: CALIBRATION (R5). Stated validity: energies up to
+#   150 keV (As), 100 keV (P), 50 keV (B); the paper's rule for larger single-collision
+#   energies is not specified and NOT coded.
+# How it is mapped onto this code (choices of this code, not in the paper):
+#   - n per recoil: the modified Kinchin-Pease count already tallied with damage_constants='mcimpl'
+#     (0.8 E_nu / (2 E_d), E_d = 15 eV, with its 0 / 1 cases below 2.5 E_d);
+#   - N is the density of the defects counted by eq. (1) (displacements), on the 100 depth bins;
+#   - "encountering a defect": the collision partner is placed at random with probability P
+#     (the kernel's existing mechanism; the paper puts an interstitial in a dumbbell and remarks
+#     that a random interstitial changes little);
+#   - eq. (2) approaches N_alpha only asymptotically, so "reaches the critical value" needs a
+#     criterion the paper does not give: a bin is amorphous when N >= amorphous_at x N_alpha,
+#     amorphous_at is a REQUIRED input (no default, R4); amorphous = every partner at random.
+TIAN97_FREC = {5: 0.08, 15: 0.4, 14: 0.4, 33: 0.6}
+TIAN97_GAMMA = 0.1
+TIAN97_NALPHA = 0.10 * 8.0 / A_SI ** 3 * 1e24          # cm^-3
+
 
 class Setup(object):
     """everything that does not change from ion to ion"""
@@ -275,7 +299,7 @@ class ImplantSiResult(object):
 
     def amorphous_layers(self):
         """[(top, bottom)] in A from the top surface where rho_V + rho_I >= rho_a"""
-        am = 2 * self.frenkel >= RHO_AMORPH
+        am = self.frenkel >= self.__dict__.get('amorphous_pairs', RHO_AMORPH / 2)
         out, start = [], None
         for k in range(100):
             if am[k] and start is None:
@@ -289,7 +313,7 @@ class ImplantSiResult(object):
 
 def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=None, oxide=0.0,
                damage=True, f_rec=None, n_sat=None, n_batches=50, threads=None, chunk=64, seed=(0, 0),
-               divergence=0.0, **kw):
+               divergence=0.0, damage_model='mcimpl', amorphous_at=None, **kw):
     """Implant `dose` (cm^-2) into (100) silicon, optionally through an amorphous SiO2 layer
     of thickness `oxide` (A), with damage accumulation (see RECOMB_SI above).
 
@@ -300,6 +324,9 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     Damage: the dose is applied in `n_batches` steps; within a step all ions see the same
     damage.  Each simulated ion stands for dose / n_ions real ions per cm^2.
     depth: thickness of the simulated crystal (A) = range of the damage grid (100 bins).
+    damage_model: 'mcimpl' (default; Wittmann Table 3.4) or 'tian1997' (UT-MARLOWE's Kinchin-Pease
+    damage model, see TIAN97_FREC above; needs amorphous_at, e.g. 0.95: fraction of N_alpha at
+    which a depth bin counts as amorphous, a value the paper does not give).
     """
     n = int(n_ions)
     if n % (n_batches * chunk):
@@ -330,6 +357,18 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
         FINALL[pre] = F[pre][:, :5]
     D = np.ascontiguousarray(D[:, :3])
     z1 = st.z1
+    if damage_model not in ('mcimpl', 'tian1997'):
+        raise ValueError(damage_model)
+    tian = damage and damage_model == 'tian1997'
+    if tian:
+        if amorphous_at is None or not 0.0 < amorphous_at < 1.0:
+            raise ValueError("damage_model='tian1997': give amorphous_at (0 < value < 1), the fraction of N_alpha at "
+                             "which a bin is amorphous; the paper does not state it (MISSING.md)")
+        if f_rec is None:
+            if z1 not in TIAN97_FREC:
+                raise KeyError('Tian et al. 1997 give f_rec for B, P, Si, As (and BF2); give f_rec')
+            f_rec = TIAN97_FREC[z1]
+        n_sat = TIAN97_NALPHA
     if damage:
         if f_rec is None or n_sat is None:
             if z1 not in RECOMB_SI:
@@ -346,7 +385,10 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     Ts, Ss = [], []
     for b in range(n_batches):
         sl = slice(b * nb, (b + 1) * nb)
-        PD = np.minimum(2 * C / RHO_AMORPH, 1.0) if damage else np.zeros(100)
+        if tian:
+            PD = np.where(C >= amorphous_at * n_sat, 1.0, TIAN97_GAMMA * C / n_sat)
+        else:
+            PD = np.minimum(2 * C / RHO_AMORPH, 1.0) if damage else np.zeros(100)
         FIN, T, S = st.run(D[sl], E[sl], s, b * nb, PD=PD, threads=threads, chunk=chunk)
         Ts.append(T)
         Ss.append(S)
@@ -365,7 +407,8 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     return ImplantSiResult(FIN=FINALL, T=np.concatenate(Ts), S=np.concatenate(Ss), dose=float(dose), n_ions=n,
                            oxide=float(oxide), binw=binw, depth_grid=oxide + binw * (np.arange(100) + 0.5),
                            frenkel=C, generated=gen, history=hist, info=st.info, f_rec=f_rec, n_sat=n_sat,
-                           seconds=time.perf_counter() - t0, entered=int((~pre).sum()))
+                           seconds=time.perf_counter() - t0, entered=int((~pre).sum()), damage_model=damage_model,
+                           amorphous_pairs=(amorphous_at * n_sat if tian else RHO_AMORPH / 2))
 
 
 # ---------------------------------------------------------------------------
