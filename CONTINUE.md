@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15 night, Phase 5h (diagnosis) finished, merged and pushed.
+Last updated: 2026-11-15 night, Phase 5h merged and pushed; five new PDFs read.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -33,18 +33,18 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
   channel contrast (axis / random 0.79 instead of 0.88).
 
 ## Next steps
-0. Read the five PDFs the user added to refs/ (untracked, not in git): "Precise ion-implantation
-   analysis including channeling effects", "SIMS modular approach to ultra-low energy implants ...",
-   "Paradoxical boron profile broadening ... screen oxide", "Parallel algorithm design ... ion
-   implantation in silicon", "P3I ... PIII dose prediction". Look first for a sourced channel-stopping
-   contrast (impact-parameter or density dependence with numbers) and for SIMS data with stated
-   conditions. Notes into refs/IEEE_PAPERS_NOTES.md (or a new notes file), SOURCES.md.
-0b. If a source gives a stronger channel contrast with stated parameters: plan a phase (new option,
-   OFF by default; METRIC fixed first; data/cai1999 and data/tian1998 ready). Note that by the
-   Phase 5f rule even Cai's published curves fail at 7/30: consider stating that in any new METRIC.
+0. DONE (2026-11-15): the five PDFs added to refs/ are read (refs/IEEE_PAPERS_NOTES.md, last
+   section). None gives a channel-stopping formula with numbers (Takeda 1986 cites Krimmel 1975
+   without the formula). Park et al. IEDM 1991 confirms the beam divergence "typically <= 0.5 deg"
+   and holds SIMS of boron through 10-40 nm screen oxide at 0/0 and 7/30 (15-80 keV).
+0b. Candidate next phase: screen-oxide test against Park 1991 (oxide thickness trend at 0/0 and 7/30,
+   80 keV; "deeper with thicker oxide at 7/30"). First check whether its figures can be digitised
+   (scan quality, axes, stated dose / oxide per curve); fix the METRIC before running implant_si.
+0c. Channel stopping stays open (Phases 5f-5h): needs a sourced, stronger channel contrast, SRIM's
+   fitted screening length, or UT-MARLOWE details. Ask the user only if a source must be supplied.
 1. Two other files still hold page 1 only ("A compact model ...", and the space-named 2-D / 3-D file,
    whose full version exists under the underscore name): low priority.
-2. Check on the page image: beam divergence "at most 0.5 deg" (Park 1991 p. 3; Lim 1995).
+2. DONE for Park 1991 ("typically <= 0.5 deg", page image); Lim 1995 not checked.
 3. Read in full (text first, images only for equations): the 10-page 2-D / 3-D paper, Obradovic et al.,
    Li et al., the two Micron data papers, the 2024 channeling / co-implant paper; add to the notes.
 4. If Klein 1990 arrives complete: read it, then plan a channel-stopping phase from it (metric of

@@ -184,3 +184,32 @@ Heavy-ion effective charge, summary in my words:
 - The book states that SRIM's heavy-ion stopping solves for q AND Lambda numerically against >10,000
   measurements; Lambda is simplified into four straight-line segments with a per-ion amplitude factor
   (Figs. 3-24, 3-25: no numbers printed); BK theory deviates for q < 0.5; Fig. 3-21 covers Ne to U.
+
+## Five PDFs added by the user to refs/ (2026-11-15), read in full (text layer; one line checked on the image)
+Not in git (IEEE Xplore downloads). sha256 prefixes in brackets.
+1. Takeda, Tazawa, Yoshii, IEEE TED 33, 1278 (1986), "Precise ion-implantation analysis including
+   channeling effects" [e55f2ccb3aa009e5]. 2-D Boltzmann-transport model with ions split into channel
+   and random by the critical angle; channel ions: Onderdelinden nuclear cross-section, electronic
+   stopping of Krimmel (Phys. Lett. 53A, 231 (1975): cited, NOT given); dechanneling by defects via a
+   channeling ratio Rc = 1 - N_r/2N_c (or N_c / 2N_r), N_c = f_c N_s with f_c = 4e-6 fitted
+   (CALIBRATION; N_c about 2e17 cm^-3), As and B, 5-130 keV, (111) and (100) at 8 / 15 deg off.
+   Use here: none for channel stopping (formula not printed); a historical dose-dechanneling model.
+2. Park, Klein, Tasch, Simonton, Lux, IEDM 1991, pp. 67-70, "Paradoxical boron profile broadening
+   caused by implantation through a screen oxide layer" [be5711a212c74055]. B into (100) Si, bare and
+   through thermal oxide 10-40 nm, 15-80 keV, 1e14-2e15 (as printed, partly unreadable in the text
+   layer), tilt 0-10 deg, rotation 0 / 30 deg; Eaton NV6200AV; SIMS CAMECA IMS-3f, O2+ 2.75 keV/atom,
+   depth scale by stylus profilometer "accurate to within 5 %". Beam divergence "typically <= 0.5 deg"
+   (checked on the page image). Findings: at 0/0 a thicker oxide gives shallower profiles; at 7/30 and
+   80 keV a thicker oxide gives DEEPER profiles (ions scattered into <100>); 35 keV through 40 nm is
+   fully randomised, 80 keV is not; residual channeling remains after full randomisation (vs
+   preamorphised Si). UT-MARLOWE angular distributions at the interface (Fig. 5). Figures 1-3, 6-8 hold
+   SIMS curves: a test of the oxide hand-off and of channeling after randomisation (not digitised).
+3. Chia, Edgell, Biswas, IEEE 1999 (IIT), "SIMS modular approach to ultra-low energy implants"
+   [b23903e264101492]. SIMS method paper: quadrupole vs magnetic-sector instruments; B standards
+   traceable to NIST SRM 2137 (+-6 %), As / P +-15 %; B 0.5-5 keV 5e14 into preamorphised Si (Fig. 3,
+   energy and dose partly unreadable). Use: background on SIMS accuracy only.
+4. Qi et al., ICPADS 2023, "Parallel algorithm design ... ion implantation in silicon"
+   [fd6ecf52a2381cbd]. MPI / OpenMP parallelisation of a molecular-dynamics cascade code (ZBL-type
+   pair potential, eq. 8). No transport or stopping model of use here.
+5. Yousaf, Bradley, ICOPS 2021, "P3I: a simulation code for PIII dose prediction" [585c5a566ed02a14].
+   One-page abstract on plasma-immersion sheath dynamics. Not relevant.
