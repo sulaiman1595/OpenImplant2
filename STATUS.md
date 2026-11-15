@@ -164,6 +164,12 @@ Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (ne
   figure for silicon. So the local electron-density stopping model can be built once an HFS silicon
   density is available (tables, or computed and validated here).
 
+### Phase 5g step 1 - electron density of crystalline silicon (branch phase5g-density-stopping)
+- Atom solver validated against NIST (silicon, LDA: total energy within 4e-4 Ha, valence eigenvalues
+  within 3e-6 Ha). Hartree-Fock-Slater silicon atoms superposed on the diamond lattice give an
+  interstitial density of 0.1193 e/A^3 (Cai et al.: 0.119) and I = 112.0 eV (Ziegler: 111.4).
+- The density table is in data/silicon_density. The stopping model itself (step 2) is not coded yet.
+
 ## Not done (in the order it should be tackled)
 1. Electronic stopping inside channels (the largest accuracy gap; channel tails too short,
    e.g. B 80 keV on axis ends at ~5600 A vs ~7000-7500 A in the SIMS of Tian Fig. 10(b),

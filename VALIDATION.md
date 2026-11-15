@@ -595,3 +595,39 @@ What is established, now at three energies:
 Reported only, <110> (beam along [110] of a (100) crystal, an emulation): srim -11 to -25 %; both
 Hobler readings +24 to +83 % (far too deep). Either the emulation or the impact-parameter model fails
 for this wide channel; not investigated.
+
+# VALIDATION - Phase 5g step 1 (electron density of crystalline silicon), 2026-11-15
+
+Purpose: the one missing ingredient of the local electron-density stopping model (Klein 1990, Cai 1999).
+Sources say how it is built, not its numbers: Hartree-Fock-Slater free atoms (Herman and Skillman) on
+the lattice sites, spherical inside a muffin-tin sphere, the rest spread uniformly between the spheres
+(Ziegler, Handbook of Stopping Cross-Sections ..., and the SRIM textbook; silicon is not among the
+elements for which the Moruzzi-Janak-Williams densities were used). So it is computed here and
+checked against every published number that depends on it.
+
+Solver (validation/phase5g/atom.py): self-consistent spherical atom, grid r = s^2, second-order finite
+differences, analytic inner boundary. Validation against NIST, Atomic Reference Data for Electronic
+Structure Calculations, silicon, LDA (VWN): E_tot -288.198815 (NIST -288.198397) at 16,000 points,
+error falling by 4 per grid doubling (-7.1e-3, -1.8e-3, -4.2e-4 Ha); eigenvalues within 1.6e-4 Ha
+(1s) and 3e-6 Ha (3s, 3p). Exact hydrogen-like test used to find and remove a boundary error.
+
+Silicon density (validation/phase5g/silicon_density.py, log silicon_density.log; data/silicon_density):
+| Atom model | Construction | I atom (eV) | electrons outside the sphere | background (e/A^3) | I solid (eV) |
+|---|---|---|---|---|---|
+| HFS, Latter tail | truncated atom | 112.0 | 1.931 | 0.1462 | 123.0 |
+| HFS, Latter tail | superposition of neighbour tails | 112.0 | 1.577 | 0.1193 | 124.8 |
+| HFS, no Latter | truncated / superposition | 114.4 | 1.853 / 1.528 | 0.1403 / 0.1157 | 123.4 / 125.1 |
+| LDA (VWN) | truncated / superposition | 107.1 | 2.093 / 1.703 | 0.1584 / 0.1289 | 118.7 / 120.4 |
+| published | | 111.4 (Ziegler Table 1) | 0.798 (Cai) | 0.119 (Cai) | 123.5 (Ziegler Table 1) |
+Muffin-tin radius = half the nearest-neighbour distance, 1.1758 A (touching spheres); 40 neighbour
+shells. I = mean ionisation potential in the local plasma approximation, lambda = 1.
+
+Result: the Hartree-Fock-Slater atom with the Latter tail, with neighbour tails superposed, gives an
+interstitial density of 0.1193 e/A^3: the value printed by Cai et al. (0.119) to three digits. Its
+isolated-atom I is 112.0 eV against the handbook's 111.4 (0.5 %), and the solid I values bracket the
+handbook's 123.5 (123.0 truncated, 124.8 superposed). This construction is adopted for the stopping
+model: data/silicon_density/si_hfs_latter_superposition.csv.
+Not reproduced: Cai's "0.798 electrons" outside the muffin-tin; here 1.577, almost exactly twice
+(0.789 x 2). With 1.577 electrons the interstitial density is the published 0.119 e/A^3; with 0.798 it
+would be 0.060. The printed density is therefore taken as the reliable number; the factor of two in
+the electron count is unexplained (MISSING.md).

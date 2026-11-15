@@ -156,3 +156,18 @@ What this settles:
 
 Also in refs/, not relevant: StoppingPowerandRangeofHeavyIonsinSolids.docx = scan of Randhawa and
 Virk, Radiat. Meas. 26, 541 (1996) (stopping formulas for track detectors).
+
+## Ziegler, Handbook of Stopping Cross-Sections of Energetic Ions in All Elements - read 2026-11-15
+File supplied by the user in refs/ ("The Stopping and Ranges of Ions in Matter _ Handbook of ...", 444
+pages with a text layer; sha256 starts c1a4a34131d1c72c). The user states the books he supplied are
+legitimate copies. NOT in git. Read: the section on charge distributions of elemental targets (PDF
+pages 17-23) and Table 1 (PDF page 29); summary in my words.
+- Same construction as in the SRIM textbook: Hartree-Fock-Slater atoms (Herman-Skillman) made into
+  first-order solids; Moruzzi-Janak-Williams solid-state densities only for some elements (the list
+  does not include silicon). Interstitial charge either uniform between the spheres ("discontinuous")
+  or continued at the last muffin-tin density ("continuous"). Worked examples: Al (0.72 electrons
+  outside) and Cu (0.64; discontinuity at 1.22 A).
+- Table 1: mean ionisation potential from the local plasma approximation with lambda = 1 for each
+  kind of density. Silicon: isolated atom 111.4 eV; first-order solid 123.5 eV (both interstitial
+  treatments); experimental 159 eV; fitted lambda 1.331. Used as check values in Phase 5g.
+- No table or figure of the silicon density itself; no muffin-tin radius for silicon.

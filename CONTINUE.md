@@ -14,7 +14,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
 
 ## Git
 - GitHub (private): sulaiman1595/OpenImplant2. `master` = 911d46f (through Phase 5f), pushed.
-- Local, NOT merged or pushed: `sources-ieee-notes` (notes on the IEEE papers, .gitignore, docs, this
+- Local, NOT merged or pushed: `phase5g-density-stopping` (current) on top of `sources-ieee-notes` (notes on the IEEE papers, .gitignore, docs, this
   file). Current branch: `sources-ieee-notes`. Merge and push only when the user says so.
 - The user says "Merge and push" at the end of each phase; merges are fast-forward; push the branch too.
 
@@ -33,19 +33,21 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    channel-stopping phase (new stopping option, OFF by default; metric and data of Phase 5f). If no:
    decide with the user whether to use a labelled substitute density (free-atom Hartree-Fock, or a fit
    to Golovchenko et al. 1982).
-0b. DONE (2026-11-15): the user confirmed he holds the SRIM textbook legitimately; pages 2-16 to 2-25
-   and 3-7, 3-8 were read (notes at the end of refs/IEEE_PAPERS_NOTES.md). Result: silicon's charge
-   distribution = Hartree-Fock-Slater free atom in a muffin-tin sphere + uniform interstitial
-   background (0.798 electrons per atom, Cai). The book gives no numbers for silicon.
-   PROPOSED NEXT PHASE (waiting for the user's go): "Phase 5g" -
-   (1) compute the HFS silicon atom (small self-consistent solver), validate against published HFS
-       eigenvalues / total energy and the 0.798-electron check (this fixes the muffin-tin radius);
-   (2) new stopping option, OFF by default: Klein 1990 eqs. 1-6 with the charge-state formulas of
-       Cai 1999, evaluated along the path with the local electron density; state both variants where
-       the sources differ (Klein F(r_s) vs Cai G(r_s); local vs mean r_s in the effective charge;
-       bracket squared or not); r_s0 = 1.109 A is Cai's CALIBRATION;
-   (3) test with the Phase 5f metric and data (data/cai1999), metric file written first.
-   The textbook PDF and the unrelated .docx are in .gitignore (not committed).
+0b. Phase 5g is IN PROGRESS on branch `phase5g-density-stopping` (on top of `sources-ieee-notes`).
+   Step 1 DONE and committed: silicon electron density (validation/phase5g, data/silicon_density;
+   VALIDATION.md "Phase 5g step 1"). Adopted table: data/silicon_density/si_hfs_latter_superposition.csv
+   (muffin-tin radius 1.1758 A, background 0.1193 e/A^3 = Cai's printed 0.119).
+   Step 2 TO DO (waiting for the user's go): new stopping option in crystal_kernel, OFF by default:
+   - along each free flight, electronic loss = integral of (Z1*)^2 S_p(v, r_s(x)) dx with the local
+     density = sum over nearby lattice atoms of the muffin-tin density, else the background;
+   - formulas: Klein 1990 eqs. 1-6; charge state: Cai 1999 eqs. 5, 8-11 (v_r, y_r, q, Lambda);
+   - explicit choices where sources differ: proton stopping correction Klein F(r_s) or Cai G(r_s);
+     effective charge with the local r_s (Klein) or the mean r_s0 (Cai, 1.109 A = CALIBRATION);
+     bracket squared (Cai) or not (Klein as printed);
+   - default 'srim' path must stay bit for bit (re-run gate3, gate4, determinism vs validation/pc_run);
+   - then METRIC first, test on data/cai1999 with the Phase 5f metric (validation/phase5f).
+   Books supplied by the user (SRIM textbook, Ziegler handbook) are read for the relevant pages; notes
+   at the end of refs/IEEE_PAPERS_NOTES.md; the files are not in git.
 1. Two other files still hold page 1 only ("A compact model ...", and the space-named 2-D / 3-D file,
    whose full version exists under the underscore name): low priority.
 2. Check on the page image: beam divergence "at most 0.5 deg" (Park 1991 p. 3; Lim 1995).

@@ -1,0 +1,9 @@
+diamond silicon: a = 5.4307 A; volume per atom 20.0206 A^3; touching (muffin-tin) radius 1.1758 A; 40 neighbour shells to 17.3 A
+published: <I> isolated 111.4 eV, first-order solid 123.5 eV (Ziegler Table 1); 0.798 electrons outside, 0.119 e/A^3 (Cai et al.)
+atom model             construction     <I> atom    e outside     background    <I> solid
+hfs_latter             truncated        112.0 eV        1.931    0.1462 e/A^3     123.0 eV
+hfs_latter             superposition    112.0 eV        1.577    0.1193 e/A^3     124.8 eV
+hfs                    truncated        114.4 eV        1.853    0.1403 e/A^3     123.4 eV
+hfs                    superposition    114.4 eV        1.528    0.1157 e/A^3     125.1 eV
+lda_vwn                truncated        107.1 eV        2.093    0.1584 e/A^3     118.7 eV
+lda_vwn                superposition    107.1 eV        1.703    0.1289 e/A^3     120.4 eV

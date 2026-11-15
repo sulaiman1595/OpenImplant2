@@ -637,3 +637,6 @@ Total files listed below: 589
 | `data/cai1999/` | boron SIMS curves of Cai et al. arXiv physics/9901056 Figs. 1-3, from vector paths |
 | `validation/phase5f/` | extract_cai.py, METRIC.md, compare_cai.py (+ log, json), vector_dump.py |
 | `refs/IEEE_PAPERS_NOTES.md` | first-pass notes on the 29 papers in refs/IEEE/ (PDFs not in git) |
+| `validation/phase5g/atom.py` | self-consistent atom solver (LDA for validation against NIST, Hartree-Fock-Slater for the model) |
+| `validation/phase5g/silicon_density.py` (+ log) | crystalline silicon electron density and its checks against published numbers |
+| `data/silicon_density/` | radial density tables inside the muffin-tin sphere and the interstitial background |

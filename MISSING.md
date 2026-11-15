@@ -181,3 +181,8 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   now: the HFS density of silicon as numbers (Herman and Skillman 1963, or our own validated
   calculation) and the muffin-tin radius (not printed; fixed by the 0.798-electron statement once the
   density is known).
+
+## Phase 5g step 1 (2026-11-15)
+- Settled by calculation and checks: the silicon electron density (HFS atoms with Latter tail,
+  superposed, touching muffin-tin spheres, uniform background 0.1193 e/A^3).
+- Unexplained: Cai et al. print 0.798 electrons outside the muffin-tin; this construction has 1.577.
