@@ -1,0 +1,26 @@
+fig1 (P 15 keV, <100>, tilt 0 / rotation 0, 1e13 cm^-2): tick 33.98 px = 500 A, decade 34.86 px, log-tick check 0.0012 decades
+   bca        49 points, peak 10^18.27 at   223 A, to  2406 A
+   reed       99 points, peak 10^18.32 at   205 A, to  2763 A
+   sims      126 points, peak 10^18.17 at   174 A, to  2000 A
+fig2 (P 50 keV, <100>, 0/0, 1e13 cm^-2 (sims) and 3e13 (sims3e13)): tick 29.28 px = 1000 A, decade 34.86 px, log-tick check 0.0005 decades
+   sims3e13    9 points, peak 10^18.27 at   666 A, to  6111 A
+   bca        49 points, peak 10^17.75 at   959 A, to  5471 A
+   reed       97 points, peak 10^17.75 at   916 A, to  6213 A
+   sims      140 points, peak 10^17.60 at   697 A, to  4799 A
+fig3 (P 100 keV, <100>, 0/0, 1e13 cm^-2 (sims) and 3e13 (sims3e13)): tick 38.06 px = 2000 A, decade 34.86 px, log-tick check 0.0005 decades
+   sims3e13   11 points, peak 10^18.05 at  1841 A, to  9760 A
+   bca        49 points, peak 10^17.53 at  1775 A, to  8194 A
+   reed       98 points, peak 10^17.47 at  1226 A, to  9505 A
+   sims       11 points, peak 10^17.44 at  1680 A, to  8411 A
+fig4 (P 200 keV, <100>, 0/0, 3e13 cm^-2): tick 25.38 px = 2000 A, decade 34.86 px, log-tick check 0.0005 decades
+   bca        49 points, peak 10^17.89 at  3452 A, to 11546 A
+   reed      100 points, peak 10^17.78 at  3097 A, to 13806 A
+   sims       14 points, peak 10^17.76 at  3437 A, to 13839 A
+fig6 (P 100 keV, <100>, tilt 10 / rotation 15, 1e13 cm^-2): tick 38.06 px = 1000 A, decade 34.86 px, log-tick check 0.0005 decades
+   bca        36 points, peak 10^17.77 at  1496 A, to  5000 A
+   reed       55 points, peak 10^17.83 at  1089 A, to  5000 A
+   sims       10 points, peak 10^17.85 at   969 A, to  3101 A
+fig7 (P 200 keV, <100>, tilt 8 / rotation 18, 3e13 cm^-2): tick 38.06 px = 2000 A, decade 34.86 px, log-tick check 0.0005 decades
+   bca        45 points, peak 10^18.04 at  2825 A, to  9833 A
+   reed       91 points, peak 10^18.17 at  2632 A, to 10000 A
+   sims       11 points, peak 10^18.10 at  2591 A, to  8190 A

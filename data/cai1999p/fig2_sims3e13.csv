@@ -1,0 +1,11 @@
+# Cai et al. arXiv physics/9901057 fig2, sims3e13 (P 50 keV, <100>, 0/0, 1e13 cm^-2 (sims) and 3e13 (sims3e13)); vector path, validation/phase5m/extract_cai_p.py
+depth_A,log10_conc
+0.00,18.00000
+665.98,18.27022
+1329.92,18.00000
+2329.92,17.54733
+3889.34,17.00000
+4770.49,16.54733
+5549.18,16.00000
+5889.34,15.52151
+6110.66,15.00000

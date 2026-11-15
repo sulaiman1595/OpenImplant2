@@ -1,0 +1,192 @@
+{
+ "source": "arXiv physics/9901057",
+ "pdf_sha256": "957b41f7380089027bdcd4c6e67da6d90ebb88ea4afe471ec9c3b657292821b7",
+ "figures": {
+  "fig1": {
+   "condition": "P 15 keV, <100>, tilt 0 / rotation 0, 1e13 cm^-2",
+   "frame_left": 220.91999840915196,
+   "tick_px": 33.984000318169606,
+   "depth_step_A": 500.0,
+   "decade_px": 34.86000214705867,
+   "y_1e18": 483.0600169637801,
+   "log_tick_check_decades": 0.0011971801399111026,
+   "curves": {
+    "bca": {
+     "points": 49,
+     "peak_log10": 18.273665800027405,
+     "peak_depth_A": 223.34046855714308,
+     "last_depth_A": 2406.426710680841
+    },
+    "reed": {
+     "points": 99,
+     "peak_log10": 18.316695057915112,
+     "peak_depth_A": 204.80218918149612,
+     "last_depth_A": 2763.064987055548
+    },
+    "sims": {
+     "points": 126,
+     "peak_log10": 18.173838482004726,
+     "peak_depth_A": 173.90529635499638,
+     "last_depth_A": 2000.353262103987
+    }
+   }
+  },
+  "fig2": {
+   "condition": "P 50 keV, <100>, 0/0, 1e13 cm^-2 (sims) and 3e13 (sims3e13)",
+   "frame_left": 220.91999840915196,
+   "tick_px": 29.280000265141343,
+   "depth_step_A": 1000.0,
+   "decade_px": 34.86000214705867,
+   "y_1e18": 278.4000041484833,
+   "log_tick_check_decades": 0.0005245425444313501,
+   "curves": {
+    "sims3e13": {
+     "points": 9,
+     "peak_log10": 18.270223599465588,
+     "peak_depth_A": 665.9836104505756,
+     "last_depth_A": 6110.6556066637895
+    },
+    "bca": {
+     "points": 49,
+     "peak_log10": 17.75043030425131,
+     "peak_depth_A": 959.0165658115519,
+     "last_depth_A": 5471.31150739396
+    },
+    "reed": {
+     "points": 97,
+     "peak_log10": 17.75043030425131,
+     "peak_depth_A": 915.9834451492995,
+     "last_depth_A": 6213.114623656185
+    },
+    "sims": {
+     "points": 140,
+     "peak_log10": 17.600688626871296,
+     "peak_depth_A": 696.7213155482946,
+     "last_depth_A": 4799.180189161118
+    }
+   }
+  },
+  "fig3": {
+   "condition": "P 100 keV, <100>, 0/0, 1e13 cm^-2 (sims) and 3e13 (sims3e13)",
+   "frame_left": 220.91999840915196,
+   "tick_px": 38.06400031816961,
+   "depth_step_A": 2000.0,
+   "decade_px": 34.85999400903771,
+   "y_1e18": 651.1799901720879,
+   "log_tick_check_decades": 0.0005247362000135869,
+   "curves": {
+    "sims3e13": {
+     "points": 11,
+     "peak_log10": 18.053356572375172,
+     "peak_depth_A": 1841.1104916814681,
+     "last_depth_A": 9760.404107867427
+    },
+    "bca": {
+     "points": 49,
+     "peak_log10": 17.531842405306197,
+     "peak_depth_A": 1774.9056906165022,
+     "last_depth_A": 8193.56954963495
+    },
+    "reed": {
+     "points": 98,
+     "peak_log10": 17.46815852848868,
+     "peak_depth_A": 1226.3563892988732,
+     "last_depth_A": 9505.044198377047
+    },
+    "sims": {
+     "points": 11,
+     "peak_log10": 17.435456564998194,
+     "peak_depth_A": 1680.3281364037955,
+     "last_depth_A": 8411.097411208106
+    }
+   }
+  },
+  "fig4": {
+   "condition": "P 200 keV, <100>, 0/0, 3e13 cm^-2",
+   "frame_left": 220.91999840915196,
+   "tick_px": 25.380000227264002,
+   "depth_step_A": 2000.0,
+   "decade_px": 34.85999400903771,
+   "y_1e18": 651.1799901720879,
+   "log_tick_check_decades": 0.0005247362000135869,
+   "curves": {
+    "bca": {
+     "points": 49,
+     "peak_log10": 17.889845354230417,
+     "peak_depth_A": 3451.536663551288,
+     "last_depth_A": 11546.09897466503
+    },
+    "reed": {
+     "points": 100,
+     "peak_log10": 17.781412159316613,
+     "peak_depth_A": 3096.9267323645117,
+     "last_depth_A": 13806.146654205151
+    },
+    "sims": {
+     "points": 14,
+     "peak_log10": 17.755594598556915,
+     "peak_depth_A": 3437.3518815274156,
+     "last_depth_A": 13839.243196339517
+    }
+   }
+  },
+  "fig6": {
+   "condition": "P 100 keV, <100>, tilt 10 / rotation 15, 1e13 cm^-2",
+   "frame_left": 220.91999840915196,
+   "tick_px": 38.06400031816961,
+   "depth_step_A": 1000.0,
+   "decade_px": 34.85999400903771,
+   "y_1e18": 661.67999032855,
+   "log_tick_check_decades": 0.0005247317117105244,
+   "curves": {
+    "bca": {
+     "points": 36,
+     "peak_log10": 17.767641953162716,
+     "peak_depth_A": 1495.9020339680344,
+     "last_depth_A": 4999.999904432755
+    },
+    "reed": {
+     "points": 55,
+     "peak_log10": 17.834768731691785,
+     "peak_depth_A": 1089.218422574377,
+     "last_depth_A": 4999.999904432755
+    },
+    "sims": {
+     "points": 10,
+     "peak_log10": 17.84509463544181,
+     "peak_depth_A": 969.419930680246,
+     "last_depth_A": 3100.5673573275576
+    }
+   }
+  },
+  "fig7": {
+   "condition": "P 200 keV, <100>, tilt 8 / rotation 18, 3e13 cm^-2",
+   "frame_left": 220.91999840915196,
+   "tick_px": 38.06400031816961,
+   "depth_step_A": 2000.0,
+   "decade_px": 34.860010285079625,
+   "y_1e18": 455.2200263145569,
+   "log_tick_check_decades": 0.0005246295316736482,
+   "curves": {
+    "bca": {
+     "points": 45,
+     "peak_log10": 18.039586347738513,
+     "peak_depth_A": 2824.716798935585,
+     "last_depth_A": 9832.913822655204
+    },
+    "reed": {
+     "points": 91,
+     "peak_log10": 18.173837040730714,
+     "peak_depth_A": 2632.408592253676,
+     "last_depth_A": 9999.99980886551
+    },
+    "sims": {
+     "points": 11,
+     "peak_log10": 18.098105844666097,
+     "peak_depth_A": 2591.4247288701345,
+     "last_depth_A": 8190.416451378455
+    }
+   }
+  }
+ }
+}

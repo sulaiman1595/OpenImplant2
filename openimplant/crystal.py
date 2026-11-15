@@ -46,8 +46,13 @@ HOBLER_SI_HOE = {5: (1.750, 0.450, 0.050, 0.230), 7: (1.6861, 0.436, 0.318, 0.11
 # the page image).  CALIBRATION of IMSIL, boron only (R5).  Here f IS the screening pre-factor of
 # a = f a_ZBL / 0.3 (their eq. 4) and E IS in eV, so no reading has to be chosen for this table.
 # (k/k_L, f, x_nl at 1 eV, q); c is kept separately.
-HOBLER_IMSIL = {5: (1.5, 0.8, 0.15, 0.11)}
-HOBLER_IMSIL_C = {5: 0.9}
+# Phosphorus (Phase 5m): Herzog, Simionescu, Hobler et al., ESSDERC 95, p. 188 (page image): k = 1.3 k_L,
+# a = 0.55 a_OR (a_OR = a_12 / 0.3, so f = 0.55; Hobler and Murthy eq. 6 gives 0.556), y_nl = 0.26 eV^-0.05
+# (0.25 in Hobler and Poetzl 1993, changed to 0.26 by Herzog et al.), q = 0.05.  CALIBRATION of IMSIL (R5).
+# c for phosphorus is not printed as a number: Hobler and Murthy Fig. 2 shows 0.8 <= c <= 1.35 for all
+# 3 <= Z1 <= 33; the lower bound 0.8 is used for the Bethe-Bloch guard only (it gives the largest change).
+HOBLER_IMSIL = {5: (1.5, 0.8, 0.15, 0.11), 15: (1.3, 0.55, 0.26, 0.05)}
+HOBLER_IMSIL_C = {5: 0.9, 15: 0.8}
 HOBLER_TABLES = {'wittmann': HOBLER_SI, 'hoessinger': HOBLER_SI_HOE, 'imsil': HOBLER_IMSIL}
 # Named presets (chosen by the user, 2026-11-16).  A preset only sets options; nothing is a default.
 #   'boron_imsil': IMSIL's boron calibration (Hobler and Murthy 2000) = stopping='hobler',

@@ -199,3 +199,15 @@ def test_preset_boron_imsil():
         C.simulate_si('B', 15, n_ions=8, thickness=2000, preset='boron_imsil', stopping='density')
     with pytest.raises(ValueError):
         C.simulate_si('B', 15, n_ions=8, thickness=2000, preset='nope')
+
+
+def test_imsil_phosphorus():
+    # Phase 5m: IMSIL phosphorus set (Herzog et al. 1995) in hobler_table='imsil'
+    k, a, y, q, u = C.hobler_setup(15, 30.974, 14, None, None, 'imsil')
+    assert abs(k / C.lindhard_k(15, 30.974, 14) - 1.3) < 1e-12 and (y, q, u) == (0.26, 0.05, 1.0)
+    assert abs(a - 0.55 * 0.8854 * 0.529 / (15 ** 0.23 + 14 ** 0.23) / 0.3) < 1e-12
+    r = C.simulate_si('P', 50, tilt=0, n_ions=640, thickness=30000, stopping='hobler', hobler_table='imsil')
+    assert abs(r.energy_balance()[1] - 50000.0) < 1e-6
+    assert r.stopped()[:, 0].mean() > C.simulate_si('P', 50, tilt=0, n_ions=640, thickness=30000).stopped()[:, 0].mean()
+    with pytest.raises(ValueError):                                # no preset for phosphorus
+        C.simulate_si('P', 50, n_ions=8, thickness=2000, preset='boron_imsil')
