@@ -722,3 +722,39 @@ Conclusion: the effective charge of slow boron cannot be taken from any printed 
 SRIM's value is a fit whose screening-length part is not printed. A sourced option that has SRIM's
 random stopping exists already (density_charge='srim'); what is missing is a sourced, stronger
 channel contrast (or the Cai / UT-MARLOWE details that explain point 4).
+
+# VALIDATION - Phase 5i (screen-oxide trends against Park et al., IEDM 1991), Gate 5i PASSED, 2026-11-15
+
+Default code, no change. Metric validation/phase5i/METRIC.md, committed (c06e59e) before any run.
+Script screen_oxide.py, log screen_oxide.log (+ json). B 1e14 cm^-2, implant_si defaults (damage on),
+102,400 ions per case; depth D (A, from the top surface) where the concentration falls below 1e17 and
+3e16 cm^-3; jackknife errors (20 groups). C = confirmed (> 2 sigma), T = tied, V = violated.
+
+Nominal row, D at 1e17 cm^-3 (A):
+| | bare | 10 nm | 20 nm | 40 nm |
+|---|---|---|---|---|
+| 80 keV 0/0 | 5618 +- 6 | 5485 +- 5 | 5421 +- 11 | 5272 +- 10 |
+| 80 keV 7/30 | 4604 +- 21 | 4720 +- 32 | 4825 +- 34 | 4893 +- 23 |
+| 35 keV 0/0 | 3693 +- 5 | | | 3109 +- 21 |
+| 35 keV 7/30 | 2831 +- 12 | | | 3059 +- 20 |
+35 keV into amorphous silicon (TRIM engine): 2465 +- 7.
+
+| Test (paper's statement) | 1e17 | 3e16 |
+|---|---|---|
+| T1 80 keV 0/0: thicker oxide shallower | PASS (C C C) | PASS (C T C) |
+| T2 80 keV 7/30: thicker oxide deeper (the "paradox") | PASS (C C T) | PASS (C C T) |
+| T3 35 keV: 40 nm oxide removes the angle dependence | PASS (+49 A vs +862 A bare) | PASS (+79 vs +572) |
+| T4 80 keV: 40 nm oxide does not remove it | PASS (+379 A vs +1014 A bare) | PASS (+269 vs +706) |
+| T5 35 keV: residual channeling vs amorphous Si | PASS (+594 A) | PASS (+802 A) |
+
+GATE 5i: PASSED. Sensitivity rows: native oxide 16 A on bare silicon - all pass; divergence 0.5 deg -
+all pass except T4 at 3e16 (+199 A, needed 221 A).
+Caveat: at 3e16 the bare 0/0 runs (35 and 80 keV) have only 6-14 ions beyond the level, fewer than
+the 20 the metric assumed; their errors there are unreliable. The 1e17 level, where every run has
+>= 37 ions beyond, passes on its own.
+What this shows: the oxide hand-off and the crystal engine reproduce the qualitative screen-oxide
+physics reported with UT-MARLOWE and SIMS: oxide scattering takes ions out of the <100> channel at
+normal incidence and into it at 7/30; 40 nm randomises 35 keV boron but not 80 keV; randomised boron
+still channels. Magnitudes are not tested (figures not digitised). By eye only, not a measurement:
+the paper's 80 keV 0/0 bare profile reaches 1e17 near 0.75 um; ours at 0.56 um, the on-axis deficit
+already known from Phases 5a and 5f.

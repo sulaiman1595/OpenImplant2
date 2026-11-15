@@ -132,6 +132,7 @@ python validation/phase5g/silicon_density.py     # Phase 5g step 1: silicon elec
 python validation/phase5g/random_stopping.py; python validation/phase5g/compare_density.py   # Phase 5g step 2, about 30 min
 bash validation/phase5g/run_all.sh                 # Phase 5g: pytest, default-path regression, comparison
 python validation/phase5h/extract_cai_sim.py; python validation/phase5h/gamma_parts.py; python validation/phase5h/electron_count.py   # Phase 5h diagnosis
+python validation/phase5i/screen_oxide.py        # Phase 5i: screen-oxide trends (Park 1991), about 1.5 h
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15 night, Phase 5i run in progress.
+Last updated: 2026-11-16 early, Phase 5i finished (Gate 5i passed), merged and pushed.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -13,8 +13,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root.
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5h, pushed with its branch
-  `phase5h-charge-diagnosis`. Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5i, pushed with the branches
+  `phase5h-charge-diagnosis`, `sources-new-pdfs`, `phase5i-screen-oxide`. Start the next phase on a new branch from master.
 - Standing instruction from the user (2026-11-15): keep moving phase to phase without waiting for
   "go"; at the end of each phase fast-forward master, push master and the phase branch, then go on.
   Stop only for decisions that are the user's (sources he must supply, changing defaults).
@@ -37,12 +37,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    section). None gives a channel-stopping formula with numbers (Takeda 1986 cites Krimmel 1975
    without the formula). Park et al. IEDM 1991 confirms the beam divergence "typically <= 0.5 deg"
    and holds SIMS of boron through 10-40 nm screen oxide at 0/0 and 7/30 (15-80 keV).
-0b. Phase 5i IN PROGRESS on branch `phase5i-screen-oxide` (not merged): screen-oxide trend test
-   against Park et al. IEDM 1991. METRIC validation/phase5i/METRIC.md committed before any run (trends
-   T1-T5 stated in the paper; figures are scans, not digitised). Script screen_oxide.py; full run
-   (102,400 ions, 39 cases, about 2.5 h) started 2026-11-15 night; runs cached in validation/phase5i/
-   runs. NEXT: check screen_oxide.log ends with "GATE 5i"; if not, rerun the script (cache reused).
-   Then write VALIDATION / STATUS / FILES / CLAUDE.md, commit, fast-forward master, push.
+0b. DONE: Phase 5i (screen-oxide trends, Park et al. IEDM 1991), Gate 5i PASSED with the default
+   code (VALIDATION.md "Phase 5i"); merged and pushed.
 0c. Channel stopping stays open (Phases 5f-5h): needs a sourced, stronger channel contrast, SRIM's
    fitted screening length, or UT-MARLOWE details. Ask the user only if a source must be supplied.
 1. Two other files still hold page 1 only ("A compact model ...", and the space-named 2-D / 3-D file,

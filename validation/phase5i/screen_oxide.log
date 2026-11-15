@@ -1,0 +1,121 @@
+   run B80_ox0_0_0_nominal                    25 s
+   run B80_ox100_0_0_nominal                  20 s
+   run B80_ox200_0_0_nominal                  19 s
+   run B80_ox400_0_0_nominal                  17 s
+   run B80_ox0_7_30_nominal                   19 s
+   run B80_ox100_7_30_nominal                 19 s
+   run B80_ox200_7_30_nominal                 18 s
+   run B80_ox400_7_30_nominal                 17 s
+   run B35_ox0_0_0_nominal                    14 s
+   run B35_ox400_0_0_nominal                   9 s
+   run B35_ox0_7_30_nominal                   11 s
+   run B35_ox400_7_30_nominal                  9 s
+   run B35_ox-1_7_30_nominal                   0 s
+row nominal: depth (A, top surface) where C falls below the level; jackknife error; ions beyond
+   80 keV 0/0   oxide   0 A  1e+17:   5618 +-   6 (39)   3e+16:   5672 +-   8 (6)
+   80 keV 0/0   oxide 100 A  1e+17:   5485 +-   5 (58)   3e+16:   5562 +-   7 (12)
+   80 keV 0/0   oxide 200 A  1e+17:   5421 +-  11 (96)   3e+16:   5557 +-   7 (14)
+   80 keV 0/0   oxide 400 A  1e+17:   5272 +-  10 (153)   3e+16:   5494 +-  15 (28)
+   80 keV 7/30  oxide   0 A  1e+17:   4604 +-  21 (276)   3e+16:   4966 +-  28 (49)
+   80 keV 7/30  oxide 100 A  1e+17:   4720 +-  32 (274)   3e+16:   5042 +-  17 (63)
+   80 keV 7/30  oxide 200 A  1e+17:   4825 +-  34 (262)   3e+16:   5176 +-  42 (51)
+   80 keV 7/30  oxide 400 A  1e+17:   4893 +-  23 (271)   3e+16:   5226 +-  27 (51)
+   35 keV 0/0   oxide   0 A  1e+17:   3693 +-   5 (39)   3e+16:   3749 +-   7 (11)
+   35 keV 0/0   oxide 400 A  1e+17:   3109 +-  21 (258)   3e+16:   3446 +-  27 (40)
+   35 keV 7/30  oxide   0 A  1e+17:   2831 +-  12 (223)   3e+16:   3177 +-  27 (40)
+   35 keV 7/30  oxide 400 A  1e+17:   3059 +-  20 (218)   3e+16:   3367 +-  27 (34)
+   35 keV 7/30  amorphous Si  1e+17:   2465 +-   7 (88)   3e+16:   2564 +-  16 (28)
+level 1e+17 cm^-3:
+   T1 80 keV 0/0, bare>10>20>40 nm: adjacent C C C, bare-40 C +346 +- 12 A -> PASS
+   T2 80 keV 7/30, bare<10<20<40 nm: adjacent C C T, 40-bare C +290 +- 31 A -> PASS
+   T3 35 keV, 0/0 - 7/30: bare C +862 +- 13 A, through 40 nm +49 A (limit 287) -> PASS
+   T4 80 keV, 0/0 - 7/30: bare +1014 A, through 40 nm C +379 +- 25 A (need >= 338) -> PASS
+   T5 35 keV 7/30, 40 nm oxide - amorphous Si: C +594 +- 21 A (need >= 247) -> PASS
+level 3e+16 cm^-3:  (FEW ions beyond for ['35/0', '80/0'])
+   T1 80 keV 0/0, bare>10>20>40 nm: adjacent C T C, bare-40 C +178 +- 17 A -> PASS
+   T2 80 keV 7/30, bare<10<20<40 nm: adjacent C C T, 40-bare C +260 +- 39 A -> PASS
+   T3 35 keV, 0/0 - 7/30: bare C +572 +- 28 A, through 40 nm +79 A (limit 191) -> PASS
+   T4 80 keV, 0/0 - 7/30: bare +706 A, through 40 nm C +269 +- 31 A (need >= 235) -> PASS
+   T5 35 keV 7/30, 40 nm oxide - amorphous Si: C +802 +- 32 A (need >= 256) -> PASS
+
+   run B80_ox0_0_0_native16                   22 s
+   run B80_ox100_0_0_native16                 20 s
+   run B80_ox200_0_0_native16                 18 s
+   run B80_ox400_0_0_native16                 17 s
+   run B80_ox0_7_30_native16                  19 s
+   run B80_ox100_7_30_native16                18 s
+   run B80_ox200_7_30_native16                18 s
+   run B80_ox400_7_30_native16                17 s
+   run B35_ox0_0_0_native16                   13 s
+   run B35_ox400_0_0_native16                  9 s
+   run B35_ox0_7_30_native16                  11 s
+   run B35_ox400_7_30_native16                 9 s
+   run B35_ox-1_7_30_native16                  0 s
+row native16: depth (A, top surface) where C falls below the level; jackknife error; ions beyond
+   80 keV 0/0   oxide   0 A  1e+17:   5575 +-   3 (40)   3e+16:   5637 +-  10 (14)
+   80 keV 0/0   oxide 100 A  1e+17:   5485 +-   5 (58)   3e+16:   5562 +-   7 (12)
+   80 keV 0/0   oxide 200 A  1e+17:   5421 +-  11 (96)   3e+16:   5557 +-   7 (14)
+   80 keV 0/0   oxide 400 A  1e+17:   5272 +-  10 (153)   3e+16:   5494 +-  15 (28)
+   80 keV 7/30  oxide   0 A  1e+17:   4618 +-  28 (239)   3e+16:   4933 +-  29 (52)
+   80 keV 7/30  oxide 100 A  1e+17:   4720 +-  32 (274)   3e+16:   5042 +-  17 (63)
+   80 keV 7/30  oxide 200 A  1e+17:   4825 +-  34 (262)   3e+16:   5176 +-  42 (51)
+   80 keV 7/30  oxide 400 A  1e+17:   4893 +-  23 (271)   3e+16:   5226 +-  27 (51)
+   35 keV 0/0   oxide   0 A  1e+17:   3659 +-   3 (37)   3e+16:   3702 +-   5 (6)
+   35 keV 0/0   oxide 400 A  1e+17:   3109 +-  21 (258)   3e+16:   3446 +-  27 (40)
+   35 keV 7/30  oxide   0 A  1e+17:   2920 +-  17 (235)   3e+16:   3226 +-  27 (49)
+   35 keV 7/30  oxide 400 A  1e+17:   3059 +-  20 (218)   3e+16:   3367 +-  27 (34)
+   35 keV 7/30  amorphous Si  1e+17:   2465 +-   7 (88)   3e+16:   2564 +-  16 (28)
+level 1e+17 cm^-3:
+   T1 80 keV 0/0, bare>10>20>40 nm: adjacent C C C, bare-40 C +302 +- 10 A -> PASS
+   T2 80 keV 7/30, bare<10<20<40 nm: adjacent C C T, 40-bare C +276 +- 36 A -> PASS
+   T3 35 keV, 0/0 - 7/30: bare C +739 +- 17 A, through 40 nm +49 A (limit 246) -> PASS
+   T4 80 keV, 0/0 - 7/30: bare +957 A, through 40 nm C +379 +- 25 A (need >= 319) -> PASS
+   T5 35 keV 7/30, 40 nm oxide - amorphous Si: C +594 +- 21 A (need >= 247) -> PASS
+level 3e+16 cm^-3:  (FEW ions beyond for ['35/0', '80/0'])
+   T1 80 keV 0/0, bare>10>20>40 nm: adjacent C T C, bare-40 C +143 +- 18 A -> PASS
+   T2 80 keV 7/30, bare<10<20<40 nm: adjacent C C T, 40-bare C +293 +- 39 A -> PASS
+   T3 35 keV, 0/0 - 7/30: bare C +476 +- 28 A, through 40 nm +79 A (limit 159) -> PASS
+   T4 80 keV, 0/0 - 7/30: bare +704 A, through 40 nm C +269 +- 31 A (need >= 235) -> PASS
+   T5 35 keV 7/30, 40 nm oxide - amorphous Si: C +802 +- 32 A (need >= 256) -> PASS
+
+   run B80_ox0_0_0_div0.5                     22 s
+   run B80_ox100_0_0_div0.5                   19 s
+   run B80_ox200_0_0_div0.5                   19 s
+   run B80_ox400_0_0_div0.5                   17 s
+   run B80_ox0_7_30_div0.5                    19 s
+   run B80_ox100_7_30_div0.5                  18 s
+   run B80_ox200_7_30_div0.5                  18 s
+   run B80_ox400_7_30_div0.5                  17 s
+   run B35_ox0_0_0_div0.5                     13 s
+   run B35_ox400_0_0_div0.5                    9 s
+   run B35_ox0_7_30_div0.5                    10 s
+   run B35_ox400_7_30_div0.5                   9 s
+   run B35_ox-1_7_30_div0.5                    0 s
+row div0.5: depth (A, top surface) where C falls below the level; jackknife error; ions beyond
+   80 keV 0/0   oxide   0 A  1e+17:   5575 +-   4 (44)   3e+16:   5635 +-   7 (8)
+   80 keV 0/0   oxide 100 A  1e+17:   5475 +-   4 (70)   3e+16:   5561 +-   6 (17)
+   80 keV 0/0   oxide 200 A  1e+17:   5400 +-   7 (97)   3e+16:   5535 +-  16 (20)
+   80 keV 0/0   oxide 400 A  1e+17:   5285 +-   8 (145)   3e+16:   5483 +-  17 (32)
+   80 keV 7/30  oxide   0 A  1e+17:   4666 +-  11 (215)   3e+16:   4971 +-  36 (45)
+   80 keV 7/30  oxide 100 A  1e+17:   4728 +-  37 (256)   3e+16:   5154 +- 284 (33)
+   80 keV 7/30  oxide 200 A  1e+17:   4800 +-  30 (309)   3e+16:   5217 +-  22 (39)
+   80 keV 7/30  oxide 400 A  1e+17:   4893 +-  16 (301)   3e+16:   5285 +-  44 (51)
+   35 keV 0/0   oxide   0 A  1e+17:   3666 +-   3 (33)   3e+16:   3713 +-   6 (9)
+   35 keV 0/0   oxide 400 A  1e+17:   3160 +-  31 (211)   3e+16:   3454 +-  29 (28)
+   35 keV 7/30  oxide   0 A  1e+17:   2875 +-  14 (190)   3e+16:   3110 +-  24 (45)
+   35 keV 7/30  oxide 400 A  1e+17:   3085 +-  40 (233)   3e+16:   3391 +-  18 (30)
+   35 keV 7/30  amorphous Si  1e+17:   2465 +-   8 (87)   3e+16:   2564 +-  16 (28)
+level 1e+17 cm^-3:
+   T1 80 keV 0/0, bare>10>20>40 nm: adjacent C C C, bare-40 C +290 +- 9 A -> PASS
+   T2 80 keV 7/30, bare<10<20<40 nm: adjacent T T C, 40-bare C +228 +- 19 A -> PASS
+   T3 35 keV, 0/0 - 7/30: bare C +791 +- 14 A, through 40 nm +76 A (limit 264) -> PASS
+   T4 80 keV, 0/0 - 7/30: bare +909 A, through 40 nm C +391 +- 18 A (need >= 303) -> PASS
+   T5 35 keV 7/30, 40 nm oxide - amorphous Si: C +620 +- 41 A (need >= 247) -> PASS
+level 3e+16 cm^-3:  (FEW ions beyond for ['35/0', '80/0'])
+   T1 80 keV 0/0, bare>10>20>40 nm: adjacent C T C, bare-40 C +152 +- 19 A -> PASS
+   T2 80 keV 7/30, bare<10<20<40 nm: adjacent T T T, 40-bare C +314 +- 57 A -> PASS
+   T3 35 keV, 0/0 - 7/30: bare C +603 +- 25 A, through 40 nm +63 A (limit 201) -> PASS
+   T4 80 keV, 0/0 - 7/30: bare +664 A, through 40 nm C +199 +- 47 A (need >= 221) -> FAIL
+   T5 35 keV 7/30, 40 nm oxide - amorphous Si: C +827 +- 24 A (need >= 256) -> PASS
+
+GATE 5i (nominal row, both levels, T1-T5): PASSED

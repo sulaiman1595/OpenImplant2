@@ -264,3 +264,8 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   screening length that is not printed. Cai's own simulated curves (now extracted) are 11-17 % too
   deep off axis, so their model is not SRIM-normalised either. The electron-count puzzle (0.798 vs
   1.577) is not the cause. Details: VALIDATION.md "Phase 5h".
+
+### Phase 5i - screen-oxide trends (Park et al. IEDM 1991), Gate 5i PASSED
+- With the default code, all five trends stated in the paper are reproduced at both levels: thinner
+  vs thicker oxide at 0/0 (shallower) and 7/30 (deeper, the "paradox"), randomisation by 40 nm at
+  35 keV but not 80 keV, residual channeling vs amorphous silicon. Magnitudes not tested.

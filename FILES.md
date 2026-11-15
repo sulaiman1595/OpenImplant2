@@ -650,3 +650,5 @@ Total files listed below: 589
 | `data/cai1999/figN_sim_EkeV.csv` | Cai et al. simulated curves (thin lines), Figs. 1-3 |
 | `validation/phase5h/gamma_parts.py` (+ log) | boron effective charge fraction piece by piece: Cai, SRIM textbook, SRIM-2013 implied |
 | `validation/phase5h/electron_count.py` (+ log) | diagnostic: stopping with Cai's 0.798-electron readings of the silicon density |
+| `validation/phase5i/METRIC.md` | Phase 5i metric (screen-oxide trends of Park et al. 1991), fixed before any run |
+| `validation/phase5i/screen_oxide.py` (+ log, json) | Phase 5i gate: implant_si through 0-40 nm oxide at 0/0 and 7/30, 35 and 80 keV (runs cached in validation/phase5i/runs, not in git) |
