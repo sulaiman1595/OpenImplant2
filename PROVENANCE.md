@@ -124,3 +124,8 @@ No CALIBRATION parameters exist yet.
 | x_nl = y_nl E^q clamped at 1 (crystal_kernel) | this code's choice | inactive for the tabled ions below 260 keV (As, Hoessinger table, E in eV) and far above 1 MeV otherwise |
 | Concentration with errors for simulate_si / implant_si / implant_kadm (crystal._concentration) | standard statistics | error groups: interleaved ions (independent given the damage profile) or KADM windows; also counts the ions in or beyond each bin |
 | Measured SIMS profiles, Tian et al. 1998 Figs. 1a, 2a, 4a, 5a, 9a, 10a, 10b | refs/Tian1998 (full text), digitised by validation/phase5a/digitise.py | data/tian1998/; method and errors in VALIDATION.md (Phase 5a) |
+
+## Phase 5b addition
+| Item | Source | Status |
+|---|---|---|
+| implant_kadm(amorphous_is_si=True): ions in an amorphous cell see amorphous silicon only; interstitials there are not extra partners | Tian et al. 1998 sect. II-E (third dechanneling mechanism), read in full | coded, OFF by default (R6); default (as first coded) departs from the paper here |

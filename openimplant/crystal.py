@@ -159,7 +159,7 @@ class Setup(object):
                      STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
                      emode, float(kse), float(a_scr), float(y_nl), float(q_nl), float(e_unit), ndens,
                      c724, c728, ed, float(thickness) / 100.0, int(bool(cascades)), float(e_disp))
-        self.kadm_args = (0, np.zeros(16), 1, 1.0, 0.0, 0)
+        self.kadm_args = (0, np.zeros(17), 1, 1.0, 0.0, 0)
         self.info = {'sigma_vib_A': float(sigma_vib), 'pmax_A': float(pmax), 'e_stop_eV': e_stop,
                      'stopping': stopping, 'atom_density_per_A3': ndens, 'lattice_constant_A': a,
                      'temperature_K': temperature, 'srim_Se_eV_per_A_at_E0': float(STOP[0, 0, 998]),
@@ -421,13 +421,15 @@ class KadmResult(object):
 
 def implant_kadm(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_windows=32, depth=3000.0, flux=1e-3,
                  window_cells=10, temperature=300.0, r_c=None, pa=None, kcap=3_000_000, amorph_cell=2.0,
-                 maxhops=2_000_000_000, threads=None, seed=(0, 0), divergence=0.0, **kw):
+                 maxhops=2_000_000_000, threads=None, seed=(0, 0), divergence=0.0, amorphous_is_si=False, **kw):
     """Implant `dose` (cm^-2) into bare (100) silicon with the kinetic accumulative damage
     model.  Each implant window (window_cells x window_cells lattice constants, periodic
     sideways) receives n = dose x area real ions, one after another, with defect diffusion
     for dt = 1 / (6.25e18 flux area) between them (Tian eq. 3; flux in A/cm^2).
     The default flux 1e-3 A/cm^2 gives the 0.5 ms of the paper's footnote 1 (which says
-    1 A/cm^2; eq. 3 gives 0.5 ms for 1e-3 A/cm^2).  n_windows independent windows."""
+    1 A/cm^2; eq. 3 gives 0.5 ms for 1e-3 A/cm^2).  n_windows independent windows.
+    amorphous_is_si (OFF by default): ions in an amorphous cell see amorphous silicon only
+    (Tian sect. II-E); see kernels/kadm.py."""
     z1 = lunasrim.resolve_ion(ion)[0]
     if r_c is None or pa is None:
         if z1 not in KADM_TABLE:
@@ -441,7 +443,7 @@ def implant_kadm(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_windows=32, dept
         raise ValueError('dose x window area = %.3g ions: use larger windows (window_cells)' % (dose * area))
     st = Setup(ion, energy_kev, depth, temperature=temperature, cascades=True, e_disp=15.0, **kw)
     G = KD.geometry(A_SI, depth, window_cells=window_cells, r0=0.4, pa=pa, temperature=temperature,
-                    amorph_cell=amorph_cell)
+                    amorph_cell=amorph_cell, amorphous_is_si=amorphous_is_si)
     dt = 1.0 / (6.25e18 * flux * area)
     st.kadm_args = (1, G, int(kcap), float(r_c) * A_SI, float(dt), int(maxhops))
     n = nper * n_windows

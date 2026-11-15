@@ -72,7 +72,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (67 tests)
+  tests/                pytest suite (68 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -120,6 +120,8 @@ python benchmarks/bench.py 1 8 16
 python validation/phase5a/digitise.py            # Phase 5a: re-digitise the Tian 1998 SIMS curves
 python validation/phase5a/compare.py decision    # then: veto, consistency (about 45 min in all, 16 threads)
 python validation/phase5a/gate5a.py
+python validation/phase5b/diagnose.py [amorphous_is_si=True]   # Phase 5b
+python validation/phase5b/kadm_vs_sims.py        # about 15 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

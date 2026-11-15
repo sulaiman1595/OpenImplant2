@@ -101,3 +101,16 @@ def test_concentration_groups():
     F2 = FIN.copy(); F2[::2, 4] = 1; F2[1::4, 4] = 2
     c2, _, d2 = C.ImplantSiResult(FIN=F2, dose=dose).concentration(edges, nb=20)
     assert np.allclose(c2, c / 4) and list(d2) == [100, 75, 50, 25]
+
+
+def test_kadm_amorphous_is_si():
+    # Phase 5b: with the option, interstitials inside amorphous cells are no longer extra partners
+    kw = dict(n_windows=2, depth=2000)
+    a = C.implant_kadm('As', 30, 5e14, **kw)
+    b = C.implant_kadm('As', 30, 5e14, amorphous_is_si=False, **kw)
+    c = C.implant_kadm('As', 30, 5e14, amorphous_is_si=True, **kw)
+    assert np.array_equal(a.FIN, b.FIN)                       # default = option off
+    share = lambda r: r.S.sum(0)[CK.C_KDEFPART] / r.S.sum(0)[CK.C_NCOLL]
+    assert a.amorphous_fraction().max() > 0.9                 # the layer is amorphous at this dose
+    assert share(c) < 0.25 * share(a)
+    assert c.stopped_depths().mean() > a.stopped_depths().mean()

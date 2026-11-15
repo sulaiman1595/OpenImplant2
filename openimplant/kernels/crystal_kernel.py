@@ -81,6 +81,7 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_la
     wk = KG[KD.G_W]
     gck = KG[KD.G_GC]
     r0k = KG[KD.G_R0]
+    amsi = kadm == 1 and KG[KD.G_AMSI] == 1.0
     start = np.zeros(2, np.int64)
     start[0] = rs[0]
     start[1] = rs[1]
@@ -221,7 +222,7 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_la
                             for jz in range(jz0, jz1 + 1):
                                 j = HEAD[(jx * nyk + (jy % nyk)) * nzk + (jz % nzk)]
                                 while j >= 0:
-                                    if DI[j, KD.T_] == 1:
+                                    if DI[j, KD.T_] == 1 and not (amsi and AM[KD.k_acell(DP[j, 0], DP[j, 1], DP[j, 2], KG)] == 1):
                                         rx = DP[j, 0] - px
                                         ry = DP[j, 1] - wy
                                         rz = DP[j, 2] - wz

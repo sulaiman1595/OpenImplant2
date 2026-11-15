@@ -623,3 +623,6 @@ Total files listed below: 589
 | `data/tian1998/` | digitised SIMS curves (CSV) and per-figure calibration (JSON) |
 | `validation/phase5a/compare.py`, `compare_*.log`, `compare_*.json` | simulations against the SIMS curves per METRIC.md (decision, veto, consistency stages) |
 | `validation/phase5a/gate5a.py`, `gate5a.log` | Gate 5a |
+| `validation/phase5b/diagnose.py` (+ logs) | extra interstitial atoms seen by the ions in implant_kadm versus dose, with and without amorphous_is_si |
+| `validation/phase5b/kadm_vs_sims.py` (+ log, json) | implant_kadm with amorphous_is_si against the SIMS curves (Phase 5a metric) and the amorphous depth series |
+| `validation/phase5b/gate_kadm_default.log`, `determinism.log`, `kadm_series.npz` | default path re-run after the kernel change (identical to validation/pc_run) |

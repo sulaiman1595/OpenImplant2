@@ -400,3 +400,49 @@ Deviations from the prompt / METRIC, stated:
   requires); KADM statements above use the levels that survive.
 - NOT done: step 7 of the prompt as written (amorphisation against the RBS curves and thickness
   points): the RBS panels and Figs. 3, 6, 11 are not digitised. BF2 figures not used.
+
+# VALIDATION - Phase 5b (why implant_kadm profiles were too shallow at high dose), 2026-11-14
+
+Scripts and logs: validation/phase5b/ (diagnose.py, diagnose_before.log, diagnose_amsi.log,
+kadm_vs_sims.py, kadm_vs_sims.log, gate_kadm_default.log, determinism.log).
+
+Diagnosis (diagnose_before.log, model as first coded): interstitials are offered to the ions as
+extra collision partners on top of the complete lattice, also inside amorphous cells, where nothing
+recombines and their number grows without limit.
+| Implant 7/30 | Dose | max interstitial conc. / atom density | collisions with defect atoms | mean depth (A) |
+|---|---|---|---|---|
+| B 15 keV | 5e14 | 0.11 | 2.8 % | 596 +- 7 |
+| B 15 keV | 2e15 | 0.56 | 13.4 % | 539 +- 5 |
+| B 15 keV | 8e15 | 1.84 | 37.3 % | 410 +- 2 |
+| As 50 keV | 1e14 | 0.29 | 7.5 % | 354 +- 8 |
+| As 50 keV | 5e14 | 0.95 | 22.2 % | 285 +- 2 |
+The target seen by the ions became up to 1.8 times denser than silicon.
+
+Source for the correction: Tian et al. 1998 sect. II-E, third dechanneling rule: "if an amorphous
+region is encountered, the projectile is assumed to travel in amorphous silicon until it is out of
+this region". New option implant_kadm(amorphous_is_si=True), OFF by default: interstitials lying in
+an amorphous cell are not offered as partners (the cell's randomised lattice atoms are the amorphous
+silicon). With it: defect-atom collisions 0.1-0.7 %, mean depth 612 / 608 / 603 A (B) and 397 / 390 A (As).
+
+Checks (Gate 5b):
+- Option off = previous results: gate_kadm and the determinism hashes are identical to the PC
+  baselines (validation/pc_run) apart from run times; pytest 68 passed (new test
+  test_kadm_amorphous_is_si).
+- Against the SIMS curves, Phase 5a metric unchanged, default srim stopping (kadm_vs_sims.log, 32
+  windows): of 24 levels available for both versions, |z| is smaller with the option in 21;
+  median |z| 11.1 -> 3.9; median depth error -17 % -> -7 %. Examples (first level, A):
+  B 15 keV 8e15 7/30: 687 -> 1019 +- 5 (SIMS 1015 +- 14); B 35 keV 8e15 1/0: 1706 -> 2049 (2151);
+  B 80 keV 8e15 1/0: 3325 -> 3678 (3946); As 50 keV 5e14: 441 -> 606 (653).
+- NOT repaired by the option:
+  - near-axis boron at 8e15 below about 10 % of the peak is still 8-15 % too shallow (levels 3-5 of
+    Fig. 9a), where the statistical dose model is within errors;
+  - the amorphisation onset is unchanged and still too early: As amorphous at 5e13 (Tian about 1e14),
+    P at 2e14 (about 3e14), B at 1e15 (about 7e15). The idea that the same defect explains the early
+    onset is refuted;
+  - the amorphous layer is now thicker than Tian's: As 50 keV 5e14: 750 +- 10 A (as first coded 600 +- 10;
+    Tian 600 A simulated, 650 A measured). The earlier agreement at 5e14 came from two errors
+    compensating (ions stopping too shallow, damage retained too readily).
+  - the stored interstitial / vacancy counts inside amorphous cells still grow beyond the atom density
+    (3.7 N at B 8e15); they no longer act on the ions, but per_cm3(6/7) is not a physical concentration
+    there.
+- Not done in this phase: digitising Tian's RBS panels and thickness figures (planned step 4).

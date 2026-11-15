@@ -106,3 +106,12 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   Q3 not decidable. Needed to go further: Hobler et al. 1995 (parameter meaning), or SIMS data with
   stated beam divergence and depth resolution. RBS panels and thickness figures of Tian 1998 not
   digitised (KADM amorphisation comparison still open).
+
+## Phase 5b (2026-11-14)
+- Why KADM amorphises too early (3-7x in dose) and, with amorphous_is_si, makes the layer too thick
+  (As 5e14: 750 A vs 600 / 650 A): still open. Candidates as before (how Pa acts, cell size 2a, hop
+  directions, no dopant-defect complexes, vacancies kept as lattice atoms in crystalline regions).
+- Near-axis boron at 8e15 still too shallow below 10 % of the peak with KADM.
+- Whether displacements inside an amorphous cell should still be stored as defects: the paper says only
+  that the diffusion and reaction rules do not apply there.
+- Tian RBS panels and thickness figures still not digitised.

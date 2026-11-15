@@ -25,6 +25,12 @@ Not in the paper, chosen here (see PROVENANCE.md):
   * a mobile defect entering an amorphous cell stays there
   * defects that walk out of the simulated depth are removed
   * dopant-defect complexes (reaction 3 of the paper) are not included
+Option amorphous_is_si (Phase 5b, OFF by default): Tian sect. II-E, third dechanneling rule: 'if an
+  amorphous region is encountered, the projectile is assumed to travel in amorphous silicon until it
+  is out of this region'.  With the option, interstitials lying in an amorphous cell are not offered
+  to the ions as extra collision partners (the randomised lattice atoms of the cell are the amorphous
+  silicon).  Without it (as first coded) they are, and since nothing recombines in an amorphous cell
+  their number grows with dose beyond the atom density (validation/phase5b).
 """
 import numpy as np
 from numba import njit
@@ -33,7 +39,7 @@ from .trim_kernel import rnd
 
 T_, N_, FZ_, NX_, PV_, MP_ = range(6)
 (G_GC, G_NX, G_NY, G_NZ, G_EA, G_NAX, G_NAY, G_NAZ, G_W, G_D, G_R0, G_PA, G_NUV, G_NUI,
- G_DHOP, G_THR) = range(16)
+ G_DHOP, G_THR, G_AMSI) = range(17)
 (K_REC, K_CLU, K_SURF, K_BULK, K_POCKET, K_HOPS, K_TRUNC, K_RMAX, K_FULL, K_AMFROZEN, K_NADD) = range(11)
 NK = 11
 C_HI, C_NFREE, C_NMV, C_NMI = range(4)
@@ -350,9 +356,9 @@ def new_state(cap, G):
 
 
 def geometry(a, depth, window_cells=10, r0=0.4, pa=0.0, temperature=300.0, em_v=0.45, em_i=0.55,
-             amorph_cell=2.0, amorph_fraction=0.10):
+             amorph_cell=2.0, amorph_fraction=0.10, amorphous_is_si=False):
     kt = 8.617333262e-5 * temperature
-    G = np.zeros(16)
+    G = np.zeros(17)
     G[G_GC] = a
     G[G_NX] = int(np.ceil(depth / a))
     G[G_NY] = G[G_NZ] = window_cells
@@ -367,4 +373,5 @@ def geometry(a, depth, window_cells=10, r0=0.4, pa=0.0, temperature=300.0, em_v=
     G[G_NUI] = 1e13 * np.exp(-em_i / kt)
     G[G_DHOP] = np.sqrt(3.0) / 4.0 * a
     G[G_THR] = amorph_fraction * 8.0 * amorph_cell ** 3
+    G[G_AMSI] = 1.0 if amorphous_is_si else 0.0
     return G

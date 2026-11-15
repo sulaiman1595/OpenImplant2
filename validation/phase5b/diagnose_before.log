@@ -1,0 +1,7 @@
+extra keywords: {}
+implant              dose    win    max I/N    max V/N amorph max defect coll. mean depth
+B 15 keV 7/30       5e+14      8      0.107      0.107       0.50         2.8%     596 +- 7  
+B 15 keV 7/30       2e+15      8      0.564      0.569       0.93        13.4%     539 +- 5  
+B 15 keV 7/30       8e+15      8      1.840      1.842       1.00        37.3%     410 +- 2  
+As 50 keV 7/30      1e+14     16      0.288      0.288       0.98         7.5%     354 +- 8  
+As 50 keV 7/30      5e+14     16      0.951      0.955       1.00        22.2%     285 +- 2  

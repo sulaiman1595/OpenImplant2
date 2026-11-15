@@ -95,6 +95,15 @@ Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (ne
   add scattering atoms while vacancies stay lattice atoms.
 - Not done: amorphisation against the RBS data (not digitised); Q3, Q4.
 
+### Phase 5b - KADM profiles too shallow at high dose (branch phase5b-kadm)
+- Cause found: interstitials inside amorphous cells were still offered to the ions as extra atoms and
+  accumulate without limit (1.84 x the atom density at B 15 keV 8e15; 37 % of collisions).
+- Option implant_kadm(amorphous_is_si=True), from Tian sect. II-E, OFF by default; off = previous
+  results bit for bit. With it the median depth error against SIMS goes from -17 % to -7 % (21 of 24
+  levels better); off-axis boron at 8e15 now matches (1019 +- 5 vs 1015 +- 14 A).
+- Not repaired: amorphisation onset still 2-7x too early; As 5e14 layer now 750 A (Tian 600 / 650 A);
+  near-axis B at 8e15 still 8-15 % too shallow in the tail.
+
 ## Not done (in the order it should be tackled)
 1. Electronic stopping inside channels (the largest accuracy gap; channel tails too short,
    e.g. B 80 keV on axis ends at ~5600 A vs ~7000-7500 A in the SIMS of Tian Fig. 10(b),
