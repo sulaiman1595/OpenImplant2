@@ -1,0 +1,7 @@
+B 15 keV, 1/0, implant_kadm(amorphous_is_si=True), 8 windows; time between cascades in a window dt = 5.43e-7 / flux s
+   flux 1e-03 A/cm^2 (dt 0.543 ms)  dose 1e+15: max amorphous fraction 0.62, layer (50 %)  810 A, mean depth  843 A, 90 % depth 1287 A   [1 s]
+   flux 1e-03 A/cm^2 (dt 0.543 ms)  dose 3e+15: max amorphous fraction 0.99, layer (50 %) 1020 A, mean depth  710 A, 90 % depth 1086 A   [5 s]
+   flux 1e-03 A/cm^2 (dt 0.543 ms)  dose 7e+15: max amorphous fraction 1.00, layer (50 %) 1050 A, mean depth  647 A, 90 % depth  996 A   [28 s]
+   flux 2e-05 A/cm^2 (dt 27.1 ms)  dose 1e+15: max amorphous fraction 0.52, layer (50 %)  720 A, mean depth  887 A, 90 % depth 1390 A   [1 s]
+   flux 2e-05 A/cm^2 (dt 27.1 ms)  dose 3e+15: max amorphous fraction 0.97, layer (50 %)  960 A, mean depth  731 A, 90 % depth 1106 A   [5 s]
+   flux 2e-05 A/cm^2 (dt 27.1 ms)  dose 7e+15: max amorphous fraction 1.00, layer (50 %) 1050 A, mean depth  653 A, 90 % depth 1010 A   [26 s]
