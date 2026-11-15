@@ -168,7 +168,7 @@ Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (ne
 - Atom solver validated against NIST (silicon, LDA: total energy within 4e-4 Ha, valence eigenvalues
   within 3e-6 Ha). Hartree-Fock-Slater silicon atoms superposed on the diamond lattice give an
   interstitial density of 0.1193 e/A^3 (Cai et al.: 0.119) and I = 112.0 eV (Ziegler: 111.4).
-- The density table is in data/silicon_density. The stopping model itself (step 2) is not coded yet.
+- The density table is in data/silicon_density. The stopping model itself: step 2 below.
 
 ## Not done (in the order it should be tackled)
 1. Electronic stopping inside channels (the largest accuracy gap; channel tails too short,
@@ -249,3 +249,11 @@ stopping needs Hobler 1995 or SIMS data with stated beam conditions.  Earlier te
 Channel electronic stopping from a source that can be read in full (item 1), then re-run
 Gates 3a, 3b/4a, 4c and compare B / As channel tails with the SIMS in Tian et al.
 If the source cannot be obtained: item 3 (digitise Tian's figures) is the alternative.
+
+### Phase 5g step 2 - local electron-density stopping (branch phase5g-density-stopping)
+- Coded as stopping='density' (OFF by default; the open choices must be given: density_correction,
+  density_charge, density_bracket, density_rs0). Compared with the Cai boron SIMS (Phase 5f metric,
+  fixed before the run): no candidate fits; defaults unchanged. The printed charge-state formulas give
+  the wrong boron stopping for random motion (factor 0.45 or 1.7); the SRIM-normalised variants keep
+  the off-axis fits and reduce the on-axis deficit from 17 % to 11 % (mean), not enough.
+- Default path re-checked bit for bit; pytest 70 passed.

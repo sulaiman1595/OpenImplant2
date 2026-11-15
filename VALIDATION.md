@@ -631,3 +631,44 @@ Not reproduced: Cai's "0.798 electrons" outside the muffin-tin; here 1.577, almo
 (0.789 x 2). With 1.577 electrons the interstitial density is the published 0.119 e/A^3; with 0.798 it
 would be 0.060. The printed density is therefore taken as the reliable number; the factor of two in
 the electron count is unexplained (MISSING.md).
+
+# VALIDATION - Phase 5g step 2 (local electron-density stopping against the Cai boron SIMS), 2026-11-15
+
+Option stopping='density' (crystal.py, crystal_kernel.py; OFF by default). Metric
+validation/phase5g/METRIC.md, committed (92f0878) before the comparison and unchanged: the Phase 5f
+metric (data/cai1999, boron 1e13, 15 / 35 / 80 keV; DECISION = <100> on axis, VETO = 7/30; "fits" =
+every level within 10 %). Script compare_density.py, log compare_density.log (+ json); 66 runs of 51,200
+ions, implant_si(oxide 16 A, no damage, 300 K). Errors: 20 batches.
+
+Mean / worst depth error over all levels (full table per level in the log):
+| Candidate | on axis 15/35/80 keV fits | 7/30 fits | on axis mean, worst | off axis mean, worst |
+|---|---|---|---|---|
+| srim (default) | n n n | n Y Y | -16.8 %, -22.2 % | -3.1 %, -10.6 % |
+| cai_G, mean r_s0 1.109 A, squared | n n n | n n n | +52.0 %, +67.2 % | +43.6 %, +65.7 % |
+| cai_G, mean, linear | n n n | n n n | -45.1 %, -49.3 % | -31.2 %, -39.5 % |
+| cai_G, local, squared | n n n | n n n | +52.3 %, +80.6 % | +21.1 %, +28.2 % |
+| cai_G, local, linear | n n n | n n n | -41.0 %, -43.6 % | -35.8 %, -41.2 % |
+| klein_F, mean, squared | n n n | n n n | +52.8 %, +65.6 % | +46.7 %, +70.5 % |
+| klein_F, mean, linear | n n n | n n n | -45.9 %, -50.3 % | -29.9 %, -38.7 % |
+| klein_F, local, squared | n n n | n n n | +53.2 %, +82.7 % | +30.6 %, +45.7 % |
+| klein_F, local, linear | n n n | n n n | -41.5 %, -44.6 % | -32.6 %, -40.0 % |
+| cai_G, srim-normalised (this code) | n n n | n Y Y | -11.3 %, -15.5 % | -2.9 %, -11.8 % |
+| klein_F, srim-normalised (this code) | n n n | n Y Y | -14.9 %, -19.8 % | -3.1 %, -11.7 % |
+
+DECISION (METRIC): no candidate fits all six curves; none is chosen; defaults unchanged. Sensitivity
+rows were not needed (the rule runs them only for candidates that fit in the nominal row).
+
+What is established:
+- The eight printed combinations fail on and off axis alike, as random_stopping.log predicted: with
+  the bracket squared (Cai) the boron stopping is about half of SRIM's and every profile is 15-80 %
+  too deep; with the bracket linear (Klein eq. 2 as printed) it is about 1.7x SRIM's and every profile
+  is 17-50 % too shallow. The error is in the effective charge of slow boron, not in the channel.
+- The SRIM-normalised variants keep the off-axis fits of the default (they have SRIM's random
+  stopping by construction) and move the on-axis profiles deeper: cai_G by 4-7 points (15 keV level 2:
+  -19.0 -> -14.4 %; 80 keV level 2: -22.2 -> -15.5 %), klein_F by 0-2 points. Not enough: the
+  data need 11-22 %. The channel-centre stopping of these variants is 0.88 / 0.94 of SRIM's; the SIMS
+  data ask for a much stronger reduction in the channel than the local proton stopping of this
+  density gives when the charge state does not depend on position.
+Default path unchanged: pytest 70 passed (validation/phase5g/pytest.log); determinism, gate3 and gate4
+re-run (regress_*.log) are byte-identical to validation/pc_run/determinism.log and
+validation/pc_run/errors/gate3.log, gate4.log.

@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15 evening, Phase 5g comparison finished, write-up pending.
+Last updated: 2026-11-15 evening, Phase 5g finished and written up; waiting for the user's review.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -15,7 +15,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
 ## Git
 - GitHub (private): sulaiman1595/OpenImplant2. `master` = 911d46f (through Phase 5f), pushed.
 - Local, NOT merged or pushed: `phase5g-density-stopping` (current) on top of `sources-ieee-notes` (notes on the IEEE papers, .gitignore, docs, this
-  file). Current branch: `sources-ieee-notes`. Merge and push only when the user says so.
+  file). Current branch: `phase5g-density-stopping`. Merge and push only when the user says so.
 - The user says "Merge and push" at the end of each phase; merges are fast-forward; push the branch too.
 
 ## State of work
@@ -56,11 +56,10 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
      klein_F -14.9 % / -3.1 %. So: the printed charge-state formulas fail both ways; the
      SRIM-normalised variant keeps the off-axis agreement and removes about a third of the on-axis
      deficit (cai_G), not enough to fit.
-     STILL TO DO for Phase 5g: write this into VALIDATION.md / STATUS.md / MISSING.md / PROVENANCE.md /
-     SOURCES.md / FILES.md / CLAUDE.md (test count 70; commands: python validation/phase5g/
-     silicon_density.py, random_stopping.py, compare_density.py, bash validation/phase5g/run_all.sh),
-     commit, report to the user in plain words with a small table, then wait for "Merge and push"
-     (fast-forward master through sources-ieee-notes and phase5g-density-stopping; push all three).
+     WRITE-UP DONE: VALIDATION.md "Phase 5g step 2", STATUS, MISSING, PROVENANCE, SOURCES, FILES,
+     CLAUDE.md updated and committed. Phase 5g is STOPPED for review. Next: wait for the user's
+     "Merge and push" (fast-forward master through sources-ieee-notes and phase5g-density-stopping;
+     push all three), then decide the next phase with the user.
    - Open after 5g: the effective charge of slow boron. The proton part works; what is missing is a
      sourced charge-state description that gives the SRIM stopping for random motion AND a strong
      enough reduction in the channel. Check lunasrim's heavy-ion effective charge (stopping.py, the

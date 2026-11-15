@@ -135,3 +135,11 @@ No CALIBRATION parameters exist yet.
 |---|---|---|
 | implant_si(damage_model='tian1997'): n = 0.8 E/(2 E_d), delta n = n f_rec (1 - N/N_alpha), P = 0.1 N/N_alpha, N_alpha = 10 % of the lattice density, f_rec B 0.08, P 0.4, Si 0.4, As 0.6 | Tian et al., SISPAD 1997, eqs. 1-3, read in full | coded, OFF by default; CALIBRATION values of UT-MARLOWE |
 | its mapping: encounter = lattice partner placed at random; N = displacements on 100 depth bins; amorphous when N >= amorphous_at N_alpha (required input) | this code | choices of this code; the first one is the suspected reason for too little dechanneling (VALIDATION, Phase 5e) |
+
+## Phase 5g addition
+| Item | Source | Status |
+|---|---|---|
+| Silicon electron density: HFS atoms (Latter tail) superposed, touching muffin-tin spheres 1.1758 A, uniform background 0.1193 e/A^3 | construction: Ziegler handbook, SRIM textbook, Klein 1990, Cai 1999; numbers computed here (validation/phase5g) | done; checked against NIST, Ziegler Table 1, Cai |
+| stopping='density': S_e = (Z1*)^2 S_p(v, r_s(x)), Ritchie x G(r_s) (Cai eq. 15) or x F(r_s) (Klein eq. 6); charge state from mean r_s0 or local r_s; bracket squared or linear | Klein, Park, Tasch IEDM 1990 eqs. 1-6; Cai et al. physics/9901056 eqs. 3-16, both read in full | coded, OFF by default; the three choices are required inputs (R4); r_s0 = 1.109 A is a CALIBRATION of UT-MARLOWE (Cai) |
+| density_charge='srim': SRIM stopping over each free flight times (mean local proton-stopping shape along the flight / its cell average) | this code's construction | coded, OFF by default; no fitted parameter; not chosen (VALIDATION, Phase 5g step 2) |
+| density follows ideal lattice sites; Si recoils keep SRIM stopping; 0.1 A midpoint integration | this code | choices of this code |

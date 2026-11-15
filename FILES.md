@@ -640,3 +640,8 @@ Total files listed below: 589
 | `validation/phase5g/atom.py` | self-consistent atom solver (LDA for validation against NIST, Hartree-Fock-Slater for the model) |
 | `validation/phase5g/silicon_density.py` (+ log) | crystalline silicon electron density and its checks against published numbers |
 | `data/silicon_density/` | radial density tables inside the muffin-tin sphere and the interstitial background |
+| `validation/phase5g/random_stopping.py` (+ log) | cell-averaged boron stopping of each density-stopping variant against SRIM-2013 |
+| `validation/phase5g/METRIC.md` | metric and decision rule for the Phase 5g comparison, fixed before it |
+| `validation/phase5g/compare_density.py` (+ log, json) | density-stopping variants against the Cai boron SIMS curves (runs cached in validation/phase5g/runs, not in git) |
+| `validation/phase5g/run_all.sh` | pytest, default-path regression and the comparison in one run |
+| `validation/phase5g/pytest.log`, `regress_*.log` | pytest and default-path regression (determinism, gate3, gate4) after the kernel change |

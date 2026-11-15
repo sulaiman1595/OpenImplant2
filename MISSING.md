@@ -186,3 +186,15 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - Settled by calculation and checks: the silicon electron density (HFS atoms with Latter tail,
   superposed, touching muffin-tin spheres, uniform background 0.1193 e/A^3).
 - Unexplained: Cai et al. print 0.798 electrons outside the muffin-tin; this construction has 1.577.
+
+## Phase 5g step 2 (2026-11-15)
+- The effective charge of slow boron (5-80 keV) in silicon. The printed Brandt-Kitagawa charge-state
+  formulas of Klein 1990 / Cai 1999 give 0.45x (bracket squared) or 1.7x (bracket linear) the SRIM
+  stopping; SRIM implies (Z1*)^2 = 3.9-4.4. Cai et al. must have used parts of UT-MARLOWE not printed
+  in the paper (or a different reading of the bracket). Brandt, Nucl. Instr. Meth. 194, 13 (1982) and
+  the UT-MARLOWE code / manual would settle it. Candidate sourced alternative to check first:
+  lunasrim's heavy-ion effective-charge algorithm (SRIM-2013), applied with the local r_s.
+- Why the channel reduction is too weak: with a position-independent charge state the local proton
+  stopping at the <100> channel centre is 0.88 (cai_G) / 0.94 (klein_F) of the cell average; the SIMS
+  ask for more. A position-dependent charge state (Klein's 'local' reading) or an impact-parameter
+  term (Crystal-TRIM C_el; Posselt) is the next thing a source would have to supply.
