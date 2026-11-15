@@ -143,3 +143,11 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - Tian 1997 model: when a region "reaches" N_alpha (eq. 2 only approaches it); whether N counts pairs
   or I + V; cell size; the rule for large single-collision energies; how the dumbbell is placed.
 - Not coded: defect encounter as an added interstitial atom in the statistical dose model.
+
+## After the two papers supplied on 2026-11-15
+- Cai model: still missing the Si solid-state Hartree-Fock charge distribution and muffin-tin radius
+  (Ziegler, Biersack, Littmark 1985).
+- Crystal-TRIM: the modified Oen-Robinson formula (C_el) and the damage formula (C_a, p_t) are in
+  Posselt's refs. 13, 14, 20, not in the APL paper.
+- Settled: the Debye amplitude formula (was "garbled in extraction"): Posselt 2003 eq. 2.
+- To do: digitise Cai Figs. 1-3, 5, 6 (vector) and Posselt Figs. 1-2 (raster).

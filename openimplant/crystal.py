@@ -48,7 +48,9 @@ def debye_amplitude(temperature, theta_d, mass):
     sigma = 12.1 A sqrt(K) * sqrt((Phi(x)/x + 1/4) / (M2 Theta_D)),  x = Theta_D / T,
     Phi(x) = (1/x) int_0^x t dt / (exp(t) - 1)          (Hoessinger diss. eqs. 3.140-3.142;
     the page text is garbled there; this form reproduces all three amplitudes of
-    Wittmann Table 3.1: 0.065, 0.083, 0.090 A for 645, 490, 450 K at 300 K)"""
+    Wittmann Table 3.1: 0.065, 0.083, 0.090 A for 645, 490, 450 K at 300 K.  The same formula is
+    printed in full in Posselt et al., Appl. Phys. Lett. 83, 545 (2003), eq. 2, with the constant
+    12.06 A (here 12.1, kept so that earlier results do not change))"""
     x = theta_d / temperature
     phi = integrate.quad(lambda t: t / np.expm1(t) if t > 0 else 1.0, 0.0, x)[0] / x
     return 12.1 * np.sqrt((phi / x + 0.25) / (mass * theta_d))

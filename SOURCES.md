@@ -79,3 +79,5 @@ those cases are marked. Abbreviations used below:
 | arXiv physics/9901056, physics/9901054 | NOT opened |
 | SRIM-2013 Pro documents (help files, manuals) | read in Phase 0; contradictions noted in refs/SRIM_DOC_CONTRADICTIONS.md (settled by [LUNA]) |
 | UT-MARLOWE and Crystal-TRIM journal papers | NOT available (paywalled); list in MISSING.md section A |
+| Cai, Groenbech-Jensen, Snell, Beardmore, arXiv physics/9901056 (B and As; the same single-parameter stopping model, r_s0 = 1.109 A) | read in full 2026-11-15 (refs/, notes in refs/CAI1999_POSSELT2003_NOTES.md); eqs. 1-16 complete; NOT coded: the Si solid-state charge distribution (ZBL 1985) is not in the paper. Low-dose SIMS for B along <100>, <110>, 7/30 and As: not digitised |
+| Posselt, Maeder, Groetzschel, Behar, Appl. Phys. Lett. 83, 545 (2003) (Crystal-TRIM, P 140 keV, temperature and dose) | read in full 2026-11-15 (supplied by the user; notes as above); Debye amplitude formula complete (constant 12.06 A, T_D 500 K): confirms crystal.debye_amplitude; SIMS depth accuracy 5-10 % stated; data not digitised |

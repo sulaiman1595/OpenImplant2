@@ -130,6 +130,14 @@ Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (ne
   RBS (197 / 475 A against 338 / 562). Not adopted. Suspect: this code's mapping of "encountering a
   defect" (partner randomised instead of an interstitial added).
 
+### Two papers supplied by the user, 2026-11-15 (read in full; notes refs/CAI1999_POSSELT2003_NOTES.md)
+- Cai et al. arXiv physics/9901056: full equations of the single-parameter stopping model (r_s0 =
+  1.109 A for B and As); still not codable (needs the ZBL silicon charge distribution). Brings low-dose
+  boron SIMS at 15 / 35 / 80 keV along <100>, <110> and 7/30 with oxide and temperature stated.
+- Posselt et al. APL 2003: P 140 keV channeling data at two temperatures and doses with full
+  conditions; SIMS depth accuracy 5-10 %; Debye formula in full (confirms ours).
+- Neither data set is digitised yet.
+
 ## Not done (in the order it should be tackled)
 1. Electronic stopping inside channels (the largest accuracy gap; channel tails too short,
    e.g. B 80 keV on axis ends at ~5600 A vs ~7000-7500 A in the SIMS of Tian Fig. 10(b),
