@@ -82,3 +82,10 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   last bits between the cloud machine (Intel, Linux) and the PC (AMD, Windows).
 - (Done the same day: errors added to gate3 / gate4 / gate_kadm.) Still without an error: peak
   damage in gate4 (one damage profile per run; needs repeat runs).
+
+## Channel electronic stopping, after reading the equation images (2026-11-14)
+- Settled: Wittmann eqs. 3.17 and 3.20 (Hoessinger 3.127, 3.128) read in full; the code's forms
+  are confirmed.
+- Still missing (neither thesis states them; Hobler et al., J. Appl. Phys. 77 (1995) 3697,
+  would): meaning of the "a_U" column (f or a), the unit of E in x_nl = y_nl E^q, the right
+  P / As / F parameters, and which part is applied once for simultaneous collisions.

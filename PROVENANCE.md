@@ -72,7 +72,7 @@ Rule: nothing enters the code without a row here. "L:" = lunasrim 1.0.0 file:fun
 | Simultaneous collisions: momentum transfers added, energy conserved | Hobler et al. 1991; Hoessinger sect. 4.4.2 | done |
 | Binary collision, electronic stopping table, straggling | TRIM (Phase 1 functions reused unchanged) | done; stopping is the same in channels as elsewhere (known deficiency) |
 | Damage estimate per recoil | TRIM's modified Kinchin-Pease (Phase 1) | tallied only; no accumulation |
-| Hobler local / non-local stopping, Lindhard-Scharff k, Table 3.3 parameters | Wittmann eqs. 3.16-3.23, Table 3.3 | coded, UNVERIFIED, refuses to run unless the two unreadable choices are given explicitly |
+| Hobler local / non-local stopping, Lindhard-Scharff k, Table 3.3 parameters | Wittmann eqs. 3.16-3.23, Table 3.3; Hoessinger eqs. 3.126-3.132, Table 4.1 | equations 3.17 / 3.20 read in full 2026-11-14 and match the code; parameters still UNVERIFIED (column a_U, unit of E, P/As/F tables); refuses to run unless the two unreadable choices are given explicitly |
 | Stop energy 15 eV | none | this code's choice |
 
 ## Phase 3b / 4a: oxide on the crystal, dose effects (crystal.implant_si)

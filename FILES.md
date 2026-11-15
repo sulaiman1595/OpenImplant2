@@ -613,3 +613,4 @@ Total files listed below: 589
 | `validation/pc_run/gate1_json/`, `kadm_series.npz` | PC outputs of gate1.py and gate_kadm.py (cloud versions kept in place) |
 | `validation/pc_run/error_check.py`, `error_check_orderstat.py`, `error_check_amorph.py` (+ .log) | error methods of the crystal gates checked against 10 independent seeds |
 | `validation/pc_run/errors/` | crystal gates and pytest re-run after the errors were added (run.sh, logs, kadm_series.npz) |
+| `prompts/PHASE5A_SIMS_PROMPT.md` | draft prompt for Phase 5a (SIMS comparison, channel-stopping choice), for review |

@@ -49,8 +49,7 @@ def debye_amplitude(temperature, theta_d, mass):
 def lindhard_k(z1, m1, z2):
     """Lindhard-Scharff coefficient: S_e = k sqrt(E), S_e in eV A^2, E in eV, M1 in amu.
     k = 8 pi hbar a0 sqrt(2) Z1^(7/6) Z2 / ((Z1^(2/3) + Z2^(2/3))^(3/2) sqrt(M1))
-    (Wittmann eq. 3.20, whose middle factor is cut off in the page text; the Z2 is
-    the textbook Lindhard-Scharff form)"""
+    (Wittmann eq. 3.20 = Hoessinger eq. 3.128; equation images read in full 2026-11-14)"""
     hbar = 6.582119569e-16                 # eV s
     a0 = 0.529177                          # A
     amu = 931.49410242e6 / (2.99792458e18) ** 2     # eV s^2 / A^2

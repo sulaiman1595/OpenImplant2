@@ -85,8 +85,10 @@ Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (ne
 ## Not done (in the order it should be tackled)
 1. Electronic stopping inside channels (the largest accuracy gap; channel tails too short,
    e.g. B 80 keV on axis ends at ~5600 A vs ~7000-7500 A in the SIMS of Tian Fig. 10(b),
-   read by eye). Blocked on a source: Hobler et al., J. Appl. Phys. 77 (1995) 3697, or the
-   equation images of Wittmann eqs. 3.17 and 3.20 (img298.png, img307.png on node8.html).
+   read by eye). The equation images were read on 2026-11-14 (Wittmann eqs. 3.17, 3.20;
+   Hoessinger eqs. 3.127, 3.128): the coded forms are confirmed. Still blocked on three
+   parameter details that neither thesis states (Open questions); Hobler et al., J. Appl.
+   Phys. 77 (1995) 3697 would settle them.
 2. (Done 2026-11-14: run on the user's PC, and errors (R7) added to the crystal gates; see
    above and VALIDATION.md.) Open: the deep-tail percentiles marked FEW (B 80 keV 99.9 %,
    KADM As 1e13 / 3e13 99 %) need more ions per run to be meaningful.
@@ -134,14 +136,21 @@ Unverified:
   same case).
 - Partner-search thresholds of Hoessinger 4.4.1.2 as actually applied by MCIMPL.
 - Whether TRIM's vacancy count or this engine's (25 % lower) is closer to reality.
-- Lindhard-Scharff coefficient form (textbook; original paper not read).
+- Lindhard-Scharff coefficient: form now read in Wittmann eq. 3.20 / Hoessinger eq. 3.128
+  (2026-11-14) and matches the code; Lindhard's original paper not read.
 - Why the fast engines differ in the last bits between Intel/Linux and AMD/Windows (likely
   the math library; not investigated).
 
 ## Open questions
-- What the Wittmann Table 3.3 column "a_U" is (pre-factor f or a length) and the unit of E
-  in x_nl = y_nl E^q; which of the contradicting tables (Wittmann 3.3 vs Hoessinger 4.1) is
-  right for P, As, F.
+- What the Table 3.3 / 4.1 column "a_U" is (pre-factor f or the length a). Both theses
+  name the column a_U and define a = f a_U / 0.3 with a_U from the potential. Evidence, not
+  decisive: read as a length in A the column is close to a_U/0.3 for P (0.998), B, N, Si
+  (0.94-0.95) but not for O (0.22) and F (1.47).
+- The unit of E in x_nl = y_nl E^q (not stated in either thesis).
+- Which table is right for P, As, F (Wittmann 3.3 vs Hoessinger 4.1: y_nl and q exchanged
+  for P and As; F differs).
+- Multiple collisions: Wittmann applies the non-local part once and the local part per
+  collision; Hoessinger sect. 4.4.3 says the opposite.
 - Why KADM amorphises 3-7x too early in dose (candidates in VALIDATION.md Phase 4c).
 - Licensing notice for distributing SRIM-derived data (user stated he is a SRIM.org
   developer; the notice itself is UNKNOWN / not decided).
