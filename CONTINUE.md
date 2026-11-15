@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-16, Phase 5q (KADM boron diagnosis) merged and pushed.
+Last updated: 2026-11-16, Phase 5q merged and pushed; session ended at high context, continue in a NEW session.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -57,9 +57,12 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    (this code's choice) though the effect is still significant.
    Phase 5q DONE (diagnosis, VALIDATION.md): KADM's boron shortfall is early amorphisation from too
    much retained damage (29-39 % of pairs kept; UT factor 8 %); not the dechanneling rules, not the
-   beam current (stated: 5-20 uA/cm^2). Blocked on the paper's unstated quench step: asked the user
-   (2026-11-16) for Tian's IEDM 1996 paper / Ph.D. thesis (UT Austin 1997).
-   NEXT candidates without new sources: (i) IMSIL's phosphorus damage settings (f_rec 0.8,
+   beam current (stated: 5-20 uA/cm^2). Blocked on the paper's unstated quench step. The user looked
+   (2026-11-16) and could NOT find Tian's IEDM 1996 paper, Ph.D. / Master's theses or Klein et al.
+   TED 39, 1614 (1992): do not ask again; KADM for boron stays as it is (statistical dose model is
+   the one that fits boron, Phase 5p).
+   NEXT (start here in a new session; the user wants work to continue without being asked, see
+   'Git' above): (i) IMSIL's phosphorus damage settings (f_rec 0.8,
    N_sat = N_Si) as an option, own metric (Herzog data, Phase 5n); (ii) low-energy shallowness of
    boron at 15-17 keV (-6 to -14 %); (iii) digitise Tian's RBS panel 9(b) and Fig. 11 (boron
    amorphous thickness) to quantify (i) of Phase 5q. For new metrics: count ions per candidate.
