@@ -327,3 +327,9 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Park screen-oxide tests with the preset: four of five pass; T4 fails its one-third threshold
   although the angle dependence through 40 nm oxide is still significant (the threshold was this
   code's choice and depends on the stopping).
+
+### Phase 5q - KADM boron diagnosis (branch phase5q-kadm-dechanneling)
+- Not the dechanneling rules: this KADM keeps 29-39 % of boron's defect pairs (UT-MARLOWE's factor:
+  8 %), so boron is amorphous at 1-3e15 instead of about 7e15 and the 8e15 profiles come out 7-13 %
+  too shallow; delaying amorphisation (diagnostic) moves the tails through the SIMS. The stated beam
+  current (5-20 uA/cm^2) hardly matters here. Missing: the paper's quench step (Tian's thesis).

@@ -273,3 +273,16 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   simulation). It decides the 17 keV result (20 A: -14 %; 10 A: -9 %).
 - Lesson for later metrics: require the ion count per candidate, not for all candidates jointly
   (the reference with the shortest profile otherwise removes the deepest level for everyone).
+
+## Phase 5q (2026-11-16)
+- The quench step of KADM (recombination of "close" interstitial-vacancy pairs right after each
+  cascade): criterion not stated in Tian et al. 1998. It decides how much boron damage survives
+  (this code keeps 29-39 %, UT-MARLOWE's 1997 factor is 8 %) and therefore when boron amorphises.
+  Sources that should have it: S. Tian, Ph.D. thesis, Univ. Texas at Austin, May 1997 ("Monte Carlo
+  simulation of ion implantation damage process in silicon: arsenic, phosphorus, silicon, BF2, and
+  boron implants"; not found in open archives); Tian et al., IEDM 1996 (IEEE); Tian et al., MRS
+  proceedings "Modeling of damage evolution during ion implantation into silicon: a Monte Carlo
+  approach"; Klein's and Jaraiz's models named in the paper.
+- implant_kadm's default flux (1e-3 A/cm^2) is the paper's footnote example, not the study's stated
+  5-20 uA/cm^2. Left unchanged (R6: defaults stay bit for bit; the effect is small in this
+  implementation); give flux=5e-6 ... 2e-5 when reproducing that study.

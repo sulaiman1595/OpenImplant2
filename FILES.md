@@ -677,3 +677,6 @@ Total files listed below: 589
 | `validation/phase5p/METRIC.md` | what the dose-dependent re-runs compare, fixed before the runs |
 | `validation/phase5p/tian_reruns.py` (+ log, json) | Tian 1998 boron curves, statistical model and KADM, default stopping (cached) vs preset |
 | `validation/phase5p/park_preset.py` (+ log, json) | Phase 5i screen-oxide tests with the preset |
+| `validation/phase5q/onset_flux.py` (+ log) | boron amorphisation in implant_kadm against the beam current |
+| `validation/phase5q/retention.py` (+ log) | retained fraction of generated defect pairs per species and dose |
+| `validation/phase5q/amorph_switch.py` (+ log, json) | diagnostic: Fig. 9(a) boron tails with the amorphisation criterion at 10 %, 30 %, off |

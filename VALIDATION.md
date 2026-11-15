@@ -1057,3 +1057,39 @@ choice of this code in Phase 5i) is no longer met. The qualitative finding of th
 randomised at 80 keV) is still reproduced; the threshold was tuned to nothing but is evidently
 stopping dependent. Bare 80 keV 0/0 at 1e17: 7258 A with the preset (5618 A with srim); the paper's
 figure shows about 0.75 um by eye.
+
+# VALIDATION - Phase 5q (why KADM is too shallow for boron at high dose), 2026-11-16
+
+A diagnosis; no code change, nothing fitted or chosen. Scripts and logs in validation/phase5q.
+1. Stated in Tian et al. 1998 (p. 1235, read on the page image) and not used before: the implants of
+   that study were done at "medium beam current (5-20 uA/cm^2)"; reported boron amorphisation doses
+   range from 5e15 (50 uA/cm^2) to 8e16 cm^-2 (0.2 uA/cm^2), "largely due to the dose rate effect";
+   their simulation amorphises boron at about 7e15 cm^-2. implant_kadm's default flux, 1e-3 A/cm^2,
+   is the example of the paper's footnote 1 (printed "1 A/cm^2"; eq. 3 gives its 0.5 ms for 1 mA/cm^2).
+2. The stated beam current hardly changes this implementation (onset_flux.log; B 15 keV, 1/0):
+| flux | 1e15 | 3e15 | 7e15 |
+|---|---|---|---|
+| 1e-3 A/cm^2 (dt 0.54 ms) | amorphous fraction 0.62, layer 810 A | 0.99, 1020 A | 1.00, 1050 A |
+| 2e-5 A/cm^2 (dt 27 ms) | 0.52, 720 A | 0.97, 960 A | 1.00, 1050 A |
+   Boron is amorphous between 1e15 and 3e15 in both; the paper's model: about 7e15.
+3. Retained fraction of the generated defect pairs (retention.py; low dose, cascades not overlapping):
+   boron 0.39 (1e13), 0.29 (1e14), 0.52 (1e15, amorphous cells no longer recombine); phosphorus 0.60;
+   arsenic 0.67. UT-MARLOWE's fitted survival factors of its 1997 statistical model: B 0.08, P 0.4,
+   As 0.6 (CALIBRATION; relative to the Kinchin-Pease number). This implementation agrees for arsenic,
+   is high for phosphorus and keeps 4-6 times too much for boron.
+4. The too-shallow tails follow from the early amorphisation (amorph_switch.py: a diagnostic switch,
+   not a model; Fig. 9(a) curves, preset stopping; mean depth error over the levels):
+| amorphisation criterion | B 15 keV | B 35 keV | B 80 keV |
+|---|---|---|---|
+| 10 % of the atom density (the model) | -12.5 % (layer 1080 A) | -6.7 % (2070 A) | -6.9 % (3780 A) |
+| 30 % | +12.9 % (900 A) | +12.4 % (1800 A) | +6.9 % (3360 A) |
+| off | +26.9 % | +23.8 % | +12.3 % |
+   The SIMS lies between "amorphous as early as this model" and "amorphous much later". No value is
+   adopted (that would be a fit on three curves).
+Conclusion: the dechanneling rules are not the problem. For boron this implementation of KADM retains
+too many point defects, so the surface layer is amorphous after 1-3e15 instead of about 7e15, and
+most of an 8e15 dose is implanted through an amorphous layer. The step the paper describes only in
+one sentence is the suspect: the "quench" after each cascade, "taken into account only
+approximately by recombining the close interstitial-vacancy pairs, as in Klein's model and
+Jaraiz's model" (sect. II-A); how close, and how it differs from the later reaction radius
+(0.8 a), is not stated. Its reference for the details is S. Tian's Ph.D. thesis (UT Austin, 1997).

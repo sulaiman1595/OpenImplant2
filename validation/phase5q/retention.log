@@ -1,0 +1,8 @@
+ion  keV   dose     ions/window   pairs generated / ion   retained I / ion   retained fraction   recombined fraction   lost at surface
+B     15  1e+13       3             183.7                  71.6            0.390               0.609               0.0007
+B     15  1e+14      29             181.7                  52.3            0.288               0.711               0.0011
+B     15  1e+15     295             172.2                  90.1            0.523               0.475               0.0006
+P     80  1e+13       3            1101.1                 662.1            0.601               0.398               0.0004
+P     80  1e+14      29            1025.2                 695.4            0.678               0.321               0.0003
+As    50  1e+13       3             891.5                 596.8            0.669               0.329               0.0007
+As    50  1e+14      29             854.4                 727.8            0.852               0.147               0.0004

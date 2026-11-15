@@ -1,0 +1,27 @@
+fig9a_sims_15keV (B 15 keV, 8e15, 1/0), preset stopping
+   level k                                        1                2                3                4                5                6
+   SIMS (A)                             1134 +- 33       1347 +- 32       1606 +- 32       2013 +- 37       2434 +- 28       2529 +- 29 
+   run fig9a_sims_15keV criterion 0.1: 105 s
+   criterion 0.10 (layer 1080 A)      1039 ( -8.4 %)    1205 (-10.5 %)    1350 (-15.9 %)    1694 (-15.8 %)    2149 (-11.7 %)                -   mean -12.5 %
+   run fig9a_sims_15keV criterion 0.3: 43 s
+   criterion 0.30 (layer  900 A)      1205 ( +6.3 %)    1523 (+13.1 %)    1990 (+23.9 %)    2342 (+16.4 %)    2549 ( +4.7 %)                -   mean +12.9 %
+   run fig9a_sims_15keV criterion 1e+09: 19 s
+   criterion off  (layer    0 A)      1474 (+29.9 %)    1853 (+37.6 %)    2188 (+36.2 %)    2483 (+23.4 %)    2616 ( +7.5 %)                -   mean +26.9 %
+fig9a_sims_35keV (B 35 keV, 8e15, 1/0), preset stopping
+   level k                                        1                2                3                4                5                6
+   SIMS (A)                             2151 +- 34       2452 +- 33       2790 +- 35       3284 +- 44       3850 +- 43       4215 +- 34 
+   run fig9a_sims_35keV criterion 0.1: 155 s
+   criterion 0.10 (layer 2070 A)      2043 ( -5.0 %)    2253 ( -8.1 %)    2495 (-10.6 %)    3003 ( -8.6 %)    3798 ( -1.4 %)                -   mean -6.7 %
+   run fig9a_sims_35keV criterion 0.3: 73 s
+   criterion 0.30 (layer 1800 A)      2315 ( +7.7 %)    2666 ( +8.7 %)    3288 (+17.9 %)    3793 (+15.5 %)                -                -   mean +12.4 %
+   run fig9a_sims_35keV criterion 1e+09: 32 s
+   criterion off  (layer    0 A)      2592 (+20.5 %)    3076 (+25.4 %)    3578 (+28.2 %)    3968 (+20.8 %)                -                -   mean +23.8 %
+fig9a_sims_80keV (B 80 keV, 8e15, 1/0), preset stopping
+   level k                                        1                2                3                4                5
+   SIMS (A)                             3946 +- 36       4356 +- 36       4775 +- 36       5374 +- 47       6054 +- 55 
+   run fig9a_sims_80keV criterion 0.1: 222 s
+   criterion 0.10 (layer 3780 A)      3772 ( -4.4 %)    4039 ( -7.3 %)    4304 ( -9.9 %)    4823 (-10.2 %)    5876 ( -2.9 %)   mean -6.9 %
+   run fig9a_sims_80keV criterion 0.3: 110 s
+   criterion 0.30 (layer 3360 A)      4068 ( +3.1 %)    4501 ( +3.3 %)    5291 (+10.8 %)    5978 (+11.2 %)    6415 ( +6.0 %)   mean +6.9 %
+   run fig9a_sims_80keV criterion 1e+09: 52 s
+   criterion off  (layer    0 A)      4295 ( +8.8 %)    4887 (+12.2 %)    5480 (+14.8 %)    6104 (+13.6 %)                -   mean +12.3 %

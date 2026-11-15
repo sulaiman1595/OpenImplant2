@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-16, Phase 5p (dose-dependent re-runs with the preset) merged and pushed.
+Last updated: 2026-11-16, Phase 5q (KADM boron diagnosis) merged and pushed.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -55,11 +55,14 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    channel profile 22 % -> 3 %; statistical model within 5 % RMS everywhere; KADM still 7-13 % too
    shallow at 8e15 near axis (damage model, not stopping); Park T4 fails its one-third threshold
    (this code's choice) though the effect is still significant.
-   NEXT candidates: (i) KADM dechanneling at high dose (the remaining 7-13 %; Phases 5b-5d list the
-   unstated normalisation and the retention as suspects) now that channel stopping is out of the way;
-   (ii) IMSIL's phosphorus damage settings (f_rec 0.8, N_sat = N_Si) as an option, own metric;
-   (iii) low-energy shallowness of boron at 15-17 keV (-6 to -14 %). J. Appl. Phys. 77, 3697 (1995)
-   would give Hobler's conditions. For new metrics: count ions per candidate, not jointly.
+   Phase 5q DONE (diagnosis, VALIDATION.md): KADM's boron shortfall is early amorphisation from too
+   much retained damage (29-39 % of pairs kept; UT factor 8 %); not the dechanneling rules, not the
+   beam current (stated: 5-20 uA/cm^2). Blocked on the paper's unstated quench step: asked the user
+   (2026-11-16) for Tian's IEDM 1996 paper / Ph.D. thesis (UT Austin 1997).
+   NEXT candidates without new sources: (i) IMSIL's phosphorus damage settings (f_rec 0.8,
+   N_sat = N_Si) as an option, own metric (Herzog data, Phase 5n); (ii) low-energy shallowness of
+   boron at 15-17 keV (-6 to -14 %); (iii) digitise Tian's RBS panel 9(b) and Fig. 11 (boron
+   amorphous thickness) to quantify (i) of Phase 5q. For new metrics: count ions per candidate.
    - <110>: Phase 5l DONE as a diagnosis (VALIDATION.md): with K1 the <110> channelled ions are 30-40 %
      too deep against Cai Fig. 2; not the metric, not divergence. Blocked on independent <110> data
      (user asked 2026-11-16 for Hobler et al., J. Appl. Phys. 77, 3697 (1995)). A (110) wafer
