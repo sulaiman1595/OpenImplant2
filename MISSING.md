@@ -219,3 +219,20 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - Still missing for channel stopping: a sourced channel contrast stronger than the local proton
   stopping gives (axis / random 0.88). Candidates: Crystal-TRIM's impact-parameter term (Posselt,
   papers not held), UT-MARLOWE manual / code, Hobler 1995 (J. Appl. Phys. 77, 3697).
+
+## Phase 5k (2026-11-16)
+- Settled: the channel stopping for boron (Hobler and Murthy 2000, IMSIL defaults). The Bethe-Bloch
+  term of their eq. 1 was found in Hoessinger's dissertation (eqs. 3.135-3.137); it is < 1 % below
+  about 150 keV for boron and is not coded in the kernel (the setup refuses above that).
+- Still open: the theses' parameter table (Wittmann 3.3 / Hoessinger 4.1). Its column values do not
+  follow f = 1.37 / Z1^(1/3) of Hobler and Murthy, so it is another calibration and its two readings
+  (column = f or a; E in eV or keV) remain unknown. With the IMSIL set available it is no longer
+  needed for boron.
+- IMSIL parameter sets for P, As and other ions: only as points in Figs. 1-3 of Hobler and Murthy
+  (k/k_L, c, x_nl; f from eq. 6); numbers in Hobler and Poetzl, MRS 279 (1993) 165; Simionescu et
+  al., NIM B 100 (1995) 483 (As) and B 106 (1995) 47; Herzog et al., ESSDERC 95 (P). Not held.
+- <110>: our case is an emulation on a (100) crystal (tilt 45 / twist 45, depth along the beam) and
+  gives profiles 32-66 % too deep with K1 / K2. Needs a real (110) wafer orientation in the engine and
+  a check of dechanneling in the wide [110] channel before any conclusion.
+- Crystal-TRIM's "modified Oen-Robinson" formula (C_el): not printed in the manual; Posselt and
+  Biersack, NIM B 64 (1992) 706, or Posselt, Rad. Eff. Def. Sol. 130/131 (1994) 87.

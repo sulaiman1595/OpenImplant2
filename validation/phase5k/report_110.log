@@ -1,0 +1,27 @@
+   run fig2 15 keV srim             4 s
+   run fig2 15 keV theses_f_eV      6 s
+   run fig2 15 keV K1_imsil         6 s
+   run fig2 15 keV K2_imsil_srim    6 s
+fig2 reported only, B 15 keV <110> (emulated) | levels used [1, 2] | SIMS depth (A): 2920 3312
+   srim               2603 +- 1   (-10.9 %)   2654 +- 2   (-19.8 %)
+   theses_f_eV        4181 +- 1541 (+43.2 %)   5942 +- 60  (+79.4 %)
+   K1_imsil           4611 +- 38  (+57.9 %)   4777 +- 2   (+44.2 %)
+   K2_imsil_srim      4856 +- 39  (+66.3 %)   5068 +- 11  (+53.0 %)
+   run fig2 35 keV srim             7 s
+   run fig2 35 keV theses_f_eV      12 s
+   run fig2 35 keV K1_imsil         10 s
+   run fig2 35 keV K2_imsil_srim    11 s
+fig2 reported only, B 35 keV <110> (emulated) | levels used [1, 2] | SIMS depth (A): 4566 4786
+   srim               3991 +- 1   (-12.6 %)   4053 +- 2   (-15.3 %)
+   theses_f_eV        8199 +- 6   (+79.5 %)   8362 +- 18  (+74.7 %)
+   K1_imsil           7120 +- 7   (+55.9 %)   7196 +- 3   (+50.4 %)
+   K2_imsil_srim      7500 +- 8   (+64.2 %)   7617 +- 9   (+59.2 %)
+   run fig2 80 keV srim             12 s
+   run fig2 80 keV theses_f_eV      18 s
+   run fig2 80 keV K1_imsil         17 s
+   run fig2 80 keV K2_imsil_srim    18 s
+fig2 reported only, B 80 keV <110> (emulated) | levels used [1, 2] | SIMS depth (A): 7459 7957
+   srim               5918 +- 2   (-20.7 %)   5990 +- 2   (-24.7 %)
+   theses_f_eV       10955 +- 10  (+46.9 %)  11092 +- 8   (+39.4 %)
+   K1_imsil          10435 +- 7   (+39.9 %)  10523 +- 6   (+32.2 %)
+   K2_imsil_srim     10692 +- 7   (+43.3 %)  10817 +- 9   (+35.9 %)

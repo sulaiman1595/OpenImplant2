@@ -17,7 +17,8 @@ CAND = {'srim': {},
         'theses_f_eV': dict(stopping='hobler', hobler_column='f', hobler_energy_unit='eV', hobler_table='wittmann'),
         'K1_imsil': dict(stopping='hobler', hobler_table='imsil'),
         'K2_imsil_srim': dict(stopping='hobler_srim', hobler_table='imsil')}
-logf = open(os.path.join(here, 'compare_hobler.log'), 'w', newline='\n')
+SUF = '' if ROW == 'nominal' else '_' + ROW
+logf = open(os.path.join(here, 'compare_hobler%s.log' % SUF), 'w', newline='\n')
 def log(s):
     print(s, flush=True); logf.write(s + '\n'); logf.flush()
 
@@ -58,7 +59,7 @@ for fig, cfg in FIGS.items():
             rel = [sims[c][k][0] / dl[k] - 1 for k in used]; fits = bool(used) and all(abs(q) <= TOL for q in rel)
             res['%s|%d|%s' % (fig, kev, c)] = dict(rel=rel, fits=fits, depth=[sims[c][k][0] for k in used], err=[sims[c][k][1] for k in used])
             log('   %-16s ' % c + ' '.join('%6.0f +- %-3.0f (%+5.1f %%)' % (sims[c][k][0], sims[c][k][1], 100 * q) for k, q in zip(used, rel)) + ('   FITS' if fits else ''))
-json.dump(res, open(os.path.join(here, 'compare_hobler.json'), 'w', newline='\n'), indent=1, default=float)
+json.dump(res, open(os.path.join(here, 'compare_hobler%s.json' % SUF), 'w', newline='\n'), indent=1, default=float)
 log('')
 log('fits (every level within +-10 %): on axis 15/35/80 keV | 7/30 15/35/80 keV | mean and worst depth error on axis, off axis')
 ok = []
@@ -70,4 +71,5 @@ for c in CAND:
     log('%-16s %s | %s | on axis mean %+5.1f %% worst %+5.1f %% | off axis mean %+5.1f %% worst %+5.1f %%' % (c, ''.join('Y' if x['fits'] else 'n' for x in d),
         ''.join('Y' if x['fits'] else 'n' for x in v), 100 * ra.mean(), 100 * ra[np.argmax(abs(ra))], 100 * rv.mean(), 100 * rv[np.argmax(abs(rv))]))
 log('candidates fitting all six curves in the nominal row: %s' % (ok or 'none'))
-log('DECISION: ' + ('sensitivity rows needed for %s' % ok if ok else 'no candidate chosen; defaults unchanged'))
+log(('ROW %s: fits all six curves: %s' % (ROW, ok or 'none')) if ROW != 'nominal' else
+    'DECISION: ' + ('sensitivity rows needed for %s' % ok if ok else 'no candidate chosen; defaults unchanged'))

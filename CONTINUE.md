@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-16, Phase 5j merged and pushed; remaining refs/IEEE papers read.
+Last updated: 2026-11-16, Phase 5k finished (channel stopping for boron), merged and pushed.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -13,43 +13,35 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root.
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5j, pushed with the branches
-  `phase5h-charge-diagnosis`, `sources-new-pdfs`, `phase5i-screen-oxide`, `phase5j-book-charge`. Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5k, pushed with its phase branches
+  (latest: `phase5k-hobler-murthy`). Start the next phase on a new branch from master.
 - Standing instruction from the user (2026-11-15): keep moving phase to phase without waiting for
   "go"; at the end of each phase fast-forward master, push master and the phase branch, then go on.
   Stop only for decisions that are the user's (sources he must supply, changing defaults).
 
 ## State of work
-- Phase 5f: SRIM stopping right off axis, 11-22 % too shallow on axis (boron, Cai SIMS).
-- Phase 5g: local electron-density stopping coded (stopping='density', OFF by default); no variant
-  chosen. Printed charge formulas give 0.45x or 1.7x SRIM's boron stopping; the SRIM-normalised
-  variant (density_charge='srim') keeps the off-axis fit and cuts the on-axis deficit 17 -> 11 %.
-- Phase 5h (diagnosis, no code change; VALIDATION.md "Phase 5h"): the code matches the equations;
-  SRIM's boron gamma (0.39-0.42) comes from a FITTED screening length that no source we hold prints
-  (SRIM textbook pp. 3-28 to 3-34); the printed formulas give 0.25-0.29. Cai's own simulated curves
-  (now extracted, data/cai1999/figN_sim_*) are 11-17 % too deep off axis, so the published model also
-  fails the +-10 % rule. Our run of Cai's recipe is deeper still than Cai's own (unexplained). The
-  0.798-electron reading is not the cause; read as a uniform 0.060 e/A^3 background it gives more
-  channel contrast (axis / random 0.79 instead of 0.88).
+- Phases 5f-5j: SRIM stopping right off axis, 11-22 % too shallow on axis (boron, Cai SIMS); the
+  electron-density / charge-state routes did not close the gap (VALIDATION.md).
+- Phase 5i: screen-oxide trends of Park et al. 1991 reproduced (Gate 5i passed).
+- Phase 5k (2026-11-16): Hobler and Murthy (Proc. IIT 2000) supplied by the user gives the IMSIL
+  channel-stopping model with boron defaults. Two options, OFF by default:
+  K1 stopping='hobler', hobler_table='imsil' (published calibration);
+  K2 stopping='hobler_srim', hobler_table='imsil' (same partition on SRIM's stopping; this code's
+  construction). BOTH fit every level of all six Cai boron curves within 10 % (nominal row); K2 also
+  in the 0.5-deg divergence and tilt rows, K1 misses one level by 1 % there. By the pre-set rule none
+  is "chosen" (two fit). Default path bit for bit; pytest 71.
 
 ## Next steps
-0. DONE (2026-11-15): the five PDFs added to refs/ are read (refs/IEEE_PAPERS_NOTES.md, last
-   section). None gives a channel-stopping formula with numbers (Takeda 1986 cites Krimmel 1975
-   without the formula). Park et al. IEDM 1991 confirms the beam divergence "typically <= 0.5 deg"
-   and holds SIMS of boron through 10-40 nm screen oxide at 0/0 and 7/30 (15-80 keV).
-0b. DONE: Phase 5i (screen-oxide trends, Park et al. IEDM 1991), Gate 5i PASSED with the default
-   code (VALIDATION.md "Phase 5i"); merged and pushed.
-0c. DONE: Phase 5j (diagnosis; VALIDATION.md "Phase 5j"): the SRIM textbook's fitted screening
-   length (Figs. 3-24 / 3-25, read) gives boron gamma 0.36; a local Fermi velocity changes it by < 2 %,
-   so the charge-state route gives no channel contrast. The 1980 handbook in refs/ is Volume 5, not
-   the ZBL 1985 book. Channel stopping now needs a source the user must supply (asked 2026-11-16;
-   the user is looking): best candidate, on IEEE Xplore: Hobler and Murthy, "Towards a comprehensive
-   model of electronic stopping in amorphous and crystalline silicon", Proc. IIT (2000), pp. 209-212
-   (IMSIL's channel stopping; cited by Current et al. 2024). Others: ZBL 1985 (Volume 1), UT-MARLOWE
-   manual / code, Hobler et al. J. Appl. Phys. 77, 3697 (1995), a Crystal-TRIM paper (Posselt).
-0d. Work that needs no new source: DONE the remaining refs/IEEE papers (notes, "Second pass"). Left:
-   digitise Posselt 2003 (item 5); Phase 5e kernel change (defect encounter as an added interstitial);
-   Qin 2016 high-dose 0-deg data (xj at 2e18, a-Si by TEM) as a dose-model test.
+0. WAITING FOR THE USER (asked 2026-11-16): whether K1 or K2 becomes the recommended boron setting
+   (a named preset) or a default. Until then both stay OFF by default.
+0a. Candidates for the next phase (no new source needed):
+   - <110>: real (110) wafer orientation in the engine, then re-test Cai Fig. 2 (emulation gives
+     32-66 % too deep with K1 / K2; never verified).
+   - Re-run the dose-dependent comparisons (Phase 5a Tian curves, Phase 5b KADM, Park 1991 trends)
+     with K1 / K2 to see what the better channel stopping does to the damage-model conclusions.
+   - Phosphorus and arsenic: IMSIL parameters are only in figures of Hobler and Murthy; numbers are
+     in papers not held (MISSING.md, Phase 5k). Cai As curves (Figs. 5-8) are not digitised.
+   - Left from before: digitise Posselt 2003; Phase 5e kernel change; Qin 2016 high-dose data.
 1. Two other files still hold page 1 only ("A compact model ...", and the space-named 2-D / 3-D file,
    whose full version exists under the underscore name): low priority.
 2. DONE for Park 1991 ("typically <= 0.5 deg", page image); Lim 1995 not checked.

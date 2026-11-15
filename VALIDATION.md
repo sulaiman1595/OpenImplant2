@@ -798,3 +798,62 @@ stopping at about 0.75-0.8 of SRIM at 35-80 keV, similar to what Cai's own curve
 Also settled: the 1980 handbook in refs/ is Volume 5 (Ziegler, "Handbook of Stopping Cross-Sections
 for Energetic Ions in All Elements", 200 keV/amu - 2 GeV/amu); it has no Brandt-Kitagawa treatment.
 The ZBL 1985 book (Volume 1, "The Stopping and Range of Ions in Solids") is a different book.
+
+# VALIDATION - Phase 5k (Hobler-Murthy channel stopping against the Cai boron SIMS), 2026-11-16
+
+New options, OFF by default (crystal.py, crystal_kernel.py):
+- K1 stopping='hobler', hobler_table='imsil': Hobler and Murthy, Proc. IIT 2000, eqs. 1-6, with IMSIL's
+  boron defaults printed there (k/k_L = 1.5, c = 0.9, x_nl(1 eV) = 0.15, q = 0.11, f = 0.8). CALIBRATION
+  of IMSIL, boron only. Coded with S_e = k sqrt(E); the Bethe-Bloch interpolation (Hoessinger eqs.
+  3.135-3.137) changes S_e by 0.02 / 0.07 / 0.26 % at 15 / 35 / 80 keV; refused where it exceeds 1 %.
+- K2 stopping='hobler_srim', hobler_table='imsil': the same local / non-local partition applied to the
+  SRIM-2013 stopping. A construction of this code.
+Metric validation/phase5k/METRIC.md (the Phase 5f rule, unchanged), committed with the code and
+predisclosure.log (0a6e374) before any comparison. Script compare_hobler.py; logs compare_hobler.log
+(nominal), compare_hobler_div0.5 / _div1.0 / _tilt0.5.log; 51,200 ions per run; implant_si(oxide 16 A,
+no damage, 300 K). Depth error against SIMS per level (k = 1, 2, 3[, 4]); "fits" = all within 10 %.
+
+Nominal row, on axis <100> (DECISION):
+| | 15 keV | 35 keV | 80 keV |
+|---|---|---|---|
+| srim (default) | -11, -19, -22 % | -12, -16, -19 % | -19, -22 % |
+| theses table "f, eV" | -13, +4, +12 % | +14, +18, +17 % | +11, +10 % |
+| K1 imsil | -7.5, -6.7, -6.1 % (fits) | +5.5, +4.0, +0.7 % (fits) | +2.7, +0.1 % (fits) |
+| K2 imsil on SRIM | -6.0, -2.1, -1.1 % (fits) | +9.2, +7.5, +5.1 % (fits) | +4.4, +1.3 % (fits) |
+Nominal row, 7/30 (VETO):
+| | 15 keV | 35 keV | 80 keV |
+|---|---|---|---|
+| srim (default) | +4, 0, -4, -11 % | -3, -5, -8 % (fits) | +1, -1, -7 % (fits) |
+| theses table "f, eV" | -6, -7, -1, +1 % (fits) | -13, -13, -11 % | -8, -10, -12 % |
+| K1 imsil | +1, -2, -2, -9 % (fits) | -5, -7, -9 % (fits) | +2, -1, -3 % (fits) |
+| K2 imsil on SRIM | +3, 0, +2, -3 % (fits) | -3, -4, -8 % (fits) | +1, -1, -5 % (fits) |
+Mean / worst: K1 on axis -0.9 / -7.5 %, off axis -3.3 / -8.9 %; K2 on axis +2.3 / +9.2 %, off axis
+-1.7 / -7.8 %; srim on axis -17.5 / -22.2 %.
+
+Sensitivity rows (fits on axis 15/35/80 | 7/30 15/35/80):
+| row | srim | K1 | K2 |
+|---|---|---|---|
+| nominal | nnn / nYY | YYY / YYY | YYY / YYY |
+| divergence 0.5 deg | nnn / nYY | nYY / YYY (15 keV level 1: -11.1 %) | YYY / YYY |
+| tilt 0.5 deg (on axis) | nnn / nYY | nYY / YYY (15 keV level 1: -10.8 %) | YYY / YYY |
+| divergence 1.0 deg | nnn / YYY | nnn / YYY | nYn / YYY |
+(Park et al. 1991, same implanter type and SIMS laboratory: divergence "typically <= 0.5 deg".)
+
+DECISION by the rule fixed beforehand: two candidates fit all six curves in the nominal row, so
+NONE IS CHOSEN ("if several candidates satisfy 1, none is chosen"); defaults unchanged. What the
+numbers say: for the first time candidates fit every level of all six curves; the channel-stopping
+gap of Phases 5a-5j (11-22 % too shallow on axis) is closed by the published IMSIL boron
+calibration (K1), run in this code's crystal engine, without spoiling the off-axis profiles. K2
+does the same with SRIM's random stopping and holds in the 0.5-deg rows; K1 misses one level by
+about 1 % there. Which of them (if any) becomes a preset or default is the user's decision.
+
+Reported only, <110> (emulation on a (100) crystal, never verified): srim -11 to -25 %; K1 +32 to
++58 %; K2 +36 to +66 %; theses "f, eV" +39 to +80 % (report_110.log). Hobler and Murthy calibrated
+their model on [110] data, so this points at the emulation or at this engine's dechanneling in the
+wide [110] channel, not at the parameters; open (MISSING.md).
+Default path unchanged: pytest 71 passed; determinism, gate3, gate4 logs byte-identical to
+validation/pc_run (validation/phase5k/regress_*.log). Unit test test_hobler_murthy_partition: with a
+non-local fraction of 1 the new kernel mode equals the default path bit for bit.
+Predisclosure (no SIMS): K1 random stopping / SRIM 1.07 / 0.96 / 1.01; <100> axis / random 0.70 /
+0.72 / 0.75; the partition conserves the random stopping (K2 / srim mean depth 1.0065 +- 0.0067 with
+randomised lattice positions).

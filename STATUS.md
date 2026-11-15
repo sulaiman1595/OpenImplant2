@@ -276,3 +276,14 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   SRIM-2013 0.40); the book reproduces SRIM-2013 at 200-300 keV but is 20-25 % low at 30-80 keV
   (different algorithms there). A local Fermi velocity changes gamma by < 2 %: the charge-state
   route gives no channel contrast. The 1980 handbook in refs/ is Volume 5, not the ZBL 1985 book.
+
+### Phase 5k - Hobler-Murthy channel stopping (branch phase5k-hobler-murthy)
+- Hobler and Murthy (Proc. IIT 2000) read in full: the IMSIL model with its boron defaults. Coded as
+  stopping='hobler', hobler_table='imsil' (K1, published CALIBRATION, boron only) and
+  stopping='hobler_srim', hobler_table='imsil' (K2, the same partition on the SRIM stopping, this
+  code's construction). Both OFF by default.
+- Against the Cai boron SIMS (15 / 35 / 80 keV, on axis and 7/30): both fit every level of all six
+  curves within 10 % in the nominal row (srim: 11-22 % too shallow on axis). By the rule fixed
+  beforehand none is "chosen" because two fit; the user decides about presets / defaults.
+- Open: <110> (emulated) comes out 32-66 % too deep; the emulation was never verified.
+- Default path bit for bit; pytest 71 passed.

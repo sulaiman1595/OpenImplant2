@@ -655,3 +655,8 @@ Total files listed below: 589
 | `validation/phase5j/read_fig324.py` (+ log) | reads the fitted screening-length curve of SRIM textbook Fig. 3-24 from the scan |
 | `validation/phase5j/read_fig325.py` (+ log) | reads the per-ion screening-length factors of Fig. 3-25 (nitrogen check, boron value) |
 | `validation/phase5j/book_recipe.py` (+ log) | SRIM textbook heavy-ion recipe for boron in Si against SRIM-2013; gamma with local Fermi velocities |
+| `validation/phase5k/METRIC.md` | Phase 5k metric (Phase 5f rule), candidates K1 / K2, disclosure; fixed before the comparison |
+| `validation/phase5k/predisclosure.py` (+ log) | stopping numbers of K1 / K2 without SIMS: random vs SRIM, axis / random, Bethe-Bloch term, conservation check |
+| `validation/phase5k/compare_hobler.py` (+ logs, json; rows nominal, div0.5, div1.0, tilt0.5) | K1 / K2 against the Cai boron SIMS curves (runs cached in validation/phase5k/runs, not in git) |
+| `validation/phase5k/report_110.py` (+ log) | reported only: the emulated <110> case |
+| `validation/phase5k/run_all.sh`, `pytest.log`, `regress_*.log` | tests and default-path regression after the kernel change |

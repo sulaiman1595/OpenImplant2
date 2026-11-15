@@ -1,0 +1,38 @@
+fig1 decision B 15 keV | levels used [1, 2, 3] of [1, 2, 3] | SIMS depth (A): 2260 2689 2882
+   srim               1849 +- 9   (-18.2 %)   2106 +- 6   (-21.7 %)   2205 +- 6   (-23.5 %)
+   theses_f_eV        1695 +- 25  (-25.0 %)   2554 +- 60  ( -5.0 %)   3000 +- 42  ( +4.1 %)
+   K1_imsil           1789 +- 11  (-20.9 %)   2345 +- 19  (-12.8 %)   2594 +- 28  (-10.0 %)
+   K2_imsil_srim      1844 +- 20  (-18.4 %)   2468 +- 29  ( -8.2 %)   2713 +- 14  ( -5.9 %)
+fig1 decision B 35 keV | levels used [1, 2, 3] of [1, 2, 3] | SIMS depth (A): 3949 4280 4533
+   srim               3339 +- 17  (-15.4 %)   3518 +- 12  (-17.8 %)   3597 +- 3   (-20.7 %)
+   theses_f_eV        3329 +- 43  (-15.7 %)   4434 +- 21  ( +3.6 %)   4953 +- 33  ( +9.3 %)
+   K1_imsil           3489 +- 29  (-11.6 %)   4113 +- 19  ( -3.9 %)   4356 +- 9   ( -3.9 %)
+   K2_imsil_srim      3626 +- 169 ( -8.2 %)   4335 +- 12  ( +1.3 %)   4545 +- 9   ( +0.3 %)   FITS
+fig1 decision B 80 keV | levels used [1, 2] of [1, 2] | SIMS depth (A): 6648 7082
+   srim               5255 +- 9   (-20.9 %)   5433 +- 8   (-23.3 %)
+   theses_f_eV        5371 +- 30  (-19.2 %)   6826 +- 86  ( -3.6 %)
+   K1_imsil           5705 +- 13  (-14.2 %)   6457 +- 9   ( -8.8 %)
+   K2_imsil_srim      5665 +- 340 (-14.8 %)   6606 +- 14  ( -6.7 %)
+fig3 veto B 15 keV | levels used [1, 2, 3, 4] of [1, 2, 3, 4] | SIMS depth (A): 1014 1315 1666 2120
+   srim               1073 +- 8   ( +5.8 %)   1356 +- 20  ( +3.1 %)   1626 +- 17  ( -2.4 %)   1934 +- 7   ( -8.8 %)   FITS
+   theses_f_eV         960 +- 7   ( -5.4 %)   1265 +- 20  ( -3.8 %)   1611 +- 21  ( -3.3 %)   2097 +- 22  ( -1.1 %)   FITS
+   K1_imsil           1028 +- 9   ( +1.4 %)   1304 +- 11  ( -0.8 %)   1669 +- 20  ( +0.2 %)   1935 +- 39  ( -8.7 %)   FITS
+   K2_imsil_srim      1061 +- 8   ( +4.6 %)   1358 +- 18  ( +3.2 %)   1705 +- 65  ( +2.4 %)   2058 +- 157 ( -2.9 %)   FITS
+fig3 veto B 35 keV | levels used [1, 2, 3] of [1, 2, 3] | SIMS depth (A): 2066 2456 2991
+   srim               2040 +- 8   ( -1.2 %)   2405 +- 17  ( -2.1 %)   2719 +- 120 ( -9.1 %)   FITS
+   theses_f_eV        1813 +- 11  (-12.2 %)   2171 +- 20  (-11.6 %)   2728 +- 298 ( -8.8 %)
+   K1_imsil           1988 +- 10  ( -3.8 %)   2323 +- 33  ( -5.5 %)   2858 +- 26  ( -4.5 %)   FITS
+   K2_imsil_srim      2015 +- 11  ( -2.5 %)   2348 +- 12  ( -4.4 %)   2840 +- 52  ( -5.1 %)   FITS
+fig3 veto B 80 keV | levels used [1, 2, 3] of [1, 2, 3] | SIMS depth (A): 3572 4034 4723
+   srim               3651 +- 14  ( +2.2 %)   4076 +- 103 ( +1.0 %)   4538 +- 50  ( -3.9 %)   FITS
+   theses_f_eV        3282 +- 14  ( -8.1 %)   3700 +- 14  ( -8.3 %)   4243 +- 76  (-10.2 %)
+   K1_imsil           3646 +- 8   ( +2.1 %)   4061 +- 13  ( +0.7 %)   4593 +- 20  ( -2.8 %)   FITS
+   K2_imsil_srim      3613 +- 19  ( +1.1 %)   4044 +- 154 ( +0.3 %)   4715 +- 20  ( -0.2 %)   FITS
+
+fits (every level within +-10 %): on axis 15/35/80 keV | 7/30 15/35/80 keV | mean and worst depth error on axis, off axis
+srim             nnn | YYY | on axis mean -20.2 % worst -23.5 % | off axis mean  -1.5 % worst  -9.1 %
+theses_f_eV      nnn | Ynn | on axis mean  -6.4 % worst -25.0 % | off axis mean  -7.3 % worst -12.2 %
+K1_imsil         nnn | YYY | on axis mean -10.8 % worst -20.9 % | off axis mean  -2.2 % worst  -8.7 %
+K2_imsil_srim    nYn | YYY | on axis mean  -7.6 % worst -18.4 % | off axis mean  -0.3 % worst  -5.1 %
+candidates fitting all six curves in the nominal row: none
+ROW div1.0: fits all six curves: none

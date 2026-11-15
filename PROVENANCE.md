@@ -143,3 +143,11 @@ No CALIBRATION parameters exist yet.
 | stopping='density': S_e = (Z1*)^2 S_p(v, r_s(x)), Ritchie x G(r_s) (Cai eq. 15) or x F(r_s) (Klein eq. 6); charge state from mean r_s0 or local r_s; bracket squared or linear | Klein, Park, Tasch IEDM 1990 eqs. 1-6; Cai et al. physics/9901056 eqs. 3-16, both read in full | coded, OFF by default; the three choices are required inputs (R4); r_s0 = 1.109 A is a CALIBRATION of UT-MARLOWE (Cai) |
 | density_charge='srim': SRIM stopping over each free flight times (mean local proton-stopping shape along the flight / its cell average) | this code's construction | coded, OFF by default; no fitted parameter; not chosen (VALIDATION, Phase 5g step 2) |
 | density follows ideal lattice sites; Si recoils keep SRIM stopping; 0.1 A midpoint integration | this code | choices of this code |
+
+## Phase 5k addition
+| Item | Source | Status |
+|---|---|---|
+| dE_e = S_e [x_nl N dR + x_loc / (2 pi a^2) exp(-p/a)], x_loc = 1 - x_nl, a = f a_ZBL / 0.3, x_nl = x_nl(1 eV) (E / 1 eV)^q, average over p > pmax added to the non-local term | Hobler and Murthy, Proc. IIT 2000, eqs. 3-5 (read in full, page images); Hoessinger eqs. 3.127-3.132 | coded (kernel emode 1, existing) |
+| boron in Si: k/k_L = 1.5, c = 0.9, x_nl(1 eV) = 0.15, q = 0.11, f = 0.8 | Hobler and Murthy 2000, ref. [55] (IMSIL defaults) | crystal.HOBLER_IMSIL, hobler_table='imsil'; CALIBRATION, boron only (R5); OFF by default |
+| S_e = (S_L^-c + S_B^-c)^(-1/c); S_B = 8 pi Z1^2 e^4 / (I0 eps_b) ln(eps_b + 1 + 5/eps_b), eps_b = 4 E (m_e / (M1 m_0)) / (Z2 I0), I0 = 9.76 + 58.5 Z2^-1.19 eV (Z2 >= 13) | Hobler and Murthy eq. 1; Hoessinger eqs. 3.135-3.137 (LaTeX source of the page) | crystal.bethe_bloch_hobler / hobler_se_ratio: used only as a guard (kernel has S_e = S_L; refused where the difference exceeds 1 %) |
+| stopping='hobler_srim': the same partition applied to the SRIM-2013 stopping (table and straggling on the non-local share; local share from the table value at the collision energy) | this code's construction (Phase 5k), in the manner Crystal-TRIM is described (ZBL stopping averaged over impact parameters plus an impact-parameter term) | kernel emode 3; OFF by default; with x_nl = 1 identical to the default path (unit test) |
