@@ -1,0 +1,60 @@
+{
+ "source": "Herzog et al., ESSDERC 95, Fig. 1",
+ "pdf_sha256": "6c7dfc9385f6706c1f62b6f28ac0f3323eb44ff0955157072477bf439169d04d",
+ "panels": {
+  "a": {
+   "condition": "P 25 keV, (100) Si, tilt 7 / rotate 0",
+   "dose": "1.3e13",
+   "frame_px": [
+    986,
+    1949,
+    1082,
+    2041
+   ],
+   "depth_max_um": 0.3,
+   "log_tick_check_decades": 0.0046380481525254424,
+   "n_ticks": 4,
+   "points": 615,
+   "column_coverage": 0.6379668049792531,
+   "px_per_um": 3299.2702983357194,
+   "px_per_decade": 194.30236747297968,
+   "depth_tick_residual_um": 0.0004847549642171267
+  },
+  "c": {
+   "condition": "P 25 keV, (100) Si, tilt 0 / rotate 0 ([100] channeling)",
+   "dose": "1.5e13",
+   "frame_px": [
+    981,
+    1937,
+    2385,
+    3340
+   ],
+   "depth_max_um": 0.3,
+   "log_tick_check_decades": 1.0658141036401503e-14,
+   "n_ticks": 4,
+   "points": 639,
+   "column_coverage": 0.6677115987460815,
+   "px_per_um": 3282.374639624328,
+   "px_per_decade": 192.99999999999986,
+   "depth_tick_residual_um": 0.0007200995081740463
+  },
+  "d": {
+   "condition": "P 25 keV, (110) Si, tilt 0 / rotate 0 ([110] channeling)",
+   "dose": "1.2e13",
+   "frame_px": [
+    2673,
+    3621,
+    2393,
+    3344
+   ],
+   "depth_max_um": 0.7,
+   "log_tick_check_decades": 0.006725930985176376,
+   "n_ticks": 4,
+   "points": 607,
+   "column_coverage": 0.6396206533192834,
+   "px_per_um": 1391.5993463812292,
+   "px_per_decade": 193.6043388429749,
+   "depth_tick_residual_um": 0.0009238094672657793
+  }
+ }
+}

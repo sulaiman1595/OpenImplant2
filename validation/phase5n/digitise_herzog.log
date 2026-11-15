@@ -1,0 +1,12 @@
+panel a: depth ticks at px 50 116 182 248 312 378 446 514 578; decade ticks at px 188 382 576 772
+panel a axes: 9 depth ticks (0.02 um apart, long at 0.1 um), max residual 0.0005 um; 4 decade ticks, max residual 0.0046 decades; frame edges of the crop map to 0.0048 / 0.2967 um and 10^16.031 / 10^20.967
+panel a (P 25 keV, (100) Si, tilt 7 / rotate 0; lowest dose 1.3e13): frame 964 x 960 px; 615 points (64 % of the columns)
+   peak 10^18.01 at 0.0618 um; last point 0.2952 um, 10^16.24
+panel c: depth ticks at px 50 116 182 246 312 376 444 512 576 640 706; decade ticks at px 188 380 574 752 766 776 786 810
+panel c axes: 11 depth ticks (0.02 um apart, long at 0.1 um), max residual 0.0007 um; 4 decade ticks, max residual 0.0000 decades; frame edges of the crop map to 0.0049 / 0.2961 um and 10^16.023 / 10^20.972
+panel c (P 25 keV, (100) Si, tilt 0 / rotate 0 ([100] channeling); lowest dose 1.5e13): frame 957 x 956 px; 639 points (67 % of the columns)
+   peak 10^18.15 at 0.0119 um; last point 0.2946 um, 10^16.59
+panel d: depth ticks at px 14 126 154 182 208 238 266 320 350 376 404 458 488 542 568 596 652 680 706; decade ticks at px 188 380 572 768
+panel d axes: 13 depth ticks (0.02 um apart, long at 0.1 um), max residual 0.0009 um; 4 decade ticks, max residual 0.0067 decades; frame edges of the crop map to 0.0098 / 0.6910 um and 10^16.052 / 10^20.964
+panel d (P 25 keV, (110) Si, tilt 0 / rotate 0 ([110] channeling); lowest dose 1.2e13): frame 949 x 952 px; 607 points (64 % of the columns)
+   peak 10^17.93 at 0.0206 um; last point 0.6860 um, 10^16.32
