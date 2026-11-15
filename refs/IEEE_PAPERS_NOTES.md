@@ -9,7 +9,8 @@ equations were checked on page images only where it says so. Nothing from these 
 Three files are print-outs of a PDF viewer window showing page 1 only (re-save the real PDFs):
 - "Monte Carlo simulation of ion implantation into single-crystal silicon including new models for
   electronic stopping and cumulative damage" = Klein, Park, Tasch, IEDM 1990, p. 745 (page 1 of 4).
-  This is the key UT-MARLOWE stopping / damage paper (MISSING.md section A).
+  SUPERSEDED: the complete paper was saved later as "monte carlo klien park et all .pdf" (section at
+  the end of this file).
 - "A compact model for the simulation of ion implantation" (page 1 of 3).
 - "Monte Carlo simulation of ion implantation into two- and three-dimensional structures" (page 1 of
   10); the complete paper is also present under the underscore file name.
@@ -72,3 +73,47 @@ papers); "Effects of ion channeling and co-implants ..." (2024); Hobler, Al chan
 (IEEE Trans. CAD, 1985); "Precise ion-implantation analysis including channelling effects" (IEEE
 Trans. Electron Devices, 1986); plasma-immersion papers (P3I, PIII, PLAD); FinFET / 3-D Monte Carlo (Kubotera); GaN TCAD;
 parallel algorithm paper; SIMS for ultra-low energy implants; the Crystal-TRIM manual (already held).
+
+## Klein, Park, Tasch, IEDM 1990, pp. 745-748 - read in full on 2026-11-15
+File: refs/IEEE/"monte carlo klien park et all .pdf" (4 pages; sha256
+278607c8dd9da7e5e90121d800ac53af317b4d9d39d918539fa9cf5f12bb6059). Text layer read; eqs. 1-6 read on
+the page image. (This replaces "page 1 only" above.)
+
+Electronic stopping (boron in Si), evaluated continuously along the path with the LOCAL electron density:
+- S_e = (Z1*)^2 S_0                                                              (1)
+- (Z1*)^2 = Z1^2 [ q + C(r_s) (1 - q) ln(1 + (4 Lambda / r_s)^2) ],  C about 0.5   (2)  (as printed: the
+  bracket is not squared; Cai et al. write Z1* = Z1 gamma with the same bracket as gamma and use
+  gamma^2: the two papers differ here)
+  Lambda = screening length of the electrons bound to the ion; r_s = (3 / (4 pi n))^(1/3), n = target
+  electron concentration. Lambda and q are not given (Brandt 1982; Cai eqs. 5, 10, 11 give them).
+- S_0 = (3 v / (k_F r_s^3)) sum_l (l + 1) sin^2[delta_l(E_F) - delta_(l+1)(E_F)]    (3)  (Echenique et al.)
+  used through the approximation  S_0 = F(r_s) S_0R                                (4)
+  S_0R = (2 v / (3 pi)) [ ln(1 + pi / (alpha r_s)) - 1 / (1 + alpha r_s / pi) ],  alpha = (4 / (9 pi))^(1/3)   (5)
+  F(r_s) = 2.0 - 0.25 (r_s - 2.8)^2                                               (6)
+  (Cai et al. use a different correction, G(r_s), because this F does not tend to 1 for small r_s.)
+- Electron density: "a spherically symmetric, radially varying atomic charge distribution at each
+  lattice site ... based on a solid-state Hartree-Fock atom with a muffin-tin structure" (their ref. 4:
+  Ziegler, Biersack, Littmark 1985); the excess charge is spread evenly over the interstitial volume.
+  Fig. 1 compares it with the measured distribution of Golovchenko, Cox, Goland, Phys. Rev. B 26, 2335
+  (1982) as contour plots. The radial distribution and the muffin-tin radius are NOT in the paper.
+- Unlike Cai et al., both the effective charge and the proton stopping use the local r_s here.
+Cumulative damage model (homogeneous type, for light ions):
+- interstitials and vacancies recorded per cascade; after each cascade, pairs within a capture radius
+  r_cap annihilate; r_cap varied from 0.22 a to 0.85 a, best 0.43 a (the nearest-neighbour distance).
+  (So "0.33" in the BF2 paper's OCR text above is probably 0.43: to be checked on its page image.)
+- statistical recombination with the damage of earlier cascades (form not given), which keeps the
+  defect concentration from unphysical values;
+- surviving defects, weighted by the dose each simulated ion stands for, give depth profiles that set
+  the rate of statistically creating interstitials "on one of the eight interstitial sites in the
+  diamond lattice unit cell" and vacancies on lattice sites for later ions. This preserves the density.
+  No defect diffusion, no complex defects, no amorphisation criterion in this paper.
+Other: native oxide, beam divergence and wafer temperature are inputs ("appropriate values ... have
+been determined": values not given); Si-B specific interatomic potential (ZBL); SIMS at 1e13 cm^-2.
+
+What it settles for this project:
+- With Cai et al. (charge-state formulas) the local electron-density stopping model is now fully
+  specified by sources we have read, EXCEPT the silicon charge distribution rho(r) and the muffin-tin
+  radius, which both papers take from the ZBL 1985 book. That is the one missing ingredient.
+- The statistical damage model inserts interstitials on the interstitial sites and removes lattice
+  atoms (vacancies) at rates set by the defect profiles, preserving the density: a sourced description
+  of the "defect encounter" that Phase 5e could only approximate, and of vacancies as missing atoms.

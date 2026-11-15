@@ -152,6 +152,12 @@ Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (ne
   in UT-MARLOWE and Crystal-TRIM; recombination capture radius 0.33 a in the earlier damage model.
 - PDFs are not in git (licence); nothing is used in the code yet.
 
+### Klein, Park, Tasch, IEDM 1990 read in full (2026-11-15)
+- UT-MARLOWE's local electron-density stopping model: all six equations read. Together with Cai et al.
+  the model is fully specified except for the silicon charge distribution (ZBL 1985 book).
+- Its damage model inserts interstitials on interstitial sites and removes lattice atoms at rates set
+  by the defect profiles (density preserved); capture radius 0.43 a.
+
 ## Not done (in the order it should be tackled)
 1. Electronic stopping inside channels (the largest accuracy gap; channel tails too short,
    e.g. B 80 keV on axis ends at ~5600 A vs ~7000-7500 A in the SIMS of Tian Fig. 10(b),

@@ -164,3 +164,13 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - Morris et al. IEDM 1996: k(chi), rho, v_crit, units of eq. 4, the smoothing function (their ref. 7).
 - To check on the page image: beam divergence "at most 0.5 deg" (Park 1991, Lim 1995).
 - Not read yet: the 2-D / 3-D papers, the Micron data papers, the 1985 / 1986 channeling papers.
+
+## After reading Klein, Park, Tasch 1990 in full (2026-11-15)
+- THE missing ingredient for the local electron-density stopping model (Klein 1990 eqs. 1-6 with the
+  charge-state formulas of Cai et al. 1999): the solid-state Hartree-Fock charge distribution rho(r)
+  of silicon and its muffin-tin radius, from Ziegler, Biersack, Littmark, The Stopping and Range of
+  Ions in Solids (1985). Alternatives that would be this code's choice, to be labelled: a free-atom
+  Hartree-Fock density, or a fit to the measured distribution of Golovchenko et al. (1982).
+- Klein eq. 2 prints (Z1*)^2 = Z1^2 [bracket]; Cai et al. use Z1* = Z1 [bracket], i.e. the bracket
+  squared. Brandt, Nucl. Instr. Meth. 194, 13 (1982) would settle it.
+- Statistical recombination with earlier cascades in Klein's damage model: form not given.
