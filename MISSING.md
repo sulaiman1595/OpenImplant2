@@ -174,3 +174,10 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - Klein eq. 2 prints (Z1*)^2 = Z1^2 [bracket]; Cai et al. use Z1* = Z1 [bracket], i.e. the bracket
   squared. Brandt, Nucl. Instr. Meth. 194, 13 (1982) would settle it.
 - Statistical recombination with earlier cascades in Klein's damage model: form not given.
+
+## After reading the SRIM textbook pages on solid-state charge distributions (2026-11-15)
+- The silicon charge distribution used by ZBL / UT-MARLOWE / Cai is a Hartree-Fock-Slater free atom in
+  a muffin-tin sphere plus a uniform interstitial background (0.798 electrons per atom, Cai). Missing
+  now: the HFS density of silicon as numbers (Herman and Skillman 1963, or our own validated
+  calculation) and the muffin-tin radius (not printed; fixed by the 0.798-electron statement once the
+  density is known).

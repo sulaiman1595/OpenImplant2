@@ -33,15 +33,19 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    channel-stopping phase (new stopping option, OFF by default; metric and data of Phase 5f). If no:
    decide with the user whether to use a labelled substitute density (free-atom Hartree-Fock, or a fit
    to Golovchenko et al. 1982).
-0b. (2026-11-15 afternoon) The user added two files to refs/ (both untracked, not committed):
-   - `StoppingPowerandRangeofHeavyIonsinSolids.docx` = 18 scanned pages of Randhawa and Virk, Radiat.
-     Meas. 26, 541 (1996), stopping formulas for track detectors: NOT relevant (no Si charge density).
-   - `SRIM-The Stopping and Range of Ions in Matter (...) (z-library...).pdf`: NOT OPENED. The file
-     name shows an unauthorised source (project rule: no unauthorised copies). The user was asked how
-     to proceed. Authorised route: the book is sold through Lulu (link on srim.org "SRIM Textbook").
-     srim.org's free sample page shows the needed material is in Ch. 2 (Hartree-Fock / Moruzzi-Janak-
-     Williams solid-state atoms, pp. 2-16 to 2-25) and Ch. 3 (p. 3-8). Do not read the file unless the
-     user confirms he holds it legitimately.
+0b. DONE (2026-11-15): the user confirmed he holds the SRIM textbook legitimately; pages 2-16 to 2-25
+   and 3-7, 3-8 were read (notes at the end of refs/IEEE_PAPERS_NOTES.md). Result: silicon's charge
+   distribution = Hartree-Fock-Slater free atom in a muffin-tin sphere + uniform interstitial
+   background (0.798 electrons per atom, Cai). The book gives no numbers for silicon.
+   PROPOSED NEXT PHASE (waiting for the user's go): "Phase 5g" -
+   (1) compute the HFS silicon atom (small self-consistent solver), validate against published HFS
+       eigenvalues / total energy and the 0.798-electron check (this fixes the muffin-tin radius);
+   (2) new stopping option, OFF by default: Klein 1990 eqs. 1-6 with the charge-state formulas of
+       Cai 1999, evaluated along the path with the local electron density; state both variants where
+       the sources differ (Klein F(r_s) vs Cai G(r_s); local vs mean r_s in the effective charge;
+       bracket squared or not); r_s0 = 1.109 A is Cai's CALIBRATION;
+   (3) test with the Phase 5f metric and data (data/cai1999), metric file written first.
+   The textbook PDF and the unrelated .docx are in .gitignore (not committed).
 1. Two other files still hold page 1 only ("A compact model ...", and the space-named 2-D / 3-D file,
    whose full version exists under the underscore name): low priority.
 2. Check on the page image: beam divergence "at most 0.5 deg" (Park 1991 p. 3; Lim 1995).

@@ -158,6 +158,12 @@ Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (ne
 - Its damage model inserts interstitials on interstitial sites and removes lattice atoms at rates set
   by the defect profiles (density preserved); capture radius 0.43 a.
 
+### SRIM textbook pages read (2026-11-15)
+- Silicon's "solid-state" charge distribution is a Hartree-Fock-Slater free atom inside a muffin-tin
+  sphere with the leftover electrons spread uniformly between the spheres; the book has no table or
+  figure for silicon. So the local electron-density stopping model can be built once an HFS silicon
+  density is available (tables, or computed and validated here).
+
 ## Not done (in the order it should be tackled)
 1. Electronic stopping inside channels (the largest accuracy gap; channel tails too short,
    e.g. B 80 keV on axis ends at ~5600 A vs ~7000-7500 A in the SIMS of Tian Fig. 10(b),

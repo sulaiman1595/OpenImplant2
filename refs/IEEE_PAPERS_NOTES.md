@@ -117,3 +117,42 @@ What it settles for this project:
 - The statistical damage model inserts interstitials on the interstitial sites and removes lattice
   atoms (vacancies) at rates set by the defect profiles, preserving the density: a sourced description
   of the "defect encounter" that Phase 5e could only approximate, and of vacancies as missing atoms.
+
+## SRIM textbook (Ziegler, Biersack, Ziegler), pages 2-16 to 2-25 and 3-7 to 3-8 - read 2026-11-15
+File supplied by the user in refs/ (405-page scan without text layer; sha256
+e85c81ce09ee5a3c9938503a84789b67b864327428c625087427aa1a91cb0116). The user confirmed that he holds
+the book legitimately. NOT in git. Only these pages were read (page images); summary in my words.
+
+How the solid-state charge distributions were built (p. 2-16, 2-17):
+- For most elements: "first-order solids" made from Hartree-Fock-Slater ATOMIC distributions (the
+  book's ref. 63d, Herman and Skillman) by the method of its ref. 67d.
+- More accurate solid-state distributions (Moruzzi, Janak, Williams; local-density exchange and
+  correlation) only for atomic numbers 2-5, 11-13, 19-31 and 27-29. Silicon (Z = 14) is NOT in that
+  list: its distribution is of the first kind (Hartree-Fock-Slater atom placed in the crystal).
+- Interstitial charge: with spherical atoms on the lattice sites about one electron per atom is left
+  over. Three ways of placing it were tried; the preferred one spreads it uniformly: (electrons not
+  inside the muffin-tin radius) / (crystal volume not filled by the muffin-tin spheres). The result is
+  usually discontinuous at the muffin-tin radius.
+- Figures: Fig. 2-5 (nickel) and Fig. 3-3 (copper) compare Thomas-Fermi, isolated Hartree-Fock and
+  solid-state densities. There is NO figure or table of the silicon distribution, and the muffin-tin
+  radius for silicon is not given on these pages.
+- p. 3-7: local-density approximation: the stopping is the integral over the target's electron
+  density of the interaction of the particle with a free electron gas of that density.
+
+What this settles:
+- The ingredient is not a special data set: for silicon it is the Hartree-Fock-Slater free-atom
+  density (Herman and Skillman 1963), cut at a muffin-tin radius, plus a uniform interstitial
+  background holding the remaining electrons. Cai et al. state the remainder for Si: 0.798 electrons.
+  With an HFS silicon density, that number fixes the muffin-tin radius (check: half the
+  nearest-neighbour distance is 1.176 A).
+- Still not in any source read: the tabulated HFS density of silicon itself, and the muffin-tin
+  radius. Cai's printed background, 0.119 e/A^3, is about twice 0.798 e divided by the interstitial
+  volume per atom for touching spheres (0.060 e/A^3): unresolved.
+- Ways to obtain the HFS silicon density: (a) Herman and Skillman's tables; (b) compute it (a
+  self-consistent Hartree-Fock-Slater atom is a standard, fully specified calculation) and validate it
+  against published HFS eigenvalues / total energy for silicon and against the 0.798-electron check;
+  (c) analytic Hartree-Fock wavefunctions (Clementi-Roetti tables), which use exact exchange and so
+  differ slightly: would be this code's choice.
+
+Also in refs/, not relevant: StoppingPowerandRangeofHeavyIonsinSolids.docx = scan of Randhawa and
+Virk, Radiat. Meas. 26, 541 (1996) (stopping formulas for track detectors).
