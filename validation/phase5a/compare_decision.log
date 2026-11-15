@@ -1,0 +1,60 @@
+   run fig10b_sims_1e13                             perfect   srim nominal   200000 ions     44 s
+   run fig10b_sims_1e13                             perfect   f_eV nominal   200000 ions     53 s
+   run fig10b_sims_1e13                             perfect   f_keV nominal   200000 ions     79 s
+   run fig10b_sims_1e13                             perfect   a_eV nominal   200000 ions     43 s
+   run fig10b_sims_1e13                             perfect   a_keV nominal   200000 ions     49 s
+   run fig10b_sims_1e13                             perfect   srim div0.5   200000 ions     43 s
+   run fig10b_sims_1e13                             perfect   f_eV div0.5   200000 ions     47 s
+   run fig10b_sims_1e13                             perfect   f_keV div0.5   200000 ions     60 s
+   run fig10b_sims_1e13                             perfect   a_eV div0.5   200000 ions     40 s
+   run fig10b_sims_1e13                             perfect   a_keV div0.5   200000 ions     43 s
+   run fig10b_sims_1e13                             perfect   srim div1.0   200000 ions     39 s
+   run fig10b_sims_1e13                             perfect   f_eV div1.0   200000 ions     41 s
+   run fig10b_sims_1e13                             perfect   f_keV div1.0   200000 ions     49 s
+   run fig10b_sims_1e13                             perfect   a_eV div1.0   200000 ions     38 s
+   run fig10b_sims_1e13                             perfect   a_keV div1.0   200000 ions     39 s
+   run fig10b_sims_1e13                             perfect   srim tilt0.5   200000 ions     43 s
+   run fig10b_sims_1e13                             perfect   f_eV tilt0.5   200000 ions     51 s
+   run fig10b_sims_1e13                             perfect   f_keV tilt0.5   200000 ions     66 s
+   run fig10b_sims_1e13                             perfect   a_eV tilt0.5   200000 ions     41 s
+   run fig10b_sims_1e13                             perfect   a_keV tilt0.5   200000 ions     44 s
+   run fig10b_sims_1e13                             stat      srim nominal    64000 ions     20 s
+   run fig10b_sims_1e13                             stat      f_eV nominal    64000 ions     24 s
+   run fig10b_sims_1e13                             stat      f_keV nominal    64000 ions     35 s
+   run fig10b_sims_1e13                             stat      a_eV nominal    64000 ions     20 s
+   run fig10b_sims_1e13                             stat      a_keV nominal    64000 ions     22 s
+fig10b_sims_1e13 | perfect | nominal | log10 C_max(data) 17.40 | levels k (C_max x 10^-k/2) used [1, 2, 3], dropped []
+   data (A)      6660 +- 43      7098 +- 32      7356 +- 31  
+   srim          5420 +- 3       5523 +- 3       5590 +- 2      z  -28.6  -49.2  -56.2   chi2   6400.8   ions beyond deepest level 222
+   f_eV          7617 +- 14      7940 +- 17      8154 +- 33     z  +21.1  +23.2  +17.6   chi2   1291.6   ions beyond deepest level 184
+   f_keV        14876 +- 515    16734 +- 15     17766 +- 17     z  +15.9 +274.0 +291.2   chi2 160119.2   ions beyond deepest level 357
+   a_eV          5520 +- 4       5626 +- 3       5690 +- 2      z  -26.2  -46.1  -53.1   chi2   5627.7   ions beyond deepest level 150
+   a_keV         6594 +- 5       6759 +- 6       6851 +- 5      z   -1.5  -10.5  -15.9   chi2    364.5   ions beyond deepest level 125
+fig10b_sims_1e13 | perfect | div0.5 | log10 C_max(data) 17.40 | levels k (C_max x 10^-k/2) used [1, 2, 3], dropped []
+   data (A)      6660 +- 43      7098 +- 32      7356 +- 31  
+   srim          5387 +- 3       5497 +- 2       5563 +- 2      z  -29.4  -50.2  -57.1   chi2   6646.7   ions beyond deepest level 146
+   f_eV          7138 +- 29      7602 +- 8       7906 +- 19     z   +9.2  +15.4  +15.0   chi2    544.4   ions beyond deepest level 202
+   f_keV         9734 +- 282    12747 +- 23     14939 +- 319    z  +10.8 +143.2  +23.6   chi2  21178.4   ions beyond deepest level 1188
+   a_eV          5349 +- 4       5517 +- 6       5599 +- 4      z  -30.2  -49.0  -55.7   chi2   6410.9   ions beyond deepest level 143
+   a_keV         6099 +- 9       6475 +- 7       6648 +- 16     z  -12.7  -19.1  -20.0   chi2    928.1   ions beyond deepest level 182
+fig10b_sims_1e13 | perfect | div1.0 | log10 C_max(data) 17.40 | levels k (C_max x 10^-k/2) used [1, 2, 3], dropped []
+   data (A)      6660 +- 43      7098 +- 32      7356 +- 31  
+   srim          5301 +- 6       5448 +- 4       5540 +- 3      z  -31.1  -51.5  -57.7   chi2   6949.0   ions beyond deepest level 108
+   f_eV          5865 +- 42      6970 +- 35      7492 +- 23     z  -13.2   -2.7   +3.5   chi2    194.0   ions beyond deepest level 566
+   f_keV         5609 +- 18      9245 +- 157    11836 +- 224    z  -22.4  +13.4  +19.8   chi2   1074.3   ions beyond deepest level 3016
+   a_eV          5129 +- 10      5387 +- 7       5513 +- 5      z  -34.4  -52.7  -58.1   chi2   7335.6   ions beyond deepest level 186
+   a_keV         5503 +- 8       6072 +- 25      6422 +- 17     z  -26.3  -25.3  -26.4   chi2   2029.0   ions beyond deepest level 354
+fig10b_sims_1e13 | perfect | tilt0.5 | log10 C_max(data) 17.40 | levels k (C_max x 10^-k/2) used [1, 2, 3], dropped []
+   data (A)      6660 +- 43      7098 +- 32      7356 +- 31  
+   srim          5382 +- 2       5495 +- 2       5564 +- 3      z  -29.5  -50.3  -57.0   chi2   6646.0   ions beyond deepest level 178
+   f_eV          7046 +- 11      7496 +- 9       7772 +- 14     z   +8.6  +12.0  +12.1   chi2    366.5   ions beyond deepest level 231
+   f_keV        10852 +- 18     13131 +- 148    14680 +- 288    z  +89.8  +39.7  +25.2   chi2  10275.2   ions beyond deepest level 694
+   a_eV          5306 +- 3       5453 +- 3       5542 +- 3      z  -31.2  -51.5  -57.6   chi2   6938.9   ions beyond deepest level 147
+   a_keV         6036 +- 6       6284 +- 9       6445 +- 5      z  -14.3  -24.6  -28.8   chi2   1634.2   ions beyond deepest level 182
+fig10b_sims_1e13 | stat | nominal | log10 C_max(data) 17.40 | levels k (C_max x 10^-k/2) used [1, 2, 3], dropped []
+   data (A)      6660 +- 43      7098 +- 32      7356 +- 31  
+   srim          5422 +- 5       5519 +- 3       5586 +- 4      z  -28.4  -49.4  -56.0   chi2   6384.6   ions beyond deepest level 70
+   f_eV          7575 +- 15      7922 +- 18      8107 +- 13     z  +19.9  +22.5  +22.0   chi2   1388.8   ions beyond deepest level 77
+   f_keV        14361 +- 244    16587 +- 12     17815 +- 366    z  +31.1 +280.3  +28.5   chi2  80360.5   ions beyond deepest level 102
+   a_eV          5518 +- 6       5619 +- 5       5692 +- 4      z  -26.1  -46.0  -52.7   chi2   5575.6   ions beyond deepest level 40
+   a_keV         6589 +- 5       6743 +- 7       6851 +- 8      z   -1.6  -10.9  -15.7   chi2    367.5   ions beyond deepest level 34
