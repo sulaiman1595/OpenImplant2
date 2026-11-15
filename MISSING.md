@@ -115,3 +115,8 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - Whether displacements inside an amorphous cell should still be stored as defects: the paper says only
   that the diffusion and reaction rules do not apply there.
 - Tian RBS panels and thickness figures still not digitised.
+
+## Phase 5c (2026-11-14)
+- "The amorphous concentration" Tian normalises the interstitial profile to: value not stated.
+- RBS panels of Figs. 1b, 4b, 9b and the thickness points of Figs. 3, 6, 11: still not digitised.
+- Cause of the excess damage retention (As layer 14-45 % too thick with correct transport): open.

@@ -139,7 +139,42 @@ FIGS = {
                                          (0.1089, 19.25), (0.1131, 19.12), (0.125, 18.95)]},
                    notes='Digitised up to 0.125 um only: beyond it the three SIMS tails run close together among noisy histogram bins and the '
                          'dashes cannot be attributed to a dose. Tails NOT digitised.'),
+    # ---- RBS amorphisation panels (Phase 5c): linear y axis, amorphisation percentage
+    'fig1b': dict(page=7, box=(300, 1200, 1080, 1780), x=(0.0, 1200.0, 200.0), y=(0.0, 100.0, 20.0), ylog=False, yticks=[20.0, 40.0, 60.0, 80.0, 100.0], maxsize=110, xunit='A', yunit='percent',
+                  cond='As 50 keV, 1e14 cm^-2; tilt/rot 1/0 and 7/30 (RBS)', edge=14, tol=12, masks=[], guides={}),
+    'fig2b': dict(page=7, box=(1400, 2290, 1080, 1780), x=(0.0, 1500.0, 250.0), y=(0.0, 100.0, 20.0), ylog=False, yticks=[20.0, 40.0, 60.0, 80.0, 100.0], maxsize=110, xunit='A', yunit='percent',
+                  cond='As 50 keV, 7/30; doses 1e14 and 5e14 cm^-2 (RBS)', edge=14, tol=9,
+                  masks=[(780, 1500, 60, 105), (0, 470, 0, 55), (170, 340, 52, 70), (760, 1250, 46, 72)],
+                  guides={'rbs_1e14': [(300, 92), (350, 80), (400, 73), (450, 62), (480, 50), (510, 38), (540, 30), (575, 24), (610, 20),
+                                       (650, 15), (700, 13), (740, 10)],
+                          'rbs_5e14': [(480, 92), (560, 88), (600, 84), (640, 78), (670, 72), (700, 62), (730, 50), (760, 44), (790, 34),
+                                       (830, 27), (880, 20), (920, 14), (960, 12), (1000, 10)]},
+                  notes='Falling edges only (the plateau is noise around 100 %). The simulated curves are slanted solid lines here; where a '
+                        'dash lies on the solid line the two cannot be told apart (they coincide within the line width there).'),
+    'fig4b': dict(page=8, box=(1400, 2290, 1070, 1770), x=(0.0, 3000.0, 500.0), y=(0.0, 100.0, 20.0), ylog=False, yticks=[20.0, 40.0, 60.0, 80.0, 100.0], maxsize=110, xunit='A', yunit='percent',
+                  cond='P 80 keV, 5e14 cm^-2; tilt/rot 1/0 and 7/30 (RBS)', edge=14, tol=12, masks=[], guides={}),
+    'fig9b': dict(page=11, box=(300, 1200, 1100, 1800), x=(0.0, 6000.0, 1000.0), y=(0.0, 100.0, 20.0), ylog=False, yticks=[20.0, 40.0, 60.0, 80.0, 100.0], maxsize=110, xunit='A', yunit='percent',
+                  cond='B 8e15 cm^-2, 1/0; energies 15, 35, 80 keV (RBS)', edge=14, tol=12, masks=[], guides={}),
 }
+
+
+def calibrate_ticks(e0, first, values, ticks_a, ticks_b):
+    """axis whose far frame edge is not a labelled value (the RBS panels end above 100 %): the
+    frame edge at pixel e0 carries `first`; `values` are the labelled major ticks in order away
+    from that edge.  Their pixel positions are the detected ticks of the side that shows exactly
+    len(values) ticks; ticks of the other side within 6 px are averaged in.  Fit pixel = a + b v
+    through the edge, the middle and the last labelled tick; the other ticks are check points."""
+    sides = [np.sort(t)[::(1 if len(t) and abs(np.sort(t)[0] - e0) < abs(np.sort(t)[-1] - e0) else -1)] for t in (ticks_a, ticks_b)]
+    ref = [t for t in sides if len(t) == len(values)]
+    if not ref:
+        raise RuntimeError('no side with exactly %d major ticks' % len(values))
+    det = {}
+    for v, px in zip(values, ref[0]):
+        det[v] = [t for side in sides for t in side if abs(t - px) <= 6]
+    vmid = values[len(values) // 2 - (1 if len(values) % 2 == 0 else 0)]
+    b, a = np.polyfit([first, vmid, values[-1]], [e0, np.mean(det[vmid]), np.mean(det[values[-1]])], 1)
+    res = [(v, t, t - (a + b * v)) for v in det if v not in (vmid, values[-1]) for t in det[v]]
+    return a, b, res, det
 
 
 def frame(dark, box):
@@ -197,7 +232,9 @@ def calibrate_axis(e0, e1, first, last, step, ticks_a, ticks_b):
     return a, b, res, det
 
 
-def dash_points(dark, L, R, T, B, edge):
+def dash_points(dark, L, R, T, B, edge, maxsize=None):
+    """maxsize (px): drop larger fragments; used where the simulated curve is a slanted solid line (RBS
+    panels), which survives the removal of axis-aligned runs as large connected pieces"""
     sub = dark[int(T) + 2:int(B) - 1, int(L) + 2:int(R) - 1].copy()
     oy, ox = int(T) + 2, int(L) + 2
 
@@ -231,7 +268,7 @@ def dash_points(dark, L, R, T, B, edge):
     rest = ndi.binary_opening(sub & ~rm, structure=np.ones((2, 2)))
     lab, n = ndi.label(rest, structure=np.ones((3, 3)))
     sizes = ndi.sum(rest, lab, range(1, n + 1)); cents = ndi.center_of_mass(rest, lab, range(1, n + 1))
-    pts = [(cx + ox, cy + oy) for (cy, cx), s in zip(cents, sizes) if s >= 12]
+    pts = [(cx + ox, cy + oy) for (cy, cx), s in zip(cents, sizes) if s >= 12 and (maxsize is None or s <= maxsize)]
     return [(x, y) for x, y in pts if L + edge < x < R - edge and T + edge < y < B - edge]
 
 
@@ -253,7 +290,10 @@ def run(name, cfg):
     tl = tick_positions(dark, L + 3, 'y', +1, T + 5, B - 5); tr = tick_positions(dark, R - 3, 'y', -1, T + 5, B - 5)
     (x0, x1, sx), (y0, y1, sy) = cfg['x'], cfg['y']
     ax, bx, resx, detx = calibrate_axis(L, R, x0, x1, sx, tb, tt)
-    ay, by, resy, dety = calibrate_axis(B, T, y0, y1, sy, tl, tr)      # pixel rows run downwards: bottom = first value
+    if 'yticks' in cfg:
+        ay, by, resy, dety = calibrate_ticks(B, y0, cfg['yticks'], tl, tr)
+    else:
+        ay, by, resy, dety = calibrate_axis(B, T, y0, y1, sy, tl, tr)      # pixel rows run downwards: bottom = first value
     dx = dy = 1.0                       # b is in pixels per unit value
     to_x = lambda px: (px - ax) / bx
     to_y = lambda py: (py - ay) / by
@@ -269,7 +309,7 @@ def run(name, cfg):
     passed = (cal['x']['max_residual_pct_of_range'] <= 1.0 and
               (cal['y']['max_residual'] <= 1.05 if cfg['ylog'] else 100 * ry * dy / abs(by) / (y1 - y0) <= 1.0))
     # candidate dash points, masks
-    pts = dash_points(dark, L, R, T, B, cfg['edge'])
+    pts = dash_points(dark, L, R, T, B, cfg['edge'], cfg.get('maxsize'))
     def masked(d):
         return any(m[0] <= d[0] <= m[1] and m[2] <= d[1] <= m[3] for m in cfg['masks'])
     guides_px = {c: [to_px(p) for p in g] for c, g in cfg['guides'].items()}
@@ -327,13 +367,13 @@ def grid(name, cfg, step_x, step_y, out_dir):
     tl = tick_positions(dark, L + 3, 'y', +1, T + 5, B - 5); tr = tick_positions(dark, R - 3, 'y', -1, T + 5, B - 5)
     (x0, x1, sx), (y0, y1, sy) = cfg['x'], cfg['y']
     ax, bx, resx, _ = calibrate_axis(L, R, x0, x1, sx, tb, tt)
-    ay, by, resy, _ = calibrate_axis(B, T, y0, y1, sy, tl, tr)
+    ay, by, resy, _ = calibrate_ticks(B, y0, cfg['yticks'], tl, tr) if 'yticks' in cfg else calibrate_axis(B, T, y0, y1, sy, tl, tr)
     rgb = Image.open(img_path).convert('RGB'); d = ImageDraw.Draw(rgb)
     for v in np.arange(x0, x1 + 1e-9, step_x):
         X = ax + v * bx; d.line((X, T, X, B), fill=(120, 190, 255), width=1); d.text((X + 2, B - 14), '%g' % round(v, 4), fill=(0, 0, 200))
     for v in np.arange(y0, y1 + 1e-9, step_y):
         Y = ay + v * by; d.line((L, Y, R, Y), fill=(255, 180, 120), width=1); d.text((L + 2, Y - 12), '%g' % round(v, 4), fill=(200, 80, 0))
-    pts = dash_points(dark, L, R, T, B, cfg.get('edge', 20))
+    pts = dash_points(dark, L, R, T, B, cfg.get('edge', 20), cfg.get('maxsize'))
     lines = []
     for X, Y in pts:
         d.ellipse((X - 4, Y - 4, X + 4, Y + 4), outline=(220, 0, 0), width=2)
@@ -355,5 +395,5 @@ if __name__ == '__main__':
     if args and args[0] == '--grid':          # --grid FIG STEPX STEPY OUTDIR
         grid(args[1], FIGS[args[1]], float(args[2]), float(args[3]), args[4])
     else:
-        for name in (args or list(FIGS)):
+        for name in (args or [n for n in FIGS if FIGS[n]['guides']]):      # figures without guides are not digitised yet
             run(name, FIGS[name])

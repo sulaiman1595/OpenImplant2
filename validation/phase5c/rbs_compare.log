@@ -1,0 +1,17 @@
+RBS (Tian Fig. 2b, As 50 keV 7/30), edge line 85-25 % extrapolated to 100 %:
+   1e+14: thickness  338 +- 12  A, slope -0.331 %/A, 5 points
+   5e+14: thickness  562 +- 12  A, slope -0.293 %/A, 8 points
+   Tian text for 5e14: 600 A (UT-MARLOWE), 650 A (differential reflectometry)
+
+implant_kadm As 50 keV 7/30, 32 windows, depth 2000 A: thickness (A) by measure; max % where no edge reaches 85 %
+dose      model            I/0.10N                I/0.05N                cells                  RBS
+2e+13     as first coded   none (max  67 %)        262 +- 27             none (max  51 %)       -
+2e+13     amorphous_is_si  none (max  64 %)        245 +- 31             none (max  48 %)       -
+5e+13     as first coded    341 +- 11              448 +- 14              134 +- 41             -
+5e+13     amorphous_is_si   351 +- 10              449 +- 21              246 +- 18             -
+1e+14     as first coded    432 +- 17  z  +4.5     504 +- 17  z  +8.1     330 +- 10  z  -0.5     338 +- 12
+1e+14     amorphous_is_si   491 +- 17  z  +7.4     569 +- 18  z +10.7     413 +- 12  z  +4.5     338 +- 12
+2e+14     as first coded    483 +- 14              536 +- 26              428 +- 6              -
+2e+14     amorphous_is_si   594 +- 12              653 +- 16              513 +- 7              -
+5e+14     as first coded    536 +- 16  z  -1.3     589 +- 19  z  +1.2     469 +- 5   z  -7.2     562 +- 12
+5e+14     amorphous_is_si   701 +- 11  z  +8.5     743 +- 46  z  +3.8     640 +- 4   z  +6.1     562 +- 12

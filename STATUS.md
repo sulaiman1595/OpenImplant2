@@ -104,6 +104,13 @@ Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (ne
 - Not repaired: amorphisation onset still 2-7x too early; As 5e14 layer now 750 A (Tian 600 / 650 A);
   near-axis B at 8e15 still 8-15 % too shallow in the tail.
 
+### Phase 5c - amorphisation by Tian's own measure against RBS (branch phase5c-rbs)
+- RBS edges of Fig. 2(b) digitised (As 50 keV 7/30): layer 338 +- 12 A at 1e14, 562 +- 12 A at 5e14 by
+  Tian's extrapolation method. The "3-7x too early" onset was a comparison of unlike quantities; for
+  arsenic the like-for-like gap is about a factor 2 in dose.
+- With amorphous_is_si the As layer is 14-45 % too thick at both doses (depending on the measure):
+  damage is retained too readily. Cause open. P, B and the other RBS panels not compared.
+
 ## Not done (in the order it should be tackled)
 1. Electronic stopping inside channels (the largest accuracy gap; channel tails too short,
    e.g. B 80 keV on axis ends at ~5600 A vs ~7000-7500 A in the SIMS of Tian Fig. 10(b),

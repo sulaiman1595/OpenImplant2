@@ -446,3 +446,41 @@ Checks (Gate 5b):
     (3.7 N at B 8e15); they no longer act on the ions, but per_cm3(6/7) is not a physical concentration
     there.
 - Not done in this phase: digitising Tian's RBS panels and thickness figures (planned step 4).
+
+# VALIDATION - Phase 5c (amorphisation measured as in Tian et al., against RBS), 2026-11-14
+
+Data: RBS falling edges of Tian Fig. 2(b) (As 50 keV, 7/30, 1e14 and 5e14), digitised with
+validation/phase5a/digitise.py (new: tick-based calibration for an axis that ends above its last
+label; fragment size limit because the simulated curves are slanted solid lines there). Calibration
+checks: depth 0.10 % of range, amorphisation 0.25 percentage points. Caveat: a dash lying on the
+solid line cannot be told from it (they coincide within the line width there). The other RBS panels
+(Figs. 1b, 4b, 9b) and the thickness figures (3, 6, 11) are configured but NOT digitised.
+Script: validation/phase5c/rbs_compare.py, log rbs_compare.log (32 windows, 20 A bins).
+
+Measure: Tian normalises the simulated interstitial profile to "the amorphous concentration" (value
+not stated: both 10 % and 5 % of the atom density are reported) and takes the thickness where the
+line through the steepest part of the edge reaches 100 %. Here: least-squares line through the edge
+between 85 % and 25 % (this code's reading), the same for data and simulation.
+
+| As 50 keV 7/30 | RBS | KADM as first coded: I/0.10N, I/0.05N, cells | KADM amorphous_is_si: I/0.10N, I/0.05N, cells |
+|---|---|---|---|
+| 2e13 | - | none (max 67 %), 262 +- 27, none | none (max 64 %), 245 +- 31, none |
+| 5e13 | - | 341 +- 11, 448 +- 14, 134 +- 41 | 351 +- 10, 449 +- 21, 246 +- 18 |
+| 1e14 | 338 +- 12 A | 432 +- 17, 504 +- 17, 330 +- 10 | 491 +- 17, 569 +- 18, 413 +- 12 |
+| 2e14 | - | 483 +- 14, 536 +- 26, 428 +- 6 | 594 +- 12, 653 +- 16, 513 +- 7 |
+| 5e14 | 562 +- 12 A | 536 +- 16, 589 +- 19, 469 +- 5 | 701 +- 11, 743 +- 46, 640 +- 4 |
+
+What this shows:
+- By Tian's own measure the RBS data have an amorphous layer of 338 A already at 1e14 and 562 A at
+  5e14 (his text: 600 A simulated, 650 A by reflectometry at 5e14). The "threshold about 1e14" of the
+  text is therefore a dose at which a layer of about 340 A exists, not the first appearance of
+  amorphous material. Earlier statements here that KADM amorphises "3-7x too early" compared this
+  code's first amorphous cells with that sentence: for arsenic the like-for-like gap is about a
+  factor 2 in dose (KADM reaches 340-350 A at 5e13, RBS at 1e14).
+- With the transport corrected (amorphous_is_si) the layer is too thick at both doses by every
+  measure: +45 % / +25 % (I/0.10N), +22 % / +14 % (cells). As first coded, 5e14 agreed (536 vs 562)
+  and 1e14 was +28 %: the too-shallow ion profiles hid part of the excess. Damage is retained too
+  readily in this implementation; that is now the isolated defect of the damage model for arsenic.
+- The result depends on the measure by 60-100 A (cells against normalised interstitials, 10 %
+  against 5 %); the paper does not fix the normalisation.
+- Only arsenic at two doses is compared; P and B are not (RBS panels not digitised).

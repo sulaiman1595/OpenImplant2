@@ -1,0 +1,199 @@
+{
+ "figure": "fig2b",
+ "condition": "As 50 keV, 7/30; doses 1e14 and 5e14 cm^-2 (RBS)",
+ "image": "validation/phase5a/pages/page07.png",
+ "image_sha256": "c70688dbc757f44705ad2d876e8b6bc38ad4ee68c1d9fc56707374aa2b423ba6",
+ "calibration": {
+  "frame_px": {
+   "left": 1429.5,
+   "right": 2253.5,
+   "top": 1113.5,
+   "bottom": 1748.0
+  },
+  "x": {
+   "first": 0.0,
+   "last": 1500.0,
+   "tick_step": 250.0,
+   "px_per_unit": 0.5493333333333331,
+   "check_residuals_px": [
+    -0.83,
+    -0.67,
+    -0.67,
+    0.83,
+    0.83,
+    0.67
+   ],
+   "max_residual_px": 0.8333333333339397,
+   "max_residual_pct_of_range": 0.10113268608421602
+  },
+  "y": {
+   "first": 0.0,
+   "last": 100.0,
+   "tick_step": 20.0,
+   "log10": false,
+   "px_per_unit": -6.0499999999999945,
+   "check_residuals_px": [
+    1.5,
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "max_residual_px": 1.5000000000013642,
+   "max_residual": 0.24793388429774638,
+   "max_residual_kind": "value"
+  }
+ },
+ "calibration_passed": true,
+ "point_error": {
+  "depth": 4.797144508750926,
+  "y": 0.48189685081377764
+ },
+ "settings": {
+  "edge": 14,
+  "tol_px": 9,
+  "masks": [
+   [
+    780,
+    1500,
+    60,
+    105
+   ],
+   [
+    0,
+    470,
+    0,
+    55
+   ],
+   [
+    170,
+    340,
+    52,
+    70
+   ],
+   [
+    760,
+    1250,
+    46,
+    72
+   ]
+  ],
+  "guides": {
+   "rbs_1e14": [
+    [
+     300,
+     92
+    ],
+    [
+     350,
+     80
+    ],
+    [
+     400,
+     73
+    ],
+    [
+     450,
+     62
+    ],
+    [
+     480,
+     50
+    ],
+    [
+     510,
+     38
+    ],
+    [
+     540,
+     30
+    ],
+    [
+     575,
+     24
+    ],
+    [
+     610,
+     20
+    ],
+    [
+     650,
+     15
+    ],
+    [
+     700,
+     13
+    ],
+    [
+     740,
+     10
+    ]
+   ],
+   "rbs_5e14": [
+    [
+     480,
+     92
+    ],
+    [
+     560,
+     88
+    ],
+    [
+     600,
+     84
+    ],
+    [
+     640,
+     78
+    ],
+    [
+     670,
+     72
+    ],
+    [
+     700,
+     62
+    ],
+    [
+     730,
+     50
+    ],
+    [
+     760,
+     44
+    ],
+    [
+     790,
+     34
+    ],
+    [
+     830,
+     27
+    ],
+    [
+     880,
+     20
+    ],
+    [
+     920,
+     14
+    ],
+    [
+     960,
+     12
+    ],
+    [
+     1000,
+     10
+    ]
+   ]
+  },
+  "dash_half_px": 2.5
+ },
+ "points_per_curve": {
+  "rbs_1e14": 14,
+  "rbs_5e14": 14
+ },
+ "unassigned_points": 53,
+ "notes": "Falling edges only (the plateau is noise around 100 %). The simulated curves are slanted solid lines here; where a dash lies on the solid line the two cannot be told apart (they coincide within the line width there)."
+}
