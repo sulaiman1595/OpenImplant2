@@ -78,10 +78,10 @@ for ion, z in (('B', 5), ('P', 15), ('As', 33)):
         row.append('%g keV: %.2f' % (kev, se / r.info['srim_Se_eV_per_A_at_E0']))
     print('     %-2s  %s' % (ion, '   '.join(row)), flush=True)
 print('     B 80 keV on axis (tilt 0), depth percentiles 50 / 90 / 99.9 % (A) [ions deeper]; Tian 1998 Fig. 10(b), SIMS at 1e13 cm^-2: profile ends near 7000-7500 A (read by eye)')
-for label, kw in (('srim, non-local only', dict()), ('hobler f, eV', dict(stopping='hobler', hobler_column='f', hobler_energy_unit='eV')),
-                  ('hobler f, keV', dict(stopping='hobler', hobler_column='f', hobler_energy_unit='keV')),
-                  ('hobler a, eV', dict(stopping='hobler', hobler_column='a', hobler_energy_unit='eV')),
-                  ('hobler a, keV', dict(stopping='hobler', hobler_column='a', hobler_energy_unit='keV'))):
+for label, kw in (('srim, non-local only', dict()), ('hobler f, eV', dict(stopping='hobler', hobler_column='f', hobler_energy_unit='eV', hobler_table='wittmann')),
+                  ('hobler f, keV', dict(stopping='hobler', hobler_column='f', hobler_energy_unit='keV', hobler_table='wittmann')),
+                  ('hobler a, eV', dict(stopping='hobler', hobler_column='a', hobler_energy_unit='eV', hobler_table='wittmann')),
+                  ('hobler a, keV', dict(stopping='hobler', hobler_column='a', hobler_energy_unit='keV', hobler_table='wittmann'))):
     r = C.simulate_si('B', 80, tilt=0, n_ions=4000, thickness=60000, **kw); x = r.stopped()[:, 0]
     print('     %-22s %s  %s  %s' % (label, *(pm_tail(pct_err(x, q)) for q in (50, 90, 99.9))), flush=True)
 print('GATE 3a', 'PASSED' if ok else 'FAILED')

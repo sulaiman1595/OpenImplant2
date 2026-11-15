@@ -33,6 +33,14 @@ HOBLER_SI = {5: (1.75, 0.450, 0.050, 0.230), 7: (1.6861, 0.4364, 0.3177, 0.1101)
              14: (1.4, 0.4, 0.12, 0.1), 15: (1.2674, 0.4212, 0.1447, 0.0253),
              32: (1.15, 0.3, 0.3, 0.0), 33: (1.1316, 0.3056, 0.2991, 0.0243),
              49: (1.1, 0.3, 0.5, 0.0), 51: (1.1, 0.3, 0.5, 0.0), 54: (1.1, 0.3, 0.5, 0.0)}
+# The same parameters as printed in Hoessinger diss. Table 4.1 (node61.html, read 2026-11-14).
+# They contradict Wittmann Table 3.3 for P and As (y_nl and q exchanged) and for F; which is
+# right is not stated (MISSING.md).  B, N, In, Sb agree (Table 4.1 rounds N).
+HOBLER_SI_HOE = {5: (1.750, 0.450, 0.050, 0.230), 7: (1.6861, 0.436, 0.318, 0.110),
+                 9: (1.6119, 0.607, 0.000, 0.000), 15: (1.267, 0.421, 0.025, 0.145),
+                 33: (1.132, 0.306, 0.024, 0.299), 49: (1.100, 0.300, 0.500, 0.000),
+                 51: (1.100, 0.300, 0.500, 0.000)}
+HOBLER_TABLES = {'wittmann': HOBLER_SI, 'hoessinger': HOBLER_SI_HOE}
 
 
 def debye_amplitude(temperature, theta_d, mass):
@@ -57,16 +65,20 @@ def lindhard_k(z1, m1, z2):
         (z1 ** (2.0 / 3.0) + z2 ** (2.0 / 3.0)) ** 1.5 * np.sqrt(m1))
 
 
-def hobler_setup(z1, m1, z2, column_is, energy_unit):
-    """Parameters of the local / non-local model.  Two things could not be
+def hobler_setup(z1, m1, z2, column_is, energy_unit, table='wittmann'):
+    """Parameters of the local / non-local model.  Three things could not be
     read from the sources and must be chosen by the caller:
       column_is   'f' -> the Table 3.3 column headed a_U is the screening
                   pre-factor f of a = f a_U / 0.3;  'a' -> it is a itself (A)
       energy_unit 'eV' or 'keV': unit of E in x_nl = y_nl E^q
+      table       'wittmann' (Table 3.3) or 'hoessinger' (Table 4.1)
+    (x_nl = y_nl E^q is clamped at 1 in the kernel, this code's choice; with these tables it
+    is reached only above 260 keV (As, Hoessinger, E in eV) or far above 1 MeV otherwise.)
     """
-    if z1 not in HOBLER_SI:
-        raise KeyError('no Hobler parameters for Z1 = %d in Wittmann Table 3.3' % z1)
-    kcorr, col, y_nl, q = HOBLER_SI[z1]
+    tab = HOBLER_TABLES[table]
+    if z1 not in tab:
+        raise KeyError('no Hobler parameters for Z1 = %d in the %s table' % (z1, table))
+    kcorr, col, y_nl, q = tab[z1]
     a_u = 0.8854 * 0.529 / (z1 ** 0.23 + z2 ** 0.23)       # Wittmann eq. 3.14
     a = col * a_u / 0.3 if column_is == 'f' else col
     return kcorr * lindhard_k(z1, m1, z2), a, y_nl, q, {'eV': 1.0, 'keV': 1000.0}[energy_unit]
@@ -90,7 +102,7 @@ class Setup(object):
 
     def __init__(self, ion, energy_kev, thickness, temperature=300.0, theta_d=THETA_D_SI, pmax=2.35,
                  e_stop=15.0, rules='once', stopping='srim', hobler_column=None, hobler_energy_unit=None,
-                 sigma_vib=None, damage_constants='trim', cascades=False, e_disp=15.0):
+                 hobler_table=None, sigma_vib=None, damage_constants='trim', cascades=False, e_disp=15.0):
         z1, m1 = lunasrim.resolve_ion(ion)
         z2 = 14
         m2 = lunasrim.material('Si').elements[0][2]
@@ -126,11 +138,12 @@ class Setup(object):
             raise ValueError(rules)
         emode, kse, a_scr, y_nl, q_nl, e_unit = 0, 0.0, 1.0, 0.0, 0.0, 1.0
         if stopping == 'hobler':
-            if hobler_column not in ('f', 'a') or hobler_energy_unit not in ('eV', 'keV'):
-                raise ValueError("stopping='hobler' is UNVERIFIED: choose hobler_column ('f' or 'a') and "
-                                 "hobler_energy_unit ('eV' or 'keV') explicitly; see MISSING.md")
+            if hobler_column not in ('f', 'a') or hobler_energy_unit not in ('eV', 'keV') or hobler_table not in HOBLER_TABLES:
+                raise ValueError("stopping='hobler' is UNVERIFIED: choose hobler_column ('f' or 'a'), "
+                                 "hobler_energy_unit ('eV' or 'keV') and hobler_table ('wittmann' or 'hoessinger') "
+                                 "explicitly; see MISSING.md")
             emode = 1
-            kse, a_scr, y_nl, q_nl, e_unit = hobler_setup(z1, m1, z2, hobler_column, hobler_energy_unit)
+            kse, a_scr, y_nl, q_nl, e_unit = hobler_setup(z1, m1, z2, hobler_column, hobler_energy_unit, hobler_table)
         elif stopping != 'srim':
             raise ValueError(stopping)
         if damage_constants == 'trim':          # as Phase 1 (TRIM's quick damage)
@@ -186,6 +199,25 @@ class Setup(object):
         return FIN, T, S
 
 
+def _concentration(FIN, groups, edges, dose):
+    """atoms/cm^3 on depth bins `edges` (A) and its standard error.  groups: list of index
+    arrays of ions that are statistically independent of each other; per group the stopped
+    ions per bin are divided by the group size, and the error is the scatter of the groups.
+    Also returns, per bin, the number of stopped ions in the bin or deeper (tail counts)."""
+    edges = np.asarray(edges, dtype=np.float64)
+    w = np.diff(edges) * 1e-8
+    per = np.array([np.histogram(FIN[i][FIN[i][:, 4] == 0][:, 0], edges)[0] / len(i) for i in groups])
+    x = FIN[FIN[:, 4] == 0][:, 0]
+    deeper = np.array([np.count_nonzero(x >= e) for e in edges[:-1]])
+    return dose * per.mean(axis=0) / w, dose * per.std(axis=0, ddof=1) / np.sqrt(len(groups)) / w, deeper
+
+
+def interleaved(n, nb):
+    """nb groups of ion indices taken by index modulo nb: in implant_si every group spans all
+    dose steps, so the groups are independent given the damage profile"""
+    return [np.arange(i, n, nb) for i in range(nb)]
+
+
 class CrystalResult(object):
     def __init__(self, FIN, T, S, n, chunk, seconds, threads, thickness, info):
         self.FIN, self.T, self.S = FIN, T, S
@@ -194,6 +226,11 @@ class CrystalResult(object):
 
     def stopped(self):
         return self.FIN[self.FIN[:, 4] == 0]
+
+    def concentration(self, edges, dose, nb=20):
+        """(atoms/cm^3, standard error, ions in or beyond each bin) for `dose` (cm^-2) on depth
+        bins `edges` (A); perfect crystal: ions independent, nb interleaved groups"""
+        return _concentration(self.FIN, interleaved(len(self.FIN), nb), edges, dose)
 
     def energy_balance(self):
         """per ion (eV): nuclear, electronic non-local, electronic local, residual, exit; and their sum"""
@@ -231,11 +268,10 @@ class ImplantSiResult(object):
         return self.FIN[self.FIN[:, 4] == 0][:, 0]
 
     def concentration(self, edges, nb=20):
-        """atoms/cm^3 and standard error (batches of ions) on depth bins `edges` (A from the top surface)"""
-        idx = np.array_split(np.arange(len(self.FIN)), nb)
-        w = np.diff(edges) * 1e-8
-        per = np.array([np.histogram(self.FIN[i][self.FIN[i][:, 4] == 0][:, 0], edges)[0] / len(i) for i in idx])
-        return self.dose * per.mean(axis=0) / w, self.dose * per.std(axis=0, ddof=1) / np.sqrt(nb) / w
+        """(atoms/cm^3, standard error, ions in or beyond each bin) on depth bins `edges` (A from
+        the top surface).  Groups are interleaved ions (index modulo nb), so that every group
+        spans all dose steps (contiguous blocks would coincide with the damage build-up)."""
+        return _concentration(self.FIN, interleaved(len(self.FIN), nb), edges, self.dose)
 
     def amorphous_layers(self):
         """[(top, bottom)] in A from the top surface where rho_V + rho_I >= rho_a"""
@@ -375,6 +411,12 @@ class KadmResult(object):
 
     def stopped_depths(self):
         return self.FIN[self.FIN[:, 4] == 0][:, 0]
+
+    def concentration(self, edges):
+        """(atoms/cm^3, standard error, ions in or beyond each bin); error groups = the
+        independent windows (ions inside one window share their damage)"""
+        n = self.ions_per_window
+        return _concentration(self.FIN, [np.arange(w * n, (w + 1) * n) for w in range(self.n_windows)], edges, self.dose)
 
 
 def implant_kadm(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_windows=32, depth=3000.0, flux=1e-3,
