@@ -636,3 +636,4 @@ Total files listed below: 589
 | `CONTINUE.md` | current state and next steps, for resuming in a new session |
 | `data/cai1999/` | boron SIMS curves of Cai et al. arXiv physics/9901056 Figs. 1-3, from vector paths |
 | `validation/phase5f/` | extract_cai.py, METRIC.md, compare_cai.py (+ log, json), vector_dump.py |
+| `refs/IEEE_PAPERS_NOTES.md` | first-pass notes on the 29 papers in refs/IEEE/ (PDFs not in git) |

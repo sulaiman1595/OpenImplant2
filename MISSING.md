@@ -157,3 +157,10 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   form of Crystal-TRIM (Posselt 1994; Murthy, Posselt, Frei 1996) or the Cai model with the ZBL silicon
   charge distribution; or the UT-MARLOWE model (papers supplied in refs/IEEE, not yet read).
 - (110) wafers: not available; the <110> comparison is an emulation.
+
+## After the first pass through refs/IEEE (2026-11-15)
+- Klein, Park, Tasch, IEDM 1990: pages 2-4 (the file holds page 1 only). Likely contains the local
+  electron-density stopping formulas and the first cumulative damage model.
+- Morris et al. IEDM 1996: k(chi), rho, v_crit, units of eq. 4, the smoothing function (their ref. 7).
+- To check on the page image: beam divergence "at most 0.5 deg" (Park 1991, Lim 1995).
+- Not read yet: the 2-D / 3-D papers, the Micron data papers, the 1985 / 1986 channeling papers.

@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15, after Phase 5f.
+Last updated: 2026-11-15, after Phase 5f and the first pass through refs/IEEE.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -13,29 +13,27 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root.
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = commit 10e68d2 (through Phase 5e), pushed.
-- Local, NOT merged or pushed: `sources-cai-posselt` (126b725: Cai 1999 + Posselt 2003 PDFs and notes)
-  and on top of it `phase5f-cai-sims` (86e6b28: Cai boron SIMS curves + METRIC.md). Current branch:
-  `phase5f-cai-sims`. Untracked: `refs/IEEE/` (the user's papers, not committed).
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = 911d46f (through Phase 5f), pushed.
+- Local, NOT merged or pushed: `sources-ieee-notes` (notes on the IEEE papers, .gitignore, docs).
 - The user says "Merge and push" at the end of each phase; merges are fast-forward; push the branch too.
 
-## Just finished: Phase 5f (channel stopping against Cai et al. boron SIMS)
-- Result (VALIDATION.md, Phase 5f): no Hobler reading chosen. SRIM stopping right off axis, 11-22 % too
-  shallow on axis at 15 / 35 / 80 keV; Hobler readings that help on axis spoil off-axis profiles.
-  What is needed: impact-parameter dependence normalised to SRIM's stopping (Crystal-TRIM / Cai form).
-- Committed on `phase5f-cai-sims`. Waiting for the user's "Merge and push" (then fast-forward master
-  through `sources-cai-posselt` and `phase5f-cai-sims`, push master and both branches).
+## State of work
+- Phase 5f is finished, merged and pushed (VALIDATION.md, Phase 5f): no Hobler reading chosen; SRIM
+  stopping right off axis, 11-22 % too shallow on axis; needed: impact-parameter or electron-density
+  dependence normalised to SRIM's stopping.
+- First pass through the user's 29 papers in refs/IEEE/ is done: refs/IEEE_PAPERS_NOTES.md (committed
+  on branch `sources-ieee-notes`; PDFs are not in git, refs/IEEE/ is ignored).
 
-## Next: the 29 papers the user put in refs/IEEE/ (2026-11-15)
-- Not read in full, not committed. One file name is too long for git on Windows (the "Simulation_of_3D_
-  Doping_by_Plasma_Immersion..." PDF): ask the user before renaming.
-- Read first (UT-MARLOWE sources listed in MISSING.md section A):
-  "Monte Carlo simulation of ion implantation into single-crystal silicon including new models for
-  electronic stopping and cumulative damage"; Morris et al. IEDM 1996 (B, P, As wide energy range);
-  Yang et al. 1994 (deeply channeled profiles); Yang et al. (BF2); Park / Klein / Tasch and Lim et al.
-  (screen oxide); then Obradovic et al. and Li et al. (2-D / 3-D); Micron data papers (Shu Qin).
-- For each: notes file in refs/, SOURCES.md / MISSING.md rows, what it settles (channel stopping
-  parameters with units? damage model details? electron density of Si?). Rule R3: only what is read.
+## Next steps
+1. Ask the user to re-save three files that hold page 1 only (see the notes file), above all Klein,
+   Park, Tasch, IEDM 1990 (UT-MARLOWE local electron-density stopping + damage).
+2. Check on the page image: beam divergence "at most 0.5 deg" (Park 1991 p. 3; Lim 1995).
+3. Read in full (text first, images only for equations): the 10-page 2-D / 3-D paper, Obradovic et al.,
+   Li et al., the two Micron data papers, the 2024 channeling / co-implant paper; add to the notes.
+4. If Klein 1990 arrives complete: read it, then plan a channel-stopping phase from it (metric of
+   Phase 5f, data in data/cai1999 and data/tian1998 are ready).
+5. Otherwise candidates: digitise Posselt 2003 figures (temperature dependence of P channeling; tests
+   the vibration model); defect encounter as an added interstitial in the dose model (Phase 5e).
 
 ## Open problems (short)
 1. Channel stopping: default SRIM stopping 19-24 % too shallow on axis (Phase 5a). Hobler readings

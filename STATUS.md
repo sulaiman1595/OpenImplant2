@@ -145,6 +145,13 @@ Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (ne
   Hobler reading that helps on axis makes off-axis profiles 6-16 % too shallow. Needed: an
   impact-parameter dependence normalised to SRIM's stopping (Crystal-TRIM / Cai construction).
 
+### Papers supplied in refs/IEEE, first pass 2026-11-15 (notes refs/IEEE_PAPERS_NOTES.md)
+- UT-MARLOWE papers read in text: Morris 1996 stopping model (incomplete), BF2 model, rare-event
+  method, screen-oxide data papers. The key 1990 paper (Klein, Park, Tasch) is present as page 1 only.
+- Useful facts: UT Austin beam divergence at most 0.5 deg (OCR, to be checked); Debye temperature 500 K
+  in UT-MARLOWE and Crystal-TRIM; recombination capture radius 0.33 a in the earlier damage model.
+- PDFs are not in git (licence); nothing is used in the code yet.
+
 ## Not done (in the order it should be tackled)
 1. Electronic stopping inside channels (the largest accuracy gap; channel tails too short,
    e.g. B 80 keV on axis ends at ~5600 A vs ~7000-7500 A in the SIMS of Tian Fig. 10(b),
