@@ -292,3 +292,8 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Default path bit for bit; pytest 71 passed.
 - 2026-11-16: the user chose K1 as the recommended boron setting. Added as the named preset
   `preset='boron_imsil'` (= stopping='hobler', hobler_table='imsil'; boron only). Defaults unchanged.
+
+### Phase 5l - <110> diagnosis (branch phase5l-110-diagnosis)
+- Not a metric artefact and not beam divergence: with the IMSIL boron set this engine's <110>
+  channelled ions go 30-40 % deeper than in Cai's SIMS; <100> and 7/30 fit. Open; needs independent
+  <110> data (MISSING.md). The preset 'boron_imsil' carries this caveat.

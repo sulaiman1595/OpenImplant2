@@ -873,3 +873,27 @@ randomised lattice positions).
 After Phase 5k (2026-11-16): the user chose K1 as the recommended boron setting; it is available as
 `preset='boron_imsil'` (crystal.PRESETS), identical bit for bit to stopping='hobler', hobler_table='imsil'
 (test_preset_boron_imsil). Nothing is switched on by default; pytest 72 passed; gate3 and gate4 logs identical.
+
+# VALIDATION - Phase 5l (diagnosis of the <110> case), 2026-11-16
+
+No code change; scripts and logs in validation/phase5l. Cai et al. Fig. 2 (boron 1e13, <110>), our
+emulated <110> runs of Phase 5k.
+1. Shapes (shapes.py, log): it is not an artefact of the metric's levels. In the SIMS the deepest
+   channelled ions end near 3300-3700 A (15 keV), 5500-6500 A (35 keV), 8500-9500 A (80 keV); K1 has a
+   flat plateau of channelled ions to 4500-4700 A, 6500-7000 A and about 10,000 A (99 % depth 4660 /
+   7074 / 10,394 A). The default srim stopping ends at 2600 / 4000 / 6000 A (too shallow, as on <100>).
+   Cai's own simulation follows their SIMS.
+2. Beam divergence does not remove the plateau (divergence_110.py, log; B 15 keV): 99 % depth 4659 /
+   4611 / 4542 / 4344 A at 0 / 0.5 / 1.0 / 2.0 deg. Diagnostics, not models: doubled vibration
+   amplitude 4005 A, doubled oxide 4395 A.
+3. Stopping on the channel axis relative to random with the IMSIL boron set (axis_110.py, log; eq. 3
+   summed over the real atom positions): <100> 0.68 / 0.70 / 0.73, <110> 0.53 / 0.57 / 0.60 at 15 / 35 /
+   80 keV (nearest strings at 1.358 and 2.037 A).
+Finding: with the IMSIL boron calibration this engine stops boron too weakly in the <110> channel
+compared with Cai's SIMS (deepest ions about 30-40 % too deep at 15 keV), while <100> and 7/30 fit.
+Cai's data show a smaller difference between the two channels than the model's local term gives.
+Not decided which is at fault: Hobler and Murthy state the model was calibrated on [110] and [100]
+data together (other measurements than Cai's; not held), and the alignment of Cai's (110) wafers is
+not stated. Needed: an independent <110> boron data set with stated alignment (Hobler et al.,
+J. Appl. Phys. 77, 3697 (1995); Wilson's channelling profiles). The emulation itself differs from a
+real (110) wafer only at the surface.

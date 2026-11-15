@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-16, Phase 5k finished (channel stopping for boron), merged and pushed.
+Last updated: 2026-11-16, Phase 5k + preset + Phase 5l (<110> diagnosis) merged and pushed.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -35,14 +35,11 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
 ## Next steps
 0. DONE (2026-11-16): the user chose K1 as the recommended boron setting: `preset='boron_imsil'`
    (crystal.PRESETS). Defaults unchanged (the preset is not switched on by default).
-0a. NEXT: the <110> item below (announced to the user). Candidates (no new source needed):
-   - <110> (Phase 5l, first): Cai Fig. 2 comes out 32-66 % too deep with K1 / K2. Start with a
-     diagnosis, not a kernel change: (a) compare profile SHAPES (where is C_max in SIMS and in the
-     simulation: random peak or channelled peak? the metric levels hang on C_max); (b) divergence /
-     tilt rows for <110>; (c) the emulation (tilt 45 / twist 45 through the (100) face, depth along
-     the beam) differs from a real (110) wafer only at the surface (entry plane, oxide path), so
-     check dechanneling in the wide [110] channel (vibrations, pmax, partner search) before adding a
-     (110) wafer orientation. Fix a METRIC before comparing variants.
+0a. NEXT (no new source needed): the dose-dependent re-runs with the preset (second item below).
+   - <110>: Phase 5l DONE as a diagnosis (VALIDATION.md): with K1 the <110> channelled ions are 30-40 %
+     too deep against Cai Fig. 2; not the metric, not divergence. Blocked on independent <110> data
+     (user asked 2026-11-16 for Hobler et al., J. Appl. Phys. 77, 3697 (1995)). A (110) wafer
+     orientation in the engine is not the issue (the emulation differs only at the surface).
    - Re-run the dose-dependent comparisons (Phase 5a Tian curves, Phase 5b KADM, Park 1991 trends)
      with K1 / K2 to see what the better channel stopping does to the damage-model conclusions.
    - Phosphorus and arsenic: IMSIL parameters are only in figures of Hobler and Murthy; numbers are

@@ -661,3 +661,6 @@ Total files listed below: 589
 | `validation/phase5k/report_110.py` (+ log) | reported only: the emulated <110> case |
 | `validation/phase5k/run_all.sh`, `pytest.log`, `regress_*.log` | tests and default-path regression after the kernel change |
 | `validation/phase5k/clause3.py` (+ log) | clause 3 of the Phase 5f rule applied to the sensitivity rows, level by level |
+| `validation/phase5l/shapes.py` (+ log) | <110>: profile shapes of SIMS, Cai's simulation and our runs at fixed depths |
+| `validation/phase5l/divergence_110.py` (+ log) | <110>: effect of beam divergence, vibration amplitude and oxide on the deep plateau |
+| `validation/phase5l/axis_110.py` (+ log) | stopping on the <100> and <110> axes relative to random with the IMSIL boron set |

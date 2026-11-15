@@ -1,0 +1,6 @@
+<100> axis, 15 keV: nearest string 1.358 A; local sum / random local = 0.430; x_nl = 0.432; axis / random = 0.676
+<100> axis, 35 keV: nearest string 1.358 A; local sum / random local = 0.430; x_nl = 0.474; axis / random = 0.700
+<100> axis, 80 keV: nearest string 1.358 A; local sum / random local = 0.430; x_nl = 0.519; axis / random = 0.726
+<110> axis, 15 keV: nearest string 2.037 A; local sum / random local = 0.175; x_nl = 0.432; axis / random = 0.531
+<110> axis, 35 keV: nearest string 2.037 A; local sum / random local = 0.175; x_nl = 0.474; axis / random = 0.566
+<110> axis, 80 keV: nearest string 2.037 A; local sum / random local = 0.175; x_nl = 0.519; axis / random = 0.603

@@ -136,6 +136,7 @@ python validation/phase5i/screen_oxide.py        # Phase 5i: screen-oxide trends
 python validation/phase5j/read_fig324.py; python validation/phase5j/read_fig325.py; python validation/phase5j/book_recipe.py   # Phase 5j
 bash validation/phase5k/run_all.sh                 # Phase 5k: tests, regression, Hobler-Murthy candidates vs SIMS (about 40 min)
 python validation/phase5k/compare_hobler.py 51200 div0.5   # sensitivity rows: div0.5, div1.0, tilt0.5
+python validation/phase5l/shapes.py; python validation/phase5l/divergence_110.py; python validation/phase5l/axis_110.py   # Phase 5l (<110> diagnosis)
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

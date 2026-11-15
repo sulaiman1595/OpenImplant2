@@ -76,4 +76,5 @@ r = C.implant_si('B', 35, 1e13, tilt=0, twist=0, n_ions=51200, depth=20000, oxid
                  stopping='hobler_srim', hobler_table='imsil')
 ```
 Both fit the Cai et al. boron SIMS (1e13 cm^-2, 15-80 keV, <100> on axis and 7/30) within 10 %
-(VALIDATION.md, Phase 5k). Not validated: other ions, <110>, higher doses.
+(VALIDATION.md, Phase 5k). Known limit: along <110> the channelled ions come out 30-40 % too deep
+(Phase 5l, open). Not validated: other ions, higher doses.

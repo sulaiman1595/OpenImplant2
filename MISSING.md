@@ -236,3 +236,10 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   a check of dechanneling in the wide [110] channel before any conclusion.
 - Crystal-TRIM's "modified Oen-Robinson" formula (C_el): not printed in the manual; Posselt and
   Biersack, NIM B 64 (1992) 706, or Posselt, Rad. Eff. Def. Sol. 130/131 (1994) 87.
+
+## Phase 5l (2026-11-16)
+- <110> boron: K1 / K2 are 30-40 % too deep against Cai Fig. 2; divergence up to 2 deg does not
+  change that. Missing: independent <110> boron profiles with stated alignment and the IMSIL results
+  for them: Hobler, Simionescu, Palmetshofer, Tian, Stingeder, J. Appl. Phys. 77, 3697 (1995); Hobler
+  et al., J. Vac. Sci. Technol. B 14, 272 (1996). Until then the preset 'boron_imsil' is validated
+  for <100> and 7/30 only.
