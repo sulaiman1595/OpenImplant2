@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15 evening, Phase 5g finished and written up; merged and pushed.
+Last updated: 2026-11-15 night, Phase 5h (diagnosis) finished, merged and pushed.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -13,58 +13,35 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root.
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5g (incl. sources-ieee-notes),
-  pushed 2026-11-15 together with branches `sources-ieee-notes` and `phase5g-density-stopping`.
-  Start the next phase on a new branch from master.
-- The user says "Merge and push" at the end of each phase; merges are fast-forward; push the branch too.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5h, pushed with its branch
+  `phase5h-charge-diagnosis`. Start the next phase on a new branch from master.
+- Standing instruction from the user (2026-11-15): keep moving phase to phase without waiting for
+  "go"; at the end of each phase fast-forward master, push master and the phase branch, then go on.
+  Stop only for decisions that are the user's (sources he must supply, changing defaults).
 
 ## State of work
-- Phase 5f is finished, merged and pushed (VALIDATION.md, Phase 5f): no Hobler reading chosen; SRIM
-  stopping right off axis, 11-22 % too shallow on axis; needed: impact-parameter or electron-density
-  dependence normalised to SRIM's stopping.
-- First pass through the user's 29 papers in refs/IEEE/ is done: refs/IEEE_PAPERS_NOTES.md (committed
-  on branch `sources-ieee-notes`; PDFs are not in git, refs/IEEE/ is ignored).
+- Phase 5f: SRIM stopping right off axis, 11-22 % too shallow on axis (boron, Cai SIMS).
+- Phase 5g: local electron-density stopping coded (stopping='density', OFF by default); no variant
+  chosen. Printed charge formulas give 0.45x or 1.7x SRIM's boron stopping; the SRIM-normalised
+  variant (density_charge='srim') keeps the off-axis fit and cuts the on-axis deficit 17 -> 11 %.
+- Phase 5h (diagnosis, no code change; VALIDATION.md "Phase 5h"): the code matches the equations;
+  SRIM's boron gamma (0.39-0.42) comes from a FITTED screening length that no source we hold prints
+  (SRIM textbook pp. 3-28 to 3-34); the printed formulas give 0.25-0.29. Cai's own simulated curves
+  (now extracted, data/cai1999/figN_sim_*) are 11-17 % too deep off axis, so the published model also
+  fails the +-10 % rule. Our run of Cai's recipe is deeper still than Cai's own (unexplained). The
+  0.798-electron reading is not the cause; read as a uniform 0.060 e/A^3 background it gives more
+  channel contrast (axis / random 0.79 instead of 0.88).
 
 ## Next steps
-0. DONE: Klein, Park, Tasch 1990 read in full (refs/IEEE_PAPERS_NOTES.md, last section). The local
-   electron-density stopping model is specified by Klein 1990 + Cai 1999 except for the silicon charge
-   distribution rho(r) and muffin-tin radius (ZBL 1985 book; not in lunasrim's SRIM data files). The
-   user was asked whether he can supply it (book pages or SRIM-side data). If yes: plan the
-   channel-stopping phase (new stopping option, OFF by default; metric and data of Phase 5f). If no:
-   decide with the user whether to use a labelled substitute density (free-atom Hartree-Fock, or a fit
-   to Golovchenko et al. 1982).
-0b. Phase 5g is IN PROGRESS on branch `phase5g-density-stopping` (on top of `sources-ieee-notes`;
-   neither is merged or pushed). State on 2026-11-15, evening:
-   - Step 1 DONE, committed: silicon electron density (validation/phase5g, data/silicon_density;
-     VALIDATION.md "Phase 5g step 1").
-   - Step 2 CODED, committed: stopping='density' in crystal.py / crystal_kernel.py (OFF by default):
-     density_correction 'cai_G' | 'klein_F'; density_charge 'mean' (needs density_rs0, Cai 1.109 A) |
-     'local' | 'srim' (this code's SRIM-normalised construction, no fitted parameter);
-     density_bracket 'squared' | 'linear'. New unit test test_density_stopping. Metric file
-     validation/phase5g/METRIC.md was committed BEFORE the comparison: do not edit it silently.
-   - Findings so far (validation/phase5g/random_stopping.log): proton part and density are right
-     (cell-averaged proton stopping within 0-7 % of SRIM at 1-5 keV); the printed effective-charge
-     formulas give boron 0.44-0.76x (squared) or 1.6-2.1x (linear) the SRIM stopping for random motion;
-     SRIM implies Z*^2 = 3.9-4.4 for boron. SRIM-normalised variants change the on-axis depth by only
-     +2.5 % (cai_G) / +0.8 % (klein_F) for B 15 keV; SIMS needs 11-22 %.
-   - RUN FINISHED (2026-11-15 evening), logs committed: pytest 70 passed; determinism, gate3, gate4
-     identical to validation/pc_run apart from run times (default path unchanged);
-     validation/phase5g/compare_density.log ends with
-     "DECISION: no candidate chosen; defaults unchanged". Depth errors against SIMS (mean on axis /
-     mean off axis): srim -16.8 % / -3.1 %; the four "squared" printed variants +52 % / +21 to +47 %;
-     the four "linear" ones -41 to -46 % / -30 to -36 %; SRIM-normalised cai_G -11.3 % / -2.9 %,
-     klein_F -14.9 % / -3.1 %. So: the printed charge-state formulas fail both ways; the
-     SRIM-normalised variant keeps the off-axis agreement and removes about a third of the on-axis
-     deficit (cai_G), not enough to fit.
-     WRITE-UP DONE: VALIDATION.md "Phase 5g step 2", STATUS, MISSING, PROVENANCE, SOURCES, FILES,
-     CLAUDE.md updated and committed. Phase 5g merged into master and pushed (2026-11-15).
-     Next: decide the next phase with the user (candidates: 'Open after 5g' below, and items 1-5).
-   - Open after 5g: the effective charge of slow boron. The proton part works; what is missing is a
-     sourced charge-state description that gives the SRIM stopping for random motion AND a strong
-     enough reduction in the channel. Check lunasrim's heavy-ion effective charge (stopping.py, the
-     SRIM-2013 algorithm) as a sourced alternative to the printed Brandt-Kitagawa formulas.
-   Books supplied by the user (SRIM textbook, Ziegler handbook) are read for the relevant pages; notes
-   at the end of refs/IEEE_PAPERS_NOTES.md; the files are in .gitignore.
+0. Read the five PDFs the user added to refs/ (untracked, not in git): "Precise ion-implantation
+   analysis including channeling effects", "SIMS modular approach to ultra-low energy implants ...",
+   "Paradoxical boron profile broadening ... screen oxide", "Parallel algorithm design ... ion
+   implantation in silicon", "P3I ... PIII dose prediction". Look first for a sourced channel-stopping
+   contrast (impact-parameter or density dependence with numbers) and for SIMS data with stated
+   conditions. Notes into refs/IEEE_PAPERS_NOTES.md (or a new notes file), SOURCES.md.
+0b. If a source gives a stronger channel contrast with stated parameters: plan a phase (new option,
+   OFF by default; METRIC fixed first; data/cai1999 and data/tian1998 ready). Note that by the
+   Phase 5f rule even Cai's published curves fail at 7/30: consider stating that in any new METRIC.
 1. Two other files still hold page 1 only ("A compact model ...", and the space-named 2-D / 3-D file,
    whose full version exists under the underscore name): low priority.
 2. Check on the page image: beam divergence "at most 0.5 deg" (Park 1991 p. 3; Lim 1995).

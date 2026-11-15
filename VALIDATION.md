@@ -663,6 +663,8 @@ What is established:
   the bracket squared (Cai) the boron stopping is about half of SRIM's and every profile is 15-80 %
   too deep; with the bracket linear (Klein eq. 2 as printed) it is about 1.7x SRIM's and every profile
   is 17-50 % too shallow. The error is in the effective charge of slow boron, not in the channel.
+  (Phase 5h: Cai's own simulated curves are also 11-17 % too deep at 7/30, and our run of the same
+  recipe is deeper than Cai's own by 28 % off axis: the replication is not exact either.)
 - The SRIM-normalised variants keep the off-axis fits of the default (they have SRIM's random
   stopping by construction) and move the on-axis profiles deeper: cai_G by 4-7 points (15 keV level 2:
   -19.0 -> -14.4 %; 80 keV level 2: -22.2 -> -15.5 %), klein_F by 0-2 points. Not enough: the
@@ -672,3 +674,51 @@ What is established:
 Default path unchanged: pytest 70 passed (validation/phase5g/pytest.log); determinism, gate3 and gate4
 re-run (regress_*.log) are byte-identical to validation/pc_run/determinism.log and
 validation/pc_run/errors/gate3.log, gate4.log.
+
+# VALIDATION - Phase 5h (why the printed charge-state formulas give too little boron stopping), 2026-11-15
+
+A diagnosis, no new model option and no kernel change. Scripts and logs in validation/phase5h.
+
+1. The code does what the equations say (gamma_parts.py, log). Cai eqs. 3-11 by hand and by script
+   for B 15 keV, r_s0 = 1.109 A: v = 0.234 au, v_F = 0.916, V_rel = 0.717, y_r = 0.245, q = 0.153,
+   Lambda = 0.286 bohr, gamma = 0.264, (Z1 gamma)^2 = 1.74. SRIM-2013 (lunasrim) implies
+   gamma^2 = S_B / (25 S_H) at equal velocity: gamma = 0.39-0.42 at 5-300 keV.
+2. The SRIM textbook (pp. 3-28 to 3-34, read on the page images) has the same Brandt-Kitagawa
+   formulas, with c = (V0/VF)^2 / 2 (0.596 for this v_F; Cai uses 0.5) and the empirical q of Eq. 3-41.
+   With these, gamma = 0.25-0.36: no better. The book says why: SRIM's heavy-ion stopping comes from
+   numerically fitted q AND Lambda (over 10,000 measurements; Lambda in four line segments with a
+   per-ion amplitude factor); only the q fit is printed; the theory deviates for q < 0.5; the check
+   of Fig. 3-21 covers ions from Ne to U (boron, Z = 5, is outside it). To give SRIM's gamma, Lambda
+   would have to be 1.5-1.6x the Brandt-Kitagawa value at 5-80 keV (1.3x at 300 keV).
+   So the printed formulas are not expected to give SRIM's boron stopping; it is not a coding error.
+3. Cai et al.'s own simulated curves (thin lines of Figs. 1-3, read from the PDF vector paths like
+   the SIMS in Phase 5f; data/cai1999/figN_sim_EkeV.csv; extract_cai_sim.py, cai_sim_levels.log),
+   depth at the Phase 5f levels against SIMS:
+
+| | 15 keV | 35 keV | 80 keV |
+|---|---|---|---|
+| on axis <100> | +8, +2, 0 % | +14, +8, +4 % | +4, 0 % |
+| 7/30 | +13, +12, +14, +11 % | +11, +13, +7 % | +17, +15, +11 % |
+| <110> (reported only) | -11, -8, +5 % | -4, +7, +10 % | -14, -6 % |
+
+   Cai's model (UT-MARLOWE) is right on axis but 11-17 % too deep off axis: its random stopping is
+   below SRIM's too. By the Phase 5f/5g rule (every level within 10 %) the published curves would not
+   be chosen either.
+4. Our run of the same recipe (cai_G, mean, squared) against Cai's own curves: +44 % on axis, +28 %
+   off axis (mean depth); our stopping is lower than theirs. Not explained.
+5. The electron count is not the reason (electron_count.py, log; a diagnostic, not an option). Cai's
+   "0.798 electrons outside the muffin-tin" read as (B) a uniform background 0.060 e/A^3 or (C) a
+   shell out to 0.35 a, with the sphere density raised to keep 14 electrons:
+
+| density | random / SRIM, 15 / 35 / 80 keV | <100> axis / random |
+|---|---|---|
+| A this code (1.577 e outside, 0.1193 e/A^3) | 0.47 / 0.44 / 0.53 | 0.88 |
+| B 0.798 e uniform | 0.41 / 0.39 / 0.46 | 0.79 |
+| C 0.798 e in shells | 0.37 / 0.35 / 0.41 | 0.94 |
+
+   Both readings lower the random stopping further. Reading B gives more channel contrast (0.79).
+
+Conclusion: the effective charge of slow boron cannot be taken from any printed formula we hold;
+SRIM's value is a fit whose screening-length part is not printed. A sourced option that has SRIM's
+random stopping exists already (density_charge='srim'); what is missing is a sourced, stronger
+channel contrast (or the Cai / UT-MARLOWE details that explain point 4).

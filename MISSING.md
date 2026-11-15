@@ -198,3 +198,13 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   stopping at the <100> channel centre is 0.88 (cai_G) / 0.94 (klein_F) of the cell average; the SIMS
   ask for more. A position-dependent charge state (Klein's 'local' reading) or an impact-parameter
   term (Crystal-TRIM C_el; Posselt) is the next thing a source would have to supply.
+
+## Phase 5h (2026-11-15)
+- Lunasrim's heavy-ion stopping (stopping.py lines 121-134, read) is helium stopping times fitted
+  polynomials in ln E; it has no Fermi-velocity or density input, so it offers no per-position
+  effective charge beyond what density_charge='srim' already uses.
+- SRIM's fitted screening length Lambda(q) (SRIM textbook Figs. 3-24, 3-25: four line segments and a
+  per-ion amplitude factor) is not printed as numbers. It is what gives boron its SRIM stopping
+  (Lambda about 1.5x Brandt-Kitagawa). The ZBL 1985 book or the SRIM-85 source code would have it.
+- Why our run of Cai's recipe stops less than Cai's own UT-MARLOWE curves (+28 % deeper off axis,
+  +44 % on axis): unexplained; needs UT-MARLOWE details (code or manual).

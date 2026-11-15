@@ -257,3 +257,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   the wrong boron stopping for random motion (factor 0.45 or 1.7); the SRIM-normalised variants keep
   the off-axis fits and reduce the on-axis deficit from 17 % to 11 % (mean), not enough.
 - Default path re-checked bit for bit; pytest 70 passed.
+
+### Phase 5h - diagnosis of the boron effective charge (branch phase5h-charge-diagnosis)
+- No code change. The printed charge-state formulas (Cai; SRIM textbook) give gamma = 0.25-0.29 for
+  boron where SRIM implies 0.39-0.42; the SRIM textbook says SRIM's own values come from a fitted
+  screening length that is not printed. Cai's own simulated curves (now extracted) are 11-17 % too
+  deep off axis, so their model is not SRIM-normalised either. The electron-count puzzle (0.798 vs
+  1.577) is not the cause. Details: VALIDATION.md "Phase 5h".

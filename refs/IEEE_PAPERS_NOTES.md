@@ -171,3 +171,16 @@ pages 17-23) and Table 1 (PDF page 29); summary in my words.
   kind of density. Silicon: isolated atom 111.4 eV; first-order solid 123.5 eV (both interstitial
   treatments); experimental 159 eV; fitted lambda 1.331. Used as check values in Phase 5g.
 - No table or figure of the silicon density itself; no muffin-tin radius for silicon.
+
+## SRIM textbook, pages 3-28 to 3-34 (PDF pages 115-121) - read 2026-11-15 (Phase 5h)
+Heavy-ion effective charge, summary in my words:
+- Eq. 3-19: gamma^2 = S_HI / (Z1^2 S_H) (so the bracket enters squared, as in Cai).
+- V_rel Eqs. 3-34 / 3-35 (as Cai eqs. 8, 9); Lambda Eq. 3-31 (as Cai eq. 5, a = 0.24005 in Bohr units);
+  gamma Eq. 3-33 = q + c (1 - q) ln[1 + (2 Lambda V_F / (a0 V0))^2] with c = (V0 / V_F)^2 / 2
+  (Cai uses c = 0.5 and 4 Lambda / r_s, i.e. 2 / alpha taken as 4).
+- q: Eq. 3-38 (Bohr / Northcliffe, c = 0.92), Eq. 3-40 = 1 - exp[-0.95 (y_r - 0.07)] (Cai's), and the
+  final empirical fit Eq. 3-41: q = 1 - exp[0.803 y_r^0.3 - 1.3167 y_r^0.6 - 0.38157 y_r - 0.008983 y_r^2],
+  valid for y_r >= 0.13.
+- The book states that SRIM's heavy-ion stopping solves for q AND Lambda numerically against >10,000
+  measurements; Lambda is simplified into four straight-line segments with a per-ion amplitude factor
+  (Figs. 3-24, 3-25: no numbers printed); BK theory deviates for q < 0.5; Fig. 3-21 covers Ne to U.

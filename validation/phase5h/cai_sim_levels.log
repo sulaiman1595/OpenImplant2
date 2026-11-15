@@ -1,0 +1,124 @@
+fig1 B 15 keV (B 1e13 cm^-2, <100>, tilt/rotation 0/0): 49 points, peak 10^17.82; point error 1.7 A
+   level k                  1       2       3
+   SIMS depth (A)        2260    2689    2882
+   Cai sim depth (A)     2443    2744    2887
+   Cai sim vs SIMS      +8.1%   +2.1%   +0.2%
+   ours srim         vs Cai sim  -17.6%  -20.6%  -22.1%
+   ours G_mean_squ   vs Cai sim   +2.3%  +29.9%  +43.6%
+   ours G_mean_lin   vs Cai sim  -42.8%  -47.0%  -48.5%
+   ours G_local_squ  vs Cai sim   -4.0%  +24.1%  +44.0%
+   ours G_local_lin  vs Cai sim  -42.5%  -43.6%  -43.4%
+   ours F_mean_squ   vs Cai sim   +6.5%  +34.9%  +43.8%
+   ours F_mean_lin   vs Cai sim  -43.1%  -47.6%  -49.2%
+   ours F_local_squ  vs Cai sim   -2.9%  +29.3%  +48.5%
+   ours F_local_lin  vs Cai sim  -42.2%  -43.8%  -43.9%
+   ours G_srimnorm   vs Cai sim  -15.5%  -16.1%  -17.0%
+   ours F_srimnorm   vs Cai sim  -17.4%  -19.2%  -20.5%
+fig1 B 35 keV (B 1e13 cm^-2, <100>, tilt/rotation 0/0): 49 points, peak 10^17.52; point error 1.7 A
+   level k                  1       2       3
+   SIMS depth (A)        3949    4280    4533
+   Cai sim depth (A)     4484    4623    4694
+   Cai sim vs SIMS     +13.6%   +8.0%   +3.6%
+   ours srim         vs Cai sim  -22.0%  -22.6%  -22.0%
+   ours G_mean_squ   vs Cai sim  +36.8%  +54.8%  +60.5%
+   ours G_mean_lin   vs Cai sim  -49.1%  -49.4%  -49.4%
+   ours G_local_squ  vs Cai sim  +25.5%  +55.2%  +74.5%
+   ours G_local_lin  vs Cai sim  -46.3%  -44.0%  -43.0%
+   ours F_mean_squ   vs Cai sim  +40.4%  +53.3%  +57.4%
+   ours F_mean_lin   vs Cai sim  -49.8%  -50.4%  -50.5%
+   ours F_local_squ  vs Cai sim  +26.0%  +54.9%  +76.4%
+   ours F_local_lin  vs Cai sim  -46.3%  -44.9%  -44.4%
+   ours G_srimnorm   vs Cai sim  -17.0%  -16.3%  -15.7%
+   ours F_srimnorm   vs Cai sim  -20.2%  -20.2%  -19.6%
+fig1 B 80 keV (B 1e13 cm^-2, <100>, tilt/rotation 0/0): 49 points, peak 10^17.48; point error 1.7 A
+   level k                  1       2
+   SIMS depth (A)        6648    7082
+   Cai sim depth (A)     6939    7061
+   Cai sim vs SIMS      +4.4%   -0.3%
+   ours srim         vs Cai sim  -22.2%  -22.0%
+   ours G_mean_squ   vs Cai sim  +58.7%  +67.0%
+   ours G_mean_lin   vs Cai sim  -49.2%  -49.2%
+   ours G_local_squ  vs Cai sim  +57.6%  +80.8%
+   ours G_local_lin  vs Cai sim  -45.5%  -43.4%
+   ours F_mean_squ   vs Cai sim  +58.3%  +63.8%
+   ours F_mean_lin   vs Cai sim  -50.0%  -50.2%
+   ours F_local_squ  vs Cai sim  +57.6%  +78.8%
+   ours F_local_lin  vs Cai sim  -46.0%  -44.4%
+   ours G_srimnorm   vs Cai sim  -16.4%  -15.2%
+   ours F_srimnorm   vs Cai sim  -20.0%  -19.6%
+fig2 B 15 keV (B 1e13 cm^-2, <110>, tilt/rotation 0/0): 30 points, peak 10^17.77; point error 2.3 A
+   level k                  1       2       3
+   SIMS depth (A)        2920    3312    3488
+   Cai sim depth (A)     2598    3043    3658
+   Cai sim vs SIMS     -11.0%   -8.1%   +4.8%
+fig2 B 35 keV (B 1e13 cm^-2, <110>, tilt/rotation 0/0): 28 points, peak 10^17.56; point error 2.3 A
+   level k                  1       2       3
+   SIMS depth (A)        4566    4786    5096
+   Cai sim depth (A)     4377    5119    5592
+   Cai sim vs SIMS      -4.1%   +6.9%   +9.7%
+fig2 B 80 keV (B 1e13 cm^-2, <110>, tilt/rotation 0/0): 27 points, peak 10^17.59; point error 2.3 A
+   level k                  1       2
+   SIMS depth (A)        7459    7957
+   Cai sim depth (A)     6423    7490
+   Cai sim vs SIMS     -13.9%   -5.9%
+fig3 B 15 keV (B 1e13 cm^-2, <100>, tilt 7, rotation 30): 49 points, peak 10^18.04; point error 1.4 A
+   level k                  1       2       3       4
+   SIMS depth (A)        1014    1315    1666    2120
+   Cai sim depth (A)     1151    1473    1902    2351
+   Cai sim vs SIMS     +13.4%  +12.0%  +14.2%  +10.9%
+   ours srim         vs Cai sim   -8.0%  -10.4%  -15.8%  -19.4%
+   ours G_mean_squ   vs Cai sim  +17.1%  +19.9%  +17.6%  +13.0%
+   ours G_mean_lin   vs Cai sim  -28.3%  -31.3%  -38.3%  -45.4%
+   ours G_local_squ  vs Cai sim   +3.5%   +2.4%   +3.2%   +9.9%
+   ours G_local_lin  vs Cai sim  -33.9%  -35.8%  -40.0%  -46.8%
+   ours F_mean_squ   vs Cai sim  +19.7%  +20.6%  +15.8%  +19.6%
+   ours F_mean_lin   vs Cai sim  -26.9%  -30.7%  -38.2%  -44.7%
+   ours F_local_squ  vs Cai sim   +9.0%  +10.6%  +10.3%  +12.5%
+   ours F_local_lin  vs Cai sim  -30.4%  -33.0%  -38.2%  -45.9%
+   ours G_srimnorm   vs Cai sim   -8.8%   -9.7%  -15.5%  -20.5%
+   ours F_srimnorm   vs Cai sim   -7.5%  -10.5%  -14.3%  -20.4%
+fig3 B 35 keV (B 1e13 cm^-2, <100>, tilt 7, rotation 30): 49 points, peak 10^17.84; point error 1.4 A
+   level k                  1       2       3
+   SIMS depth (A)        2066    2456    2991
+   Cai sim depth (A)     2283    2765    3187
+   Cai sim vs SIMS     +10.5%  +12.5%   +6.5%
+   ours srim         vs Cai sim  -11.9%  -15.5%  -13.5%
+   ours G_mean_squ   vs Cai sim  +27.6%  +25.2%  +28.5%
+   ours G_mean_lin   vs Cai sim  -36.2%  -39.8%  -41.3%
+   ours G_local_squ  vs Cai sim   +6.6%   +3.2%  +14.0%
+   ours G_local_lin  vs Cai sim  -41.8%  -45.0%  -44.1%
+   ours F_mean_squ   vs Cai sim  +30.7%  +30.3%  +31.6%
+   ours F_mean_lin   vs Cai sim  -34.2%  -39.1%  -41.3%
+   ours F_local_squ  vs Cai sim  +13.7%  +13.8%  +16.9%
+   ours F_local_lin  vs Cai sim  -38.3%  -41.7%  -41.3%
+   ours G_srimnorm   vs Cai sim  -10.6%  -14.6%  -14.0%
+   ours F_srimnorm   vs Cai sim  -11.1%  -15.9%  -15.5%
+fig3 B 80 keV (B 1e13 cm^-2, <100>, tilt 7, rotation 30): 47 points, peak 10^17.67; point error 1.4 A
+   level k                  1       2       3
+   SIMS depth (A)        3572    4034    4723
+   Cai sim depth (A)     4173    4648    5250
+   Cai sim vs SIMS     +16.8%  +15.2%  +11.2%
+   ours srim         vs Cai sim  -13.4%  -13.9%  -15.9%
+   ours G_mean_squ   vs Cai sim  +40.1%  +43.8%  +44.6%
+   ours G_mean_lin   vs Cai sim  -40.6%  -41.8%  -44.4%
+   ours G_local_squ  vs Cai sim   +9.6%  +10.6%  +15.3%
+   ours G_local_lin  vs Cai sim  -46.7%  -47.3%  -47.1%
+   ours F_mean_squ   vs Cai sim  +44.1%  +47.9%  +44.5%
+   ours F_mean_lin   vs Cai sim  -38.8%  -40.3%  -42.1%
+   ours F_local_squ  vs Cai sim  +20.8%  +23.5%  +31.1%
+   ours F_local_lin  vs Cai sim  -42.9%  -43.8%  -45.0%
+   ours G_srimnorm   vs Cai sim  -12.7%  -13.5%  -15.8%
+   ours F_srimnorm   vs Cai sim  -12.4%  -13.6%  -16.3%
+
+summary: our Phase 5g runs against the simulated curves of Cai et al. (mean / worst depth difference over all levels)
+   srim         fig1 mean  -21.4 % worst  -22.6 %  fig3 mean  -13.8 % worst  -19.4 %
+   G_mean_squ   fig1 mean  +44.2 % worst  +67.0 %  fig3 mean  +27.7 % worst  +44.6 %
+   G_mean_lin   fig1 mean  -48.1 % worst  -49.4 %  fig3 mean  -38.7 % worst  -45.4 %
+   G_local_squ  fig1 mean  +44.7 % worst  +80.8 %  fig3 mean   +7.8 % worst  +15.3 %
+   G_local_lin  fig1 mean  -44.0 % worst  -46.3 %  fig3 mean  -42.8 % worst  -47.3 %
+   F_mean_squ   fig1 mean  +44.8 % worst  +63.8 %  fig3 mean  +30.5 % worst  +47.9 %
+   F_mean_lin   fig1 mean  -48.8 % worst  -50.5 %  fig3 mean  -37.6 % worst  -44.7 %
+   F_local_squ  fig1 mean  +46.1 % worst  +78.8 %  fig3 mean  +16.2 % worst  +31.1 %
+   F_local_lin  fig1 mean  -44.5 % worst  -46.3 %  fig3 mean  -40.0 % worst  -45.9 %
+   G_srimnorm   fig1 mean  -16.2 % worst  -17.0 %  fig3 mean  -13.6 % worst  -20.5 %
+   F_srimnorm   fig1 mean  -19.6 % worst  -20.5 %  fig3 mean  -13.7 % worst  -20.4 %

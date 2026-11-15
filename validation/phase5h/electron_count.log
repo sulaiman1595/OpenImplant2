@@ -1,0 +1,9 @@
+this table: 12.4282 electrons inside the sphere (R = 1.1758 A), 1.5718 outside (background 0.1193 e/A^3)
+B, C: sphere density x 1.0623; B background 0.0604 e/A^3; C shell 1.1758-1.9007 A, 0.0363 e/A^3 per shell
+C: points outside the spheres 66.0 % (exact 66.0 %); mean number of shells covering them 1.335; empty (no shell) 16.8 %
+<100> channel axis: closest approach to an atom 1.3577 A (inside a sphere: False); shells covering the axis: 1.96 on average
+
+density                                         15 keV: random/SRIM  axis/random     35 keV: random/SRIM  axis/random     80 keV: random/SRIM  axis/random
+A this code                                          0.469         0.882             0.443         0.882             0.525         0.882    
+B 0.798 e, uniform                                   0.413         0.787             0.389         0.787             0.462         0.787    
+C 0.798 e, shells to 0.35 a                          0.370         0.935             0.349         0.935             0.414         0.935    

@@ -645,3 +645,8 @@ Total files listed below: 589
 | `validation/phase5g/compare_density.py` (+ log, json) | density-stopping variants against the Cai boron SIMS curves (runs cached in validation/phase5g/runs, not in git) |
 | `validation/phase5g/run_all.sh` | pytest, default-path regression and the comparison in one run |
 | `validation/phase5g/pytest.log`, `regress_*.log` | pytest and default-path regression (determinism, gate3, gate4) after the kernel change |
+| `validation/phase5h/list_thin.py` | lists the thin vector paths in Cai Figs. 1-3 (finding the simulated curves) |
+| `validation/phase5h/extract_cai_sim.py` (+ cai_sim_levels.log) | Cai's own simulated curves; their depths at the Phase 5f levels against SIMS and against our Phase 5g runs |
+| `data/cai1999/figN_sim_EkeV.csv` | Cai et al. simulated curves (thin lines), Figs. 1-3 |
+| `validation/phase5h/gamma_parts.py` (+ log) | boron effective charge fraction piece by piece: Cai, SRIM textbook, SRIM-2013 implied |
+| `validation/phase5h/electron_count.py` (+ log) | diagnostic: stopping with Cai's 0.798-electron readings of the silicon density |
