@@ -1,5 +1,9 @@
 # CLAUDE.md - OpenImplant 2
 
+## Start here
+Read `CONTINUE.md` first: it says where the work stands and what to do next. Update it at the end of
+every phase and before stopping, so that a new session can continue without the old conversation.
+
 ## What this is
 A standalone Python ion-implantation simulator. It reproduces SRIM-2013 / TRIM physics
 (amorphous targets) on many cores, and extends it with single-crystal silicon,
@@ -40,6 +44,7 @@ Goals, in order:
 ## Folder structure
 ```
 CLAUDE.md               this file
+CONTINUE.md             where the work stands, what to do next (read first in a new session)
 STATUS.md               done / not done / known issues / next milestone
 SOURCES.md              source table (model -> code -> reference -> read? -> values)
 SOURCES_SEARCH_LOG.md   earlier search notes (Phase 0-3), URLs, what was reachable (partly stale)

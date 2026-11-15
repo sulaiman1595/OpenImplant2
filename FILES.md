@@ -633,3 +633,4 @@ Total files listed below: 589
 | `refs/Phenomenological electronic stopping power model.pdf` | Cai et al., arXiv physics/9901056 (supplied by the user) |
 | `refs/crystal-trim results for P channeling.pdf` | Posselt et al., Appl. Phys. Lett. 83, 545 (2003) (supplied by the user; copyrighted) |
 | `refs/CAI1999_POSSELT2003_NOTES.md` | notes on both papers |
+| `CONTINUE.md` | current state and next steps, for resuming in a new session |
