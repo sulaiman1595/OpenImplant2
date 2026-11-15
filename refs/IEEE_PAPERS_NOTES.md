@@ -263,3 +263,63 @@ Not in git (IEEE Xplore downloads). sha256 prefixes in brackets.
    crystalline silicon", Proc. IIT 2000/2001, pp. 209-212 (IEEE), and Current, Hobler, Kawasaki,
    Sugitani, "Channeled MeV B, P and As profiles in Si(100): Monte-Carlo models and SIMS", Proc. IIT
    2019, pp. 251-254. Both are candidate sources for the channel stopping (not held).
+
+## Five files added by the user on 2026-11-15 evening (read 2026-11-16); not in git
+1. G. Hobler, C. S. Murthy, "Towards a comprehensive model of electronic stopping in amorphous and
+   crystalline silicon", Proc. IIT 2000 (IEEE), pp. 209-212 [sha256 0787f2a3fc0bf707]. READ IN FULL
+   (text layer; eqs. 1-6 on the page images). Model:
+   (1) S_e = (S_L^-c + S_B^-c)^(-1/c); (2) S_L = k sqrt(E); S_B = modified Bethe-Bloch of Biersack and
+   Haggmark, NIM 174, 257 (1980) (not printed); k given as k/k_L (Lindhard-Scharff);
+   (3) dE_e = S_e [x_nl N dR + x_loc / (2 pi a^2) exp(-p/a)]; (4) x_loc = 1 - x_nl, a = f a_ZBL / 0.3;
+   impact parameters above pmax neglected and their average added to the first term;
+   (5) x_nl(E) = x_nl1 (S_e(E) / S_e1)^(2q), at low energy x_nl1 (E/E1)^q;
+   (6) f = 1.37 / Z1^(1/3) (fit through B, P, As; applied to all 3 <= Z1 <= 33).
+   Ref. [55]: "Default electronic stopping parameters in IMSIL for B in Si: k/k_L = 1.5, c = 0.9,
+   x_nl(1 eV) = 0.15, q = 0.11, f = 0.8" (the only complete numerical set in the paper; other ions:
+   Figs. 1-3 only). Statements: the [110] channel is dominated by the non-local part; f constant in
+   energy for B and P; Li, Be fitted with x_nl = 0.35; SRIM-2000 stopping "has lessened considerably
+   for silicon targets and Z1 < 20" relative to ZBL-85 and to their data; the power law (5) "not
+   strictly true"; Eisen's transmission data of limited accuracy. Sources named for the earlier
+   calibrations: Hobler and Poetzl MRS 279 (1993) 165; Simionescu et al. NIM B 106 (1995) 47; Hobler
+   et al. J. Appl. Phys. 77 (1995) 3697; Herzog et al. ESSDERC 95; Simionescu et al. NIM B 100 (1995)
+   483 (As). Used: Phase 5k (stopping='hobler' / 'hobler_srim', hobler_table='imsil').
+   Note: the theses' table (Wittmann 3.3 / Hoessinger 4.1: B 0.45, P 0.42, As 0.31 in the "a_U"
+   column) does NOT follow eq. 6 (0.80, 0.56, 0.43): a different calibration; its two readings stay
+   open (MISSING.md).
+2. Current, Hobler, Kawasaki, Sugitani, "Channeled MeV B, P and As profiles in Si(100): Monte-Carlo
+   models and SIMS", Proc. IIT 2018 (IEEE), pp. 251-254 [0abc72ac59661525]. Read (text layer).
+   B 1.5 / 3 MeV, P 0.8 / 2.2 MeV, As 1.4 / 3.1 MeV, 0 deg tilt, 300 K and 723 K, doses 1e12-1e13;
+   IMSIL: modified Kinchin-Pease, E_d = 15 eV, recombination factors 0.3 (B), 0.8 (P), 2 (As);
+   Debye temperature 490 K, rms amplitude 0.083 A at 300 K and 0.125 A at 723 K; <100> channel
+   diameter 2.716 A; Gaussian beam divergence. MeV range: outside our validated energies; data
+   not digitised.
+3. Crystal-TRIM manual, version 04/1D (Posselt, 2004; 12 p.) [85baa35b44641777]. READ IN FULL (text
+   layer; table columns checked on the page image). Local electronic loss by a "modified
+   Oen-Robinson model" with parameters C_el and C_el110 (default 1; formula NOT printed).
+   Recommended C_el for boron: 2.2-2.0 (0.2-0.5 keV), 1.8 (1), 1.6 (2-4), 1.5 (5), 1.35 (8), 1.32
+   (10), 1.25 (15), 1.2 (20), 1.1 (30), 0.9 (600, with C_el110 0.77), 0.9 (700 keV); F in BF2: 1.8 /
+   1.5 / 1.4 / 1.3 at 6 / 14 / 25 / 52 keV; P: 1.5 (30), 1.45 (100; C_el110 0.97), 1.37 (200; 0.93),
+   1.12 (500; 0.84), 1.05 (1000; 0.77); As: 2.0 (15), 1.57 (50), 1.46 (80), 1.3 (180 keV).
+   Damage models 1-6; model 6 (amorphous pockets, c_acc and c_crit) recommended: B 0.1 / >= 0.5,
+   BF2 0.17 / 0.1, P 0.2 / 0.1, As, In, Sb 0.3 / 0.05. Reference list of the Crystal-TRIM papers
+   (Posselt and Biersack NIM B 64 (1992) 706; Posselt, Rad. Eff. Def. Sol. 130/131 (1994) 87: the
+   places to look for the Oen-Robinson formula). Not used in the code.
+4. HZDR-Publications-1013 = FZR-448, Annual Report 2005, Institute of Ion Beam Physics (140 p.)
+   [1b48ae61a878eb83]. Read: only Posselt et al., "Multiple implantations into Si" (pp. 29-32,
+   text layer). B 35 keV and As 50 keV sequences; SIMS (PHI quadrupole, depth calibration 5 %);
+   Crystal-TRIM: native oxide 0.5 nm (HF clean; default 1.5 nm), C_lambda = 1.01, C_el = 1.1 (B),
+   C_lambda = 0.9, C_el = 1.57 (As): C_lambda scales the ZBL stopping averaged over impact
+   parameters, C_el the impact-parameter dependence; damage: As buildup C_a = 10.67 meV^-1,
+   p_t = 0.12; B dynamic annealing C_a = 1.6 meV^-1, p_S = 0.01. Rest of the report not read.
+5. HZDR-Publications-1795 = FZR-212, Annual Report 1997 (111 p.) [235d7849e886d227]. Read: only
+   Schmidt, Posselt, Strecker, Feudel, "A new approach to full atomistic simulation of ion
+   implantation within a commercial process simulator" (pp. 26-29): Crystal-TRIM inside DIOS,
+   trajectory splitting criterion, lateral duplication. Phase 6 material. Rest not read.
+## Hoessinger dissertation, sect. 3.3.3.3 (node44.html) - LaTeX source of the page read 2026-11-16
+Eqs. 3.126-3.138, complete in the HTML comments: dE = dE_nl + dE_loc; (3.127), (3.129) as coded;
+(3.134) S_e = (S_ep^-c + S_eb^-c)^c [exponent printed as c; Hobler and Murthy: -1/c];
+(3.135) S_eb = 8 pi Z1^2 e^4 / (I0 eps_b) ln(eps_b + 1 + 5 / eps_b);
+(3.136) eps_b = 4 E (m_e / (M1 m_0)) / (Z2 I0);
+(3.137) I0 = 12 + 7 / Z2 for Z2 < 13, 9.76 + 58.5 Z2^-1.19 for Z2 >= 13 (eV);
+(3.138) x_nl = y_nl (S_e / k)^(2q). Table 3.3 there: velocity-proportional limit, boron 2.2 MeV.
+Used: crystal.bethe_bloch_hobler (Phase 5k), only to show the term is < 1 % at 15-80 keV.
