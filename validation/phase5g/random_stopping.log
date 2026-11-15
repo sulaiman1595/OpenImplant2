@@ -1,0 +1,12 @@
+silicon cell: electrons per atom from the table 14.005 (14); muffin-tin radius 1.1758 A; background 0.1193 e/A^3 in 66.0 % of the volume
+boron: cell-averaged stopping of the model / SRIM-2013 stopping, and (after the slash) stopping at the background density / SRIM
+correction, charge, bracket           5 keV         15 keV         35 keV         80 keV        300 keV
+SRIM-2013 (eV/A)                       6.42          11.11          19.00          27.15          47.24
+cai_G, mean, squared            0.46 /  0.40   0.47 /  0.41   0.44 /  0.39   0.53 /  0.46   0.89 /  0.78
+cai_G, mean, linear             1.75 /  1.55   1.78 /  1.57   1.63 /  1.44   1.83 /  1.62   2.51 /  2.21
+cai_G, local, squared           0.71 /  0.29   0.72 /  0.30   0.66 /  0.29   0.76 /  0.36   1.12 /  0.69
+cai_G, local, linear            2.01 /  1.31   2.04 /  1.34   1.86 /  1.25   2.07 /  1.43   2.73 /  2.07
+klein_F, mean, squared          0.44 /  0.41   0.45 /  0.43   0.43 /  0.40   0.51 /  0.48   0.85 /  0.81
+klein_F, mean, linear           1.69 /  1.59   1.71 /  1.62   1.57 /  1.48   1.76 /  1.66   2.42 /  2.28
+klein_F, local, squared         0.59 /  0.30   0.61 /  0.31   0.56 /  0.30   0.65 /  0.37   0.99 /  0.71
+klein_F, local, linear          1.84 /  1.35   1.87 /  1.38   1.71 /  1.28   1.90 /  1.47   2.55 /  2.14

@@ -131,3 +131,27 @@ def test_tian1997_damage_model():
     assert lo.amorphous_layers() == []
     # closed form of eq. 2 for one bin: N = N_alpha (1 - exp(-f_rec G / N_alpha))
     assert np.allclose(t.frenkel, t.n_sat * (1 - np.exp(-t.f_rec * t.generated / t.n_sat)), rtol=1e-9)
+
+
+def test_density_stopping():
+    # Phase 5g: explicit choices required; energy balance; random motion keeps the SRIM stopping
+    with pytest.raises(ValueError):
+        C.simulate_si('B', 15, n_ions=8, thickness=2000, stopping='density')
+    with pytest.raises(ValueError):
+        C.simulate_si('B', 15, n_ions=8, thickness=2000, stopping='density', density_correction='cai_G', density_charge='mean',
+                      density_bracket='squared')                     # mean charge needs density_rs0
+    E = C.density_setup(5, 11.009, 'cai_G', 'srim', None, None)
+    B = C.BASIS_DIAMOND * C.A_SI
+    assert CK.ed_density(0.5, 0.5, 0.5, C.A_SI, B, E) == E[2]                          # no atom there: background
+    assert CK.ed_density(0.3 / C.A_SI, 0.5, 0.5, C.A_SI, B, E) > 10 * E[2]             # 0.3 A from the atom at (0, a/2, a/2)
+    kw = dict(stopping='density', density_correction='cai_G', density_charge='srim')
+    r = C.simulate_si('B', 15, tilt=0, n_ions=640, thickness=20000, **kw)
+    assert abs(r.energy_balance()[1] - 15000.0) < 1e-6
+    # randomised lattice positions sample the cell uniformly: same mean depth as the default stopping
+    a = C.simulate_si('B', 15, tilt=23, twist=17, n_ions=3200, thickness=20000, sigma_vib=1.0, pmax=C.A_SI)
+    b = C.simulate_si('B', 15, tilt=23, twist=17, n_ions=3200, thickness=20000, sigma_vib=1.0, pmax=C.A_SI, **kw)
+    xa, xb = a.stopped()[:, 0], b.stopped()[:, 0]
+    assert abs(xb.mean() / xa.mean() - 1) < 4 * np.hypot(xa.std() / xa.mean(), xb.std() / xb.mean()) / np.sqrt(len(xa)) + 0.03
+    # on axis the channeled ions lose less: deeper than with the default stopping
+    on0 = C.simulate_si('B', 15, tilt=0, n_ions=1600, thickness=20000).stopped()[:, 0].mean()
+    assert r.stopped()[:, 0].mean() > on0 * 0.98

@@ -42,11 +42,135 @@ QCAP = 65536       # recoils waiting to be followed, per ion
 MAXC = 512         # candidate partners per step
 
 
+# ---------------------------------------------------------------------------
+# Local electron-density stopping (emode 2), Phase 5g.  Sources: Klein, Park, Tasch, IEDM 1990,
+# eqs. 1-6; Cai et al., arXiv physics/9901056, eqs. 3, 5-12, 14-16 (charge state, G(r_s)).
+# Atomic units inside; EDEN = [n, dr_A, background_e_A3, correction (0 Cai G, 1 Klein F),
+# charge (0 mean r_s0, 1 local r_s, 2 SRIM-normalised), bracket (0 squared, 1 linear),
+# r_s0_bohr (charge 2: the cell average of ed_shape), Z1, M1_amu, table...]
+# with the table = electron density (e/A^3) at r = dr, 2 dr, ..., n dr inside the muffin-tin sphere.
+ED_HDR = 9
+BOHR = 0.529177211
+E_PER_V2 = 24801.6          # eV per amu per (Bohr velocity)^2: m_u c^2 / (2 x 137.036^2)
+HA_PER_BOHR_TO_EV_PER_A = 27.211386 / BOHR
+
+
+@njit(cache=True)
+def ed_density(fx, fy, fz, a_lat, BASIS, EDEN):
+    """electron density (e/A^3) at the fractional cell position (fx, fy, fz): muffin-tin table of the
+    lattice atom whose sphere contains the point (the spheres touch, so at most one), else background"""
+    n = int(EDEN[0]); dr = EDEN[1]; rmt = n * dr
+    for b in range(8):
+        ux = fx - BASIS[b, 0] / a_lat
+        uy = fy - BASIS[b, 1] / a_lat
+        uz = fz - BASIS[b, 2] / a_lat
+        ux -= np.round(ux); uy -= np.round(uy); uz -= np.round(uz)
+        d = a_lat * np.sqrt(ux * ux + uy * uy + uz * uz)
+        if d < rmt:
+            t = d / dr - 1.0
+            if t <= 0.0:
+                return EDEN[ED_HDR]
+            i = int(t)
+            if i >= n - 1:
+                return EDEN[ED_HDR + n - 1]
+            w = t - i
+            return (1.0 - w) * EDEN[ED_HDR + i] + w * EDEN[ED_HDR + i + 1]
+    return EDEN[2]
+
+
+@njit(cache=True)
+def ed_stopping(e_ev, dens, EDEN):
+    """electronic stopping (eV/A) of the ion at energy e_ev in an electron gas of density dens (e/A^3)"""
+    z1 = EDEN[7]; m1 = EDEN[8]
+    v = np.sqrt(e_ev / (E_PER_V2 * m1))
+    alpha = 0.5210617                                        # (4 / (9 pi))^(1/3)
+    rs = (3.0 / (4.0 * np.pi * dens * BOHR ** 3)) ** (1.0 / 3.0)        # one-electron radius, bohr
+    rq = rs if EDEN[4] == 1.0 else EDEN[6]                   # r_s used for the charge state
+    vf = 1.0 / (alpha * rq)
+    if v >= vf:
+        vr = v * (1.0 + vf * vf / (5.0 * v * v))
+    else:
+        vr = 0.75 * vf * (1.0 + 2.0 * v * v / (3.0 * vf * vf) - v ** 4 / (15.0 * vf ** 4))
+    yr = vr / z1 ** (2.0 / 3.0)
+    q = 1.0 - np.exp(-0.95 * (yr - 0.07))
+    if q < 0.0:
+        q = 0.0
+    lam = 2.0 * 0.24005 * (1.0 - q) ** (2.0 / 3.0) / (z1 ** (1.0 / 3.0) * (1.0 - (1.0 - q) / 7.0))
+    gam = q + 0.5 * (1.0 - q) * np.log(1.0 + (4.0 * lam / rq) ** 2)
+    zeff2 = z1 * z1 * (gam if EDEN[5] == 1.0 else gam * gam)
+    sr = 2.0 * v / (3.0 * np.pi) * (np.log(1.0 + np.pi / (alpha * rs)) - 1.0 / (1.0 + alpha * rs / np.pi))
+    if EDEN[3] == 1.0:
+        corr = 2.0 - 0.25 * (rs - 2.8) ** 2                  # Klein eq. 6
+        if corr < 0.0:
+            corr = 0.0
+    else:
+        r = rs if rs < 6.0 else 6.0                          # Cai eq. 15, given for r_s < 6
+        corr = 1.0 + 0.717 * r - 0.125 * r * r - 0.0124 * r ** 3 + 0.00212 * r ** 4
+    return zeff2 * sr * corr * HA_PER_BOHR_TO_EV_PER_A
+
+
+@njit(cache=True)
+def ed_shape(dens, EDEN):
+    """density dependence of the proton stopping per unit velocity (atomic units): Ritchie x correction"""
+    alpha = 0.5210617
+    rs = (3.0 / (4.0 * np.pi * dens * BOHR ** 3)) ** (1.0 / 3.0)
+    sr = 2.0 / (3.0 * np.pi) * (np.log(1.0 + np.pi / (alpha * rs)) - 1.0 / (1.0 + alpha * rs / np.pi))
+    if EDEN[3] == 1.0:
+        corr = 2.0 - 0.25 * (rs - 2.8) ** 2
+        if corr < 0.0:
+            corr = 0.0
+    else:
+        r = rs if rs < 6.0 else 6.0
+        corr = 1.0 + 0.717 * r - 0.125 * r * r - 0.0124 * r ** 3 + 0.00212 * r ** 4
+    return sr * corr
+
+
+@njit(cache=True)
+def ed_path_factor(px, py, pz, dx, dy, dz, l, a_lat, BASIS, thickness, EDEN):
+    """charge mode 'srim': mean over the flight of the local proton-stopping shape divided by its
+    average over the unit cell (EDEN[6]); 1 for a path that samples the cell uniformly.  Outside the
+    crystal the factor is 1 (the default treatment)."""
+    ns = int(l / 0.1) + 1
+    h = l / ns
+    acc = 0.0
+    for k in range(ns):
+        s = (k + 0.5) * h
+        x = px + s * dx
+        if x < 0.0 or x > thickness:
+            acc += EDEN[6]
+            continue
+        fx = x / a_lat; fy = (py + s * dy) / a_lat; fz = (pz + s * dz) / a_lat
+        acc += ed_shape(ed_density(fx - np.floor(fx), fy - np.floor(fy), fz - np.floor(fz), a_lat, BASIS, EDEN), EDEN)
+    return acc / (ns * EDEN[6])
+
+
+@njit(cache=True)
+def ed_loss(e, px, py, pz, dx, dy, dz, l, a_lat, BASIS, thickness, EDEN):
+    """energy lost (eV) along the straight flight of length l (A) from (px, py, pz): midpoint rule in
+    steps of at most 0.1 A, the energy lowered step by step; no loss outside the crystal"""
+    ns = int(l / 0.1) + 1
+    h = l / ns
+    e0 = e
+    for k in range(ns):
+        s = (k + 0.5) * h
+        x = px + s * dx
+        if x < 0.0 or x > thickness:
+            continue
+        y = py + s * dy
+        z = pz + s * dz
+        fx = x / a_lat; fy = y / a_lat; fz = z / a_lat
+        dens = ed_density(fx - np.floor(fx), fy - np.floor(fy), fz - np.floor(fz), a_lat, BASIS, EDEN)
+        e -= ed_stopping(e, dens, EDEN) * h
+        if e <= 0.0:
+            return e0
+    return e0 - e
+
+
 @njit(cache=True)
 def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_lat, BASIS, thickness,
                      lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
                      STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
-                     emode, kse, a_scr, y_nl, q_nl, e_unit, ndens,
+                     emode, kse, a_scr, y_nl, q_nl, e_unit, ndens, EDEN,
                      c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, T, S, FIN):
     reach = np.sqrt(lmax * lmax + pmax * pmax)
     pmax2 = pmax * pmax
@@ -283,6 +407,14 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_la
                 # ---------------- non-local electronic loss over the free flight path
                 if emode == 0 or spc == 1:
                     e, de, strag = eloss(spc, e, l_used, 0, STOP, EA, LAY, M1000, grid_g, grid_eg, rs)
+                elif emode == 2 and EDEN[4] == 2.0:
+                    # SRIM stopping (table, straggling) over the flight, weighted by the local electron density
+                    gfac = ed_path_factor(px, py, pz, dx, dy, dz, l_used, a_lat, BASIS, thickness, EDEN)
+                    e, de, strag = eloss(spc, e, l_used * gfac, 0, STOP, EA, LAY, M1000, grid_g, grid_eg, rs)
+                elif emode == 2:
+                    de = ed_loss(e, px, py, pz, dx, dy, dz, l_used, a_lat, BASIS, thickness, EDEN)
+                    if de > e:
+                        de = e
                 else:
                     x_nl = y_nl * (e / e_unit) ** q_nl
                     if x_nl > 1.0:
@@ -618,7 +750,7 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_la
 def run_crystal_chunks(nchunk, chunk, n_total, seeds, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_lat, BASIS, thickness,
                        lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
                        STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
-                       emode, kse, a_scr, y_nl, q_nl, e_unit, ndens,
+                       emode, kse, a_scr, y_nl, q_nl, e_unit, ndens, EDEN,
                        c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, T, S, FIN):
     for c in prange(nchunk):
         i0 = c * chunk
@@ -627,5 +759,5 @@ def run_crystal_chunks(nchunk, chunk, n_total, seeds, jump1, jump2, DIR, E0A, PD
         run_crystal_ions(n, rs, jump1, jump2, DIR[i0:i0 + n], E0A[i0:i0 + n], PD, ga, gb, e0, e_stop, a_lat, BASIS, thickness,
                          lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
                          STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
-                         emode, kse, a_scr, y_nl, q_nl, e_unit, ndens,
+                         emode, kse, a_scr, y_nl, q_nl, e_unit, ndens, EDEN,
                          c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, T[c], S[c], FIN[i0:i0 + n])

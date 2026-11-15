@@ -3,6 +3,7 @@ damage accumulation).  See kernels/crystal_kernel.py for the model and
 PROVENANCE.md / MISSING.md for what is sourced, what is not.
 """
 import time
+import os
 import numpy as np
 import numba
 from scipy import integrate
@@ -86,6 +87,70 @@ def hobler_setup(z1, m1, z2, column_is, energy_unit, table='wittmann'):
     return kcorr * lindhard_k(z1, m1, z2), a, y_nl, q, {'eV': 1.0, 'keV': 1000.0}[energy_unit]
 
 
+# Local electron-density stopping, stopping='density' (Phase 5g), OFF by default.
+#   S_e = (Z1*)^2 S_p(v, r_s(x)), evaluated along the ion path with the local electron density
+#   (Klein, Park, Tasch, IEDM 1990, eqs. 1-6; Cai et al., arXiv physics/9901056, eqs. 3-16).
+#   Electron density of crystalline silicon: Hartree-Fock-Slater atoms (Latter tail) superposed on
+#   the diamond lattice, spherical inside touching muffin-tin spheres (1.1758 A), uniform background
+#   0.1193 e/A^3 between them: computed and checked in validation/phase5g (VALIDATION.md).
+#   The two papers differ in three places; each must be chosen by the caller (R4):
+#     density_correction  'cai_G'  : S_p = Ritchie x G(r_s), Cai eq. 15
+#                         'klein_F': S_p = Ritchie x F(r_s) = 2.0 - 0.25 (r_s - 2.8)^2, Klein eq. 6
+#     density_charge      'mean'   : charge state from one mean r_s0 (Cai; needs density_rs0 in A;
+#                                    Cai's fitted value 1.109 A is a CALIBRATION of UT-MARLOWE)
+#                         'local'  : charge state from the local r_s (Klein; that the stripping
+#                                    velocity also uses the local r_s is this code's reading)
+#     density_bracket     'squared': (Z1*)^2 = Z1^2 gamma^2 (Cai)
+#                         'linear' : (Z1*)^2 = Z1^2 gamma (Klein eq. 2 as printed)
+#     density_charge      'srim'   : this code's construction, no fitted parameter: the SRIM stopping
+#                                    (table and straggling, as in the default) over each free flight,
+#                                    multiplied by the mean local proton-stopping shape along the
+#                                    flight divided by its unit-cell average.  Random motion then has
+#                                    exactly the SRIM stopping; channeled ions have less.  It keeps
+#                                    Cai's idea of a position-independent effective charge but takes
+#                                    its value from SRIM, because the printed charge-state formulas
+#                                    give 0.45x (squared) or 1.7x (linear) the SRIM stopping for boron
+#                                    (validation/phase5g/random_stopping.log).
+#   Choices of this code: the density follows the ideal lattice sites (no thermal displacement, no
+#   change with damage); silicon recoils keep the SRIM stopping; midpoint integration in 0.1 A steps.
+DENSITY_TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'silicon_density',
+                             'si_hfs_latter_superposition.csv')
+
+
+def density_setup(z1, m1, correction, charge, bracket, rs0, table=None):
+    if charge == 'srim':
+        bracket = 'squared' if bracket is None else bracket          # not used in this mode
+    if correction not in ('cai_G', 'klein_F') or charge not in ('mean', 'local', 'srim') or bracket not in ('squared', 'linear'):
+        raise ValueError("stopping='density': choose density_correction ('cai_G' or 'klein_F'), density_charge "
+                         "('mean', 'local' or 'srim') and, unless 'srim', density_bracket ('squared' or 'linear') "
+                         "explicitly; see MISSING.md")
+    if charge == 'mean' and rs0 is None:
+        raise ValueError("density_charge='mean' needs density_rs0 (A); Cai et al. fitted 1.109 A with UT-MARLOWE")
+    path = DENSITY_TABLE if table is None else table
+    with open(path) as fh:
+        head = fh.readline()
+    bg = float(head.split('interstitial background')[1].split('e/A^3')[0])
+    d = np.loadtxt(path, delimiter=',', skiprows=2)
+    dr = d[-1, 0] / len(d)                       # r = dr, 2 dr, ..., n dr (the CSV rounds r to 1e-6 A)
+    if not np.allclose(d[:, 0], dr * np.arange(1, len(d) + 1), atol=2e-6):
+        raise ValueError('density table must be uniform in r')
+    E = np.zeros(CK.ED_HDR + len(d))
+    E[:CK.ED_HDR] = [len(d), dr, bg, 1.0 if correction == 'klein_F' else 0.0, {'mean': 0.0, 'local': 1.0, 'srim': 2.0}[charge],
+                     1.0 if bracket == 'linear' else 0.0, (rs0 if rs0 is not None else 1.0) / CK.BOHR, z1, m1]
+    E[CK.ED_HDR:] = d[:, 1]
+    if charge == 'srim':
+        # cell average of the proton-stopping shape: radial quadrature inside the muffin-tin sphere
+        # (table interpolated linearly, as the kernel does) plus the uniform background outside
+        rmt = len(d) * dr
+        rf = np.linspace(0.0, rmt, 20001)[1:]
+        rho = np.interp(rf, np.r_[0.0, d[:, 0]], np.r_[d[0, 1], d[:, 1]])
+        shape = np.array([CK.ed_shape(x, E) for x in rho])
+        omega = A_SI ** 3 / 8.0
+        E[6] = (np.sum(4.0 * np.pi * rf ** 2 * shape) * (rf[1] - rf[0])
+                + CK.ed_shape(bg, E) * (omega - 4.0 * np.pi * rmt ** 3 / 3.0)) / omega
+    return E
+
+
 # Damage accumulation, statistical model of MCIMPL (TU Wien):
 #   Frenkel pairs per recoil: modified Kinchin-Pease, Hoessinger eqs. 3.143-3.147
 #       E_nu = E / (1 + k_d g(eps)), g = 3.4008 eps^(1/6) + 0.40244 eps^(3/4) + eps,
@@ -128,7 +193,9 @@ class Setup(object):
 
     def __init__(self, ion, energy_kev, thickness, temperature=300.0, theta_d=THETA_D_SI, pmax=2.35,
                  e_stop=15.0, rules='once', stopping='srim', hobler_column=None, hobler_energy_unit=None,
-                 hobler_table=None, sigma_vib=None, damage_constants='trim', cascades=False, e_disp=15.0):
+                 hobler_table=None, sigma_vib=None, damage_constants='trim', cascades=False, e_disp=15.0,
+                 density_correction=None, density_charge=None, density_bracket=None, density_rs0=None,
+                 density_table=None):
         z1, m1 = lunasrim.resolve_ion(ion)
         z2 = 14
         m2 = lunasrim.material('Si').elements[0][2]
@@ -163,6 +230,7 @@ class Setup(object):
         else:
             raise ValueError(rules)
         emode, kse, a_scr, y_nl, q_nl, e_unit = 0, 0.0, 1.0, 0.0, 0.0, 1.0
+        EDEN = np.zeros(CK.ED_HDR + 1)
         if stopping == 'hobler':
             if hobler_column not in ('f', 'a') or hobler_energy_unit not in ('eV', 'keV') or hobler_table not in HOBLER_TABLES:
                 raise ValueError("stopping='hobler' is UNVERIFIED: choose hobler_column ('f' or 'a'), "
@@ -170,6 +238,9 @@ class Setup(object):
                                  "explicitly; see MISSING.md")
             emode = 1
             kse, a_scr, y_nl, q_nl, e_unit = hobler_setup(z1, m1, z2, hobler_column, hobler_energy_unit, hobler_table)
+        elif stopping == 'density':
+            emode = 2
+            EDEN = density_setup(z1, m1, density_correction, density_charge, density_bracket, density_rs0, density_table)
         elif stopping != 'srim':
             raise ValueError(stopping)
         if damage_constants == 'trim':          # as Phase 1 (TRIM's quick damage)
@@ -183,7 +254,7 @@ class Setup(object):
         self.args = (float(t.e0), float(e_stop), a, BASIS_DIAMOND * a, float(thickness),
                      lmin, 0.95 * a, float(pmax), dmin, 0.10 * a, cmin, float(sigma_vib), 50_000_000,
                      STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
-                     emode, float(kse), float(a_scr), float(y_nl), float(q_nl), float(e_unit), ndens,
+                     emode, float(kse), float(a_scr), float(y_nl), float(q_nl), float(e_unit), ndens, EDEN,
                      c724, c728, ed, float(thickness) / 100.0, int(bool(cascades)), float(e_disp))
         self.kadm_args = (0, np.zeros(17), 1, 1.0, 0.0, 0)
         self.info = {'sigma_vib_A': float(sigma_vib), 'pmax_A': float(pmax), 'e_stop_eV': e_stop,
