@@ -243,3 +243,11 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   for them: Hobler, Simionescu, Palmetshofer, Tian, Stingeder, J. Appl. Phys. 77, 3697 (1995); Hobler
   et al., J. Vac. Sci. Technol. B 14, 272 (1996). Until then the preset 'boron_imsil' is validated
   for <100> and 7/30 only.
+
+## After the 14 files of 2026-11-15 late
+- Now held: IMSIL's phosphorus parameters (Herzog et al., ESSDERC 95) and an earlier boron set
+  (Hobler and Poetzl, IEDM 1991). Arsenic: still only in Simionescu et al., NIM B 100 (1995) 483.
+- <110> boron: Hobler's calibration data (17 and 150 keV, <100> and <110>; J. Appl. Phys. 77, 3697
+  (1995), also MRS 279 (1993) 165) are still not held; they appear to disagree with Cai's <110> SIMS.
+- The Lim / Tasch paper "An accurate and efficient model for boron implants through thin oxide
+  layers" is not held (the file of that name contains a different paper).

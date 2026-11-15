@@ -323,3 +323,69 @@ Eqs. 3.126-3.138, complete in the HTML comments: dE = dE_nl + dE_loc; (3.127), (
 (3.137) I0 = 12 + 7 / Z2 for Z2 < 13, 9.76 + 58.5 Z2^-1.19 for Z2 >= 13 (eV);
 (3.138) x_nl = y_nl (S_e / k)^(2q). Table 3.3 there: velocity-proportional limit, boron 2.2 MeV.
 Used: crystal.bethe_bloch_hobler (Phase 5k), only to show the term is < 1 % at 15-80 keV.
+
+## Fourteen files added to refs/IEEE on 2026-11-15 late (read 2026-11-16, text layer; not in git)
+Relevant to the channel stopping (parameters checked on the page images where it says so):
+1. Hobler, Poetzl, Schork, Lorenz, Gara, Stingeder, "Channeling of boron in silicon: experiments and
+   simulation", ESSDERC 90, pp. 217-220 [70b3065f1c06d8f2]. READ IN FULL (scan, OCR text).
+   Boron 17-150 keV, 1e13 cm^-2, into <111> and <100> Si in channeling direction (NO <110>); Varian
+   350 D, electrostatic scan, incidence angle known to about 0.1 deg (point of 0 deg found by SIMS at
+   several wafer positions; tilt series 0-1 deg on one wafer); SIMS Cameca IMS 3f, O2+ 5.5 keV; MARLOWE
+   12 with 2 nm native oxide, Debye vibrations, Lindhard x 1.59 (Eisen), Oen-Robinson exp(-0.3 p/a),
+   ZBL potential, crystal described to 1.5 lattice constants. Findings: non-local Lindhard stopping
+   gives channelled ions "much too low" a penetration; impact-parameter dependence needed;
+   simultaneous collisions make no difference; dechanneling underestimated (channeling peak too
+   pronounced). Figs. 4-6: tilt series (<111>, 150 keV) and energy series (<111>, <100>): scans with
+   histograms; an INDEPENDENT on-axis boron data set (not digitised).
+2. Hobler, Poetzl, "Simulation of two-dimensional implantation profiles with a large concentration
+   range in crystalline silicon using an advanced Monte Carlo method", IEDM 1991, pp. 693-696
+   [909f2b4f9ba2aa1f]. Read; eqs. 1-4 and the parameters on the page images.
+   (1) dE_nl = N S_e dR [x_nl + x_loc (1 + pmax/a) exp(-pmax/a)]; (2) dE_loc = x_loc S_e / (2 pi a^2)
+   exp(-p/a); (3) S_e = k sqrt(E), x_nl + x_loc = 1, a = f a_12 / 0.3; pmax = 2.35 A.
+   Boron, from channeling experiments in <100> AND <110> silicon at 17 and 150 keV (their ref. [7]):
+   k = 1.5 k_L, x_nl = 0.4, f = 0.8; refined (4): x_nl = min(y_nl E^q, 1), f = f1 + (f2 - f1) x_nl with
+   y_nl = 0.035 eV^-0.25, q = 0.25, f1 = 1, f2 = 0.5. An earlier boron CALIBRATION than the IMSIL
+   default of Hobler and Murthy (0.15, 0.11, f = 0.8); at 15 keV the two agree closely (x_nl 0.39 vs
+   0.43, f 0.81 vs 0.80). Partner search: cubes of a quarter lattice constant. 5 keV boron data of
+   Michel 1984 fitted. Lateral <110> channeling at mask edges (Phase 6 material).
+3. Herzog, Simionescu, Hobler, Palmetshofer, Piplits, Grasserbauer, "Monte Carlo simulation of
+   channeled phosphorus implantations in silicon", ESSDERC 95, pp. 187-190 [6c7dfc9385f6706c]. READ
+   IN FULL; eqs. 1-2 and parameters on the page image. P 25 keV, 1e13-1e15 cm^-2, along [110], [100],
+   [211] and a (111) plane, and (100) at 7 deg, (110) at 38 deg; dose rate < 0.1 uA/cm^2; SIMS Cameca
+   IMS 3f, Cs+ 14.5 keV. IMSIL phosphorus parameters: k = 1.3 k_L, a = 0.55 a_OR, y_nl = 0.25 eV^-0.05
+   (from Hobler and Poetzl 1993), changed here to 0.26 eV^-0.05, q = 0.05; damage: E_d = 15 eV,
+   modified Kinchin-Pease, nu_stable = nu_gen f_rec (1 - N_V / N_sat) with f_rec = 0.8, N_sat = N_Si.
+   (0.55 agrees with f = 1.37 / 15^(1/3) = 0.556 of Hobler and Murthy.) A complete phosphorus
+   CALIBRATION. Fig. 1 (six panels, scans): not digitised.
+4. Hobler, Vuong, Bevk, Agarwal, Gossmann, Jacobson, Foad, Murrell, ..., "Modeling of ultra-low energy
+   boron implantation in silicon", IEDM 1997, pp. 489-492 [4146fda09732f58d]. Read. IMSIL vs MD at
+   0.25 keV (agree over 4 decades; BCA adequate); 0.25-2 keV boron into a-Si and (100) Si, 1e15-2e15,
+   HF dip, SIMS with O2+ 1-2 keV; IMSIL slightly too deep (about 30 A), attributed to the ZBL
+   potential; states that IMSIL's models were verified for random and channeling implants in [100]
+   and [110] with varying dose (Hobler et al., J. Appl. Phys. 77, 3697) from keV to MeV. No new
+   stopping numbers.
+5. Simionescu, Hobler, ..., "Monte Carlo simulation of ion implantation into two-dimensional
+   structures and its application to the prediction of lateral SIMS results" (ESSDERC, 4 p.)
+   [b6c4c2286941d0db]. Read. IMSIL 2-D; Debye temperature 490 K; boron damage saturation at
+   4e21 cm^-3; As: recoil cascades + modified Kinchin-Pease. No stopping numbers.
+6. File named "An_accurate_and_efficient_model_for_boron_implants_through_thin_oxide_layers..."
+   [e023d81531bb94a2] actually contains Current, Hobler, Kawasaki, Sugitani (?), "Aspects of
+   highly-channeled MeV implants of dopants in Si(100)", IWJT 2019 (6 p.). Read (text layer). MeV
+   channeling, divergence 0-0.5 deg effects, same IMSIL settings as the IIT 2018 paper (f_rec 0.3 /
+   0.8 / 2 for B / P / As; 490 K; 0.083 A). The Lim / Tasch thin-oxide paper is therefore NOT held
+   under that name.
+7. Hobler, "Simulation study of Al channeling in 4H-SiC" (4 p.) [5aa4185e863399e3]. Read (model
+   section). Same partition written as dE_e = S_e [x_nl N dR + (1 - x_nl) / (2 pi a^2) exp(-p/a)],
+   a = f_scr a_ZBL / 0.3; SiC parameters. Not our material.
+Not relevant to implantation transport (read: title / abstract only): Hobler and Rafferty, {311}
+defect evolution [85d8a986d2ac8b9d]; oxygen precipitation [e195ad0a47d8b01a]; Hobler, plus-factor
+for TED [6a04b4ff42ca5c91]; Vuong et al., TED and boron out-diffusion [36b26cc0aac2a633]; Hobler and
+Selberherr, IEEE Trans. CAD 7, 174 (1988), 2-D point defects (analytical) [38786403a5e8857c];
+"Adaptive grid for Monte Carlo simulation of ion implantation" [09bd69a2f081dab0]: scan WITHOUT a
+text layer, not read. Duplicate: the 10-page Hobler-Selberherr 1989 paper [d35ad8946307114d].
+What this changes for the <110> question (Phase 5l): Hobler's boron calibrations (1991 and the IMSIL
+default) both rest on <110> AND <100> channeling data at 17 and 150 keV (their ref. [7]; J. Appl.
+Phys. 77, 3697), and both give (k/k_L) x_nl of about 0.6 at 15-17 keV. So with Hobler's data the
+<110> range must be long, as this engine finds with K1, and Cai's <110> SIMS (about 30-40 % shorter)
+disagrees with Hobler's <110> data, not only with this engine. Which data set is right for a
+well-aligned (110) wafer cannot be decided from the papers held.

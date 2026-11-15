@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-16, Phase 5k + preset + Phase 5l (<110> diagnosis) merged and pushed.
+Last updated: 2026-11-16, Phase 5l merged and pushed; 14 more papers read (notes pushed).
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -35,7 +35,13 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
 ## Next steps
 0. DONE (2026-11-16): the user chose K1 as the recommended boron setting: `preset='boron_imsil'`
    (crystal.PRESETS). Defaults unchanged (the preset is not switched on by default).
-0a. NEXT (no new source needed): the dose-dependent re-runs with the preset (second item below).
+0a. 14 more files in refs/IEEE read on 2026-11-16 (refs/IEEE_PAPERS_NOTES.md, last section). New:
+   IMSIL phosphorus set (Herzog 1995), an earlier boron set (Hobler and Poetzl 1991), independent
+   on-axis boron data <100> / <111> at 17-150 keV (Hobler ESSDERC 90, scans).
+   NEXT candidates: (i) Phase 5m: phosphorus with the IMSIL set against the Cai phosphorus paper
+   (arXiv physics/9901057, open; figures probably vector) - add P to hobler_table='imsil', METRIC
+   first; (ii) digitise Hobler ESSDERC 90 Fig. 6 (<100>, 17-150 keV) as an independent check of the
+   boron preset; (iii) the dose-dependent re-runs with the preset (second item below).
    - <110>: Phase 5l DONE as a diagnosis (VALIDATION.md): with K1 the <110> channelled ions are 30-40 %
      too deep against Cai Fig. 2; not the metric, not divergence. Blocked on independent <110> data
      (user asked 2026-11-16 for Hobler et al., J. Appl. Phys. 77, 3697 (1995)). A (110) wafer
