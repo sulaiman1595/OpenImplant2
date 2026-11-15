@@ -316,3 +316,27 @@ What the errors show:
 - Gate 4c amorphous depths: +-10 to 56 A. The As 5e14 layer is 600 +- 10 A (Tian: 600 A
   simulated, 650 A measured).
 Logs: validation/pc_run/errors/ (gate3.log, gate4.log, gate_kadm.log, pytest.log: 65 passed).
+
+# VALIDATION - Phase 5a (SIMS comparison), steps 1-3 (2026-11-14, in progress)
+
+Step 1, inventory: refs/TIAN1998_FIGURES.md (Figs. 1-11, conditions as printed).
+Step 2, digitisation (validation/phase5a/digitise.py; overlays in validation/phase5a/overlays):
+| Figure | Curves | Depth check residual (% of range) | Concentration check residual (factor) | Points |
+|---|---|---|---|---|
+| 1(a) As 50 keV 1e14 | peak (shared), 1/0, 7/30 | 0.116 | 1.013 | 7, 27, 16 |
+| 2(a) As 50 keV 7/30 | 5e14 (to 0.125 um), 1e14 | 0.043 | 1.022 | 15, 40 |
+| 4(a) P 80 keV 5e14 | peak (unattributed), 0/0, 7/30 | 0.279 | 1.026 | 7, 30, 23 |
+| 5(a) P 50 keV 2e15 | peak (unattributed), 0/0, 7/30 | 0.315 | 1.036 | 3, 24, 10 |
+| 9(a) B 8e15 1/0 | 15, 35, 80 keV | 0.249 | 1.048 | 15, 17, 20 |
+| 10(a) B 15 keV 7/30 | 5e14, 2e15, 8e15 (to 0.125 um) | 0.036 | 1.031 | 10, 16, 12 |
+| 10(b) B 80 keV 0/0 | 1e13; high-dose upper, lower (dose not attributable) | 0.141 | 1.046 | 29, 25, 18 |
+All pass the gate criterion (<= 1 % of the range, <= 5 %). Measured curves are dashed and the
+UT-MARLOWE curves are axis-aligned histograms: runs longer than 10 px along rows or columns are
+removed unless they touch no perpendicular line (a flat dash); the remaining fragments are
+assigned to curves by guide polylines and checked on the overlays. Point errors: calibration
+residual and half the dash thickness (2.5 px), in quadrature.
+Step 3 (part): concentration profiles with errors and tail counts for the three crystal entry
+points (unit test openimplant/tests/test_phase3.py::test_concentration_groups); Hoessinger table
+option and its refusal test. With default options all earlier gates give the same output on this
+PC (validation/phase5a/regress/).
+Step 5: validation/phase5a/METRIC.md, committed before any comparison.

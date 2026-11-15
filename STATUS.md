@@ -82,6 +82,11 @@ Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (ne
   As buried layer at 3e13 (Tian ~1e14), P at 1e14 (~3e14), B at 1e15 (~7e15).
 - 65 unit tests pass (python -m pytest openimplant/tests -q).
 
+### Phase 5a - SIMS comparison (IN PROGRESS, branch phase5a-sims)
+- Done: inventory of Tian Figs. 1-11; 19 SIMS curves digitised from 7 figures (all calibrations
+  pass); concentration errors fixed; Hoessinger table option; METRIC.md written before any
+  comparison. Waiting for the user's review of METRIC.md before simulations start.
+
 ## Not done (in the order it should be tackled)
 1. Electronic stopping inside channels (the largest accuracy gap; channel tails too short,
    e.g. B 80 keV on axis ends at ~5600 A vs ~7000-7500 A in the SIMS of Tian Fig. 10(b),

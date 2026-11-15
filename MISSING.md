@@ -89,3 +89,16 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - Still missing (neither thesis states them; Hobler et al., J. Appl. Phys. 77 (1995) 3697,
   would): meaning of the "a_U" column (f or a), the unit of E in x_nl = y_nl E^q, the right
   P / As / F parameters, and which part is applied once for simultaneous collisions.
+
+## Phase 5a (2026-11-14, in progress)
+- Q4 (simultaneous collisions): Hoessinger sect. 4.4.3 says the local part is computed once and
+  the non-local part per collision (Wittmann: the opposite, as coded). "Local once" needs to know
+  which partner's impact parameter enters eq. 3.18; neither source says. Not implemented; not a
+  variant in Phase 5a (deviation from the phase prompt, stated in validation/phase5a/METRIC.md).
+- Tian 1998 figures, not stated anywhere in the paper: native / screen oxide, beam divergence,
+  implanter and scan pattern, SIMS instrument, depth calibration and detection limit, RBS energy
+  and geometry. Figs. 4 and 5 label the on-axis P implant both 0/0 (panel a) and 1/0 (panel b).
+- Fig. 10(b): which high-dose SIMS tail (beyond about 0.5 um) is 2e15 and which is 5e15.
+- Not digitisable from the figures: the Fig. 10(a) tails beyond 0.125 um, the Fig. 2(a) 5e14 tail
+  beyond 0.125 um, the peak regions of Figs. 4(a) and 5(a) per tilt, Fig. 1(a) between 0.066 and
+  0.088 um. BF2 (Fig. 7) not digitised: the crystal engine has no molecular-ion entry.

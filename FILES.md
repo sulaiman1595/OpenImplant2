@@ -614,3 +614,10 @@ Total files listed below: 589
 | `validation/pc_run/error_check.py`, `error_check_orderstat.py`, `error_check_amorph.py` (+ .log) | error methods of the crystal gates checked against 10 independent seeds |
 | `validation/pc_run/errors/` | crystal gates and pytest re-run after the errors were added (run.sh, logs, kadm_series.npz) |
 | `prompts/PHASE5A_SIMS_PROMPT.md` | draft prompt for Phase 5a (SIMS comparison, channel-stopping choice), for review |
+| `refs/TIAN1998_FIGURES.md` | inventory of Tian 1998 Figs. 1-11 and their conditions (Phase 5a) |
+| `validation/phase5a/digitise.py` | digitiser of the dashed SIMS curves (calibration, extraction, overlays) |
+| `validation/phase5a/pages/`, `tian1998_text.txt` | Tian 1998 pages at 300 dpi and its text layer |
+| `validation/phase5a/overlays/` | digitised points drawn on each figure |
+| `validation/phase5a/METRIC.md` | comparison metric and decision rule, fixed before the comparison |
+| `validation/phase5a/regress/` | earlier gates re-run after the Phase 5a code changes |
+| `data/tian1998/` | digitised SIMS curves (CSV) and per-figure calibration (JSON) |

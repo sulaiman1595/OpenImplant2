@@ -116,3 +116,11 @@ Rule: nothing enters the code without a row here. "L:" = lunasrim 1.0.0 file:fun
 ## Later phases
 Rows are added only when a source is in ./refs and has been read (see SOURCES.md, MISSING.md).
 No CALIBRATION parameters exist yet.
+
+## Phase 5a additions
+| Item | Source | Status |
+|---|---|---|
+| Hobler parameters, Hoessinger Table 4.1 (crystal.HOBLER_SI_HOE), hobler_table = 'wittmann' / 'hoessinger' | Hoessinger diss. node61.html, read 2026-11-14 | coded; stopping='hobler' refuses unless column, energy unit AND table are given (R4) |
+| x_nl = y_nl E^q clamped at 1 (crystal_kernel) | this code's choice | inactive for the tabled ions below 260 keV (As, Hoessinger table, E in eV) and far above 1 MeV otherwise |
+| Concentration with errors for simulate_si / implant_si / implant_kadm (crystal._concentration) | standard statistics | error groups: interleaved ions (independent given the damage profile) or KADM windows; also counts the ions in or beyond each bin |
+| Measured SIMS profiles, Tian et al. 1998 Figs. 1a, 2a, 4a, 5a, 9a, 10a, 10b | refs/Tian1998 (full text), digitised by validation/phase5a/digitise.py | data/tian1998/; method and errors in VALIDATION.md (Phase 5a) |

@@ -64,3 +64,40 @@ def test_kadm_bookkeeping_and_dose_effect():
         s = r.S.sum(0); k = s[CK.C_KADM:CK.C_KADM + KD.NK]
         assert s[CK.C_KFIN_I] + s[CK.C_KFIN_V] + 2 * k[KD.K_REC] + k[KD.K_SURF] + k[KD.K_BULK] == k[KD.K_NADD]
     assert lo.amorphous_layers() == [] and len(hi.amorphous_layers()) >= 1
+
+
+def test_hobler_refuses_without_table():
+    # column and unit given, table missing: still refused (Phase 5a, Q3)
+    with pytest.raises(ValueError):
+        C.simulate_si('B', 10, n_ions=8, thickness=1000, stopping='hobler',
+                      hobler_column='f', hobler_energy_unit='eV')
+    r = C.simulate_si('B', 10, n_ions=8, thickness=1000, stopping='hobler',
+                      hobler_column='f', hobler_energy_unit='eV', hobler_table='hoessinger')
+    assert r.info['stopping'] == 'hobler'
+
+
+def test_concentration_groups():
+    # synthetic final states: 400 ions, 100 per depth 50 / 150 / 250 / 350 A, all stopped
+    n = 400
+    FIN = np.zeros((n, 5))
+    FIN[:, 0] = 50.0 + 100.0 * (np.arange(n) // 100)
+    edges = np.array([0.0, 100.0, 200.0, 300.0, 400.0])
+    dose = 1e14
+    # implant_si: interleaved groups (index modulo nb) span all dose steps; here each group
+    # holds 5 ions of every depth, so the groups agree exactly and the error is 0
+    r = C.ImplantSiResult(FIN=FIN, dose=dose)
+    c, e, deeper = r.concentration(edges, nb=20)
+    assert np.allclose(c, dose * 100 / 400 / 1e-6)         # 100 of 400 per bin, bins of 100 A = 1e-6 cm
+    assert np.allclose(e, 0.0)
+    assert list(deeper) == [400, 300, 200, 100]
+    assert [list(g[:3]) for g in C.interleaved(10, 3)] == [[0, 3, 6], [1, 4, 7], [2, 5, 8]]
+    # KADM: groups are whole windows; window w holds the ions w*100 ... w*100+99, all at one
+    # depth here, so the windows differ and the error is the scatter of the windows
+    k = C.KadmResult(FIN=FIN, dose=dose, n_windows=4, ions_per_window=100)
+    ck, ek, _ = k.concentration(edges)
+    assert np.allclose(ck, c)
+    assert np.allclose(ek, dose * np.std([1, 0, 0, 0], ddof=1) / 2 / 1e-6)
+    # backscattered (status 1) and transmitted (2) ions are not counted
+    F2 = FIN.copy(); F2[::2, 4] = 1; F2[1::4, 4] = 2
+    c2, _, d2 = C.ImplantSiResult(FIN=F2, dose=dose).concentration(edges, nb=20)
+    assert np.allclose(c2, c / 4) and list(d2) == [100, 75, 50, 25]

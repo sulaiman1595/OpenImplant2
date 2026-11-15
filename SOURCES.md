@@ -77,3 +77,5 @@ those cases are marked. Abbreviations used below:
 | arXiv physics/9901056, physics/9901054 | NOT opened |
 | SRIM-2013 Pro documents (help files, manuals) | read in Phase 0; contradictions noted in refs/SRIM_DOC_CONTRADICTIONS.md (settled by [LUNA]) |
 | UT-MARLOWE and Crystal-TRIM journal papers | NOT available (paywalled); list in MISSING.md section A |
+
+| Measured SIMS profiles (digitised) | data/tian1998/*.csv; validation/phase5a/digitise.py | [TIAN] Figs. 1a, 2a, 4a, 5a, 9a, 10a, 10b (inventory: refs/TIAN1998_FIGURES.md) | figures read from the full text, rendered at 300 dpi | axis calibration from tick marks (check residuals <= 0.32 % of the depth range, concentration factor <= 1.048); per-point errors in the CSV |
