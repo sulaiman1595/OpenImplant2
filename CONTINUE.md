@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15 evening, Phase 5g finished and written up; waiting for the user's review.
+Last updated: 2026-11-15 evening, Phase 5g finished and written up; merged and pushed.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -13,9 +13,9 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root.
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = 911d46f (through Phase 5f), pushed.
-- Local, NOT merged or pushed: `phase5g-density-stopping` (current) on top of `sources-ieee-notes` (notes on the IEEE papers, .gitignore, docs, this
-  file). Current branch: `phase5g-density-stopping`. Merge and push only when the user says so.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5g (incl. sources-ieee-notes),
+  pushed 2026-11-15 together with branches `sources-ieee-notes` and `phase5g-density-stopping`.
+  Start the next phase on a new branch from master.
 - The user says "Merge and push" at the end of each phase; merges are fast-forward; push the branch too.
 
 ## State of work
@@ -57,9 +57,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
      SRIM-normalised variant keeps the off-axis agreement and removes about a third of the on-axis
      deficit (cai_G), not enough to fit.
      WRITE-UP DONE: VALIDATION.md "Phase 5g step 2", STATUS, MISSING, PROVENANCE, SOURCES, FILES,
-     CLAUDE.md updated and committed. Phase 5g is STOPPED for review. Next: wait for the user's
-     "Merge and push" (fast-forward master through sources-ieee-notes and phase5g-density-stopping;
-     push all three), then decide the next phase with the user.
+     CLAUDE.md updated and committed. Phase 5g merged into master and pushed (2026-11-15).
+     Next: decide the next phase with the user (candidates: 'Open after 5g' below, and items 1-5).
    - Open after 5g: the effective charge of slow boron. The proton part works; what is missing is a
      sourced charge-state description that gives the SRIM stopping for random motion AND a strong
      enough reduction in the channel. Check lunasrim's heavy-ion effective charge (stopping.py, the
