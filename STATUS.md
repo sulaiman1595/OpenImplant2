@@ -290,3 +290,5 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   <100> and 7/30 only.
 - Open: <110> (emulated) comes out 32-66 % too deep; the emulation was never verified.
 - Default path bit for bit; pytest 71 passed.
+- 2026-11-16: the user chose K1 as the recommended boron setting. Added as the named preset
+  `preset='boron_imsil'` (= stopping='hobler', hobler_table='imsil'; boron only). Defaults unchanged.

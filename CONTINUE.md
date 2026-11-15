@@ -33,9 +33,9 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
   Default path bit for bit (determinism, gate3, gate4, gate_cascades, gate_kadm); pytest 71.
 
 ## Next steps
-0. WAITING FOR THE USER (asked 2026-11-16): whether K1 or K2 becomes the recommended boron setting
-   (a named preset) or a default. Until then both stay OFF by default.
-0a. Candidates for the next phase (no new source needed):
+0. DONE (2026-11-16): the user chose K1 as the recommended boron setting: `preset='boron_imsil'`
+   (crystal.PRESETS). Defaults unchanged (the preset is not switched on by default).
+0a. NEXT: the <110> item below (announced to the user). Candidates (no new source needed):
    - <110>: real (110) wafer orientation in the engine, then re-test Cai Fig. 2 (emulation gives
      32-66 % too deep with K1 / K2; never verified).
    - Re-run the dose-dependent comparisons (Phase 5a Tian curves, Phase 5b KADM, Park 1991 trends)

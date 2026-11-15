@@ -66,6 +66,8 @@ Kinetic accumulative damage model (Tian et al. 1998; B, P, As, Si):
 ## Channel stopping for boron (Phase 5k, OFF by default)
 ```python
 from openimplant import crystal as C
+# recommended for boron (the user's choice, 2026-11-16): the named preset = K1 below
+r = C.implant_si('B', 35, 1e13, tilt=0, twist=0, n_ions=51200, depth=20000, oxide=16, damage=False, preset='boron_imsil')
 # K1: IMSIL's boron calibration (Hobler and Murthy, Proc. IIT 2000); boron only, up to about 150 keV
 r = C.implant_si('B', 35, 1e13, tilt=0, twist=0, n_ions=51200, depth=20000, oxide=16, damage=False,
                  stopping='hobler', hobler_table='imsil')

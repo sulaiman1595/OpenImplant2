@@ -49,6 +49,12 @@ HOBLER_SI_HOE = {5: (1.750, 0.450, 0.050, 0.230), 7: (1.6861, 0.436, 0.318, 0.11
 HOBLER_IMSIL = {5: (1.5, 0.8, 0.15, 0.11)}
 HOBLER_IMSIL_C = {5: 0.9}
 HOBLER_TABLES = {'wittmann': HOBLER_SI, 'hoessinger': HOBLER_SI_HOE, 'imsil': HOBLER_IMSIL}
+# Named presets (chosen by the user, 2026-11-16).  A preset only sets options; nothing is a default.
+#   'boron_imsil': IMSIL's boron calibration (Hobler and Murthy 2000) = stopping='hobler',
+#   hobler_table='imsil'.  CALIBRATION valid for boron in (100) silicon; validated here against the
+#   Cai et al. SIMS at 1e13 cm^-2, 15-80 keV, <100> on axis and 7/30 (VALIDATION.md, Phase 5k).
+#   Not validated: <110>, higher doses with damage, other ions.
+PRESETS = {'boron_imsil': dict(ions=(5,), options=dict(stopping='hobler', hobler_table='imsil'))}
 
 
 def bethe_bloch_hobler(z1, m1, z2, e_ev):
@@ -221,8 +227,17 @@ class Setup(object):
                  e_stop=15.0, rules='once', stopping='srim', hobler_column=None, hobler_energy_unit=None,
                  hobler_table=None, sigma_vib=None, damage_constants='trim', cascades=False, e_disp=15.0,
                  density_correction=None, density_charge=None, density_bracket=None, density_rs0=None,
-                 density_table=None):
+                 density_table=None, preset=None):
         z1, m1 = lunasrim.resolve_ion(ion)
+        if preset is not None:
+            if preset not in PRESETS:
+                raise ValueError('unknown preset %r; available: %s' % (preset, sorted(PRESETS)))
+            if z1 not in PRESETS[preset]['ions']:
+                raise ValueError('preset %r is a calibration for Z1 in %s only' % (preset, PRESETS[preset]['ions']))
+            if stopping != 'srim' or hobler_table is not None:
+                raise ValueError('give either preset or stopping / hobler_table, not both')
+            stopping = PRESETS[preset]['options']['stopping']
+            hobler_table = PRESETS[preset]['options']['hobler_table']
         z2 = 14
         m2 = lunasrim.material('Si').elements[0][2]
         self.z1, self.m1, self.z2, self.m2 = z1, m1, z2, m2
@@ -296,7 +311,7 @@ class Setup(object):
                      'stopping': stopping, 'atom_density_per_A3': ndens, 'lattice_constant_A': a,
                      'temperature_K': temperature, 'srim_Se_eV_per_A_at_E0': float(STOP[0, 0, 998]),
                      'hobler': (kse, a_scr, y_nl, q_nl, e_unit), 'damage_constants': damage_constants,
-                     'cascades': bool(cascades), 'e_disp_eV': e_disp}
+                     'cascades': bool(cascades), 'e_disp_eV': e_disp, 'preset': preset}
 
     def run(self, dirs_sim, energies, seed_state, first_ion, PD=None, threads=None, chunk=64):
         """dirs_sim[n,3]: directions in the simulation frame; energies[n] (eV, <= 0: ion skipped).

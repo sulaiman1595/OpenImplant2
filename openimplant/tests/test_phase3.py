@@ -186,3 +186,16 @@ def test_hobler_murthy_partition():
     r = C.simulate_si('B', 15, tilt=0, n_ions=1600, thickness=20000, stopping='hobler_srim', hobler_table='imsil')
     assert abs(r.energy_balance()[1] - 15000.0) < 1e-6
     assert r.stopped()[:, 0].mean() > C.simulate_si('B', 15, tilt=0, n_ions=1600, thickness=20000).stopped()[:, 0].mean()
+
+
+def test_preset_boron_imsil():
+    # the preset is exactly stopping='hobler', hobler_table='imsil'; boron only; no mixing with explicit options
+    a = C.simulate_si('B', 15, tilt=0, n_ions=320, thickness=20000, preset='boron_imsil')
+    b = C.simulate_si('B', 15, tilt=0, n_ions=320, thickness=20000, stopping='hobler', hobler_table='imsil')
+    assert np.array_equal(a.FIN, b.FIN)
+    with pytest.raises(ValueError):
+        C.simulate_si('As', 15, n_ions=8, thickness=2000, preset='boron_imsil')
+    with pytest.raises(ValueError):
+        C.simulate_si('B', 15, n_ions=8, thickness=2000, preset='boron_imsil', stopping='density')
+    with pytest.raises(ValueError):
+        C.simulate_si('B', 15, n_ions=8, thickness=2000, preset='nope')

@@ -869,3 +869,7 @@ non-local fraction of 1 the new kernel mode equals the default path bit for bit.
 Predisclosure (no SIMS): K1 random stopping / SRIM 1.07 / 0.96 / 1.01; <100> axis / random 0.70 /
 0.72 / 0.75; the partition conserves the random stopping (K2 / srim mean depth 1.0065 +- 0.0067 with
 randomised lattice positions).
+
+After Phase 5k (2026-11-16): the user chose K1 as the recommended boron setting; it is available as
+`preset='boron_imsil'` (crystal.PRESETS), identical bit for bit to stopping='hobler', hobler_table='imsil'
+(test_preset_boron_imsil). Nothing is switched on by default; pytest 72 passed; gate3 and gate4 logs identical.
