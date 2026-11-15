@@ -1,0 +1,7 @@
+panel c axes: 11 depth ticks, max residual 0.0007 um; 4 decade ticks, max residual 0.0000 decades
+panel c high dose 1.5e15: 300 points (62 % of the columns 60-540); 10^20.47 at 0.0302 um ... 10^18.20 at 0.1694 um
+panel c mid dose 1.5e14: 279 points (63 % of the columns 60-500); 10^19.22 at 0.0247 um ... 10^18.19 at 0.1572 um
+panel c merged tail (1.5e14 and 1.5e15): 191 columns, 0.1755-0.2638 um; straight line log10 C = 19.422 -7.750 x depth(um), rms scatter 0.042 decades; 1e18 at 0.1835 um, 3e17 at 0.2510 um
+panel a axes: 9 depth ticks, max residual 0.0005 um; 4 decade ticks, max residual 0.0046 decades
+panel a high dose 1.2e15: 430 points (58 % of the columns 60-800); 10^20.41 at 0.0309 um ... 10^16.63 at 0.2473 um
+panel a mid dose 1.2e14: 479 points (80 % of the columns 60-660); 10^19.29 at 0.0230 um ... 10^16.75 at 0.1967 um

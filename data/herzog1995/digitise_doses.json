@@ -1,0 +1,101 @@
+{
+ "source": "Herzog et al., ESSDERC 95, Fig. 1",
+ "pdf_sha256": "6c7dfc9385f6706c1f62b6f28ac0f3323eb44ff0955157072477bf439169d04d",
+ "panels": {
+  "c": {
+   "condition": "P 25 keV, (100) Si, tilt 0 / rotate 0 ([100] channeling)",
+   "curves": {
+    "high": {
+     "dose": "1.5e15",
+     "points": 300,
+     "seeds": [
+      [
+       300,
+       335
+      ]
+     ],
+     "first": 60,
+     "last": 540
+    },
+    "mid": {
+     "dose": "1.5e14",
+     "points": 279,
+     "seeds": [
+      [
+       250,
+       380
+      ]
+     ],
+     "first": 60,
+     "last": 500
+    }
+   },
+   "merged": {
+    "doses": "1.5e14 and 1.5e15",
+    "guide": [
+     [
+      560,
+      560
+     ],
+     [
+      620,
+      590
+     ],
+     [
+      700,
+      628
+     ],
+     [
+      790,
+      662
+     ],
+     [
+      850,
+      690
+     ]
+    ],
+    "columns": 191,
+    "fit_intercept": 19.42229726614947,
+    "fit_slope_per_um": -7.7503451338028695,
+    "rms_scatter_decades": 0.041750005272716245
+   },
+   "px_per_um": 3282.374639624328,
+   "px_per_decade": 192.99999999999986,
+   "depth_tick_residual_um": 0.0007200995081740463,
+   "log_tick_residual_decades": 1.0658141036401503e-14
+  },
+  "a": {
+   "condition": "P 25 keV, (100) Si, tilt 7 / rotate 0",
+   "curves": {
+    "high": {
+     "dose": "1.2e15",
+     "points": 430,
+     "seeds": [
+      [
+       300,
+       380
+      ]
+     ],
+     "first": 60,
+     "last": 800
+    },
+    "mid": {
+     "dose": "1.2e14",
+     "points": 479,
+     "seeds": [
+      [
+       300,
+       520
+      ]
+     ],
+     "first": 60,
+     "last": 660
+    }
+   },
+   "px_per_um": 3299.2702983357194,
+   "px_per_decade": 194.30236747297968,
+   "depth_tick_residual_um": 0.0004847549642171267,
+   "log_tick_residual_decades": 0.0046380481525254424
+  }
+ }
+}

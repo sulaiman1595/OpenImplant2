@@ -444,7 +444,7 @@ class ImplantSiResult(object):
 
 def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=None, oxide=0.0,
                damage=True, f_rec=None, n_sat=None, n_batches=50, threads=None, chunk=64, seed=(0, 0),
-               divergence=0.0, damage_model='mcimpl', amorphous_at=None, **kw):
+               divergence=0.0, damage_model='mcimpl', amorphous_at=None, rho_dechannel=None, **kw):
     """Implant `dose` (cm^-2) into (100) silicon, optionally through an amorphous SiO2 layer
     of thickness `oxide` (A), with damage accumulation (see RECOMB_SI above).
 
@@ -458,6 +458,11 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     damage_model: 'mcimpl' (default; Wittmann Table 3.4) or 'tian1997' (UT-MARLOWE's Kinchin-Pease
     damage model, see TIAN97_FREC above; needs amorphous_at, e.g. 0.95: fraction of N_alpha at
     which a depth bin counts as amorphous, a value the paper does not give).
+    rho_dechannel (cm^-3; damage_model='mcimpl' only): density rho_a of the de-channeling rule, a
+    partner is placed at random with probability (rho_V + rho_I) / rho_dechannel.  Default None =
+    RHO_AMORPH = 2e22 (Hoessinger).  For parameter sets fitted with another code (e.g. IMSIL's
+    f_rec = 0.8, N_sat = N_Si for phosphorus, Herzog et al. 1995, where interstitials sit at
+    random positions and no such density is stated) the value is a choice of the user.
     """
     n = int(n_ions)
     if n % (n_batches * chunk):
@@ -491,6 +496,12 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     if damage_model not in ('mcimpl', 'tian1997'):
         raise ValueError(damage_model)
     tian = damage and damage_model == 'tian1997'
+    if rho_dechannel is None:
+        rho_d = RHO_AMORPH
+    else:
+        if damage_model != 'mcimpl' or not rho_dechannel > 0:
+            raise ValueError("rho_dechannel: a positive density (cm^-3), with damage_model='mcimpl' only")
+        rho_d = float(rho_dechannel)
     if tian:
         if amorphous_at is None or not 0.0 < amorphous_at < 1.0:
             raise ValueError("damage_model='tian1997': give amorphous_at (0 < value < 1), the fraction of N_alpha at "
@@ -519,7 +530,7 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
         if tian:
             PD = np.where(C >= amorphous_at * n_sat, 1.0, TIAN97_GAMMA * C / n_sat)
         else:
-            PD = np.minimum(2 * C / RHO_AMORPH, 1.0) if damage else np.zeros(100)
+            PD = np.minimum(2 * C / rho_d, 1.0) if damage else np.zeros(100)
         FIN, T, S = st.run(D[sl], E[sl], s, b * nb, PD=PD, threads=threads, chunk=chunk)
         Ts.append(T)
         Ss.append(S)
@@ -539,7 +550,7 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
                            oxide=float(oxide), binw=binw, depth_grid=oxide + binw * (np.arange(100) + 0.5),
                            frenkel=C, generated=gen, history=hist, info=st.info, f_rec=f_rec, n_sat=n_sat,
                            seconds=time.perf_counter() - t0, entered=int((~pre).sum()), damage_model=damage_model,
-                           amorphous_pairs=(amorphous_at * n_sat if tian else RHO_AMORPH / 2))
+                           amorphous_pairs=(amorphous_at * n_sat if tian else rho_d / 2))
 
 
 # ---------------------------------------------------------------------------

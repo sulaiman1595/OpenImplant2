@@ -211,3 +211,19 @@ def test_imsil_phosphorus():
     assert r.stopped()[:, 0].mean() > C.simulate_si('P', 50, tilt=0, n_ions=640, thickness=30000).stopped()[:, 0].mean()
     with pytest.raises(ValueError):                                # no preset for phosphorus
         C.simulate_si('P', 50, n_ions=8, thickness=2000, preset='boron_imsil')
+
+
+def test_rho_dechannel_input():
+    # Phase 5r: the density of the de-channeling rule as an explicit input; default path unchanged
+    kw = dict(tilt=0, twist=0, n_ions=640, depth=4000, n_batches=10)
+    a = C.implant_si('P', 25, 1.5e14, **kw)
+    b = C.implant_si('P', 25, 1.5e14, rho_dechannel=C.RHO_AMORPH, **kw)
+    assert np.array_equal(a.FIN, b.FIN) and np.array_equal(a.frenkel, b.frenkel)
+    n_si = 8 / C.A_SI ** 3 * 1e24
+    c = C.implant_si('P', 25, 1.5e14, f_rec=0.8, n_sat=n_si, rho_dechannel=2 * n_si, **kw)
+    assert c.f_rec == 0.8 and c.amorphous_pairs == n_si and not np.array_equal(a.FIN, c.FIN)
+    assert c.FIN[c.FIN[:, 4] == 0, 0].mean() > a.FIN[a.FIN[:, 4] == 0, 0].mean()     # less de-channeling: deeper
+    with pytest.raises(ValueError):
+        C.implant_si('P', 25, 1.5e14, rho_dechannel=0.0, **kw)
+    with pytest.raises(ValueError):
+        C.implant_si('P', 25, 1.5e14, damage_model='tian1997', amorphous_at=0.95, rho_dechannel=5e22, **kw)
