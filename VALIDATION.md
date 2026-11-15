@@ -837,22 +837,34 @@ Sensitivity rows (fits on axis 15/35/80 | 7/30 15/35/80):
 | divergence 0.5 deg | nnn / nYY | nYY / YYY (15 keV level 1: -11.1 %) | YYY / YYY |
 | tilt 0.5 deg (on axis) | nnn / nYY | nYY / YYY (15 keV level 1: -10.8 %) | YYY / YYY |
 | divergence 1.0 deg | nnn / YYY | nnn / YYY | nYn / YYY |
-(Park et al. 1991, same implanter type and SIMS laboratory: divergence "typically <= 0.5 deg".)
+(Park et al. 1991, UT Austin, state a divergence of "typically <= 0.5 deg" for their implanter; Cai et
+al. do not state theirs.)
+Clause 3 of the Phase 5f rule, level by level (clause3.py, log; reading: a level passes a row if it
+is within 10 %, or if its excess over 10 % is not larger than srim's own shift between that row and
+the nominal row at that level): K1 and K2 BOTH pass the 0.5-deg divergence row and the 0.5-deg tilt
+row (K1's two misses, 1.1 and 0.8 points, are smaller than srim's shifts of 2.1 and 0.9), and BOTH
+fail the 1.0-deg divergence row on axis. So the sensitivity rows do not separate them.
 
 DECISION by the rule fixed beforehand: two candidates fit all six curves in the nominal row, so
 NONE IS CHOSEN ("if several candidates satisfy 1, none is chosen"); defaults unchanged. What the
-numbers say: for the first time candidates fit every level of all six curves; the channel-stopping
-gap of Phases 5a-5j (11-22 % too shallow on axis) is closed by the published IMSIL boron
-calibration (K1), run in this code's crystal engine, without spoiling the off-axis profiles. K2
-does the same with SRIM's random stopping and holds in the 0.5-deg rows; K1 misses one level by
-about 1 % there. Which of them (if any) becomes a preset or default is the user's decision.
+numbers say, with their scope: for boron at 1e13 cm^-2, 15-80 keV, along <100> and at 7/30, both
+candidates fit every level of all six curves; there the 11-22 % on-axis deficit of the default
+stopping (Phases 5a-5j) is gone and the off-axis profiles are not spoiled. K1 is the published IMSIL
+boron calibration run in this code's crystal engine. K2 applies x_nl and f outside the stopping they
+were fitted with (R5 restricts fitted parameters to their conditions), so K1 is the candidate for a
+labelled boron preset; the choice is the user's. The <110> case below is NOT understood, so
+compensating errors in the <100> agreement cannot be excluded yet.
 
 Reported only, <110> (emulation on a (100) crystal, never verified): srim -11 to -25 %; K1 +32 to
 +58 %; K2 +36 to +66 %; theses "f, eV" +39 to +80 % (report_110.log). Hobler and Murthy calibrated
-their model on [110] data, so this points at the emulation or at this engine's dechanneling in the
-wide [110] channel, not at the parameters; open (MISSING.md).
-Default path unchanged: pytest 71 passed; determinism, gate3, gate4 logs byte-identical to
-validation/pc_run (validation/phase5k/regress_*.log). Unit test test_hobler_murthy_partition: with a
+their model on [110] data, yet it is far off here: not investigated; open (MISSING.md).
+One independent check of the engine: the vibration amplitudes used here (0.0836 A at 300 K, 0.1261 A
+at 723 K, Debye temperature 490 K) agree with those printed for IMSIL (0.083 and 0.125 A; Current,
+Hobler et al., IIT 2018). The IMSIL numbers of ref. [55] and the boron point of Fig. 1 (k/k_L = 1.5)
+were checked on the page images.
+Default path unchanged: pytest 71 passed; determinism, gate3, gate4 and gate_kadm logs byte-identical to
+validation/pc_run (validation/phase5k/regress_*.log; kadm_series.npz identical); gate_cascades identical
+apart from run times. Unit test test_hobler_murthy_partition: with a
 non-local fraction of 1 the new kernel mode equals the default path bit for bit.
 Predisclosure (no SIMS): K1 random stopping / SRIM 1.07 / 0.96 / 1.01; <100> axis / random 0.70 /
 0.72 / 0.75; the partition conserves the random stopping (K2 / srim mean depth 1.0065 +- 0.0067 with

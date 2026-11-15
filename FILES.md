@@ -660,3 +660,4 @@ Total files listed below: 589
 | `validation/phase5k/compare_hobler.py` (+ logs, json; rows nominal, div0.5, div1.0, tilt0.5) | K1 / K2 against the Cai boron SIMS curves (runs cached in validation/phase5k/runs, not in git) |
 | `validation/phase5k/report_110.py` (+ log) | reported only: the emulated <110> case |
 | `validation/phase5k/run_all.sh`, `pytest.log`, `regress_*.log` | tests and default-path regression after the kernel change |
+| `validation/phase5k/clause3.py` (+ log) | clause 3 of the Phase 5f rule applied to the sensitivity rows, level by level |

@@ -283,7 +283,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   stopping='hobler_srim', hobler_table='imsil' (K2, the same partition on the SRIM stopping, this
   code's construction). Both OFF by default.
 - Against the Cai boron SIMS (15 / 35 / 80 keV, on axis and 7/30): both fit every level of all six
-  curves within 10 % in the nominal row (srim: 11-22 % too shallow on axis). By the rule fixed
-  beforehand none is "chosen" because two fit; the user decides about presets / defaults.
+  curves within 10 % in the nominal row (srim: 11-22 % too shallow on axis); both pass the 0.5-deg
+  sensitivity rows by clause 3 and fail at 1.0 deg. By the rule fixed beforehand none is "chosen"
+  because two fit; the user decides about presets / defaults (K1 is the published calibration; K2
+  uses its parameters outside the stopping they were fitted with). Scope: boron, 1e13, 15-80 keV,
+  <100> and 7/30 only.
 - Open: <110> (emulated) comes out 32-66 % too deep; the emulation was never verified.
 - Default path bit for bit; pytest 71 passed.

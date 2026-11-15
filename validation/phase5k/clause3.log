@@ -1,0 +1,18 @@
+row div0.5
+   K1_imsil       PASSES clause 3
+      allowed by the srim shift: fig1 15 keV level 1: error -11.1 %, excess 1.1, srim shift 2.1
+   K2_imsil_srim  PASSES clause 3
+row tilt0.5
+   K1_imsil       PASSES clause 3
+      allowed by the srim shift: fig1 15 keV level 1: error -10.8 %, excess 0.8, srim shift 0.9
+   K2_imsil_srim  PASSES clause 3
+row div1.0
+   K1_imsil       FAILS clause 3
+      allowed by the srim shift: fig1 15 keV level 3: error -10.0 %, excess 0.0, srim shift 1.6
+      allowed by the srim shift: fig1 35 keV level 1: error -11.6 %, excess 1.6, srim shift 4.0
+      not allowed: fig1 15 keV level 1: error -20.9 %, excess 10.9, srim shift 7.3
+      not allowed: fig1 15 keV level 2: error -12.8 %, excess 2.8, srim shift 2.7
+      not allowed: fig1 80 keV level 1: error -14.2 %, excess 4.2, srim shift 2.2
+   K2_imsil_srim  FAILS clause 3
+      not allowed: fig1 15 keV level 1: error -18.4 %, excess 8.4, srim shift 7.3
+      not allowed: fig1 80 keV level 1: error -14.8 %, excess 4.8, srim shift 2.2

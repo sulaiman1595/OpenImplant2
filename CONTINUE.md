@@ -27,9 +27,10 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
   channel-stopping model with boron defaults. Two options, OFF by default:
   K1 stopping='hobler', hobler_table='imsil' (published calibration);
   K2 stopping='hobler_srim', hobler_table='imsil' (same partition on SRIM's stopping; this code's
-  construction). BOTH fit every level of all six Cai boron curves within 10 % (nominal row); K2 also
-  in the 0.5-deg divergence and tilt rows, K1 misses one level by 1 % there. By the pre-set rule none
-  is "chosen" (two fit). Default path bit for bit; pytest 71.
+  construction). BOTH fit every level of all six Cai boron curves within 10 % (nominal row; boron
+  1e13, 15-80 keV, <100> and 7/30); both pass the 0.5-deg rows by clause 3 and fail at 1.0 deg. By the
+  pre-set rule none is "chosen" (two fit). <110> (emulated) is 32-66 % too deep: not understood.
+  Default path bit for bit (determinism, gate3, gate4, gate_cascades, gate_kadm); pytest 71.
 
 ## Next steps
 0. WAITING FOR THE USER (asked 2026-11-16): whether K1 or K2 becomes the recommended boron setting

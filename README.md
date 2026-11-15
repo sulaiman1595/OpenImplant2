@@ -62,3 +62,16 @@ Kinetic accumulative damage model (Tian et al. 1998; B, P, As, Si):
     r.amorphous_layers()                 # [(top, bottom)] A, cells >= 50 % amorphous
     r.per_cm3(6), r.per_cm3(7)           # remaining interstitials / vacancies (cm^-3) on 100 depth bins
     r.stopped_depths()                   # ion depths, for the dopant profile
+
+## Channel stopping for boron (Phase 5k, OFF by default)
+```python
+from openimplant import crystal as C
+# K1: IMSIL's boron calibration (Hobler and Murthy, Proc. IIT 2000); boron only, up to about 150 keV
+r = C.implant_si('B', 35, 1e13, tilt=0, twist=0, n_ions=51200, depth=20000, oxide=16, damage=False,
+                 stopping='hobler', hobler_table='imsil')
+# K2: the same local / non-local partition applied to the SRIM stopping (a construction of this code)
+r = C.implant_si('B', 35, 1e13, tilt=0, twist=0, n_ions=51200, depth=20000, oxide=16, damage=False,
+                 stopping='hobler_srim', hobler_table='imsil')
+```
+Both fit the Cai et al. boron SIMS (1e13 cm^-2, 15-80 keV, <100> on axis and 7/30) within 10 %
+(VALIDATION.md, Phase 5k). Not validated: other ions, <110>, higher doses.
