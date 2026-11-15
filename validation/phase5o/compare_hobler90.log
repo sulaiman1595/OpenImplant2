@@ -1,0 +1,131 @@
+=== row nominal {'oxide': 20.0, 'tilt': 0.0, 'divergence': 0.0}
+   run B 17 keV srim           nominal  5 s
+   run B 17 keV K1_preset      nominal  5 s
+   run B 17 keV K2_imsil_srim  nominal  5 s
+B 17 keV | levels used ['1e+04'] | SIMS edge (A): 3003
+   srim             2289 +- 4   (-23.8 %)
+   K1_preset        2570 +- 9   (-14.4 %)
+   K2_imsil_srim    2659 +- 13  (-11.4 %)
+   run B 45 keV srim           nominal  8 s
+   run B 45 keV K1_preset      nominal  9 s
+   run B 45 keV K2_imsil_srim  nominal  9 s
+B 45 keV | levels used ['1e+04'] | SIMS edge (A): 5060
+   srim             4018 +- 4   (-20.6 %)
+   K1_preset        4858 +- 7   ( -4.0 %)
+   K2_imsil_srim    4956 +- 17  ( -2.1 %)
+   run B 100 keV srim           nominal  13 s
+   run B 100 keV K1_preset      nominal  14 s
+   run B 100 keV K2_imsil_srim  nominal  15 s
+B 100 keV | levels used ['1e+04'] | SIMS edge (A): 8017
+   srim             6168 +- 4   (-23.1 %)
+   K1_preset        7589 +- 8   ( -5.3 %)
+   K2_imsil_srim    7672 +- 13  ( -4.3 %)
+   run B 150 keV srim           nominal  16 s
+   run B 150 keV K1_preset      nominal  18 s
+   run B 150 keV K2_imsil_srim  nominal  19 s
+B 150 keV | levels used ['1e+04', '1e+03'] | SIMS edge (A): 9806 10582
+   srim             7783 +- 2   (-20.6 %)   7948 +- 7   (-24.9 %)
+   K1_preset        9455 +- 21  ( -3.6 %)   9949 +- 18  ( -6.0 %)   FITS
+   K2_imsil_srim    9657 +- 19  ( -1.5 %)  10252 +- 13  ( -3.1 %)   FITS
+=== row oxide10 {'oxide': 10.0, 'tilt': 0.0, 'divergence': 0.0}
+   run B 17 keV srim           oxide10  4 s
+   run B 17 keV K1_preset      oxide10  5 s
+   run B 17 keV K2_imsil_srim  oxide10  5 s
+B 17 keV | levels used ['1e+04'] | SIMS edge (A): 3003
+   srim             2353 +- 2   (-21.6 %)
+   K1_preset        2749 +- 13  ( -8.5 %)
+   K2_imsil_srim    2877 +- 10  ( -4.2 %)
+   run B 45 keV srim           oxide10  8 s
+   run B 45 keV K1_preset      oxide10  9 s
+   run B 45 keV K2_imsil_srim  oxide10  9 s
+B 45 keV | levels used ['1e+04'] | SIMS edge (A): 5060
+   srim             4057 +- 3   (-19.8 %)
+   K1_preset        5003 +- 7   ( -1.1 %)
+   K2_imsil_srim    5101 +- 14  ( +0.8 %)
+   run B 100 keV srim           oxide10  13 s
+   run B 100 keV K1_preset      oxide10  15 s
+   run B 100 keV K2_imsil_srim  oxide10  15 s
+B 100 keV | levels used ['1e+04'] | SIMS edge (A): 8017
+   srim             6188 +- 2   (-22.8 %)
+   K1_preset        7754 +- 14  ( -3.3 %)
+   K2_imsil_srim    7805 +- 12  ( -2.6 %)
+   run B 150 keV srim           oxide10  16 s
+   run B 150 keV K1_preset      oxide10  19 s
+   run B 150 keV K2_imsil_srim  oxide10  20 s
+B 150 keV | levels used ['1e+04', '1e+03'] | SIMS edge (A): 9806 10582
+   srim             7804 +- 2   (-20.4 %)   7956 +- 6   (-24.8 %)
+   K1_preset        9594 +- 12  ( -2.2 %)   9985 +- 11  ( -5.6 %)   FITS
+   K2_imsil_srim    9823 +- 15  ( +0.2 %)  10334 +- 20  ( -2.3 %)   FITS
+=== row tilt0.1 {'oxide': 20.0, 'tilt': 0.1, 'divergence': 0.0}
+   run B 17 keV srim           tilt0.1  4 s
+   run B 17 keV K1_preset      tilt0.1  4 s
+   run B 17 keV K2_imsil_srim  tilt0.1  4 s
+B 17 keV | levels used ['1e+04'] | SIMS edge (A): 3003
+   srim             2286 +- 4   (-23.9 %)
+   K1_preset        2585 +- 10  (-13.9 %)
+   K2_imsil_srim    2674 +- 9   (-11.0 %)
+   run B 45 keV srim           tilt0.1  8 s
+   run B 45 keV K1_preset      tilt0.1  9 s
+   run B 45 keV K2_imsil_srim  tilt0.1  9 s
+B 45 keV | levels used ['1e+04'] | SIMS edge (A): 5060
+   srim             4017 +- 4   (-20.6 %)
+   K1_preset        4844 +- 23  ( -4.3 %)
+   K2_imsil_srim    4934 +- 13  ( -2.5 %)
+   run B 100 keV srim           tilt0.1  13 s
+   run B 100 keV K1_preset      tilt0.1  14 s
+   run B 100 keV K2_imsil_srim  tilt0.1  15 s
+B 100 keV | levels used ['1e+04', '1e+03'] | SIMS edge (A): 8017 8707
+   srim             6164 +- 3   (-23.1 %)   6305 +- 6   (-27.6 %)
+   K1_preset        7588 +- 18  ( -5.3 %)   8045 +- 10  ( -7.6 %)   FITS
+   K2_imsil_srim    7662 +- 22  ( -4.4 %)   8166 +- 9   ( -6.2 %)   FITS
+   run B 150 keV srim           tilt0.1  16 s
+   run B 150 keV K1_preset      tilt0.1  18 s
+   run B 150 keV K2_imsil_srim  tilt0.1  19 s
+B 150 keV | levels used ['1e+04', '1e+03'] | SIMS edge (A): 9806 10582
+   srim             7782 +- 2   (-20.6 %)   7950 +- 9   (-24.9 %)
+   K1_preset        9431 +- 26  ( -3.8 %)   9915 +- 16  ( -6.3 %)   FITS
+   K2_imsil_srim    9632 +- 16  ( -1.8 %)  10237 +- 15  ( -3.3 %)   FITS
+=== row div0.5 {'oxide': 20.0, 'tilt': 0.0, 'divergence': 0.5}
+   run B 17 keV srim           div0.5   4 s
+   run B 17 keV K1_preset      div0.5   4 s
+   run B 17 keV K2_imsil_srim  div0.5   4 s
+B 17 keV | levels used ['1e+04'] | SIMS edge (A): 3003
+   srim             2276 +- 4   (-24.2 %)
+   K1_preset        2519 +- 14  (-16.1 %)
+   K2_imsil_srim    2626 +- 28  (-12.5 %)
+   run B 45 keV srim           div0.5   8 s
+   run B 45 keV K1_preset      div0.5   8 s
+   run B 45 keV K2_imsil_srim  div0.5   9 s
+B 45 keV | levels used ['1e+04'] | SIMS edge (A): 5060
+   srim             3976 +- 3   (-21.4 %)
+   K1_preset        4671 +- 12  ( -7.7 %)
+   K2_imsil_srim    4717 +- 18  ( -6.8 %)
+   run B 100 keV srim           div0.5   12 s
+   run B 100 keV K1_preset      div0.5   14 s
+   run B 100 keV K2_imsil_srim  div0.5   14 s
+B 100 keV | levels used ['1e+04', '1e+03'] | SIMS edge (A): 8017 8707
+   srim             6109 +- 4   (-23.8 %)   6290 +- 8   (-27.8 %)
+   K1_preset        7181 +- 9   (-10.4 %)   7879 +- 16  ( -9.5 %)
+   K2_imsil_srim    7243 +- 31  ( -9.7 %)   8001 +- 23  ( -8.1 %)   FITS
+   run B 150 keV srim           div0.5   16 s
+   run B 150 keV K1_preset      div0.5   17 s
+   run B 150 keV K2_imsil_srim  div0.5   18 s
+B 150 keV | levels used ['1e+04', '1e+03'] | SIMS edge (A): 9806 10582
+   srim             7706 +- 5   (-21.4 %)   7914 +- 8   (-25.2 %)
+   K1_preset        8841 +- 22  ( -9.8 %)   9701 +- 17  ( -8.3 %)   FITS
+   K2_imsil_srim    9032 +- 20  ( -7.9 %)  10005 +- 15  ( -5.5 %)   FITS
+
+fits per row at 17 / 45 / 100 / 150 keV
+srim           nominal  n n n n
+srim           oxide10  n n n n
+srim           tilt0.1  n n n n
+srim           div0.5   n n n n
+K1_preset      nominal  n n n Y
+K1_preset      oxide10  n n n Y
+K1_preset      tilt0.1  n n Y Y
+K1_preset      div0.5   n n n Y
+K2_imsil_srim  nominal  n n n Y
+K2_imsil_srim  oxide10  n n n Y
+K2_imsil_srim  tilt0.1  n n Y Y
+K2_imsil_srim  div0.5   n n Y Y
+RESULT (nominal row, all four energies): no candidate passes

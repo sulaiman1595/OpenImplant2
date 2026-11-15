@@ -671,3 +671,6 @@ Total files listed below: 589
 | `validation/phase5n/digitise_herzog.py` (+ log), `overlays/` | digitiser of the lowest-dose SIMS curves of Herzog et al. 1995 Fig. 1 (panels a, c, d); overlays for inspection |
 | `data/herzog1995/` | those curves and digitise.json (frame, axis calibration, coverage) |
 | `validation/phase5n/METRIC.md`, `compare_herzog.py` (+ log, json) | Phase 5n metric and comparison (runs cached in validation/phase5n/runs, not in git) |
+| `validation/phase5o/digitise_hobler90.py` (+ log), `overlays/` | falling edges of the boron <100> SIMS profiles of Hobler et al. ESSDERC 90 Fig. 6 |
+| `data/hobler1990/` | those edges (four energies) and digitise.json |
+| `validation/phase5o/METRIC.md`, `compare_hobler90.py` (+ log, json), `supplement.py` (+ log) | Phase 5o metric, comparison, and the per-candidate evaluation of the 1e3 level (runs cached, not in git) |

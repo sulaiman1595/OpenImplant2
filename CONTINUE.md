@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-16, Phase 5n (Herzog phosphorus; no pass; <110> range reproduced) merged and pushed.
+Last updated: 2026-11-16, Phase 5o (independent boron check) merged and pushed.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -48,11 +48,14 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    <110>: P1 puts the end of the [110] plateau within 3 % of the SIMS, so the engine's <110> range is
    right for the calibration data; the boron <110> mismatch (Phase 5l) points at Cai's boron data or
    the boron parameters, not the engine.
-   NEXT candidates: (i) digitise Hobler ESSDERC 90 Fig. 6 (boron <100>, 17-150 keV, conditions
-   stated incl. 2 nm oxide and 0.1 deg alignment) as an independent check of the boron preset;
-   (ii) the dose-dependent re-runs with the boron preset (item below); (iii) IMSIL's phosphorus
-   damage settings (f_rec 0.8, N_sat = N_Si) as an option, with its own metric. The J. Appl. Phys.
-   77, 3697 (1995) paper would give the unstated conditions (asked of the user).
+   Phase 5o DONE (VALIDATION.md): Hobler ESSDERC 90 Fig. 6 edges digitised (data/hobler1990). By the
+   pre-set rule no pass (17 keV 12-14 % shallow with 20 A oxide; plus a rule artefact). Numbers: srim
+   21-27 % too shallow at 17-150 keV; preset within 8 % at 45 / 100 / 150 keV. Preset unchanged.
+   NEXT candidates: (i) the dose-dependent re-runs with the boron preset (item below): Tian SIMS
+   (Phase 5a), KADM (5b), Park 1991 trends (5i); (ii) IMSIL's phosphorus damage settings (f_rec 0.8,
+   N_sat = N_Si) as an option, own metric; (iii) low-energy shallowness of boron (15-17 keV, -6 to
+   -14 %): oxide / low-energy x_nl. J. Appl. Phys. 77, 3697 (1995) would give Hobler's conditions.
+   For new metrics: count ions per candidate, not jointly (MISSING.md, Phase 5o).
    - <110>: Phase 5l DONE as a diagnosis (VALIDATION.md): with K1 the <110> channelled ions are 30-40 %
      too deep against Cai Fig. 2; not the metric, not divergence. Blocked on independent <110> data
      (user asked 2026-11-16 for Hobler et al., J. Appl. Phys. 77, 3697 (1995)). A (110) wafer

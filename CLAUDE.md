@@ -139,6 +139,7 @@ python validation/phase5k/compare_hobler.py 51200 div0.5   # sensitivity rows: d
 python validation/phase5l/shapes.py; python validation/phase5l/divergence_110.py; python validation/phase5l/axis_110.py   # Phase 5l (<110> diagnosis)
 python validation/phase5m/extract_cai_p.py; python validation/phase5m/predisclosure.py; python validation/phase5m/compare_p.py   # Phase 5m (phosphorus), about 45 min
 python validation/phase5n/digitise_herzog.py; python validation/phase5n/compare_herzog.py   # Phase 5n (Herzog phosphorus), about 20 min
+python validation/phase5o/digitise_hobler90.py; python validation/phase5o/compare_hobler90.py; python validation/phase5o/supplement.py   # Phase 5o (boron check), about 25 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

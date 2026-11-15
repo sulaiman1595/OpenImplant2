@@ -981,3 +981,38 @@ channelled plateau (3e16 level, 5961 A in the SIMS) is within 3 % in every row w
 published parameters is right, in the same emulation that Phase 5l used. That moves the open boron
 <110> question (K1 30-40 % deeper than Cai's SIMS) away from the engine and the emulation and
 towards those boron data or the boron parameters; it does not settle it (different ion).
+
+# VALIDATION - Phase 5o (independent boron check: Hobler et al., ESSDERC 90, <100> channeling), 2026-11-16
+
+No code change. Data: Hobler et al., ESSDERC 90, Fig. 6: B into <100> Si, no tilt, 1e13 cm^-2, 150 /
+100 / 45 / 17 keV (Vienna / Erlangen; incidence angle known to about 0.1 deg). Digitised: the falling
+edge of the SIMS line behind the channeling peak (digitise_hobler90.py; overlays inspected; depth
+axis within 0.009 um of the 0.1 um ticks; data/hobler1990). Metric validation/phase5o/METRIC.md,
+committed (d4f6b75) before any comparison. compare_hobler90.py, log (+ json); 51,200 ions;
+implant_si(no damage, 300 K); nominal row: oxide 20 A (the paper's own assumption).
+
+SIMS edge depths (A) at concentration / dose = 1e4 and 1e3 cm^-1: 17 keV 3003 / 3393; 45 keV 5060 /
+5538; 100 keV 8017 / 8707; 150 keV 9806 / 10,582.
+Depth error at 1e4 / 1e3 cm^-1 (supplement.py: every candidate judged on its own ion count):
+| row | candidate | 17 keV | 45 keV | 100 keV | 150 keV |
+|---|---|---|---|---|---|
+| oxide 20 A (nominal) | srim | -24, -27 % | -21, -25 % | -23, -27 % | -21, -25 % |
+| | K1 preset 'boron_imsil' | -14, -12 % | -4, -5 % | -5, -8 % | -4, -6 % |
+| | K2 imsil on SRIM | -11, -8 % | -2, -3 % | -4, -6 % | -2, -3 % |
+| oxide 10 A | K1 preset | -9, -10 % | -1, -4 % | -3, -7 % | -2, -6 % |
+| | K2 imsil on SRIM | -4, -5 % | +1, -1 % | -3, -5 % | 0, -2 % |
+Other rows (1e4 level): tilt 0.1 deg changes nothing (K1 -14, -4, -5, -4 %); divergence 0.5 deg makes
+everything shallower (K1 -16, -8, -10, -10 %).
+
+RESULT by the rule fixed beforehand (both levels within 10 % at all four energies, nominal row): NO
+candidate passes. Two reasons, to be kept apart:
+- real: at 17 keV with the 20 A oxide K1 is 12-14 % too shallow (K2 8-11 %); with 10 A it is within
+  10 %. The oxide of the samples was not measured (20 A is what the paper assumed in MARLOWE).
+- an artefact of the rule as written: a level was used only if EVERY candidate had >= 20 ions beyond
+  it, and the default srim profile ends so abruptly that it has 15-20 ions beyond the 1e3 level; the
+  script therefore dropped that level at 17, 45 and 100 keV for all candidates and counted those
+  energies as not fitting. The supplement above evaluates K1 / K2 on their own counts (24-53 ions).
+What the numbers show: the default stopping is 21-27 % too shallow at every energy, on a second,
+independent data set. The boron preset is within 8 % at 45, 100 and 150 keV (the last two beyond the
+15-80 keV range of Phase 5k) and slightly too shallow at 17 keV, in the same direction as on Cai's
+15 keV curve (-6 to -8 %, Phase 5k). The preset is unchanged.

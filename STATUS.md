@@ -312,3 +312,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   25 keV phosphorus is very sensitive to the unstated oxide and to damage at 1.5e13.
 - <110>: with P1 the end of the [110] channelled plateau is within 3 % of the SIMS (default srim:
   40-45 % too shallow). The engine's <110> range is therefore right for the model's calibration data.
+
+### Phase 5o - independent boron check (Hobler et al. ESSDERC 90), branch phase5o-hobler90-boron
+- Falling edges of the <100> channeling profiles at 17 / 45 / 100 / 150 keV digitised (data/hobler1990).
+  By the pre-set rule no candidate passes (17 keV: preset 12-14 % too shallow with the assumed 20 A
+  oxide; plus a rule artefact, see VALIDATION). In numbers: default srim 21-27 % too shallow
+  everywhere; preset 'boron_imsil' within 8 % at 45, 100 and 150 keV, within 10 % at 17 keV only
+  with a 10 A oxide. Preset unchanged.

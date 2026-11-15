@@ -58,6 +58,8 @@ HOBLER_TABLES = {'wittmann': HOBLER_SI, 'hoessinger': HOBLER_SI_HOE, 'imsil': HO
 #   'boron_imsil': IMSIL's boron calibration (Hobler and Murthy 2000) = stopping='hobler',
 #   hobler_table='imsil'.  CALIBRATION valid for boron in (100) silicon; validated here against the
 #   Cai et al. SIMS at 1e13 cm^-2, 15-80 keV, <100> on axis and 7/30 (VALIDATION.md, Phase 5k).
+#   Independent check (Phase 5o, Hobler et al. ESSDERC 90, <100> edges): within 8 % at 45, 100, 150 keV;
+#   12-14 % too shallow at 17 keV with a 20 A oxide (within 10 % with 10 A).
 #   KNOWN LIMIT: along <110> the deepest channelled ions come out 30-40 % too deep against the same
 #   paper's SIMS (VALIDATION.md, Phase 5l; open).  Not validated: higher doses with damage, other ions.
 PRESETS = {'boron_imsil': dict(ions=(5,), options=dict(stopping='hobler', hobler_table='imsil'))}

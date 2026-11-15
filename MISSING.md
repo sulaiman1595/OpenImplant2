@@ -267,3 +267,9 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - IMSIL's damage settings for these runs (f_rec = 0.8, N_sat = N_Si) differ from this code's MCIMPL
   constants for phosphorus (f_rec = 1.0, N_sat = 2e22 cm^-3; de-channeling probability 2C / 2e22);
   not explored (it would be a new comparison with its own metric).
+
+## Phase 5o (2026-11-16)
+- Native oxide of the Hobler et al. (ESSDERC 90) samples: not measured (2 nm assumed in their
+  simulation). It decides the 17 keV result (20 A: -14 %; 10 A: -9 %).
+- Lesson for later metrics: require the ion count per candidate, not for all candidates jointly
+  (the reference with the shortest profile otherwise removes the deepest level for everyone).
