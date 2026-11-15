@@ -230,3 +230,36 @@ Not in git (IEEE Xplore downloads). sha256 prefixes in brackets.
   B = 0.886 (E / 25 M1)^(1/2) / Z1^(2/3) (E keV, M1 amu); stated accurate to 5 % for Z1 = 6-92,
   above 0.2 MeV/amu. Not applicable to boron at implant energies. The book covers 0.2 MeV/amu to
   2 GeV/amu.
+
+## Second pass, 2026-11-16: the six papers left from item 3 of CONTINUE (text layer)
+1. Hobler, Selberherr, IEEE Trans. CAD 8, 450 (1989), "Monte Carlo simulation of ion implantation into
+   two- and three-dimensional structures" (10 p., scan; OCR text). Amorphous targets; electronic
+   stopping "as a dragging force along the free flight paths", from a table computed with the
+   modified Brandt-Kitagawa theory (ZBL 1985 cited); geometry handling for 2-D / 3-D. Nothing for
+   channel stopping. Source for Phase 6 (geometry).
+2. Obradovic, Balamurugan, Wang, Chen, Tasch (UT-MARLOWE), "Monte Carlo simulation of ion implantation
+   into topographically complex structures" (4 p.). 2-D / 3-D geometry in UT-MARLOWE, efficiency.
+   No stopping or damage formulas. Phase 6.
+3. Li, Lin, Wang, Chen, Shrivastav, Oak, Tasch, Banerjee, IEDM 2001, pp. 851-854, "... (3-dimensional)
+   and defect modeling during implantation process" (4 p.). Octree 3-D simulator (TOMCAT); modified
+   Kinchin-Pease and KADM (Tian) incorporated; user-set diffusion coefficients; cluster output; at
+   high dose most dopant clusters are dopant-vacancy type. No new KADM equations or parameters.
+4. Qin (Micron), IIT 2016, "Channeling, self-PAI, and self-sputtering effects of ion implantation
+   versus ion species, energy, and dose - data and modeling" (5 p.), and
+5. Qin (Micron), "Study of channeling and self-sputtering effects ... data and modeling" (4 p.).
+   (100) Si, 0 deg tilt, AMAT VSE Trident; SIMS Cs+ 1 keV normal incidence; native oxide ~1 nm not
+   modelled; HR-TEM amorphous thickness. Table 1 (as printed in the text layer): 10 keV, 5e15 cm^-2:
+   B: retained dose 4.75e15, xj at 2e18 cm^-3 190.6 nm (SIMS), SRIM 107.5 nm, a-Si 39.4 nm;
+   P: 4.55e15, 72.6 nm, SRIM 52.6, a-Si 35.4; As: 4.99e15, 38.6 nm, SRIM 34.5, a-Si 24.7;
+   In: 29.0 nm, a-Si 19.7. Further rows (7, 4, 1 keV at 5e15; 10 keV at 4e15 ... 5e14) belong to one
+   species that the text layer does not name (check on the page image before use). Empirical fits
+   ("channeling effect factor" = SIMS xj / SRIM xj, logarithmic in mass, energy, dose). Use: possible
+   high-dose 0-deg test data for the dose / KADM models (xj at 2e18 and a-Si thickness); not used yet.
+6. Current, Sakaguchi, Kawasaki, Samu, Pongracz, Sinko, Kerekes, Durko, IEEE J. Electron Devices Soc.
+   12, 399 (2024), "Effects of ion channeling and co-implants on ion ranges and damage in Si" (8 p.).
+   MeV (7.5 MeV B, 10 MeV P, As) channeled and random, SIMS vs IMSIL (Hobler's code), divergence 0.1
+   deg; random agrees, channeled only qualitatively. Cites for IMSIL's channel stopping:
+   G. Hobler and B. Murthy, "Towards a comprehensive model of electronic stopping in amorphous and
+   crystalline silicon", Proc. IIT 2000/2001, pp. 209-212 (IEEE), and Current, Hobler, Kawasaki,
+   Sugitani, "Channeled MeV B, P and As profiles in Si(100): Monte-Carlo models and SIMS", Proc. IIT
+   2019, pp. 251-254. Both are candidate sources for the channel stopping (not held).

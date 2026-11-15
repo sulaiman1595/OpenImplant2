@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-16, Phase 5j (diagnosis) finished, merged and pushed.
+Last updated: 2026-11-16, Phase 5j merged and pushed; remaining refs/IEEE papers read.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -42,17 +42,18 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
 0c. DONE: Phase 5j (diagnosis; VALIDATION.md "Phase 5j"): the SRIM textbook's fitted screening
    length (Figs. 3-24 / 3-25, read) gives boron gamma 0.36; a local Fermi velocity changes it by < 2 %,
    so the charge-state route gives no channel contrast. The 1980 handbook in refs/ is Volume 5, not
-   the ZBL 1985 book. Channel stopping now needs a source the user must supply (asked 2026-11-16):
-   ZBL 1985 (Volume 1), UT-MARLOWE manual / code, Hobler et al. J. Appl. Phys. 77, 3697 (1995), or a
-   Crystal-TRIM paper with the impact-parameter electronic-stopping formula (Posselt).
-0d. Work that needs no new source (if the user has none): read the remaining refs/IEEE papers (item
-   3); digitise Posselt 2003 (item 5); Phase 5e kernel change (defect encounter as an added
-   interstitial).
+   the ZBL 1985 book. Channel stopping now needs a source the user must supply (asked 2026-11-16;
+   the user is looking): best candidate, on IEEE Xplore: Hobler and Murthy, "Towards a comprehensive
+   model of electronic stopping in amorphous and crystalline silicon", Proc. IIT (2000), pp. 209-212
+   (IMSIL's channel stopping; cited by Current et al. 2024). Others: ZBL 1985 (Volume 1), UT-MARLOWE
+   manual / code, Hobler et al. J. Appl. Phys. 77, 3697 (1995), a Crystal-TRIM paper (Posselt).
+0d. Work that needs no new source: DONE the remaining refs/IEEE papers (notes, "Second pass"). Left:
+   digitise Posselt 2003 (item 5); Phase 5e kernel change (defect encounter as an added interstitial);
+   Qin 2016 high-dose 0-deg data (xj at 2e18, a-Si by TEM) as a dose-model test.
 1. Two other files still hold page 1 only ("A compact model ...", and the space-named 2-D / 3-D file,
    whose full version exists under the underscore name): low priority.
 2. DONE for Park 1991 ("typically <= 0.5 deg", page image); Lim 1995 not checked.
-3. Read in full (text first, images only for equations): the 10-page 2-D / 3-D paper, Obradovic et al.,
-   Li et al., the two Micron data papers, the 2024 channeling / co-implant paper; add to the notes.
+3. DONE 2026-11-16 (refs/IEEE_PAPERS_NOTES.md, "Second pass").
 4. If Klein 1990 arrives complete: read it, then plan a channel-stopping phase from it (metric of
    Phase 5f, data in data/cai1999 and data/tian1998 are ready).
 5. Otherwise candidates: digitise Posselt 2003 figures (temperature dependence of P channeling; tests
