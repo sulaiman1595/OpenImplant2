@@ -118,6 +118,11 @@ Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (ne
   thickness by 250-300 A; near 30 % of the atom density the model agrees with RBS at both doses. So
   "damage retained too readily" (Phase 5c) is NOT established; nothing was adopted or changed.
 
+### Source search, 2026-11-15
+- Found in the open TU Wien archive and read in full: Tian et al., SISPAD 1997, UT-MARLOWE's own
+  statistical ("Kinchin-Pease") damage model with all its parameters (refs/TIAN1997_SISPAD_NOTES.md).
+  Candidate for a sourced second option of implant_si; not coded.
+
 ## Not done (in the order it should be tackled)
 1. Electronic stopping inside channels (the largest accuracy gap; channel tails too short,
    e.g. B 80 keV on axis ends at ~5600 A vs ~7000-7500 A in the SIMS of Tian Fig. 10(b),

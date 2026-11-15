@@ -8,7 +8,7 @@ UT-MARLOWE:
 - Yang, Morris, Tian, Parab, Tasch et al., MRS Proc. 389, 77 (1995)
 - Morris, Obradovic, Yang, Tasch, Rubin, MRS Proc. 438/439 (1996)
 - Wang, Tian, Morris, Obradovic, Balamurugan, Tasch et al., J. Technology CAD (1996), doi 10.1109/TCAD.1996.6449170
-- Tian et al., SISPAD'97, doi 10.1109/sispad.1997.621399 (may be in the free TU Wien archive; not yet located)
+- (FOUND and read 2026-11-15: Tian et al., SISPAD'97, doi 10.1109/sispad.1997.621399, open TU Wien archive; notes in refs/TIAN1997_SISPAD_NOTES.md)
 - Chen, Obradovic, Morris, Wang et al., J. Technology CAD (1996) [In, Ge]
 - Obradovic et al., Proc. SPIE 3506 (1998), doi 10.1117/12.323984
 - Chen, Wang, Li, Oak, Shrivastav, Rubin, Tasch, Banerjee, IEEE Trans. Electron Devices 49, 1519 (2002)
@@ -125,3 +125,16 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - The value of "the amorphous concentration" in Tian's amorphisation percentage decides whether KADM
   agrees with the RBS layer thickness (f = 0.1: +25 to +45 %; f = 0.3: within 2 sigma). Needed: the UT
   report [30] of Tian et al., or the UT-MARLOWE manual.
+
+## Source search of 2026-11-15
+- Found and read in full: Tian et al., SISPAD 1997 (UT-MARLOWE's Kinchin-Pease damage model, eqs. 1-3,
+  gamma, f_rec for B, P, Si, As, BF2). Not coded yet. Not stated in it: whether N counts pairs or
+  I + V, the cell size, the "small portion" rule for large single-collision energies.
+- Read, no new detail: Wittmann et al., "A Study of Boron Implantation into High Ge Content SiGe
+  Alloys" (iue.tuwien.ac.at/pdf/ib_2007/JB2006_Wittmann_1.pdf): only k_L = 1.75 for B in Si.
+- Still not obtainable without access: Hobler et al., J. Appl. Phys. 77, 3697 (1995); Simionescu et
+  al., Nucl. Instr. Meth. B 100, 483 (1995) (As stopping and damage, IMSIL); Hobler and Poetzl, MRS
+  Proc. 279, 165 (1993); S. Tian, PhD thesis, UT Austin, May 1997 (ref. [5] of the SISPAD paper;
+  probably the "[30]" material).
+- Note: the TU Wien proceedings archive forbids directory listings; SISPAD 1997 files are named by
+  IEEE article number (pdfs/sispad1997/00NNNNNN.pdf), which is how this paper was located.

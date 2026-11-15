@@ -70,3 +70,11 @@ papers. Full citations are in MISSING.md.
 | Wittmann diss. sect. 3.1.3 and 3.2.2, Table 3.3 | iue.tuwien.ac.at/phd/wittmann/node8.html | Equation images (LaTeX alt text and the images img298.png, img307.png themselves). Eq. 3.17: dE_nl = N S_e dR [x_nl + x_loc (1 + p_max/a) exp(-p_max/a)]. Eq. 3.20: k = 8 pi hbar a0 sqrt(2) Z1^(7/6) Z2 / ((Z1^(2/3) + Z2^(2/3))^(3/2) sqrt(M1)). Both equal the forms already coded. Text: "four parameters k_corr, a_U, y_nl, q" per ion; a = f a_U/0.3 (eq. 3.21); unit of E in eq. 3.23 not stated; non-local part once, local part per collision for multiple collisions. |
 | Hoessinger diss. sect. 3.3.3.3 | iue.tuwien.ac.at/phd/hoessinger/node44.html | Eq. 3.127 (image img363.gif) and 3.128 identical to Wittmann 3.17 / 3.20. p_max listed as an empirical parameter. High-energy extension eqs. 3.134-3.138: S_e = (S_ep^-c + S_eb^-c)^c with Bethe-Bloch S_eb, and x_nl = y_nl (S_e/k)^(2q); as printed, c = 1 is dimensionally inconsistent (probably exponent -1/c); matters only near the MeV limits of Table 3.3; NOT used. |
 | Hoessinger diss. sect. 4.4.3, Table 4.1 | iue.tuwien.ac.at/phd/hoessinger/node61.html | Table 4.1 (same contradictions with Wittmann for P, As, F); c = 1 for all species; multiple collisions: local part once, non-local part per collision (opposite of Wittmann). |
+
+## 2026-11-15
+| Source | URL | Result |
+|---|---|---|
+| Tian et al., SISPAD 1997 | https://in4.iue.tuwien.ac.at/pdfs/sispad1997/00621399.pdf | read in full; notes in refs/TIAN1997_SISPAD_NOTES.md |
+| Wittmann et al., B into SiGe (2006/2007) | https://www.iue.tuwien.ac.at/pdf/ib_2007/JB2006_Wittmann_1.pdf | read; no stopping-model details beyond k_L = 1.75 (B in Si) |
+| in4.iue.tuwien.ac.at directory indexes (sispad1997, sisdep1993, sisdep1995) | - | HTTP 403: no listing; papers reachable only by file name |
+| Hobler et al. JAP 1995; Hobler and Poetzl MRS 1993; Simionescu et al. NIMB 1995 | publisher pages | abstracts only (paywalled); not used |

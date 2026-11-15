@@ -65,6 +65,7 @@ those cases are marked. Abbreviations used below:
 | Oxide on the crystal (amorphous engine then hand-off to the crystal engine) | crystal.py : implant_si | this code's construction from the two validated engines | - | SiO2 density 2.32 g/cm^3 from SRIM's compound dictionary entry "SiO2 - quartz (ICRU-245)" via lunasrim |
 | Target materials, displacement energies for the test matrix | validation/cases.py | [LUNA] material(), api._DISPLACEMENT, _LATTICE | full | as in [LUNA] (25 eV where none listed) |
 | Measured SIMS profiles (digitised) | data/tian1998/*.csv; validation/phase5a/digitise.py | [TIAN] Figs. 1a, 2a, 4a, 5a, 9a, 10a, 10b (inventory: refs/TIAN1998_FIGURES.md) | figures read from the full text, rendered at 300 dpi | axis calibration from tick marks (check residuals <= 0.32 % of the depth range, concentration factor <= 1.048); per-point errors in the CSV |
+| UT-MARLOWE Kinchin-Pease damage model (statistical; eqs. 1-3, gamma = 0.1, f_rec B 0.08, P 0.4, Si 0.4, As 0.6, BF2 0.6) | NOT coded | Tian et al., SISPAD 1997, pp. 309-312 (refs/TIAN1997_SISPAD_NOTES.md) | full text, open TU Wien archive, 2026-11-15; eqs. 2-3 checked on the page images | CALIBRATION values of UT-MARLOWE |
 
 ## Sources held but not used in the code
 | Source | Status |
