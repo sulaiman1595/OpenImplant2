@@ -1,0 +1,16 @@
+{
+ "nominal|1e+17": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "T4": false,
+  "T5": true
+ },
+ "nominal|3e+16": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "T4": false,
+  "T5": true
+ }
+}

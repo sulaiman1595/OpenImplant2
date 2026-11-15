@@ -140,6 +140,7 @@ python validation/phase5l/shapes.py; python validation/phase5l/divergence_110.py
 python validation/phase5m/extract_cai_p.py; python validation/phase5m/predisclosure.py; python validation/phase5m/compare_p.py   # Phase 5m (phosphorus), about 45 min
 python validation/phase5n/digitise_herzog.py; python validation/phase5n/compare_herzog.py   # Phase 5n (Herzog phosphorus), about 20 min
 python validation/phase5o/digitise_hobler90.py; python validation/phase5o/compare_hobler90.py; python validation/phase5o/supplement.py   # Phase 5o (boron check), about 25 min
+python validation/phase5p/tian_reruns.py; python validation/phase5p/park_preset.py   # Phase 5p (re-runs with the preset), about 1 h
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

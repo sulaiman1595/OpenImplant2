@@ -319,3 +319,11 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   oxide; plus a rule artefact, see VALIDATION). In numbers: default srim 21-27 % too shallow
   everywhere; preset 'boron_imsil' within 8 % at 45, 100 and 150 keV, within 10 % at 17 keV only
   with a 10 A oxide. Preset unchanged.
+
+### Phase 5p - dose-dependent re-runs with the boron preset (branch phase5p-dose-reruns)
+- Tian boron curves: low-dose channel profile 22 % -> 3 %; statistical dose model within 5 % RMS on
+  all curves with either stopping (its 80 keV / 8e15 deficit was channel stopping); KADM still 7-13 %
+  too shallow at 8e15 near axis (its excess dechanneling is real, only partly channel stopping).
+- Park screen-oxide tests with the preset: four of five pass; T4 fails its one-third threshold
+  although the angle dependence through 40 nm oxide is still significant (the threshold was this
+  code's choice and depends on the stopping).

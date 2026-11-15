@@ -674,3 +674,6 @@ Total files listed below: 589
 | `validation/phase5o/digitise_hobler90.py` (+ log), `overlays/` | falling edges of the boron <100> SIMS profiles of Hobler et al. ESSDERC 90 Fig. 6 |
 | `data/hobler1990/` | those edges (four energies) and digitise.json |
 | `validation/phase5o/METRIC.md`, `compare_hobler90.py` (+ log, json), `supplement.py` (+ log) | Phase 5o metric, comparison, and the per-candidate evaluation of the 1e3 level (runs cached, not in git) |
+| `validation/phase5p/METRIC.md` | what the dose-dependent re-runs compare, fixed before the runs |
+| `validation/phase5p/tian_reruns.py` (+ log, json) | Tian 1998 boron curves, statistical model and KADM, default stopping (cached) vs preset |
+| `validation/phase5p/park_preset.py` (+ log, json) | Phase 5i screen-oxide tests with the preset |

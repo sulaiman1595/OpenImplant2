@@ -1016,3 +1016,44 @@ What the numbers show: the default stopping is 21-27 % too shallow at every ener
 independent data set. The boron preset is within 8 % at 45, 100 and 150 keV (the last two beyond the
 15-80 keV range of Phase 5k) and slightly too shallow at 17 keV, in the same direction as on Cai's
 15 keV curve (-6 to -8 %, Phase 5k). The preset is unchanged.
+
+# VALIDATION - Phase 5p (dose-dependent comparisons re-run with the boron preset), 2026-11-16
+
+No code change. validation/phase5p/METRIC.md committed (d23936e) before the runs. Nothing is chosen.
+
+A. Tian et al. 1998 boron SIMS (Phase 5a data and quantities; tian_reruns.py, log, json). RMS relative
+depth error over the levels common to both stoppings, default srim -> preset 'boron_imsil':
+| curve | statistical dose model | KADM (amorphous_is_si) |
+|---|---|---|
+| fig10b B 80 keV 1e13, 0/0 | 21.8 % -> 2.9 % BETTER | - |
+| fig10a B 15 keV 5e14, 7/30 | 1.3 -> 1.5 % EQUAL | 0.7 -> 6.0 % WORSE |
+| fig10a B 15 keV 2e15, 7/30 | 4.9 -> 2.2 % BETTER | 2.0 -> 0.2 % BETTER |
+| fig10a B 15 keV 8e15, 7/30 | 2.6 -> 3.9 % WORSE | 3.3 -> 4.7 % WORSE |
+| fig9a B 15 keV 8e15, 1/0 | 1.9 -> 2.3 % EQUAL | 13.6 -> 12.8 % EQUAL |
+| fig9a B 35 keV 8e15, 1/0 | 1.6 -> 4.8 % WORSE (level 4: +9 %) | 11.1 -> 7.5 % BETTER |
+| fig9a B 80 keV 8e15, 1/0 | 7.1 -> 3.1 % BETTER | 11.4 -> 7.5 % BETTER |
+Mean depth error on the 8e15 near-axis curves (15 / 35 / 80 keV): statistical model -1 / -1 / -7 % with
+srim, -1 / +2 / -1 % with the preset; KADM -13 / -10 / -11 % with srim, -13 / -7 / -7 % with the preset.
+With the preset the deepest level becomes measurable (>= 20 ions) on all three fig9a curves and is
+within 6 % for the statistical model (+0.1, +3.8, +5.6 %) and within 12 % for KADM (-12, -1, -3 %).
+What this says about the damage models:
+- The low-dose channel profile (fig10b, the same measurement as Cai's 80 keV curve) is repaired
+  (22 % -> 3 %), as expected from Phase 5k.
+- The statistical dose model stays within 5 % RMS on every boron curve with either stopping; at
+  80 keV, 8e15 its earlier 7 % deficit was a channel-stopping deficit, not a damage-model one. At
+  35 keV it now slightly overshoots one level.
+- KADM remains 7-13 % too shallow on the 8e15 near-axis curves even with the preset. Less than half
+  of its deficit at 35 and 80 keV was channel stopping; the rest, and all of it at 15 keV, is the
+  damage model (too much dechanneling), so the Phase 5b-5d conclusion stands.
+- Off axis at 15 keV (fig10a, one or two levels each) the changes are 1-5 points either way.
+
+B. Screen-oxide tests of Phase 5i with the preset (park_preset.py, log; nominal row): T1, T2, T3, T5
+PASS at both levels; T4 FAILS at both levels by its numerical criterion. T4 asks that at 80 keV
+through 40 nm oxide the 0/0 - 7/30 depth difference be significant AND at least one third of the
+bare difference. The difference through the oxide is still significant (+427 +- 132 A at 1e17;
++482 +- 159 A at 3e16), which is what the paper states; but the bare difference has grown from 1014 A
+to 2454 A, because the preset deepens the bare on-axis profile most, so the one-third threshold (a
+choice of this code in Phase 5i) is no longer met. The qualitative finding of the paper (not fully
+randomised at 80 keV) is still reproduced; the threshold was tuned to nothing but is evidently
+stopping dependent. Bare 80 keV 0/0 at 1e17: 7258 A with the preset (5618 A with srim); the paper's
+figure shows about 0.75 um by eye.

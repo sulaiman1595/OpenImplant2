@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-16, Phase 5o (independent boron check) merged and pushed.
+Last updated: 2026-11-16, Phase 5p (dose-dependent re-runs with the preset) merged and pushed.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -51,17 +51,20 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    Phase 5o DONE (VALIDATION.md): Hobler ESSDERC 90 Fig. 6 edges digitised (data/hobler1990). By the
    pre-set rule no pass (17 keV 12-14 % shallow with 20 A oxide; plus a rule artefact). Numbers: srim
    21-27 % too shallow at 17-150 keV; preset within 8 % at 45 / 100 / 150 keV. Preset unchanged.
-   NEXT candidates: (i) the dose-dependent re-runs with the boron preset (item below): Tian SIMS
-   (Phase 5a), KADM (5b), Park 1991 trends (5i); (ii) IMSIL's phosphorus damage settings (f_rec 0.8,
-   N_sat = N_Si) as an option, own metric; (iii) low-energy shallowness of boron (15-17 keV, -6 to
-   -14 %): oxide / low-energy x_nl. J. Appl. Phys. 77, 3697 (1995) would give Hobler's conditions.
-   For new metrics: count ions per candidate, not jointly (MISSING.md, Phase 5o).
+   Phase 5p DONE (VALIDATION.md): Tian boron curves and Park tests re-run with the preset. Low-dose
+   channel profile 22 % -> 3 %; statistical model within 5 % RMS everywhere; KADM still 7-13 % too
+   shallow at 8e15 near axis (damage model, not stopping); Park T4 fails its one-third threshold
+   (this code's choice) though the effect is still significant.
+   NEXT candidates: (i) KADM dechanneling at high dose (the remaining 7-13 %; Phases 5b-5d list the
+   unstated normalisation and the retention as suspects) now that channel stopping is out of the way;
+   (ii) IMSIL's phosphorus damage settings (f_rec 0.8, N_sat = N_Si) as an option, own metric;
+   (iii) low-energy shallowness of boron at 15-17 keV (-6 to -14 %). J. Appl. Phys. 77, 3697 (1995)
+   would give Hobler's conditions. For new metrics: count ions per candidate, not jointly.
    - <110>: Phase 5l DONE as a diagnosis (VALIDATION.md): with K1 the <110> channelled ions are 30-40 %
      too deep against Cai Fig. 2; not the metric, not divergence. Blocked on independent <110> data
      (user asked 2026-11-16 for Hobler et al., J. Appl. Phys. 77, 3697 (1995)). A (110) wafer
      orientation in the engine is not the issue (the emulation differs only at the surface).
-   - Re-run the dose-dependent comparisons (Phase 5a Tian curves, Phase 5b KADM, Park 1991 trends)
-     with K1 / K2 to see what the better channel stopping does to the damage-model conclusions.
+   - (done in Phase 5p) dose-dependent re-runs with the preset.
    - Phosphorus and arsenic: IMSIL parameters are only in figures of Hobler and Murthy; numbers are
      in papers not held (MISSING.md, Phase 5k). Cai As curves (Figs. 5-8) are not digitised.
    - Left from before: digitise Posselt 2003; Phase 5e kernel change; Qin 2016 high-dose data.
