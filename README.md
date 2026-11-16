@@ -1,10 +1,12 @@
-# OpenImplant 2 - Phases 1, 2, 3 and 4
+# OpenImplant 2
 
-Start with CLAUDE.md (project, rules, commands), STATUS.md (where things stand),
+Start with CLAUDE.md (project, rules, commands), CONTINUE.md (where the work stands), STATUS.md,
 SOURCES.md (every equation and parameter and its source) and FILES.md (file list).
 
-Fast multi-core engine with TRIM (SRIM-2013) physics, next to the untouched reference
-(third_party/LunaSRIM-main). No crystal, channeling or dose effects yet (Phases 3-4).
+Two engines: a fast multi-core engine with TRIM (SRIM-2013) physics for amorphous targets, next to
+the untouched reference (third_party/LunaSRIM-main), and a (100) silicon crystal engine with
+channeling, thermal vibrations, a surface oxide and dose effects. What has been checked against
+measurements, and how well, is in VALIDATION.md; what is still missing in MISSING.md.
 
 Install (Python 3.10+):
 
@@ -14,6 +16,18 @@ Run a TRIM.IN file:
 
     python -m openimplant run path/to/TRIM.IN -n 100000 -t 16 -o out
     python -m openimplant run path/to/TRIM.IN --sequential     # random numbers exactly as TRIM
+
+Implant into (100) crystalline silicon from the command line (writes summary.json, profile.csv with
+the concentration in atoms/cm^3 and its standard error, damage.csv):
+
+    python -m openimplant crystal B 35 1e13 --depth 20000 --tilt 0 --twist 0 --oxide 16 --no-damage --preset boron_imsil -o out_b
+    python -m openimplant crystal As 50 5e14 --depth 4000 --tilt 7 --twist 30 -o out_as
+    python -m openimplant crystal --help
+
+`--depth` is the thickness of the simulated crystal in Angstrom (choose it deeper than the deepest
+ion; the program warns if ions leave through the back). `--preset boron_imsil` is the checked channel
+stopping for boron; without it channelled boron tails are about 20 % too shallow. `--no-damage` is
+for low doses (about 1e13 and below).
 
 From Python:
 

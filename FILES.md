@@ -719,3 +719,4 @@ Total files listed below: 589
 | `validation/phase5aa/METRIC.md`, `extract_cai_p11.py` (+ log), `compare_p11.py` (+ log, json) | Phase 5aa: Cai Figs. 7, 8 (data/cai1999/fig7_*, fig8_*): amorphous engine against SIMS; As 5 keV in the crystal |
 | `benchmarks/bench_crystal.py`, `bench_crystal_pc.log` | speed of the crystal engine (perfect crystal, dose model, options) on 1 / 8 / 16 threads; the PC run of 2026-11-15 |
 | `validation/amorphous_criterion/regress_gate4.log` | gate4 after adding implant_si(amorphous_density=...): identical to the reference |
+| `openimplant/__main__.py` | command line: `run` (TRIM.IN, amorphous) and `crystal` (implant into (100) Si: summary.json, profile.csv, damage.csv) |

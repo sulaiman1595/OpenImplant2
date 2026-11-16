@@ -442,3 +442,8 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 ### amorphous_density input (branch amorphous-criterion)
 - implant_si(amorphous_density=...): the criterion of amorphous_layers() separate from the
   de-channeling density; default unchanged (gate4 identical; pytest 78). Reads the damage profile only.
+
+### Command line for the crystal engine (branch cli-crystal)
+- `python -m openimplant crystal ION KEV DOSE --depth A [...]` runs crystal.implant_si and writes
+  summary.json, profile.csv (atoms/cm^3 with standard error) and damage.csv; all options of the dose
+  model are reachable; warnings for transmitted ions and for un-adopted options. No physics change.

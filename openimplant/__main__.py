@@ -1,14 +1,97 @@
-"""python -m openimplant run TRIM.IN [-n IONS] [-t THREADS] [-o DIR] [--sequential]"""
+"""Command line.
+
+  python -m openimplant run TRIM.IN [-n IONS] [-t THREADS] [-o DIR] [--sequential]
+      amorphous targets, TRIM (SRIM-2013) physics
+
+  python -m openimplant crystal ION KEV DOSE --depth A [--tilt 7 --twist 30 --oxide A ...] [-o DIR]
+      (100) silicon crystal with channeling and the statistical dose model (crystal.implant_si)
+"""
 import argparse
 import json
+import os
+
+import numpy as np
 
 from . import simulate, io
+
+
+def _crystal(a):
+    from . import crystal as C
+    kw = {}
+    if a.preset:
+        kw['preset'] = a.preset
+    if a.stopping:
+        kw['stopping'] = a.stopping
+    if a.hobler_table:
+        kw['hobler_table'] = a.hobler_table
+    if a.temperature is not None:
+        kw['temperature'] = a.temperature
+    for name in ('f_rec', 'n_sat', 'rho_dechannel', 'amorphous_density', 'vacancy_sites'):
+        v = getattr(a, name)
+        if v is not None:
+            kw[name] = v
+    if a.dechanneling != 'partner':
+        kw['dechanneling'] = a.dechanneling
+    n = int(a.ions)
+    if n % a.steps:
+        n += a.steps - n % a.steps                      # n_ions must be a multiple of the dose steps
+    r = C.implant_si(a.ion, a.kev, a.dose, tilt=a.tilt, twist=a.twist, n_ions=n, depth=a.depth, oxide=a.oxide,
+                     damage=not a.no_damage, n_batches=a.steps, threads=a.threads, divergence=a.divergence, **kw)
+    F = r.FIN
+    stopped = F[:, 4] == 0
+    x = F[stopped, 0]
+    edges = np.arange(0.0, a.oxide + a.depth + a.bin, a.bin)
+    conc, err, deeper = r.concentration(edges)
+    grp = np.arange(len(F)) % 20
+    means = np.array([F[stopped & (grp == g), 0].mean() for g in range(20)])
+    os.makedirs(a.out, exist_ok=True)
+    notes = []
+    if a.preset or a.stopping or a.hobler_table:
+        notes.append('channel stopping option in use: a published CALIBRATION, valid for the ion and energies it was fitted for (VALIDATION.md)')
+    else:
+        notes.append('default srim stopping: channelled tails of on-axis implants come out too shallow (boron about 20 %; VALIDATION.md); '
+                     "for boron use --preset boron_imsil")
+    if a.dechanneling != 'partner' or a.rho_dechannel is not None:
+        notes.append('de-channeling option in use: not an adopted default (VALIDATION.md, Phases 5r-5x)')
+    summ = {'engine': 'openimplant crystal ((100) Si, statistical dose model)',
+            'ion': a.ion, 'energy_keV': a.kev, 'dose_cm2': a.dose, 'tilt_deg': a.tilt, 'twist_deg': a.twist, 'oxide_A': a.oxide,
+            'crystal_depth_A': a.depth, 'divergence_deg': a.divergence, 'damage': not a.no_damage, 'dose_steps': a.steps,
+            'options': {k: (v if not isinstance(v, float) else float(v)) for k, v in kw.items()},
+            'ions': int(len(F)), 'seconds': float(r.seconds),
+            'fraction_stopped': float(stopped.mean()), 'fraction_backscattered': float((F[:, 4] == 1).mean()),
+            'fraction_transmitted': float((F[:, 4] == 2).mean()),
+            'mean_depth_A': {'value': float(x.mean()), 'stderr': float(means.std(ddof=1) / np.sqrt(20))},
+            'depth_99_percent_A': float(np.percentile(x, 99)),
+            'f_rec': r.f_rec, 'n_sat_cm3': r.n_sat,
+            'amorphous_layers_A': [[float(u), float(v)] for u, v in r.amorphous_layers()] if not a.no_damage else [],
+            'errors': 'standard errors from 20 interleaved groups of ions', 'notes': notes}
+    with open(os.path.join(a.out, 'summary.json'), 'w', newline='\n') as fh:
+        json.dump(summ, fh, indent=1)
+    with open(os.path.join(a.out, 'profile.csv'), 'w', newline='\n') as fh:
+        fh.write('depth_A,concentration_cm3,stderr_cm3,ions_in_or_beyond_bin\n')
+        for d, c, e, k in zip(0.5 * (edges[:-1] + edges[1:]), conc, err, deeper):
+            fh.write('%.1f,%.6g,%.3g,%d\n' % (d, c, e, k))
+    with open(os.path.join(a.out, 'damage.csv'), 'w', newline='\n') as fh:
+        fh.write('depth_A,stable_frenkel_pairs_cm3,generated_pairs_cm3\n')
+        for d, c, g in zip(r.depth_grid, r.frenkel, r.generated):
+            fh.write('%.1f,%.6g,%.6g\n' % (d, c, g))
+    print('%d ions in %.1f s' % (len(F), r.seconds))
+    print('  stopped %.4f, backscattered %.4f, transmitted %.4f' % (summ['fraction_stopped'], summ['fraction_backscattered'], summ['fraction_transmitted']))
+    print('  mean depth %.1f +- %.1f A; 99 %% of the ions shallower than %.0f A' % (x.mean(), summ['mean_depth_A']['stderr'], summ['depth_99_percent_A']))
+    print('  peak concentration %.3g cm^-3 at %.0f A' % (conc.max(), 0.5 * (edges[:-1] + edges[1:])[int(np.argmax(conc))]))
+    if summ['amorphous_layers_A']:
+        print('  amorphous layer(s) (A): ' + ', '.join('%.0f - %.0f' % (u, v) for u, v in summ['amorphous_layers_A']))
+    if summ['fraction_transmitted'] > 0.001:
+        print('  WARNING: %.2f %% of the ions left through the back: increase --depth' % (100 * summ['fraction_transmitted']))
+    for t in notes:
+        print('  note: ' + t)
+    print('written to', a.out, '(summary.json, profile.csv, damage.csv)')
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog='openimplant')
     sub = p.add_subparsers(dest='cmd', required=True)
-    r = sub.add_parser('run', help='run a TRIM.IN file with the fast engine')
+    r = sub.add_parser('run', help='run a TRIM.IN file with the fast engine (amorphous targets)')
     r.add_argument('trim_in')
     r.add_argument('-n', '--ions', type=int, default=None, help='number of ions (default: from TRIM.IN)')
     r.add_argument('-t', '--threads', type=int, default=None)
@@ -16,7 +99,34 @@ def main(argv=None):
     r.add_argument('--chunk', type=int, default=64)
     r.add_argument('--sequential', action='store_true',
                    help='one thread, random numbers used exactly as TRIM does')
+    c = sub.add_parser('crystal', help='implant into (100) silicon: channeling and dose effects')
+    c.add_argument('ion', help='B, P or As (others: give --f-rec and --n-sat, or --no-damage)')
+    c.add_argument('kev', type=float, help='energy in keV')
+    c.add_argument('dose', type=float, help='dose in cm^-2, e.g. 1e13')
+    c.add_argument('--depth', type=float, required=True, help='thickness of the simulated crystal in A (deeper than the deepest ion)')
+    c.add_argument('--tilt', type=float, default=7.0)
+    c.add_argument('--twist', type=float, default=30.0)
+    c.add_argument('--oxide', type=float, default=0.0, help='amorphous SiO2 on top, A')
+    c.add_argument('--divergence', type=float, default=0.0, help='beam divergence, degrees')
+    c.add_argument('--temperature', type=float, default=None, help='K (default 300)')
+    c.add_argument('-n', '--ions', type=int, default=102400)
+    c.add_argument('-t', '--threads', type=int, default=None)
+    c.add_argument('-o', '--out', default='openimplant_out')
+    c.add_argument('--bin', type=float, default=50.0, help='bin width of profile.csv, A')
+    c.add_argument('--steps', type=int, default=400, help='dose steps of the damage model')
+    c.add_argument('--no-damage', action='store_true', help='perfect crystal for every ion (low dose)')
+    c.add_argument('--preset', default=None, help="named calibration, e.g. boron_imsil (boron)")
+    c.add_argument('--stopping', default=None, help="srim (default), hobler, hobler_srim")
+    c.add_argument('--hobler-table', dest='hobler_table', default=None, help='imsil (boron, phosphorus)')
+    c.add_argument('--f-rec', dest='f_rec', type=float, default=None)
+    c.add_argument('--n-sat', dest='n_sat', type=float, default=None, help='cm^-3')
+    c.add_argument('--rho-dechannel', dest='rho_dechannel', type=float, default=None, help='cm^-3 (default 2e22)')
+    c.add_argument('--dechanneling', default='partner', choices=('partner', 'interstitial'))
+    c.add_argument('--vacancy-sites', dest='vacancy_sites', default=None, choices=('keep', 'remove'))
+    c.add_argument('--amorphous-density', dest='amorphous_density', type=float, default=None, help='cm^-3: criterion for the amorphous layers')
     a = p.parse_args(argv)
+    if a.cmd == 'crystal':
+        return _crystal(a)
     res = simulate(a.trim_in, n_ions=a.ions, threads=a.threads, chunk=a.chunk, sequential=a.sequential)
     io.write(res, a.out)
     s = io.summary(res)

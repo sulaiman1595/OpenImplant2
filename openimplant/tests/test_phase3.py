@@ -299,3 +299,22 @@ def test_amorphous_density_input():
         C.implant_si('As', 50, 5e14, amorphous_density=0.0, **kw)
     with pytest.raises(ValueError):
         C.implant_si('As', 50, 5e14, damage_model='tian1997', amorphous_at=0.95, amorphous_density=2e22, **kw)
+
+
+def test_command_line_crystal(tmp_path):
+    import json
+    from openimplant.__main__ import main
+    out = str(tmp_path / 'o')
+    main(['crystal', 'As', '50', '5e14', '--depth', '2000', '-n', '700', '--steps', '10', '-o', out])
+    s = json.load(open(out + '/summary.json'))
+    assert s['ions'] == 700 and s['damage'] and len(s['amorphous_layers_A']) == 1
+    assert abs(s['fraction_stopped'] + s['fraction_backscattered'] + s['fraction_transmitted'] - 1) < 1e-12
+    p = np.loadtxt(out + '/profile.csv', delimiter=',', skiprows=1)
+    # the profile integrates to the dose carried by the stopped ions
+    assert abs(np.sum(p[:, 1]) * 50e-8 / (5e14 * s['fraction_stopped']) - 1) < 1e-3
+    d = np.loadtxt(out + '/damage.csv', delimiter=',', skiprows=1)
+    assert d.shape == (100, 3) and d[:, 1].max() > 1e22
+    main(['crystal', 'B', '15', '1e13', '--depth', '6000', '--tilt', '0', '--twist', '0', '--no-damage', '--preset', 'boron_imsil',
+          '-n', '405', '--steps', '10', '-o', out])
+    s = json.load(open(out + '/summary.json'))
+    assert s['ions'] == 410 and s['options'] == {'preset': 'boron_imsil'} and s['amorphous_layers_A'] == []

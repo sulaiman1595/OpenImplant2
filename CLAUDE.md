@@ -57,7 +57,7 @@ BENCHMARKS.md           speed measurements (cloud machine and the PC; crystal en
 MISSING.md              sources and details still missing, per phase
 openimplant/            the simulator (package)
   __init__.py           exports simulate, Target, Result
-  __main__.py           command line: python -m openimplant run TRIM.IN ...
+  __main__.py           command line: python -m openimplant run TRIM.IN ... | crystal ION KEV DOSE ...
   engine.py             amorphous (TRIM) engine wrapper: Target (arrays from lunasrim's
                         TrimTarget), Result (tallies, errors), beam_directions (tilt,
                         twist, divergence), simulate()
@@ -77,7 +77,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (78 tests)
+  tests/                pytest suite (79 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -103,6 +103,7 @@ repository root so that `import openimplant` finds the package.
 ```
 python -m openimplant run path/to/TRIM.IN -n 100000 -t 16 -o out      # amorphous, fast mode
 python -m openimplant run path/to/TRIM.IN --sequential                 # random numbers as TRIM
+python -m openimplant crystal B 35 1e13 --depth 20000 --tilt 0 --twist 0 --oxide 16 --no-damage --preset boron_imsil -o out   # crystal
 python examples/phase2_demo.py                                          # TCAD outputs demo
 ```
 Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
@@ -110,7 +111,7 @@ Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
 
 ## Tests and gates
 ```
-python -m pytest openimplant/tests -q                    # 78 tests, about 1.5-2 min on 2 cores
+python -m pytest openimplant/tests -q                    # 79 tests, about 1.5-2 min on 2 cores
 python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
 python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
 python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
