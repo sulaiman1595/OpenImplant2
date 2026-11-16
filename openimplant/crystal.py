@@ -776,6 +776,8 @@ def implant_kadm(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_windows=32, dept
     nper = int(round(dose * area))
     if nper < 1:
         raise ValueError('dose x window area = %.3g ions: use larger windows (window_cells)' % (dose * area))
+    if PRESETS.get(kw.get('preset'), {}).get('dose'):
+        raise ValueError('preset %r sets options of the statistical dose model (implant_si); it does not apply to implant_kadm' % kw['preset'])
     st = Setup(ion, energy_kev, depth, temperature=temperature, cascades=True, e_disp=15.0, **kw)
     G = KD.geometry(A_SI, depth, window_cells=window_cells, r0=0.4, pa=pa, temperature=temperature,
                     amorph_cell=amorph_cell, amorphous_is_si=amorphous_is_si)

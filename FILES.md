@@ -737,3 +737,4 @@ Total files listed below: 589
 | `validation/phase5al/addition.py` (+ log) | Phase 5al addition: the passing reading and srim with the dose model (default and weak rule) at 8.1e10 and 1.2e12 |
 | `validation/phase5am/METRIC.md`, `compare_cai_damage.py` (+ log, json), `addition.py` (+ log) | Phase 5am: srim and three arsenic table readings, damage off / weak rule / default rule, against Cai's five arsenic curves at absolute levels (16 A oxide); addition: the on-axis curves with 5 A |
 | `validation/phase5an/regress.sh` (+ pytest.log, regress_*.log / .diff), `preset_identity.log` | Phase 5an: presets 'phosphorus_imsil' and 'arsenic_weak': regression and identity with the validated runs |
+| `validation/phase5an/seq_presets.py` (+ log) | Phase 5an addition: the Posselt 2005 sequences with the presets combined (1 of 6 curves) |

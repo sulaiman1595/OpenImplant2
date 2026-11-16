@@ -2511,3 +2511,10 @@ What the presets were checked against, and their limits: README.md ("Recommended
 the phases named above. They are CALIBRATIONS (R5): phosphorus and arsenic in (100) silicon, at the
 energies and doses of those data; the unverified arsenic table reading of Phase 5al is NOT part of
 'arsenic_weak'.
+ADDITION (after a review of the settings page; validation/phase5an/seq_presets.py): the six measured
+sequence curves of Posselt 2005 (Phase 5ak quantities, oxide 5 A, hand-over 'continue') run with the
+PRESETS as they are, i.e. boron steps with the default de-channeling rule, arsenic steps with the weak
+one: arsenic after boron 1 of 3 curves (R off by up to 16 %), boron after arsenic 0 of 3 (R +19 to +22 %
+at the top levels, -12 to -29 % below). Phase 5ak, same rule in both steps: weak 5 of 6, default 0 of 6.
+So the presets do not cover sequences; for those the boron step needs rho_dechannel = 2 N_Si as well
+(README.md says so). implant_kadm refuses the two dose presets (they are options of implant_si).

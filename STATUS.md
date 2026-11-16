@@ -599,5 +599,9 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - By the user's decision (2026-11-16): preset='phosphorus_imsil' and preset='arsenic_weak', opt-in,
   defaults unchanged (83 tests; gate4 and cached runs identical; the presets reproduce the validated
   runs bit for bit). README.md has the table of recommended settings and their limits.
+- Sequences with the presets as they are: 1 of 6 measured curves (boron_imsil keeps the default
+  rule); with the weak rule in the boron step too, 5 of 6 (Phase 5ak). README says so.
+- Not compared with any measurement: amorphous_layers() with the two new presets; arsenic above
+  5e14 off axis / 1.3e14 on axis.
 - Decisions 1 and 2 of CONTINUE.md are closed by this (no default was changed). Decision 3
   (amorphisation criterion) is unchanged and still the user's.

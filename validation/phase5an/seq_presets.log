@@ -1,0 +1,14 @@
+Phase 5an: sequences with the presets (boron_imsil: default rule; arsenic_weak: weak rule), hand-over continue, oxide 5 A
+As 1.3e11 after B 5.6e15: R measured 0.80 0.61 0.53 | simulated 0.86 0.57 0.48 | +8 % -7 % -8 %   REPRODUCES
+      absolute depth of the second implant against SIMS: +11 % -5 % -16 %
+As 1.0e12 after B 5.6e15: R measured 0.93 0.68 0.55 0.52 0.47 | simulated 0.84 0.57 0.50 0.47 0.46 | -10 % -16 % -11 % -9 % -3 %
+      absolute depth of the second implant against SIMS: -3 % -11 % -17 % -19 % -20 %
+As 1.0e13 after B 5.6e15: R measured 0.86 0.76 0.67 0.61 0.56 | simulated 0.83 0.66 0.57 0.52 0.50 | -3 % -13 % -15 % -15 % -11 %
+      absolute depth of the second implant against SIMS: +0 % -10 % -16 % -20 % -21 %
+B 5.5e15 after As 1.1e13: R measured 0.93 0.92 0.91 0.94 | simulated 0.92 0.85 0.72 0.66 | -1 % -8 % -21 % -29 %
+      absolute depth of the second implant against SIMS: -18 % -23 % -29 % -31 %
+B 6.4e15 after As 7.6e13: R measured 0.74 0.70 0.68 0.72 | simulated 0.88 0.81 0.67 0.62 | +19 % +14 % -2 % -14 %
+      absolute depth of the second implant against SIMS: -2 % -5 % -11 % -17 %
+B 1.0e16 after As 1.3e14: R measured 0.72 0.68 0.66 0.69 | simulated 0.88 0.80 0.67 0.61 | +22 % +18 % +1 % -12 %
+      absolute depth of the second implant against SIMS: +1 % -3 % -8 % -14 %
+with the presets: arsenic after boron 1 of 3, boron after arsenic 0 of 3 (Phase 5ak, same rule in both steps: weak 2 and 3, default 0 and 0)

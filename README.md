@@ -106,21 +106,53 @@ from openimplant import crystal as C
 first = C.implant_si('B', 35, 5.6e15, tilt=0, twist=0, depth=12000, oxide=5, n_ions=102400, preset='boron_imsil')
 second = C.implant_si('As', 50, 1e13, tilt=0, twist=0, depth=12000, oxide=5, n_ions=102400, seed=(1, 2),
                       prior_damage=first, prior_rule='continue')      # or 'sum'; one of them must be given
+# (this shows the mechanics only: with the default de-channeling rule in both steps the measured
+#  sequences are NOT reproduced; see "Recommended settings" below for the options that are)
 ```
 The second implant starts from the damage of the first (same depth and oxide in both calls).
 
 ## Recommended settings for (100) silicon, and their known limits (2026-11-16)
 Defaults are unchanged; each line below is an opt-in preset, a CALIBRATION valid for its ion only.
-| ion | use | what it sets | checked against | how far off it can be |
-|---|---|---|---|---|
-| boron | `preset='boron_imsil'` | IMSIL boron channel stopping | Cai 1999, Park 1991, Hobler 1990 / 1991, Posselt 2005 (5-150 keV, on axis and tilted, 0-40 nm oxide) | usually within 5-10 %; 15-17 keV on <100> 6-14 % too shallow; high doses on axis (5e15): the default dose model is 13-21 % too shallow near the top |
-| phosphorus | `preset='phosphorus_imsil'` | IMSIL phosphorus stopping, f_rec 0.8, N_sat = N_Si, de-channeling five times weaker than the default | Herzog 1995 (25 keV, 1e13-1e15), Posselt 2003 (140 keV, a closely related setting) | never a complete pass: misses up to about 13 %; needs a thin oxide (10-15 A); planar / minor-axis channeling: shape right, shoulder height within about 50 % |
-| arsenic | `preset='arsenic_weak'` | default stopping, de-channeling five times weaker than the default | Posselt 2005 (50 keV on axis, 8e10-1.3e14), Cai 1999 (1e13) | three of five Posselt curves within 10 % at 5 A oxide; no arsenic channel stopping, so the deepest channelled ions stop too early; results move by tens of percent between 0 and 15 A of oxide |
+| ion | use | what it sets |
+|---|---|---|
+| boron | `preset='boron_imsil'` | IMSIL boron channel stopping. Nothing else: the dose model stays the default. |
+| phosphorus | `preset='phosphorus_imsil'` | IMSIL phosphorus channel stopping; damage numbers f_rec = 0.8 and N_sat = N_Si (IMSIL's, Herzog 1995) instead of 1.0 and 2e22; de-channeling rule five times weaker than the default (rho_dechannel = 2 N_Si); the criterion read by amorphous_layers() pinned at the default 2e22. |
+| arsenic | `preset='arsenic_weak'` | default stopping; de-channeling rule five times weaker than the default; amorphous_layers() criterion pinned at 2e22. |
+
+What each was checked against (run with exactly these options unless a note says otherwise) and where it fails:
+- **boron_imsil**: Cai 1999, Park 1991, Hobler 1990 / 1991, Posselt 2005, 5-150 keV, on axis and tilted, 0-40 nm
+  oxide, mostly 1e13-1e14: usually within 5-10 %. Limits: 15-17 keV on <100> 6-14 % too shallow; on axis at
+  5.6e15 the (default) dose model is 13-21 % too shallow near the top; along <110> see VALIDATION.md.
+- **phosphorus_imsil**: Herzog 1995, 25 keV, 7 deg and on axis, 1.3e13-1.5e15 (Phases 5r, 5ai): with 10 A oxide
+  most levels within 10 %, misses up to about 13 %; WITHOUT oxide up to 24 % too deep. Closely related
+  settings, not the preset itself: Posselt 2003, 140 keV (Phase 5w: the interstitial mode, which behaves the
+  same within about 1 point) within 10-13 % with 15 A oxide; planar and [211] channeling (Phase 5ah: default
+  f_rec / N_sat): shape right, shoulder height within about 50 %. Limits: on a BARE surface near a channel it
+  overshoots (Tian's 80 keV, 5e14, on axis: +37 % in depth; +13 % with 16 A; off axis at 7/30 within 2-9 %).
+  Highest dose run: 1.5e15 (25 keV), 5e15 (140 keV, related setting).
+- **arsenic_weak**: Posselt 2005, 50 keV on axis, 8e10-1.3e14, 5 A oxide assumed (Phases 5aj, 5al): three of
+  five curves within 10 %, the others up to 17 % short in the tail; Cai 1999, 1e13 (Phase 5am): 180 keV on
+  axis fits with 10 A oxide, 50 keV on axis fits at none of 5, 10, 16 A; Tian's 50 keV at 1e14-5e14, 7/30
+  (Phase 5v): 4-9 %. Limits: there is no arsenic channel stopping, so the deepest channelled ions stop too
+  early (profiles end near 450 nm at 50 keV where the measurement runs past 500 nm); near a channel on a
+  bare surface it overshoots (Tian 1e14 at 1 deg: +19 %); results move by tens of percent between 0 and 15 A
+  of oxide. HIGHEST DOSE CHECKED: 5e14 off axis, 1.3e14 on axis: below typical source / drain doses.
+- **amorphous layers**: with the phosphorus and arsenic presets amorphous_layers() has not been compared
+  with any measurement.
+- **Implant sequences** (prior_damage): the presets as they are do NOT reproduce the measured sequences of
+  Posselt 2005 (1 of 6 curves, validation/phase5an/seq_presets.log), because 'boron_imsil' keeps the default
+  de-channeling rule. With the weak rule in the boron step as well, 5 of 6 (Phase 5ak):
+```python
+from openimplant import crystal as C
+N_SI = 8.0 / C.A_SI ** 3 * 1e24
+first = C.implant_si('B', 35, 5.6e15, tilt=0, twist=0, depth=12000, oxide=5, n_ions=102400, preset='boron_imsil', rho_dechannel=2 * N_SI)
+second = C.implant_si('As', 50, 1e13, tilt=0, twist=0, depth=12000, oxide=5, n_ions=102400, seed=(1, 2),
+                      preset='arsenic_weak', prior_damage=first, prior_rule='continue')
+```
 Always give the oxide you believe is on the wafer (`oxide=` in A): for on-axis implants it matters as
 much as the model. Without a preset (the default) phosphorus and arsenic profiles near a channel come
 out 15-50 % too shallow from about 1e13-1e14 cm^-2 on. Details and numbers: SCORECARD.md, VALIDATION.md.
 ```python
-from openimplant import crystal as C
 r = C.implant_si('As', 50, 1e14, tilt=0, twist=0, depth=12000, oxide=5, n_ions=102400, preset='arsenic_weak')
 r = C.implant_si('P', 25, 1e14, tilt=7, twist=0, depth=8000, oxide=10, n_ions=102400, preset='phosphorus_imsil')
 ```

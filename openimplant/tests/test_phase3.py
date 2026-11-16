@@ -417,6 +417,8 @@ def test_presets_phosphorus_arsenic():
         C.implant_si('As', 50, 1e14, preset='arsenic_weak', rho_dechannel=1e22, **kw)   # clash
     with pytest.raises(ValueError):
         C.implant_si('P', 25, 1e14, preset='phosphorus_imsil', dechanneling='interstitial', vacancy_sites='remove', **kw)
+    with pytest.raises(ValueError):
+        C.implant_kadm('As', 50, 1e13, preset='arsenic_weak')                      # dose presets belong to implant_si
     # without damage the arsenic preset changes nothing (it has no stopping of its own)
     s0 = C.simulate_si('As', 50, n_ions=400, thickness=6000.0); s1 = C.simulate_si('As', 50, n_ions=400, thickness=6000.0, preset='arsenic_weak')
     assert np.array_equal(s0.FIN, s1.FIN)
