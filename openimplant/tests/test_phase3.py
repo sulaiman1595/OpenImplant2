@@ -377,3 +377,22 @@ def test_prior_damage_sequence():
     # and the earlier damage de-channels the boron
     md = lambda r: r.FIN[r.FIN[:, 4] == 0, 0].mean()
     assert md(bc) < 0.9 * md(b0) and md(bs) < 0.9 * md(b0)
+
+
+def test_prior_damage_other_models():
+    """Phase 5ak: prior_damage with damage_model='tian1997' (the paper's own rule) and with dechanneling='interstitial'"""
+    import copy
+    kw = dict(tilt=0.0, twist=0.0, depth=6000.0, oxide=5.0)
+    for extra, rules in ((dict(damage_model='tian1997', amorphous_at=0.95), (None, 'continue')),
+                         (dict(dechanneling='interstitial', vacancy_sites='remove'), ('continue', 'sum'))):
+        a = C.implant_si('As', 50, 5e13, n_ions=3200, n_batches=200, **kw, **extra)
+        z = copy.copy(a); z.frenkel = np.zeros(100)
+        for rule in rules:
+            r = C.implant_si('As', 50, 5e13, n_ions=3200, n_batches=200, prior_damage=z, prior_rule=rule, **kw, **extra)
+            assert np.array_equal(r.FIN, a.FIN) and np.array_equal(r.frenkel, a.frenkel)
+        full = C.implant_si('As', 50, 1e14, n_ions=6400, n_batches=400, **kw, **extra)
+        cont = C.implant_si('As', 50, 5e13, n_ions=3200, n_batches=200, prior_damage=a, prior_rule='continue', seed=(7, 11), **kw, **extra)
+        assert abs(cont.frenkel.sum() / full.frenkel.sum() - 1) < 0.06
+        assert np.all(cont.frenkel >= a.frenkel - 1e-6 * a.frenkel.max())
+    with pytest.raises(ValueError):
+        C.implant_si('As', 50, 5e13, n_ions=800, prior_damage=a, prior_rule='sum', damage_model='tian1997', amorphous_at=0.95, **kw)   # other damage model

@@ -12,19 +12,17 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
    dechanneling='interstitial', vacancy_sites='remove', f_rec=0.8, n_sat=N_Si. Evidence: Phases 5n,
    5r, 5u, 5w (Herzog 25 keV; Posselt 140 keV). It never passed a pre-set rule completely (misses of
    0.3-3 points outside 10 %), and it needs a thin oxide (10-15 A, assumed in both data sets).
-2. The default strength of the de-channeling rule (rho_a = 2e22 cm^-3, one number for all species):
-   too high for phosphorus by about five (thin oxide assumed); too high for arsenic (Phase 5aj,
-   Posselt 2005, 50 keV on axis, 1.2e13-1.3e14: default 17-51 % too shallow at any oxide 0-15 A; the
-   five times weaker rule is about right with the 5 A oxide the authors assume, too weak without
-   oxide, too strong with 15 A: the factor is tied to the oxide); too high for boron at 35 keV on
-   axis, 5.6e15 (Phase 5aj: default 13-21 % too shallow at any oxide; weak rule 12-21 % too deep at
-   0-5 A, within 8 % at 15 A or with 0.5 deg divergence), which is in tension with Phase 5ae below; and the implant sequences of the same report (Phase
-   5ak: how much a first implant changes the second's depth) are reproduced with the weak rule in 5
-   of 6 curves and with the default in none;
-   about right for boron near axis on a bare surface (Phase 5v)
-   and on axis at 80 keV, 2e15 / 5e15, with an assumed 16 A oxide (Phase 5ae: default within 7 %, weak
-   rule within 10 % on the deep side: compatible with both; a short lever, since boron's damage
-   saturates low).
+2. The default strength of the de-channeling rule (rho_a = 2e22 cm^-3, one number for all species).
+   What each data set says (default rule against the five times weaker one, rho_dechannel = 2 N_Si):
+   | species, data | default rule | weak rule | note |
+   |---|---|---|---|
+   | P 25 keV, 7 deg and on axis, 1e14-1e15 (Herzog; 5r, 5u, 5ai) | 6-35 % too shallow | closer; near-fit with 10 A | oxide assumed |
+   | P 140 keV, on axis and 7 deg (Posselt 2003; 5w) | too shallow | within 10-13 % with 15 A | oxide assumed |
+   | As 50 keV on axis, 1.2e13-1.3e14 (Posselt 2005; 5aj) | 17-51 % too shallow, any oxide | fits 2 of 3 at 5 A; too weak at 0 A, too strong at 15 A | factor tied to the oxide |
+   | B 35 keV on axis, 5.6e15 (Posselt 2005; 5aj) | 13-21 % too shallow, any oxide | 12-21 % too deep at 0-5 A; within 8 % at 15 A | between the two |
+   | B then As, As then B (Posselt 2005; 5ak): change of depth | 0 of 6 curves | 5 of 6 curves | same samples as 5aj: not independent |
+   | B 80 keV on axis, 2e15 / 5e15 (Tian; 5ae) | within 7 % | within 10 %, deep side | 16 A oxide assumed; short lever |
+   | B, P, As off axis and near axis, bare (Tian curves; 5v) | about right for boron | better off axis, too deep near axis | - |
    Options: per-species rho_a, a new default, the interstitial mode. Any of them changes default
    results (R6). Note: amorphous_layers() uses the same density as its criterion, and the interstitial
    mode has no criterion; a weaker default would silently change or empty the amorphous layers. The
@@ -113,7 +111,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   (Phase 5ak; same depth and oxide in both calls; give the second call another seed). No preset, no
   default, no command-line form.
 - Command line for the crystal engine: `python -m openimplant crystal ION KEV DOSE --depth A ...`
-  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 81.
+  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 82.
 - Speed on this PC (BENCHMARKS.md): amorphous engine x520-x804 lunasrim on 16 threads (2026-11-14);
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 

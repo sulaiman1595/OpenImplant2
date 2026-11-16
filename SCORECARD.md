@@ -60,7 +60,7 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5ak).
 ## Implant sequences (one implant's damage acting on the next; option prior_damage, off by default)
 | data | setting | result | phase |
 |---|---|---|---|
-| B 35 keV 5.6e15 then As 50 keV; As 50 keV then B 35 keV; on axis (Posselt 2005): change of depth caused by the first implant | weak rule, 5 A oxide | 5 of 6 curves within 10 % (mean 4-5 %) | Phase 5ak |
+| B 35 keV 5.6e15 then As 50 keV; As 50 keV then B 35 keV; on axis (Posselt 2005): change of depth caused by the first implant | weak rule, 5 A oxide | the change: 5 of 6 curves within 10 % (mean 4-5 %). The second profile itself: boron after arsenic within 9 %, arsenic after boron off by up to 11-22 % | Phase 5ak |
 | the same | default rule | 0 of 6 (mean 13-28 %) | Phase 5ak |
 
 ## Arsenic in (100) silicon (no channel stopping available)
