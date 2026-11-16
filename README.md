@@ -99,3 +99,12 @@ r = C.implant_si('B', 35, 1e13, tilt=0, twist=0, n_ions=51200, depth=20000, oxid
 Both fit the Cai et al. boron SIMS (1e13 cm^-2, 15-80 keV, <100> on axis and 7/30) within 10 %
 (VALIDATION.md, Phase 5k). Known limit: along <110> the channelled ions come out 30-40 % too deep
 (Phase 5l, open). Not validated: other ions, higher doses.
+
+### Implant sequences in the crystal (Phase 5ak; off by default, experimental)
+```python
+from openimplant import crystal as C
+first = C.implant_si('B', 35, 5.6e15, tilt=0, twist=0, depth=12000, oxide=5, n_ions=102400, preset='boron_imsil')
+second = C.implant_si('As', 50, 1e13, tilt=0, twist=0, depth=12000, oxide=5, n_ions=102400, seed=(1, 2),
+                      prior_damage=first, prior_rule='continue')      # or 'sum'; one of them must be given
+```
+The second implant starts from the damage of the first (same depth and oxide in both calls).

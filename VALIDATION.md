@@ -2306,3 +2306,57 @@ What the numbers show:
   rule is far too strong for arsenic whatever the oxide; the five times weaker one is about right
   with the assumed 5 A, too weak without oxide, too strong with 15 A.
 Nothing is adopted or changed.
+
+## Phase 5ak - implant sequences in the crystal: B 35 keV then As 50 keV, As then B, along [001] (Posselt et al., FZR-448) (2026-11-16)
+Branch phase5ak-implant-sequence. New option implant_si(prior_damage=earlier result, prior_rule=
+'continue' | 'sum'), OFF by default (commit eff214b): the damage profile of an earlier implant is the
+starting damage of the next (Tian et al. 1997, sect. III). With damage_model='tian1997' the rule is
+the paper's ('continue'); with the default model, where N_sat differs between species and no source
+read says what happens then, prior_rule is a required input: 'continue' (the new ion's accumulation
+law acts on the total; nothing added above its N_sat, nothing removed) or 'sum' (own damage as in a
+single implant, de-channeling sees earlier + own; Posselt's rule for Crystal-TRIM transferred).
+Regression (validation/phase5ak/regress.sh): 81 tests pass (one new: refusals; a prior without damage
+changes nothing; a split arsenic dose with 'continue' gives the damage of the single implant within
+6 %, 'sum' ends higher; boron after arsenic damage above boron's N_sat removes nothing; the earlier
+damage makes boron shallower); gate4 identical to the reference log (timings apart); three cached
+runs of Phases 5ai / 5aj reproduced bit for bit. No kernel change.
+
+Comparison (METRIC.md and the curves committed before it, 3eca249; log compare_seq.log). Quantity:
+R = depth at a fixed C / fluence with the pre-implant / depth without it, simulated against
+measured; a combination REPRODUCES a curve if every R is within 10 % of the measured R. Curves
+reproduced (three arsenic-after-boron, three boron-after-arsenic) and mean absolute deviation of R:
+| oxide | de-channeling rule | hand-over rule | As after B 5.6e15 | B after As |
+|---|---|---|---|---|
+| 5 A | default | continue / sum | 0 of 3 (28 %) | 0 of 3 (13 %) |
+| 5 A | weak | continue / sum | 2 of 3 (5 %) | 3 of 3 (4 %) |
+| 15 A | default | continue / sum | 1 of 3 (17 %) | 0 of 3 (14 %) |
+| 15 A | weak | continue / sum | 1 of 3 (9 %) | 3 of 3 (3 %) |
+Jackknife errors of R: 0.00-0.02. Examples (5 A, weak rule, 'continue'; measured R / simulated R):
+As 1.0e12 after B: 0.93 0.68 0.55 0.52 0.47 / 0.92 0.63 0.55 0.52 0.50; As 1.0e13 after B: 0.86 0.76 0.67 0.61
+0.56 / 0.90 0.73 0.63 0.56 0.53; B 6.4e15 after As 7.6e13: 0.74 0.70 0.68 0.72 / 0.72 0.66 0.70 0.76; B 1.0e16
+after As 1.3e14: 0.72 0.68 0.66 0.69 / 0.69 0.63 0.65 0.71; B 5.5e15 after As 1.1e13: 0.93 0.92 0.91 0.94 /
+0.88 0.87 0.92 0.95. The one miss at 5 A: As 1.3e11 after B, top level (R 0.94 against 0.80; the other
+two levels +2 %); that SIMS curve is the noisiest (maximum at 10 nm, integral 0.92 of the fluence).
+Default rule at 5 A: arsenic after boron 7-41 % too low in R (the boron damage de-channels arsenic
+far too much), boron after arsenic 15-22 % too high at the upper levels and 22-28 % too low at the
+lower ones for the smallest arsenic dose.
+RESULT by the statements fixed beforehand: with the weak de-channeling rule the sequences are
+reproduced in 5 of 6 curves at the authors' 5 A oxide (4 of 6 at 15 A); with the default rule in 0 of
+6 (1 of 6 at 15 A). The two hand-over rules give the same result within 3 % in R everywhere: these
+data do not tell them apart.
+Reported (absolute depth of the second implant against SIMS, 5 A, weak rule, 'continue'): boron after
+arsenic +0 to +9 %; arsenic after boron +22 to -17 % (the short maximum range of the srim arsenic
+stopping, Phase 5aj, shows in the lower levels).
+What the numbers show, and what they do not:
+- The effect of an earlier implant on the next one's channeling is reproduced in size, in both
+  orders, when the de-channeling rule is five times weaker than the default, and not with the
+  default. This is the same verdict as the single implants of Phase 5aj, now from the difference
+  between two profiles, where stopping and oxide largely cancel.
+- It is a joint test (METRIC.md): damage level left by the first implant x rule strength x hand-over
+  rule. That the weak rule works in both orders (boron damage acting on arsenic, arsenic damage on
+  boron) says the PRODUCT is about right for both species' damage; it does not show that each
+  factor is.
+- 'continue' against 'sum': not distinguished here (the second implant's own damage matters little
+  at these fluences, or the first is already saturated); the split-dose test shows that they differ
+  in principle. Neither is adopted as a default.
+Nothing is adopted; no default changes.

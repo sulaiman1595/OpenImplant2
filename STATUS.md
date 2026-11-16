@@ -553,3 +553,12 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   verdict on the rule does not depend on it.
 - Not done: the two implant sequences of the report (B then As, As then B): no sequence of crystal
   implants in this code.
+
+### Phase 5ak - implant sequences in the crystal (branch phase5ak-implant-sequence)
+- New option, OFF by default: implant_si(prior_damage=earlier result, prior_rule='continue' | 'sum').
+  Same depth, oxide and damage model required. Default path bit for bit (81 tests, gate4, cached runs).
+- Against Posselt 2005 Figs. 1(b), 2(b) (ratio of depths with / without the pre-implant): weak
+  de-channeling rule reproduces 5 of 6 curves at 5 A oxide (mean deviation 4-5 %); default rule 0 of 6
+  (13-28 %). The two hand-over rules are not distinguished by these data.
+- Not done: sequences with dechanneling='interstitial' or damage_model='tian1997' against data; a
+  command-line form; Tian 1997 Figs. 5, 6 (As + B, Si + B: scan too poor to digitise).

@@ -371,3 +371,10 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   Posselt, Radiat. Eff. Defects Solids 130/131, 87 (1994), which is not held: read, not usable.
 - Implant sequences in the crystal (damage of one implant seen by the next): not implemented; FZR-448
   Figs. 1(b), 2(b) would test it.
+
+## Phase 5ak (2026-11-16)
+- How damage of one species enters the accumulation of the next in the MCIMPL-type model (N_sat per
+  species): not found in any source read. implant_si therefore requires prior_rule ('continue' or
+  'sum'); both are this code's choices. Would be settled by the MCIMPL documentation of multiple
+  implants (not held) or by data that separate the two rules (a second implant whose own damage
+  matters: high dose after a moderate pre-implant of another species).

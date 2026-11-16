@@ -78,7 +78,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (80 tests)
+  tests/                pytest suite (81 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -112,7 +112,7 @@ Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
 
 ## Tests and gates
 ```
-python -m pytest openimplant/tests -q                    # 80 tests, about 1.5-2 min on 2 cores
+python -m pytest openimplant/tests -q                    # 81 tests, about 1.5-2 min on 2 cores
 python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
 python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
 python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
@@ -163,6 +163,7 @@ python validation/phase5ag/read_park2.py; python validation/phase5ag/compare_par
 python validation/phase5ah/digitise_bef.py; python validation/phase5ah/trace_f.py; python validation/phase5ah/compare_bef.py; python validation/phase5ah/supplement.py   # Phase 5ah (Herzog panels b, e, f on (110) wafers), about 45 min
 python validation/phase5ai/calib.py; python validation/phase5ai/twist_scale.py; python validation/phase5ai/calib_bef.py; python validation/phase5ai/scale_bef.py   # Phase 5ai (Herzog: wafer rotation, SIMS integrals), about 40 min
 cd validation/phase5aj; python extract.py; cd ../..; python validation/phase5aj/compare_fzr.py; python validation/phase5aj/plot_fzr.py   # Phase 5aj (Posselt 2005: B 35 keV, As 50 keV on axis), about 1 h
+bash validation/phase5ak/regress.sh; python validation/phase5ak/extract_seq.py; python validation/phase5ak/compare_seq.py   # Phase 5ak (implant sequences, prior_damage), about 45 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

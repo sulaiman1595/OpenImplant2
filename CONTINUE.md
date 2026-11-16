@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5aj (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ak (2026-11-16).
 
 ## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
 1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
@@ -18,7 +18,9 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
    five times weaker rule is about right with the 5 A oxide the authors assume, too weak without
    oxide, too strong with 15 A: the factor is tied to the oxide); too high for boron at 35 keV on
    axis, 5.6e15 (Phase 5aj: default 13-21 % too shallow at any oxide; weak rule 12-21 % too deep at
-   0-5 A, within 8 % at 15 A or with 0.5 deg divergence), which is in tension with Phase 5ae below;
+   0-5 A, within 8 % at 15 A or with 0.5 deg divergence), which is in tension with Phase 5ae below; and the implant sequences of the same report (Phase
+   5ak: how much a first implant changes the second's depth) are reproduced with the weak rule in 5
+   of 6 curves and with the default in none;
    about right for boron near axis on a bare surface (Phase 5v)
    and on axis at 80 keV, 2e15 / 5e15, with an assumed 16 A oxide (Phase 5ae: default within 7 %, weak
    rule within 10 % on the deep side: compatible with both; a short lever, since boron's damage
@@ -48,8 +50,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5aj, pushed with its phase
-  branches (latest: `phase5aj-fzr448`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ak, pushed with its phase
+  branches (latest: `phase5ak-implant-sequence`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -107,8 +109,11 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   and 65 % at 1e14; 0.4 fits 5 of 6 RBS points; RBS and reflectometry disagree with each other.
   Criterion and f_rec are one knob in the dose model (0.4 at f_rec 2.1 = 0.2 at f_rec 0.92).
 - 'tian1997' damage model: worse than the default with 50 or 400 steps (Phases 5e, 5t). Not adopted.
+- Implant sequences: implant_si(..., prior_damage=earlier_result, prior_rule='continue' or 'sum')
+  (Phase 5ak; same depth and oxide in both calls; give the second call another seed). No preset, no
+  default, no command-line form.
 - Command line for the crystal engine: `python -m openimplant crystal ION KEV DOSE --depth A ...`
-  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 80.
+  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 81.
 - Speed on this PC (BENCHMARKS.md): amorphous engine x520-x804 lunasrim on 16 threads (2026-11-14);
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
@@ -133,9 +138,9 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 3. FZR-448 single implants DONE (Phase 5aj; data/posselt2005, read exactly from vector figures).
    Open from it: (i) arsenic's maximum channeled range is too short with srim stopping (profiles end
    near 450 nm, SIMS beyond 500 nm): needs an arsenic channel stopping, none held; (ii) the report's
-   implant SEQUENCES (B then As, As then B; Figs. 1(b), 2(b), curves already extracted for 2(a)) would
-   test a damage hand-over between implants: not implemented in the crystal engine (a possible new
-   option, OFF by default); (iii) an intermediate boron rule strength (between default and weak) was
+   implant SEQUENCES: DONE in Phase 5ak (option implant_si(prior_damage, prior_rule), OFF by default,
+   NOT adopted as anything; weak rule reproduces 5 of 6 curves, default 0; 'continue' and 'sum' not
+   told apart); (iii) an intermediate boron rule strength (between default and weak) was
    not run: it would be a fit to one curve, so only with Tian Fig. 10(b) (Phase 5ae) as a check.
    TIP: look for vector figures first (validation/phase5aj/paths.py lists the paths of a PDF page):
    exact points, no digitising.

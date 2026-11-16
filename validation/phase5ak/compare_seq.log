@@ -1,0 +1,125 @@
+Phase 5ak: implant sequences along [001]; R = depth at fixed C / fluence with the pre-implant / without; REPRODUCES = every R within 10 % of the measured R
+
+=== As 1.3e11 after B 5.6e15 (reference: As 8.1e+10 alone); C / fluence 10^(4.50, 4.25, 4.00)
+   SIMS: depth with 1089 1436 1768 A, alone 1367 2359 3353 A, R = 0.80 0.61 0.53
+   oxide  5 A REF continue R = 0.60+-0.01 0.38+-0.01 0.31+-0.00 | against measured -25 % -38 % -41 %
+                              absolute depth of the second implant against SIMS: -23 % -37 % -46 %  (ions beyond: 818)
+   oxide  5 A REF sum      R = 0.60+-0.01 0.38+-0.01 0.31+-0.00 | against measured -25 % -38 % -41 %
+                              absolute depth of the second implant against SIMS: -23 % -37 % -46 %  (ions beyond: 810)
+   oxide  5 A W   continue R = 0.94+-0.01 0.62+-0.01 0.54+-0.00 | against measured +19 % +2 % +2 %
+                              absolute depth of the second implant against SIMS: +22 % +5 % -7 %  (ions beyond: 2010)
+   oxide  5 A W   sum      R = 0.95+-0.01 0.62+-0.01 0.54+-0.00 | against measured +19 % +2 % +2 %
+                              absolute depth of the second implant against SIMS: +22 % +5 % -7 %  (ions beyond: 2009)
+   oxide 15 A REF continue R = 0.70+-0.01 0.47+-0.00 0.37+-0.00 | against measured -13 % -23 % -29 %
+                              absolute depth of the second implant against SIMS: -27 % -40 % -48 %  (ions beyond: 854)
+   oxide 15 A REF sum      R = 0.69+-0.01 0.47+-0.00 0.37+-0.00 | against measured -13 % -23 % -29 %
+                              absolute depth of the second implant against SIMS: -27 % -40 % -48 %  (ions beyond: 847)
+   oxide 15 A W   continue R = 0.99+-0.02 0.72+-0.01 0.59+-0.01 | against measured +25 % +19 % +13 %
+                              absolute depth of the second implant against SIMS: +6 % -8 % -17 %  (ions beyond: 2234)
+   oxide 15 A W   sum      R = 1.00+-0.02 0.72+-0.01 0.59+-0.01 | against measured +25 % +19 % +13 %
+                              absolute depth of the second implant against SIMS: +6 % -8 % -17 %  (ions beyond: 2258)
+
+=== As 1.0e12 after B 5.6e15 (reference: As 1.2e+12 alone); C / fluence 10^(4.50, 4.25, 4.00, 3.75, 3.50)
+   SIMS: depth with 1246 1527 1786 1990 2160 A, alone 1337 2245 3218 3828 4552 A, R = 0.93 0.68 0.55 0.52 0.47
+   oxide  5 A REF continue R = 0.58+-0.01 0.42+-0.01 0.35+-0.00 0.31+-0.00 0.29+-0.00 | against measured -38 % -39 % -38 % -40 % -38 %
+                              absolute depth of the second implant against SIMS: -34 % -42 % -47 % -50 % -52 %  (ions beyond: 231)
+   oxide  5 A REF sum      R = 0.58+-0.01 0.42+-0.01 0.35+-0.00 0.31+-0.00 0.29+-0.00 | against measured -38 % -39 % -38 % -40 % -39 %
+                              absolute depth of the second implant against SIMS: -34 % -42 % -47 % -50 % -52 %  (ions beyond: 234)
+   oxide  5 A W   continue R = 0.92+-0.01 0.63+-0.01 0.55+-0.00 0.52+-0.00 0.50+-0.00 | against measured -2 % -8 % -0 % -0 % +6 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: +6 % -2 % -7 % -11 % -13 %  (ions beyond: 545)
+   oxide  5 A W   sum      R = 0.91+-0.01 0.63+-0.01 0.55+-0.00 0.52+-0.00 0.50+-0.00 | against measured -2 % -8 % -0 % -0 % +6 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: +6 % -2 % -7 % -11 % -13 %  (ions beyond: 548)
+   oxide 15 A REF continue R = 0.69+-0.01 0.51+-0.00 0.42+-0.00 0.36+-0.00 0.33+-0.00 | against measured -26 % -24 % -24 % -31 % -30 %
+                              absolute depth of the second implant against SIMS: -36 % -44 % -49 % -52 % -54 %  (ions beyond: 228)
+   oxide 15 A REF sum      R = 0.69+-0.01 0.51+-0.00 0.42+-0.00 0.36+-0.00 0.33+-0.00 | against measured -26 % -24 % -24 % -31 % -30 %
+                              absolute depth of the second implant against SIMS: -36 % -44 % -49 % -52 % -53 %  (ions beyond: 215)
+   oxide 15 A W   continue R = 0.96+-0.01 0.72+-0.01 0.60+-0.01 0.55+-0.01 0.52+-0.00 | against measured +3 % +6 % +8 % +6 % +10 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: -8 % -13 % -18 % -21 % -21 %  (ions beyond: 630)
+   oxide 15 A W   sum      R = 0.96+-0.01 0.72+-0.01 0.60+-0.01 0.55+-0.01 0.52+-0.00 | against measured +3 % +6 % +8 % +6 % +10 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: -8 % -14 % -19 % -21 % -21 %  (ions beyond: 627)
+
+=== As 1.0e13 after B 5.6e15 (reference: As 1.2e+13 alone); C / fluence 10^(4.50, 4.25, 4.00, 3.75, 3.50)
+   SIMS: depth with 1127 1403 1662 1891 2096 A, alone 1312 1841 2474 3115 3765 A, R = 0.86 0.76 0.67 0.61 0.56
+   oxide  5 A REF continue R = 0.80+-0.00 0.71+-0.00 0.60+-0.01 0.52+-0.00 0.43+-0.00 | against measured -7 % -7 % -11 % -15 % -23 %
+                              absolute depth of the second implant against SIMS: -31 % -40 % -47 % -51 % -53 %  (ions beyond: 227)
+   oxide  5 A REF sum      R = 0.80+-0.00 0.71+-0.00 0.60+-0.01 0.51+-0.00 0.43+-0.00 | against measured -7 % -7 % -11 % -15 % -23 %
+                              absolute depth of the second implant against SIMS: -31 % -41 % -47 % -51 % -54 %  (ions beyond: 214)
+   oxide  5 A W   continue R = 0.90+-0.01 0.73+-0.01 0.63+-0.01 0.56+-0.01 0.53+-0.01 | against measured +5 % -4 % -7 % -7 % -4 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: +9 % -1 % -8 % -12 % -15 %  (ions beyond: 639)
+   oxide  5 A W   sum      R = 0.90+-0.01 0.73+-0.01 0.63+-0.01 0.56+-0.01 0.53+-0.01 | against measured +5 % -5 % -7 % -8 % -4 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: +9 % -1 % -7 % -13 % -16 %  (ions beyond: 609)
+   oxide 15 A REF continue R = 0.86+-0.00 0.79+-0.00 0.70+-0.01 0.60+-0.00 0.52+-0.01 | against measured +0 % +4 % +4 % -1 % -7 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: -33 % -42 % -48 % -52 % -54 %  (ions beyond: 209)
+   oxide 15 A REF sum      R = 0.86+-0.00 0.79+-0.00 0.70+-0.01 0.59+-0.00 0.51+-0.01 | against measured +0 % +3 % +3 % -2 % -8 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: -33 % -42 % -48 % -52 % -55 %  (ions beyond: 205)
+   oxide 15 A W   continue R = 0.96+-0.01 0.82+-0.01 0.70+-0.01 0.63+-0.01 0.56+-0.01 | against measured +12 % +7 % +4 % +3 % +1 %
+                              absolute depth of the second implant against SIMS: -5 % -13 % -18 % -20 % -21 %  (ions beyond: 569)
+   oxide 15 A W   sum      R = 0.96+-0.01 0.82+-0.01 0.70+-0.01 0.62+-0.01 0.55+-0.01 | against measured +11 % +7 % +4 % +3 % -0 %
+                              absolute depth of the second implant against SIMS: -6 % -13 % -18 % -21 % -22 %  (ions beyond: 594)
+
+=== B 5.5e15 after As 1.1e13 (reference: B 5.6e+15 alone); C / fluence 10^(4.00, 3.50, 3.00, 2.50)
+   SIMS: depth with 2759 3184 3709 4116 A, alone 2970 3479 4070 4398 A, R = 0.93 0.92 0.91 0.94
+   oxide  5 A REF continue R = 0.91+-0.00 0.84+-0.00 0.71+-0.00 0.68+-0.01 | against measured -2 % -8 % -22 % -27 %
+                              absolute depth of the second implant against SIMS: -19 % -24 % -29 % -29 %  (ions beyond: 426)
+   oxide  5 A REF sum      R = 0.90+-0.00 0.83+-0.00 0.71+-0.00 0.67+-0.00 | against measured -4 % -10 % -23 % -28 %
+                              absolute depth of the second implant against SIMS: -20 % -25 % -30 % -30 %  (ions beyond: 376)
+   oxide  5 A W   continue R = 0.88+-0.00 0.87+-0.00 0.92+-0.00 0.95+-0.00 | against measured -5 % -5 % +1 % +1 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: +5 % +9 % +8 % +4 %  (ions beyond: 183)
+   oxide  5 A W   sum      R = 0.86+-0.00 0.85+-0.00 0.91+-0.00 0.95+-0.00 | against measured -7 % -7 % -0 % +1 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: +2 % +6 % +7 % +4 %  (ions beyond: 177)
+   oxide 15 A REF continue R = 0.93+-0.00 0.89+-0.00 0.77+-0.00 0.73+-0.01 | against measured +0 % -3 % -16 % -22 %
+                              absolute depth of the second implant against SIMS: -20 % -25 % -29 % -29 %  (ions beyond: 400)
+   oxide 15 A REF sum      R = 0.92+-0.00 0.88+-0.00 0.76+-0.00 0.71+-0.01 | against measured -1 % -4 % -17 % -24 %
+                              absolute depth of the second implant against SIMS: -21 % -26 % -30 % -30 %  (ions beyond: 427)
+   oxide 15 A W   continue R = 0.91+-0.00 0.89+-0.00 0.92+-0.01 0.95+-0.01 | against measured -2 % -3 % +1 % +2 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: +0 % +5 % +5 % +3 %  (ions beyond: 172)
+   oxide 15 A W   sum      R = 0.89+-0.00 0.88+-0.00 0.91+-0.01 0.95+-0.00 | against measured -5 % -4 % -0 % +1 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: -2 % +3 % +4 % +2 %  (ions beyond: 183)
+
+=== B 6.4e15 after As 7.6e13 (reference: B 5.6e+15 alone); C / fluence 10^(4.00, 3.50, 3.00, 2.50)
+   SIMS: depth with 2188 2448 2783 3171 A, alone 2970 3479 4070 4398 A, R = 0.74 0.70 0.68 0.72
+   oxide  5 A REF continue R = 0.88+-0.00 0.81+-0.00 0.68+-0.00 0.65+-0.00 | against measured +20 % +15 % -0 % -9 %
+                              absolute depth of the second implant against SIMS: -1 % -5 % -10 % -12 %  (ions beyond: 302)
+   oxide  5 A REF sum      R = 0.88+-0.00 0.81+-0.00 0.68+-0.00 0.64+-0.00 | against measured +19 % +15 % -0 % -11 %
+                              absolute depth of the second implant against SIMS: -1 % -5 % -10 % -13 %  (ions beyond: 327)
+   oxide  5 A W   continue R = 0.72+-0.00 0.66+-0.00 0.70+-0.00 0.76+-0.01 | against measured -3 % -6 % +2 % +5 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: +7 % +8 % +9 % +8 %  (ions beyond: 397)
+   oxide  5 A W   sum      R = 0.70+-0.00 0.64+-0.00 0.67+-0.01 0.73+-0.00 | against measured -5 % -9 % -1 % +1 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: +5 % +5 % +5 % +4 %  (ions beyond: 371)
+   oxide 15 A REF continue R = 0.91+-0.00 0.86+-0.00 0.74+-0.00 0.69+-0.00 | against measured +24 % +22 % +8 % -4 %
+                              absolute depth of the second implant against SIMS: -1 % -5 % -10 % -12 %  (ions beyond: 334)
+   oxide 15 A REF sum      R = 0.91+-0.00 0.86+-0.00 0.74+-0.00 0.68+-0.01 | against measured +23 % +22 % +8 % -5 %
+                              absolute depth of the second implant against SIMS: -1 % -5 % -9 % -13 %  (ions beyond: 364)
+   oxide 15 A W   continue R = 0.77+-0.00 0.70+-0.00 0.71+-0.00 0.77+-0.00 | against measured +4 % -0 % +4 % +7 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: +7 % +7 % +8 % +8 %  (ions beyond: 400)
+   oxide 15 A W   sum      R = 0.75+-0.00 0.69+-0.00 0.70+-0.00 0.75+-0.01 | against measured +2 % -2 % +2 % +5 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: +5 % +5 % +6 % +6 %  (ions beyond: 383)
+
+=== B 1.0e16 after As 1.3e14 (reference: B 5.6e+15 alone); C / fluence 10^(4.00, 3.50, 3.00, 2.50)
+   SIMS: depth with 2136 2376 2674 3042 A, alone 2970 3479 4070 4398 A, R = 0.72 0.68 0.66 0.69
+   oxide  5 A REF continue R = 0.88+-0.00 0.80+-0.00 0.68+-0.00 0.63+-0.00 | against measured +22 % +18 % +3 % -10 %
+                              absolute depth of the second implant against SIMS: +1 % -3 % -7 % -12 %  (ions beyond: 316)
+   oxide  5 A REF sum      R = 0.88+-0.00 0.80+-0.00 0.67+-0.00 0.63+-0.00 | against measured +22 % +18 % +2 % -10 %
+                              absolute depth of the second implant against SIMS: +1 % -3 % -7 % -12 %  (ions beyond: 314)
+   oxide  5 A W   continue R = 0.69+-0.00 0.63+-0.00 0.65+-0.00 0.71+-0.00 | against measured -4 % -7 % -2 % +2 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: +6 % +6 % +5 % +5 %  (ions beyond: 344)
+   oxide  5 A W   sum      R = 0.68+-0.00 0.62+-0.00 0.64+-0.00 0.69+-0.01 | against measured -5 % -9 % -3 % +0 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: +5 % +4 % +3 % +3 %  (ions beyond: 342)
+   oxide 15 A REF continue R = 0.91+-0.00 0.86+-0.00 0.73+-0.00 0.67+-0.00 | against measured +26 % +25 % +11 % -3 %
+                              absolute depth of the second implant against SIMS: +1 % -2 % -7 % -11 %  (ions beyond: 302)
+   oxide 15 A REF sum      R = 0.91+-0.00 0.85+-0.00 0.73+-0.00 0.67+-0.01 | against measured +26 % +25 % +10 % -3 %
+                              absolute depth of the second implant against SIMS: +1 % -3 % -7 % -11 %  (ions beyond: 320)
+   oxide 15 A W   continue R = 0.75+-0.00 0.67+-0.00 0.68+-0.00 0.74+-0.00 | against measured +4 % -1 % +3 % +7 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: +6 % +6 % +7 % +8 %  (ions beyond: 335)
+   oxide 15 A W   sum      R = 0.74+-0.00 0.66+-0.00 0.66+-0.00 0.71+-0.01 | against measured +3 % -3 % +0 % +3 %   REPRODUCES
+                              absolute depth of the second implant against SIMS: +5 % +5 % +4 % +4 %  (ions beyond: 350)
+
+=== per combination: curves reproduced (of 3 arsenic-after-boron, of 3 boron-after-arsenic); mean absolute deviation of R
+   oxide  5 A REF continue: As after B 0 of 3 (mean |dev| 28 %); B after As 0 of 3 (mean |dev| 13 %)
+   oxide  5 A REF sum     : As after B 0 of 3 (mean |dev| 28 %); B after As 0 of 3 (mean |dev| 13 %)
+   oxide  5 A W   continue: As after B 2 of 3 (mean |dev| 5 %); B after As 3 of 3 (mean |dev| 4 %)
+   oxide  5 A W   sum     : As after B 2 of 3 (mean |dev| 5 %); B after As 3 of 3 (mean |dev| 4 %)
+   oxide 15 A REF continue: As after B 1 of 3 (mean |dev| 17 %); B after As 0 of 3 (mean |dev| 14 %)
+   oxide 15 A REF sum     : As after B 1 of 3 (mean |dev| 17 %); B after As 0 of 3 (mean |dev| 14 %)
+   oxide 15 A W   continue: As after B 1 of 3 (mean |dev| 9 %); B after As 3 of 3 (mean |dev| 3 %)
+   oxide 15 A W   sum     : As after B 1 of 3 (mean |dev| 9 %); B after As 3 of 3 (mean |dev| 3 %)

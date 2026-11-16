@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5aj).
+default unless it says so. Last updated 2026-11-16 (after Phase 5ak).
 
 ## How to read the settings
 - srim = the default stopping (SRIM-2013), right for amorphous targets and off axis.
@@ -56,6 +56,12 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5aj).
 | the same | IMSIL P set + weak rule, 15 A oxide | all 12 levels within 10.3 %; right sign | Phase 5w |
 | 80 keV, 5e14 (Tian Fig. 4; oxide not stated) | IMSIL P set + weak rule | 7/30: 2 %; on axis: 35 % too deep on a bare surface | Phase 5v |
 | second-hand SIMS, 15-100 keV (Cai phosphorus paper) | IMSIL P set | tail and off-axis right; first level off at 15 and 50 keV | Phase 5m |
+
+## Implant sequences (one implant's damage acting on the next; option prior_damage, off by default)
+| data | setting | result | phase |
+|---|---|---|---|
+| B 35 keV 5.6e15 then As 50 keV; As 50 keV then B 35 keV; on axis (Posselt 2005): change of depth caused by the first implant | weak rule, 5 A oxide | 5 of 6 curves within 10 % (mean 4-5 %) | Phase 5ak |
+| the same | default rule | 0 of 6 (mean 13-28 %) | Phase 5ak |
 
 ## Arsenic in (100) silicon (no channel stopping available)
 | Data | Setting | Result | Where |
