@@ -401,9 +401,9 @@ Austin group (Tasch) whose data and models are already used in this project.
    - Arsenic 15, 50, 100, 180 keV, 1e13 to 8e15 cm^-2, (100) Si, 125 mm wafers, Eaton NV6200A (electrostatic scanning).
    - STATED: native oxide "estimated to be about 1.0 nm"; half-angle beam divergence "less than 0.5 deg"; crystal cut error
      generally below 0.5 deg (corrected with Therma-Wave maps); SIMS depth scale within 5 %; concentrations from the peak
-     integral and the known dose; Cs+ 6 keV for 50 keV and below, 14.5 keV above.
+     integral and the known dose; Cs+ 6 keV for the lower implant energies (the text layer reads "( < 50 keV)"; the sign may be damaged), 14.5 keV above.
    - Rotation reference: rotation 0 = the {110} planar channel, 45 deg = the {100} planar channel (p. 199). This is this
-     code's twist (twist 0 tilts the beam towards [011], openimplant/crystal.py).
+     code's twist (twist 0 tilts the beam towards y, the <011> direction perpendicular to the primary flat, so the beam stays in a {011} plane; openimplant/crystal.py, simulate_si).
    - Critical angle of the <100> axial channel for arsenic: about 2.8 deg at 50 keV, 2.2 deg at 180 keV (their calculation).
    - Figures with SIMS curves: Fig. 1 (15 / 50 / 180 keV, 1e14, tilt 0 / 2 / 10 deg, rotations 0 / 22 / 45 deg), Fig. 3 (15 and
      50 keV, 1e14, rotation 0, several tilts), Fig. 4 (180 keV, 1e14, tilt 8 deg, several rotations). Small figures, line
@@ -426,7 +426,7 @@ Austin group (Tasch) whose data and models are already used in this project.
      at low dose and stated tilt (the question of Phase 5av). Fluorine profiles: this code has no fluorine.
 3. **K. M. Klein, C. Park, A. F. Tasch, "Monte Carlo simulation of boron implantation into single-crystal silicon", IEEE
    Trans. Electron Devices 39, 1614-1621 (1992).** (Klein1992_IEEE_TED39_1614...)
-   - The journal version of the IEDM 1990 paper used in Phase 5aw; its Figs. 4 and 5 are the IEDM Figs. 3 and 4.
+   - The journal version of the IEDM 1990 paper used in Phase 5aw; its Figs. 4 and 5 are the IEDM Figs. 3 and 4 by their captions (the figure pages were not compared).
    - STATED for the boron wafers: Eaton NV6200; "The beam divergence of this implanter has been determined to be 0.5 deg";
      room temperature; SIMS (CAMECA IMS-3f, 10 keV O2+) errors within 10 % in concentration and 5 % in depth; lowest
      concentration resolved about 1e16 cm^-3.
@@ -445,7 +445,7 @@ Austin group (Tasch) whose data and models are already used in this project.
 5. **K. M. Klein, C. Park, A. F. Tasch, "Modeling of cumulative damage effects on ion-implantation profiles", Nucl. Instr.
    Meth. B 59/60, 60-64 (1991).** (Klein1991_NIMB59_60...)
    - The damage model as in item 3; 5000 ions; room temperature. Saturation defect concentrations for capture radii
-     0.22 / 0.43 / 0.50 / 0.85 a: about 7.0e22 / 9.4e21 / 6.0e21 / 1.2e21 cm^-3 (interstitials and vacancies each).
+     0.22 / 0.43 / 0.50 / 0.85 a: about 7.0e22 / 9.4e21 / 6.0e21 / 1.2e21 cm^-3 (exponents read from a damaged text layer: check on the page before any use).
    - Figs. 2, 3: SIMS for boron 15 keV on axis at 1e13, 5e14, 2e15, 8e15 and 35 keV at 7 / 30 at the same doses (dose
      series on bare wafers of this implanter).
 6. **C. Park, K. M. Klein, A. F. Tasch, R. B. Simonton, D. E. Kamenitsa, S. Novak, "Boron implant profile variation across a
@@ -481,14 +481,16 @@ Austin group (Tasch) whose data and models are already used in this project.
 - C. Park, K. M. Klein, A. F. Tasch, "Efficient modeling parameter extraction for dual Pearson approach to simulation of
   implanted impurity profiles in silicon", Solid-State Electronics 33, 645-650 (1990).
   (Two-dimensional and dual-Pearson models: outside what this code does now.)
-- Second copies of papers already in refs/IEEE (different scans, same papers): Morris et al., IEEE Trans. Semicond. Manuf. 8,
+
+### Second copies and non-sources
+- Second copies of papers already in refs/IEEE and read earlier (different scans, same papers; see the notes above): Morris et al., IEEE Trans. Semicond. Manuf. 8,
   408 (1995); Park et al., IEDM 1991 ("Paradoxical boron profile broadening..."); Klein, Park, Tasch, IEDM 1990.
 - One 2-page file is a page of "World Abstracts on Microelectronics and Reliability": abstracts only, not a source.
 
 ### What this changes for Phase 5aw (nothing is re-judged here)
 - Beam divergence 0.5 deg is now STATED for the boron wafers of Klein, Park, Tasch (journal version). The thickness of the
   native oxide is still not stated for the boron wafers; "about 1 nm" is stated for the arsenic and BF2 wafers of the
-  same laboratory and implanter (other batches), so using it for the boron curves is an inference.
+  same laboratory and implanter (other batches), so using it for the boron curves is an inference. Searched for it also in Morris et al. 1995 (oxidised wafers, 5-40 nm grown oxide; no native-oxide thickness) and in Park, Klein, Tasch 1990 (only: the SIMS surface peak is due to the native oxide).
 - The rotation reference is now stated (rotation 0 = {110} planes) and agrees with this code's twist.
 - Phase 5aw ran a 15 A oxide and a 0.5 deg divergence separately (as sensitivities), never 10 A and the divergence together.
   This code's `divergence` is the standard deviation of a Gaussian in each of two directions; the papers give a half angle
