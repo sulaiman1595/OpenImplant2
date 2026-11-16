@@ -96,7 +96,8 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5ao; presets: bo
   was about 16 A (not stated for that data set).
 - Close, awaiting a decision: phosphorus with the IMSIL stopping and the weak rule (needs a thin
   oxide; never a complete pass).
-- Not solved: arsenic on axis (no channel stopping); boron along <110> (a factor sqrt 2 against the
+- Not solved: arsenic on axis (the channel stopping found in Phase 5ao repairs the tail but leaves the
+  top of low-dose profiles 11-13 % shallow; no setting fits all curves); boron along <110> (a factor sqrt 2 against the
   one data set: geometry question); KADM for boron; the right
   strength of the de-channeling rule as ONE number for all species (boron wants the default,
   phosphorus and arsenic want less); the amorphisation criterion near threshold.

@@ -228,7 +228,7 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   follow f = 1.37 / Z1^(1/3) of Hobler and Murthy, so it is another calibration and its two readings
   (column = f or a; E in eV or keV) remain unknown. With the IMSIL set available it is no longer
   needed for boron.
-- IMSIL parameter sets for P, As and other ions: only as points in Figs. 1-3 of Hobler and Murthy
+- (Arsenic: found in Phase 5ao, see below.) IMSIL parameter sets for P, As and other ions: only as points in Figs. 1-3 of Hobler and Murthy
   (k/k_L, c, x_nl; f from eq. 6); numbers in Hobler and Poetzl, MRS 279 (1993) 165; Simionescu et
   al., NIM B 100 (1995) 483 (As) and B 106 (1995) 47; Herzog et al., ESSDERC 95 (P). Not held.
 - <110>: our case is an emulation on a (100) crystal (tilt 45 / twist 45, depth along the beam) and
@@ -402,7 +402,10 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - Still missing: c for arsenic (no measured point in Hobler and Murthy Fig. 2); today's IMSIL default
   for arsenic (the manual of 2021 refers to Hobler and Murthy without numbers: f = 0.427 and an
   energy-dependent x_nl whose reference energy is not printed). The runs of this phase show that
-  these choices move the profiles by less than 10 points.
+  these choices move the profiles by up to about 10 points (mostly 2-8; f alone by 10 at one level
+  of the 180 keV on-axis curve).
+- The energies and doses at which the arsenic set was fitted are not known (R5): only the primary
+  paper would say.
 - Not explained: with the sourced set the top of the low-dose on-axis arsenic profiles (Posselt
   2005, 8.1e10 and 1.2e12) is 11-13 % too shallow at 5 A oxide; the oxide of those wafers was not
   measured (0 A would move it deeper).

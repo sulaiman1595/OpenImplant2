@@ -2527,20 +2527,30 @@ result was read.
    0.427). The paper states neither the exponent q nor the energy of that x_nl: taken alone, an
    incomplete set (hobler_table='hobler_murthy_fig' refuses to run without hobler_q, hobler_e_ref, hobler_f).
 2. Web search (asked by the user). Two open sources of TU Wien, read:
-   - IMSIL manual 2021-09 (G. Hobler), sect. 3.3, 3.5, 5.7, 5.9: default f = 1.37 / Z1^(1/3); x_nl defaults
+   - IMSIL manual 2021-09 (G. Hobler), sect. 3.5, 5.9 (and parts of 3.3, 5.7): default f = 1.37 / Z1^(1/3); x_nl defaults
      0.15 / 0.32 at 1 eV / 1 keV (boron) and 0.25 / 0.50 at 1 eV / 1 MeV (phosphorus), which confirm
      the sets in the code (q = 0.110, 0.050); arsenic "according to" Hobler and Murthy, no number;
      damage defaults f_rec: B 0.3, BF2 1.2, Si and P 0.8, As 2.0; saturation default: none.
    - W. Bohmayr, dissertation TU Wien 1995, Table 2.5 (Hobler's stopping parameters): As k_corr 1.00,
      f 0.40, q 0.00, y_nl 0.30 eV^-q (P: 1.30, 0.55, 0.05, 0.25; B, BF2: 1.50, 0.60, 0.12, 0.16), with
-     eqs. 2.42-2.47 = the model coded. It agrees with the three figure readings and supplies q = 0.
+     eqs. 2.31 (S_e = k_corr k sqrt(E), k from Lindhard and Scharff) and 2.42-2.47 = the model coded.
+     Read: the section text, eqs. 2.31, 2.42-2.47 and both tables as images at full size. Eq. 2.42 prints
+     a_OR = a_I / 3 where every other source has a / 0.3: taken as a lost decimal point, because the
+     phosphorus row then equals Herzog's set and the arsenic f equals the point of Hobler and Murthy's
+     Fig. 3, which is defined on a_ZBL / 0.3. Of the IMSIL manual, sect. 3.5 and 5.9 were read in full,
+     sect. 3.3 and 5.7 for the parameters quoted here only. It agrees with the three figure readings and supplies q = 0.
      Table 2.6 (damage): N_sat, f_rec = B 4e21, 0.125; BF2 5e22, 1.2; P 2e22, 1.0; As 5e22, 2.0
      (the code has Hoessinger's 0.139 for boron and 2.1 for arsenic; not changed).
    The arsenic row is now in the 'imsil' table (stopping='hobler', hobler_table='imsil'; opt-in,
    CALIBRATION). The primary paper (Simionescu et al. 1995) is still not held.
 3. Sensitivity to the inputs the figures leave open (compare_fig.py, addition.py; eight sets: f point or
-   eq. 6, q from 0 to 0.245, reference energy 10 to 873 keV): on all eight curves the spread between
-   the sets stays below 10 points at every level. So the choice among them hardly matters.
+   eq. 6, q from 0 to 0.245, reference energy 10 to 873 keV). Spread between the eight sets, per level
+   (largest minus smallest deviation, points): Posselt 8.1e10: 8, 6, 3; 1.2e12: 8, 6, 3, 4, 5; Cai 8/30: 2-5;
+   Cai 50 keV on axis: 3-6; Cai 180 keV on axis: 10, 10 without damage and 5, 8 with the weak rule. The
+   pre-set threshold (10 points) is not exceeded, but it is reached (9.7 and 9.8) on the 180 keV
+   curve, in cells whose jackknife errors are up to 24 points; and there f alone (0.40 against
+   0.427, sets p0 and e0) moves one level by 10 points (-9.0 +- 0.7 against +0.8 +- 0.3). So: the
+   unstated inputs move the profiles by up to about 10 points, mostly 2-8.
 4. The sourced set ('imsil', = set p0) against srim, deviation in depth from SIMS, 102,400 ions
    (409,600 at 7.6e13 and 1.3e14); levels and oxides as fixed in METRIC.md:
 | curve | srim | 'imsil' arsenic |
@@ -2561,6 +2571,10 @@ result was read.
    srim +3, +2, -8 % (fits), 'imsil' -13, -7, -8 %; 1.2e12: srim +8, +6, -7, -11, -17 %, 'imsil' -12, -5,
    -5, -3, -2 %.
    Statistical errors (jackknife) are 0.2-2 points in most cells, larger in a few (the logs have them).
+   As fixed in METRIC.md (Addition 2), curves A-C (the first eight rows): srim has every level within
+   10 % on 2 of 8 curves, largest deviation 18 %; 'imsil' on 3 of 8, largest deviation 34 % (Cai
+   180 keV on axis without damage, deepest level). One of the three is not a separable difference:
+   Cai 180 keV with the weak rule, 'imsil' -9.6 +- 4.2 against srim -10.4 +- 2.3 at the same level.
 What the numbers show:
 - The deep channelling tail is repaired: at the deepest levels of Posselt's 1.2e12 and 1.2e13 curves
   'imsil' is within 1-3 % where srim is 12-18 % short.

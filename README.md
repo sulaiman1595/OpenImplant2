@@ -133,7 +133,7 @@ What each was checked against (run with exactly these options unless a note says
 - **arsenic_weak**: Posselt 2005, 50 keV on axis, 8e10-1.3e14, 5 A oxide assumed (Phases 5aj, 5al): three of
   five curves within 10 %, the others up to 17 % short in the tail; Cai 1999, 1e13 (Phase 5am): 180 keV on
   axis fits with 10 A oxide, 50 keV on axis fits at none of 5, 10, 16 A; Tian's 50 keV at 1e14-5e14, 7/30
-  (Phase 5v): 4-9 %. Limits: there is no arsenic channel stopping, so the deepest channelled ions stop too
+  (Phase 5v): 4-9 %. Limits: the preset uses no arsenic channel stopping, so the deepest channelled ions stop too
   early (profiles end near 450 nm at 50 keV where the measurement runs past 500 nm); near a channel on a
   bare surface it overshoots (Tian 1e14 at 1 deg: +19 %); results move by tens of percent between 0 and 15 A
   of oxide. HIGHEST DOSE CHECKED: 5e14 off axis, 1.3e14 on axis: below typical source / drain doses.

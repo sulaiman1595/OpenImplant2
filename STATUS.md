@@ -610,7 +610,7 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - The figures of Hobler and Murthy alone do not give a complete arsenic set (no q, no reference energy).
 - A web search found it printed: Bohmayr, dissertation TU Wien 1995, Table 2.5 (As: 1.00, 0.40, q = 0,
   0.30), in agreement with the figure readings. Now in the 'imsil' table, opt-in; 84 tests; default
-  path bit for bit.
+  path bit for bit. The conditions of the fit (energies, doses) are not known.
 - Against the data: deep tail repaired (1-3 % instead of 12-18 % short); top of the low-dose on-axis
   profiles 11-13 % too shallow. With the weak rule on Posselt's five fluences: 3 of 5 with either
   stopping, the misses in different places.

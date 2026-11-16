@@ -16,8 +16,8 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
   f_rec about 0.9; Phases 5y / 5z): NOT decided by the user. Recommendation given to him: leave it,
   because RBS and reflectometry disagree. Unchanged until he says otherwise.
 - The unverified arsenic table reading of Phase 5al is NOT in any preset (not confirmed in 5am).
-- Plan proposed to the user for what is left (he answered yes to the presets only): (i) read the arsenic values off the Hobler-Murthy figures (next
-  step 0 (b) below), (ii) then close the validation phase with the settings page (README.md has it).
+- Plan for what is left: (i) arsenic values from the Hobler-Murthy figures: DONE in Phase 5ao (the user said go); (ii) the
+  question below, then close the validation phase with the settings page (README.md has it).
 The evidence table behind decision 2, kept for reference:
    What each data set says (default rule against the five times weaker one, rho_dechannel = 2 N_Si):
    | species, data | default rule | weak rule | note |
@@ -163,7 +163,8 @@ Semicond. Manuf. 9, 49 (1996).
 - Hobler, J. Appl. Phys. 77, 3697 (1995): <110> data, IMSIL damage details (asked 2026-11-16).
 - G. Hobler et al., NASECODE VII Proc., p. 85 (1991): the <100> / <110> boron channeling experiments
   (17, 150 keV) behind the Hobler-Poetzl 1991 parameters.
-- Simionescu et al., NIM B 100, 483 and B 106, 47 (1995): IMSIL arsenic and boron numbers.
+- Simionescu et al., NIM B 100, 483 and B 106, 47 (1995): the arsenic stopping set is now held from Bohmayr's
+  dissertation (Phase 5ao); the papers would add the conditions of the fit and the damage settings.
 - * S. Tian's Ph.D. thesis (UT Austin 1997), Tian et al. IEDM 1996, Klein et al. TED 39, 1614 (1992):
   the KADM quench step. The user looked and could not find them.
 - Park, Klein, Tasch, Ziegler, J. Electrochem. Soc. 138, 2107 (1991): the journal version of the
