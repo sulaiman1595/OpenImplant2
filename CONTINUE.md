@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ad (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ae (2026-11-16).
 
 ## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
 1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
@@ -14,7 +14,9 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
    0.3-3 points outside 10 %), and it needs a thin oxide (10-15 A, assumed in both data sets).
 2. The default strength of the de-channeling rule (rho_a = 2e22 cm^-3, one number for all species):
    too high for phosphorus by about five (thin oxide assumed), too high for arsenic by an
-   undetermined factor (Phase 5x, 1e13), about right for boron near axis on a bare surface (Phase 5v).
+   undetermined factor (Phase 5x, 1e13), about right for boron near axis on a bare surface (Phase 5v)
+   and on axis at 80 keV, 2e15 / 5e15, with 16 A oxide (Phase 5ae: default within 5 %, weak rule within
+   10 % on the deep side; a short lever, since boron's damage saturates low).
    Options: per-species rho_a, a new default, the interstitial mode. Any of them changes default
    results (R6). Note: amorphous_layers() uses the same density as its criterion, and the interstitial
    mode has no criterion; a weaker default would silently change or empty the amorphous layers. The
@@ -32,8 +34,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ad, pushed with its phase
-  branches (latest: `phase5ad-tilt-series`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ae, pushed with its phase
+  branches (latest: `phase5ae-fig10b-hidose`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources

@@ -474,3 +474,9 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   to 0.8 deg and passes through 1 at 0.78-0.80 deg (SIMS 0.87 deg; inside reading + angle accuracy). At
   1.2 deg it is 0.16-0.25 decades low at fixed depths (no candidate passes the four-tilt rule), but
   only 0.08-0.15 once the windows follow the 3 % range deficit of Phase 5ac: a depth-scale effect.
+
+### Phase 5ae - boron 80 keV on axis at 2e15 / 5e15, Tian Fig. 10(b) (branch phase5ae-fig10b-hidose)
+- With 16 A oxide and the preset: default de-channeling rule within 5 % on the levels the simulation
+  reaches, weak rule within 10 % (deep side), no damage 5-15 % too deep. No setting passes the
+  pre-set rule: the SIMS tails beyond about 7300 A (below 1e18) are not reproduced (sharp simulated
+  end of range). Boron on axis sits nearer the default rule than the weak one; the lever is short.

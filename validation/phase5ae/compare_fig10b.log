@@ -1,0 +1,43 @@
+Phase 5ae: B 80 keV, 0/0, preset stopping, 204800 ions, 400 dose steps; depth (A) at absolute levels; FITS = every used level within 10 %
+dose steps 400 against 800 (5e15, oxide 16 A):
+   run 5e+15 REF ox16 b400: 43 s
+   run 5e+15 REF ox16 b800: 43 s
+   REF  1e+19: 5045 +- 37 / 5027 +- 163 (-0.3 %)  3e+18: 6216 +- 34 / 6306 +- 187 (+1.4 %)  1e+18: 6718 +- 38 / 6694 +- 25 (-0.4 %)
+   run 5e+15 W ox16 b400: 48 s
+   run 5e+15 W ox16 b800: 46 s
+   W    1e+19: 6500 +- 28 / 6470 +- 33 (-0.5 %)  3e+18: 6884 +- 7 / 6886 +- 11 (+0.0 %)  1e+18: 7066 +- 14 / 7065 +- 14 (-0.0 %)
+
+=== oxide 16 A
+5e15 (upper) | integral of the digitised curve 5.45e+15 cm^-2 | levels used 3e+18 1e+18 3e+17 1e+17 | not used: 1e+19 (gap 0.10 um) | SIMS depth (A): 6316 6954 7383 7678
+   REF   6216 +- 34  ( -1.6 +- 0.5 %) |  6718 +- 38  ( -3.4 +- 0.5 %) | (no tail: 15) | (no tail: 6)
+   W     6884 +- 7   ( +9.0 +- 0.1 %) |  7066 +- 14  ( +1.6 +- 0.2 %) | (no tail: 6) | (no tail: 1)
+   run 5e+15 none ox16 b400: 51 s
+   none  7247 +- 10  (+14.7 +- 0.2 %) |  7315 +- 8   ( +5.2 +- 0.1 %) | (no tail: 6) | (no tail: 1)
+2e15 (lower) | integral of the digitised curve 1.91e+15 cm^-2 | levels used 1e+18 3e+17 1e+17 3e+16 | not used: 1e+19 (gap 0.21 um), 3e+18 (gap 0.21 um) | SIMS depth (A): 6461 6865 7098 7346
+   run 2e+15 REF ox16 b400: 42 s
+   REF   6781 +- 13  ( +5.0 +- 0.2 %) |  7006 +- 37  ( +2.1 +- 0.5 %) | (no tail: 6) | (no tail: 3)
+   run 2e+15 W ox16 b400: 47 s
+   W     7078 +- 8   ( +9.6 +- 0.1 %) |  7191 +- 8   ( +4.8 +- 0.1 %) | (no tail: 5) | (no tail: 1)
+   run 2e+15 none ox16 b400: 51 s
+   none  7259 +- 6   (+12.4 +- 0.1 %) | (no tail: 16) | (no tail: 5) | (no tail: 1)
+
+=== oxide 0 A
+5e15 (upper) | integral of the digitised curve 5.45e+15 cm^-2 | levels used 3e+18 1e+18 3e+17 1e+17 | not used: 1e+19 (gap 0.10 um) | SIMS depth (A): 6316 6954 7383 7678
+   run 5e+15 REF ox0 b400: 42 s
+   REF   6672 +- 15  ( +5.6 +- 0.2 %) |  6969 +- 35  ( +0.2 +- 0.5 %) | (no tail: 10) | (no tail: 3)
+   run 5e+15 W ox0 b400: 47 s
+   W     7078 +- 9   (+12.1 +- 0.2 %) |  7197 +- 9   ( +3.5 +- 0.1 %) | (no tail: 8) | (no tail: 3)
+   run 5e+15 none ox0 b400: 56 s
+   none  7317 +- 6   (+15.9 +- 0.1 %) |  7385 +- 8   ( +6.2 +- 0.1 %) | (no tail: 4) | (no tail: 1)
+2e15 (lower) | integral of the digitised curve 1.91e+15 cm^-2 | levels used 1e+18 3e+17 1e+17 3e+16 | not used: 1e+19 (gap 0.21 um), 3e+18 (gap 0.21 um) | SIMS depth (A): 6461 6865 7098 7346
+   run 2e+15 REF ox0 b400: 45 s
+   REF   7002 +- 14  ( +8.4 +- 0.2 %) |  7185 +- 10  ( +4.7 +- 0.1 %) | (no tail: 6) | (no tail: 2)
+   run 2e+15 W ox0 b400: 50 s
+   W     7206 +- 12  (+11.5 +- 0.2 %) | (no tail: 14) | (no tail: 6) | (no tail: 6)
+   run 2e+15 none ox0 b400: 55 s
+   none  7328 +- 7   (+13.4 +- 0.1 %) | (no tail: 16) | (no tail: 2) | (no tail: 1)
+
+oxide 16 A, REF: 5e15 n, 2e15 n
+oxide 16 A, W  : 5e15 n, 2e15 n
+oxide  0 A, REF: 5e15 n, 2e15 n
+oxide  0 A, W  : 5e15 n, 2e15 n

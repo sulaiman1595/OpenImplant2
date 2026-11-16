@@ -1887,3 +1887,41 @@ of the engine, not of the parameters). What it says about other on-axis comparis
 this: at 150 keV along <111> a misalignment of a few tenths of a degree changes the peak-to-shoulder
 ratio by a factor of two, and the engine follows that. Critical angles are larger at 15-35 keV, so
 the same angle matters less there; that was not tested.
+
+# VALIDATION - Phase 5ae (boron 80 keV on axis at 2e15 and 5e15: Tian 1998, Fig. 10(b)), 2026-11-16
+
+No code change. Data: the two high-dose SIMS curves of Fig. 10(b), digitised in Phase 5a and unused
+until now; assigned by the argument that a profile can only grow with dose (upper = 5e15, lower =
+2e15; their integrals are 5.45e15 and 1.91e15 cm^-2). METRIC.md committed before the comparison.
+compare_fig10b.py (log, json): preset stopping, 204,800 ions, 400 dose steps (400 against 800: within
+1.4 %), absolute levels, a level used only where the digitised points bracket it within 0.05 um.
+REF = default dose model and rule; W = rho_dechannel = 2 N_Si; none = damage off.
+| row | setting | 5e15: 3e18, 1e18 | 5e15: 3e17, 1e17 | 2e15: 1e18, 3e17 | 2e15: 1e17, 3e16 |
+|---|---|---|---|---|---|
+| oxide 16 A | REF | -1.6 +- 0.5, -3.4 +- 0.5 % | no tail | +5.0 +- 0.2, +2.1 +- 0.5 % | no tail |
+| | W | +9.0, +1.6 % | no tail | +9.6, +4.8 % | no tail |
+| | none | +14.7, +5.2 % | no tail | +12.4 %, no tail | no tail |
+| oxide 0 A | REF | +5.6, +0.2 % | no tail | +8.4, +4.7 % | no tail |
+| | W | +12.1, +3.5 % | no tail | +11.5 %, no tail | no tail |
+| | none | +15.9, +6.2 % | no tail | +13.4 %, no tail | no tail |
+(SIMS depths: 5e15: 6316, 6954, 7383, 7678 A; 2e15: 6461, 6865, 7098, 7346 A. "no tail": fewer than 20
+simulated ions beyond the level.)
+RESULT by the statement fixed beforehand: neither REF nor W fits both curves in either oxide row,
+because at the two deepest levels of each curve the simulation has no tail: the simulated profile
+ends at about 7200-7400 A (the range of the best-channelled ions) while the SIMS still shows 3e17 at
+7383 A and 1e17 at 7678 A (5e15). Nothing is adopted.
+What the numbers show:
+- On the levels both have, with the 16 A oxide: the default rule is within 5 % at both doses (-3 to
+  +5 %); the weak rule is within 10 % and on the deep side (+2 to +10 %); without any damage the
+  profile is 5-15 % too deep. Without oxide everything is 4-7 points deeper and the weak rule is
+  outside 10 % at one level of each curve.
+- So for boron on axis at 80 keV the data sit nearer the default strength than the weak one, as on
+  the 8e15 curves of Phase 5v; but the lever is short: the whole effect of damage on these levels is
+  only 6-16 points (none against REF), because boron's damage saturates low (N_sat = 4e21).
+- The measured tails beyond the simulated end (the last 200-400 A, below about 1e18 at 5e15) are
+  not reproduced by any setting: the simulated channelled range has a sharp end. Whether that is
+  SIMS depth resolution, a beam property, or the 0-3 % range deficit of the preset at 80 keV cannot
+  be told from this figure. The 1e13 curve of the same figure shows the same kind of tail (it was
+  fitted in Phase 5k at levels above it).
+Limits: sparse digitised points (25 and 18); the dose assignment is an argument, supported by the
+integrals; one energy.
