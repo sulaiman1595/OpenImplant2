@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5z.
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5aa.
 
 ## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
 1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
@@ -31,15 +31,17 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5z, pushed with its phase
-  branches (latest: `phase5z-thickness-points`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5aa, pushed with its phase
+  branches (latest: `phase5aa-cai-p11`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
   he must supply) are recorded in the block above and NOT made for him.
 
 ## State of work (short; details in STATUS.md / VALIDATION.md)
-- Amorphous targets: same physics as SRIM-2013, proven statistically (Phase 1).
+- Amorphous targets: same physics as SRIM-2013, proven statistically (Phase 1); against a measured
+  profile (As 180 keV into amorphous Si, Cai Fig. 7, Phase 5aa): range +4.9 %, straggling -4.2 %,
+  falling side within 4 %; rising side about 60 A too deep.
 - Boron in crystalline Si: preset='boron_imsil' (the user's choice) fits low-dose profiles within
   about 10 % at 15-150 keV on and off axis (Cai, Hobler 1990, Tian), and at 5 keV if the oxide was
   16 A (Phase 5x); slightly shallow at 15-17 keV (-6 to -14 %). High dose: the statistical dose model
@@ -51,8 +53,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   15 A oxide. The default de-channeling rule is 15-33 % too shallow near axis at 6e13-5e15; the rule
   five times weaker (rho_dechannel = 2 N_Si, or the interstitial mode with vacant sites removed,
   which is the same thing in effect) is within about 10-13 % with a thin oxide. See decision 1.
-- Arsenic: no channel stopping (none of the eight table readings fits Cai's on-axis curves; srim fits
-  off axis at 1e13). The default dose model over-de-channels arsenic already at 1e13 (Phase 5x).
+- Arsenic: no channel stopping (none of the eight table readings fits Cai's on-axis curves at 5-180
+  keV; srim fits off axis at 5, 15, 100 keV and is 13-34 % too shallow on axis; Phases 5x, 5aa). The default dose model over-de-channels arsenic already at 1e13 (Phase 5x).
 - Dose model numerics: default n_batches = 400 since 2026-11-15 (the user's decision; 50 was too few
   near axis at high dose). Scripts of phases up to 5p are pinned to 50 so their logs reproduce.
 - Options added this round, all OFF by default: implant_si(rho_dechannel=...), implant_si(
@@ -69,15 +71,12 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 - 'tian1997' damage model: worse than the default with 50 or 400 steps (Phases 5e, 5t). Not adopted.
 
 ## Next steps (start at the top)
-1. Cai Fig. 8 (As 5 keV, oxide 3 A stated) and Fig. 7 (As 180 keV into AMORPHOUS Si: a check of the
-   amorphous engine and the srim stopping against SIMS), page 11 of the PDF: extract as
-   validation/phase5x/extract_cai_p10.py does; same quantities.
-2. Record benchmark on this PC: benchmarks/bench.py and the timing of the gates (BENCHMARKS.md has
+1. Record benchmark on this PC: benchmarks/bench.py and the timing of the gates (BENCHMARKS.md has
    only the 2-core cloud machine). No physics.
-3. Separate the amorphisation criterion from the de-channeling density in implant_si (an explicit
+2. Separate the amorphisation criterion from the de-channeling density in implant_si (an explicit
    input, default = today's value, bit for bit): needed before decision 2 can be taken cleanly.
-4. Low-energy shallowness of boron at 15-17 keV (-6 to -14 %): no idea yet beyond the unstated oxide.
-5. Low value / blocked: Tian boron RBS panel 9(b) (normalisation unstated; techniques disagree for
+3. Low-energy shallowness of boron at 15-17 keV (-6 to -14 %): no idea yet beyond the unstated oxide.
+4. Low value / blocked: Tian boron RBS panel 9(b) (normalisation unstated; techniques disagree for
    boron in the paper's own words); Tian P curves fig5a (peak not digitised); BF2 (needs molecular
    ions in the crystal engine); Qin 2016 high-dose data; "A compact model ..." (page 1 only held).
 

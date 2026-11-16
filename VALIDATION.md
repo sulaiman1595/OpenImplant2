@@ -1661,3 +1661,42 @@ What the numbers show:
   damage builds up too early in dose (the same direction as the de-channeling findings of Phase 5x
   for arsenic at 1e13).
 Limits: one species; srim stopping (right off axis at 1e13, Phase 5x); no oxide; points read by eye.
+
+# VALIDATION - Phase 5aa (arsenic into amorphous Si, and arsenic 5 keV, against Cai et al. Figs. 7, 8), 2026-11-15
+
+No code change. Data: Cai et al., arXiv physics/9901056, page 11, vector paths (extract_cai_p11.py; tick
+check <= 0.0028 decades): Fig. 7 As 180 keV into amorphous Si (integral 1.02e13 cm^-2); Fig. 8 As 5 keV
+at 0/0 and 10/22 (integrals 1.00e12 cm^-2 each). METRIC.md committed before the comparison.
+compare_p11.py (log, json).
+
+Part 1 - the amorphous engine (SRIM-2013 physics, default srim stopping) against a MEASURED profile,
+As 180 keV into amorphous silicon, 200,000 ions:
+| quantity | SIMS (A) | simulation (A) | difference |
+|---|---|---|---|
+| mean depth Rp (0-3000 A) | 1161 | 1219 +- 1 | +4.9 % AGREES |
+| standard deviation dRp | 428 | 410 +- 1 | -4.2 % AGREES |
+| depth of the maximum | 1129 | 1175 (50 A bins) | +4.1 % AGREES |
+| falling side, C_max x 10^(-k/2), k = 1 ... 5 | 1775, 2087, 2322, 2528, 2684 | 1845, 2136, 2343, 2501, 2666 | +4.0, +2.3, +0.9, -1.1, -0.7 % AGREE |
+| rising side, k = 1, 2 | 494, 299 | 555 +- 3, 361 +- 3 | +12 %, +21 % (61 and 62 A) |
+With 16 A SiO2 on top the numbers are the same within 1 point (Rp +4.9 %, dRp -4.6 %).
+- Range, straggling, position of the maximum and the whole falling side over 2.5 decades agree with
+  the SIMS within 5 %: the first check of the amorphous engine against experiment (Phase 1 proved
+  equivalence with SRIM-2013, not agreement with a measurement). The simulated maximum is 10^17.98
+  for 1e13 cm^-2 against 10^18.00 measured.
+- On the rising (surface) side the simulated profile reaches a given level about 60 A deeper than
+  the SIMS, outside the tolerance set beforehand (10 % or 50 A). Not explained here (how the
+  amorphous layer was made, its surface and the SIMS conditions are not stated).
+
+Part 2 - arsenic 5 keV in the crystal, 1e12 cm^-2, damage off, oxide 3 A (stated), 10 A bins:
+| curve | srim | the eight table readings |
+|---|---|---|
+| 0/0 (k = 1, 2, 3) | -13, -18, -22 % | -13 to -24 %; best f_keV_H: -14, -16, -14 % |
+| 10/22 (k = 1-4) | -8, -5, -6, -2 % (FITS) | f readings fit (four of four); a readings -10 to -12 % at k = 1 |
+| 0/0 with 16 A oxide (sensitivity) | -49, -59, -58 % | - |
+| 10/22 with 16 A oxide (sensitivity) | -10, -12, -8, -3 % | - |
+RESULT by the rule fixed beforehand: no candidate passes (none fits the on-axis curve).
+- Same picture as at 15-180 keV (Phase 5x): off axis the default srim stopping fits arsenic; on axis
+  it is 13-22 % too shallow, and none of the eight readings of the unverified table repairs that.
+  Arsenic on axis lacks a channel stopping at every energy from 5 to 180 keV.
+- The thin oxide stated for these wafers matters: with a normal 16 A oxide the on-axis profile would
+  be 49-59 % too shallow.

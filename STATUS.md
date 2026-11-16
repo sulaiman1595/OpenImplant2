@@ -428,3 +428,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   Reflectometry and RBS disagree with each other; growth with dose is right against RBS at 180 keV
   and too slow against reflectometry at 15 / 50 keV. UT-MARLOWE's own points are 9-14 % above RBS at
   180 keV. Nothing adopted.
+
+### Phase 5aa - arsenic into amorphous Si and arsenic 5 keV against Cai Figs. 7, 8 (branch phase5aa-cai-p11)
+- Amorphous engine against a measured profile for the first time (As 180 keV into amorphous Si): Rp
+  +4.9 %, straggling -4.2 %, maximum +4 %, falling side within 4 % over 2.5 decades; the rising side
+  about 60 A deeper than the SIMS (outside the pre-set tolerance; not explained).
+- As 5 keV in the crystal (oxide 3 A stated): srim fits off axis (10/22), 13-22 % too shallow on
+  axis; none of the eight table readings passes. With 16 A oxide on axis: 49-59 % too shallow.

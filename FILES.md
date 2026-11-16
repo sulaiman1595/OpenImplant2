@@ -715,3 +715,4 @@ Total files listed below: 589
 | `data/tian1998/fig3_thickness_points.csv` | Tian Fig. 3: 13 measured arsenic thickness points, read on the page image (positions and calibration in the file) |
 | `validation/phase5z/degeneracy.py` (+ log), `thickness_v1.log` | addition: criterion 0.4 = f_rec 0.92 at criterion 0.2; the first run before one data value was corrected |
 | `validation/phase5z/METRIC.md`, `thickness.py` (+ thickness.log, check_points.log, json) | Phase 5z: dose-model layer thickness against those points for criteria 0.2 / 0.3 / 0.4 N_Si |
+| `validation/phase5aa/METRIC.md`, `extract_cai_p11.py` (+ log), `compare_p11.py` (+ log, json) | Phase 5aa: Cai Figs. 7, 8 (data/cai1999/fig7_*, fig8_*): amorphous engine against SIMS; As 5 keV in the crystal |

@@ -151,6 +151,7 @@ python validation/phase5w/digitise_posselt.py; python validation/phase5w/compare
 python validation/phase5x/extract_cai_p10.py; python validation/phase5x/compare_cai_as.py   # Phase 5x (Cai arsenic, boron 5 keV), about 15 min
 python validation/phase5y/layers.py              # Phase 5y (amorphous-layer thickness), about 5 min
 python validation/phase5z/thickness.py check; python validation/phase5z/thickness.py   # Phase 5z (As thickness against Tian's points), about 5 min
+python validation/phase5aa/extract_cai_p11.py; python validation/phase5aa/compare_p11.py   # Phase 5aa (As into amorphous Si; As 5 keV), about 5 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.
