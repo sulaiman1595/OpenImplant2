@@ -566,3 +566,12 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Not done: sequences with dechanneling='interstitial' or damage_model='tian1997' against data (they
   are only tested for consistency: zero prior, split dose); a
   command-line form; Tian 1997 Figs. 5, 6 (As + B, Si + B: scan too poor to digitise).
+
+### Phase 5al - arsenic table readings against Posselt's low-dose arsenic (branch phase5al-arsenic-tables)
+- After a web search (2026-11-16) found no open arsenic channel stopping (MISSING.md), the eight
+  readings of the TU Wien table already in the code were tested on the exact Posselt curves.
+- One reading passes the pre-set rule, marginally (a_keV_H; deepest level -9.9 +- 0.6 %), at the
+  assumed 5 A oxide only; with the weak de-channeling rule it is within 10 % on all five single
+  arsenic curves of the report. It failed Cai's curves in Phase 5x. Not verified, not adopted.
+- Web search also found Hoessinger sect. 4.5.1: MCIMPL uses stored damage as the initial damage of
+  the next implant step (= prior_rule='continue'); recorded in SOURCES.md.

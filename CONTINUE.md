@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ak (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5al (2026-11-16).
 
 ## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
 1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
@@ -33,6 +33,14 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
    thickness; only the second would also weaken arsenic de-channeling, which Phase 5x asks for).
    Reflectometry disagrees with RBS. Nothing fitted; his call whether to pursue either.
 
+4. (new, Phase 5al) Arsenic: nothing to decide yet, but know this before deciding 2: one of the
+   eight unverified readings of the TU Wien arsenic stopping table (stopping='hobler',
+   hobler_column='a', hobler_energy_unit='keV', hobler_table='hoessinger') with the weak rule is
+   within 10 % on all five single arsenic curves of Posselt 2005 at the assumed 5 A oxide (one level
+   at -9.9 +- 0.6 %), and it failed all five arsenic curves of Cai (Phase 5x). It is a fit to one
+   data set, not a sourced parameter set. What would settle it: the IMSIL / MCIMPL arsenic
+   parameters from a paper (Simionescu et al., NIM B 100, 483 (1995); Hobler and Poetzl, MRS Proc.
+   279, 165 (1993)), both paywalled.
 NOTE on decisions 1 and 2 (Phases 5ah / 5ai, 2026-11-16): Herzog's 7 deg panel was always run at one
 assumed wafer rotation (the paper gives none). Checked in Phase 5ai: the conclusion "the default rule
 is too shallow for phosphorus at 1e14-1e15, the weak rule closer" holds at all three rotations tried,
@@ -48,8 +56,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ak, pushed with its phase
-  branches (latest: `phase5ak-implant-sequence`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5al, pushed with its phase
+  branches (latest: `phase5al-arsenic-tables`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -148,6 +156,10 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
    (needs molecular ions in the crystal engine); Qin 2016 high-dose data.
 
 ## Blocked on sources (do not ask again for those marked *)
+A web search on 2026-11-16 found no open copy of any paper below (abstract pages only); list of what
+was looked for: MISSING.md, "Web search of 2026-11-16". Most wanted now, for arsenic: Simionescu et
+al., NIM B 100, 483 (1995); Hobler and Poetzl, MRS Proc. 279, 165 (1993); Yang et al., IEEE Trans.
+Semicond. Manuf. 9, 49 (1996).
 - Hobler, J. Appl. Phys. 77, 3697 (1995): <110> data, IMSIL damage details (asked 2026-11-16).
 - G. Hobler et al., NASECODE VII Proc., p. 85 (1991): the <100> / <110> boron channeling experiments
   (17, 150 keV) behind the Hobler-Poetzl 1991 parameters.

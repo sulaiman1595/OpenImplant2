@@ -2378,3 +2378,46 @@ What the numbers show, and what they do not:
   at these fluences, or the first is already saturated); the split-dose test shows that they differ
   in principle. Neither is adopted as a default.
 Nothing is adopted; no default changes.
+
+## Phase 5al - the arsenic stopping-table readings against Posselt's low-dose on-axis arsenic curves (2026-11-16)
+Branch phase5al-arsenic-tables. METRIC.md and the script committed before the runs (4110a67). Log:
+validation/phase5al/compare_as_tables.log. As 50 keV along [001], damage OFF, 102,400 ions; candidates:
+srim and the eight unverified readings of the TU Wien "Hobler" table for arsenic (column f / a, unit
+eV / keV, table Wittmann / Hoessinger). Depth at fixed C / fluence against SIMS; nominal oxide 5 A.
+| candidate | 8.1e10 (10^4.5, 4.25, 4.0) | 1.2e12 (10^4.5 ... 3.5) | C / SIMS at 400, 450 nm (1.2e12) | fits |
+|---|---|---|---|---|
+| srim | +2, +4, -8 % | +5, +9, -4, -7, -18 % | 0.39, 0.04 | Y n |
+| f_eV_W | -12, -3, -6 % | -10, +2, -2, -1, -4 % | 0.98, 0.74 | n n |
+| f_eV_H | 0, -1, -9 % | +2, +4, -5, -5, -13 % | 0.64, 0.33 | Y n |
+| f_keV_W | -12, -3, -8 % | -10, +2, -4, +2, -2 % | 1.03, 0.87 | n n |
+| f_keV_H | -22, -11, -11 % | -20, -6, -7, +5, +7 % | 1.19, 1.16 | n n |
+| a_eV_W | +5, +1, -12 % | +7, +6, -8, -10, -18 % | 0.37, 0.11 | n n |
+| a_eV_H | +11, +2, -13 % | +13, +7, -10, -16, -22 % | 0.19, 0.01 | n n |
+| a_keV_W | +8, +1, -10 % | +10, +6, -6, -10, -17 % | 0.48, 0.18 | Y n |
+| a_keV_H | -4, -2, -9 % | -2, +3, -5, -6, -9.9 % | 0.76, 0.56 | Y Y |
+Statistical errors 0.4-3.6 % (two entries of 8 % on f_keV_H). With oxide 0 or 15 A no candidate fits
+either curve (0 A: upper levels 6-45 % too deep; 15 A: everything 11-31 % too shallow).
+RESULT by the rule fixed beforehand: one candidate PASSES, a_keV_H (column a, keV, Hoessinger's
+table). The pass is MARGINAL: its deepest level at 1.2e12 is -9.9 +- 0.6 %, so it is within one
+standard error of failing, and it holds only for the assumed 5 A oxide.
+Part 2 (pre-set for a passing candidate; oxide 5 A): a_keV_H with the dose effect:
+| fluence | default rule | weak rule (rho_dechannel = 2 N_Si) |
+|---|---|---|
+| 1.2e13 | -28 ... -42 % | -2, -1, -5, -6, -7 % (within 10 %) |
+| 7.6e13 | -26 ... -45 % | -6, -5, -2, 0, +2 % (within 10 %) |
+| 1.3e14 | -20 ... -42 % | -8, -7, -5, -5, 0 % (within 10 %) |
+So a_keV_H with the weak rule is within 10 % at every level of all five single-implant arsenic curves
+of the report at 5 A (srim with the weak rule: 3 of 5, Phase 5aj). The deep tail is still low:
+concentration 0.5-0.8 of the SIMS at 400-450 nm (srim: 0.04-0.4).
+What this is and is not:
+- It is NOT a verified arsenic stopping. The same reading failed all five arsenic curves of Cai et
+  al. in Phase 5x (15-180 keV, 1e13, 16 A oxide, levels relative to the maximum; at 50 keV on axis its
+  two upper levels were 11-20 % too deep). Which column, unit and table of the TU Wien parameter
+  list is right is still unknown (MISSING.md), and a reading picked because it fits one data set at
+  one assumed oxide is a fit, not a source (R2, R5).
+- The readings with the best deep tail (f_eV_W, f_keV_W: 0.74-1.03 of the SIMS at 400-450 nm, levels
+  from C / fluence 10^4.25 down within 4 %) miss only the top level (-10 to -12 %): the table can
+  give the long tail that srim cannot; no reading gives top and tail together better than a_keV_H.
+- All of this uses the samples of Phase 5aj and their assumed oxide; arsenic on axis moves by tens
+  of percent between 0 and 15 A.
+Nothing is adopted; no default, no preset.
