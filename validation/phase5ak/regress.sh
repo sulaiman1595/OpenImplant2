@@ -5,7 +5,7 @@ cd "$(dirname "$0")/../.." || exit 1
 PY=.venv/Scripts/python.exe; L=validation/phase5ak
 $PY -m pytest openimplant/tests -q -p no:cacheprovider > $L/pytest.log 2>&1; echo "pytest exit=$?"; tail -1 $L/pytest.log
 $PY validation/phase4/gate4.py > $L/regress_gate4.log 2>&1; echo "gate4 exit=$?"
-diff <(sed "s/([0-9.]* s)//" validation/phase5s/gate4_default400.log) <(sed "s/([0-9.]* s)//" $L/regress_gate4.log)\| s$\|ions/s\|time" validation/phase5s/gate4_default400.log) <(grep -v -i "seconds\| s$\|ions/s\|time" $L/regress_gate4.log) > $L/regress_gate4.diff; echo "gate4 against the reference log (validation/phase5s/gate4_default400.log), differing lines: $(wc -l < $L/regress_gate4.diff)"
+diff <(sed "s/([0-9.]* s)//" validation/phase5s/gate4_default400.log) <(sed "s/([0-9.]* s)//" $L/regress_gate4.log) > $L/regress_gate4.diff; echo "gate4 against the reference log (validation/phase5s/gate4_default400.log), timings removed, differing lines: $(wc -l < $L/regress_gate4.diff)"
 $PY - <<'PYEOF' > $L/regress_cached.log 2>&1
 import numpy as np
 from openimplant import crystal as C
