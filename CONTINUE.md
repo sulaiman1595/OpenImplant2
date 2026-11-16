@@ -40,6 +40,11 @@ refs/Ion_implantation_of_semiconductors_Carter_Grant.pdf (Carter and Grant 1976;
 holds the book). Read so far: the amorphisation passage (chapter 6): threshold as energy density, about 20 eV per atom at
 low temperature; defect fraction 0.04-0.4. Bears on decision 3 (MISSING.md). The rest is searched, not read.
 
+## HAL (2026-11-16)
+The user accepts HAL (hal.science) as a source. Search it through api.archives-ouvertes.fr; the pages and PDF links
+are bot-protected (do not work around): the user has to download a PDF and put it in refs/. Candidates noted in
+SOURCES_SEARCH_LOG.md (Julliard et al. SISPAD 2020 on amorphous-layer formation is the relevant one).
+
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
 "read CONTINUE.md and continue". Do not resume the old conversation (it is very long).
