@@ -3073,7 +3073,7 @@ Setting: preset 'boron_imsil', 1e13, 300 K, oxide 10 A, 409,600 ions; divergence
 the variance of a uniform cone of half angle 0.5 deg; verdict setting) and 0.167 deg (three sigma = 0.5 deg; sensitivity).
 Data and criterion as in Phase 5aw (crossings at 1e17, 10^16.5, 1e16; 10 % or the half width of the band); new: a level
 within two jackknife errors of the tolerance line is borderline, and a curve with only borderline doubts is UNDECIDED.
-Deviation from SIMS in % at the three levels (compare_conditions.log has the depths with their jackknife errors, 0.3-2.7 nm):
+Deviation from SIMS in % at the three levels (compare_conditions.log has the depths with their jackknife errors, 0.3-3.1 nm):
 | curve (keV, rotation / tilt) | divergence 0.25 (verdict) | state | divergence 0.167 | state |
 |---|---|---|---|---|
 | 15, 0 / 4 | +3.6, -3.5, -4.6 | fitted | +3.7, -2.2, -4.8 | fitted |
@@ -3088,8 +3088,11 @@ Deviation from SIMS in % at the three levels (compare_conditions.log has the dep
 | on axis 35 | +5.6, +3.1, +0.7 | fitted | not run | |
 VERDICT (off axis, 10 A, divergence 0.25): 7 fitted, 1 undecided, 0 missed of 8. Sensitivity (0.167): 6 fitted, 1 undecided,
 1 missed. On axis (two curves; rotation has no meaning at tilt 0, so Phase 5aw's "all twelve" were ten distinct curves): both fitted.
+Like for like with Phase 5aw (plain rule, no borderline class): 7 of 8 at either reading of the divergence (15 keV 30 / 4 is a
+miss by about 1 nm at 1e16 with 0.25 deg, at two levels with 0.167 deg; 15 keV 30 / 9 is inside at both); bare 4 of 8, 15 A 8 of 8.
 Phase 5av question (15 keV off axis): by the rule fixed beforehand "NOT too shallow off axis at low energy" (3 of 4 fitted, none
-missed). The one curve that does not pass, 15 keV at rotation 30 / tilt 4, is 9-11 % too shallow at every level with both
+missed) at the verdict setting ONLY. The same rule applied to the 0.167 deg rows gives "undecided" (2 fitted, 1 undecided,
+1 missed), as did the bare surface in Phase 5aw. So the answer holds for the inferred oxide together with the cone reading. The one curve that does not pass, 15 keV at rotation 30 / tilt 4, is 9-11 % too shallow at every level with both
 divergence readings: a real, small shortfall there, not noise (errors 0.5-1.6 nm).
 What this does not show: the oxide is inferred, the result was bracketed in advance (bare 4 of 8, 15 A 8 of 8), and the
 divergence model of the original simulations is unknown; the verdict depends mildly on that reading (7 or 6 of 8).

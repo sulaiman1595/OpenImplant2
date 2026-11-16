@@ -85,15 +85,17 @@ What they give:
 Phase 5ax (DONE 2026-11-16): the Klein curves with a 10 A oxide (INFERRED from the sister wafers, not stated for the boron
 wafers) and the stated divergence (0.5 deg half angle -> Gaussian sigma 0.25 deg, cone of equal variance): 7 of 8 off-axis
 curves fitted, 1 undecided (15 keV at 30 / 4, 9-10 % too shallow), 0 missed; both on-axis curves within 6 %. With sigma
-0.167 deg (three-sigma reading): 6 / 1 / 1. No code change. The outcome was bracketed in advance; it is a confirmation.
+0.167 deg (three-sigma reading): 6 / 1 / 1. By the plain rule of Phase 5aw: 7 of 8 at either reading. The "not too shallow
+at 15 keV off axis" answer holds at the verdict setting only (undecided with 0.167 deg and bare). No code change. The outcome was bracketed in advance; it is a confirmation.
 Possible next phases (each with METRIC.md first; none started). The stronger tests are 3 and 4 and 2: oxide (about 1 nm)
 and divergence are STATED for those very wafers. Use the conversion of Phase 5ax (sigma 0.25 deg) and say so.
 1. DONE (Phase 5ax).
 2. Gupta Fig. 3 (BF2 35 keV dose series): third test of the option `bf2_damage='bohmayr'` (Phase 5ar).
 3. Gupta Fig. 1 (boron at 3.4-14.6 keV from BF2, 1e13, tilt 0-10 deg): low-energy boron off axis (the question of Phase 5av).
 4. Yang Figs. 1, 3, 4: arsenic against tilt and rotation with the preset `arsenic_weak` and the optional channel stopping.
-Notes for 2 and 3: the Gupta wafers were at -20 C: implant_si passes `temperature=` to the crystal setup (thermal vibration
-amplitude), so run at 253 K; the dose model has no temperature dependence (say so in the METRIC). The depth scale of that
+Notes for 2 and 3: the Gupta wafers were at -20 C: implant_si passes `temperature=` to the crystal setup (checked with a
+small run: info['temperature_K'] = 253, vibration amplitude 0.0778 A), so run at 253 K; whether anything in the dose model
+depends on temperature was NOT checked: check before the METRIC and say what was found. The depth scale of that
 paper is only good to 10 % (concentration to 50 %): fix a criterion that respects this before digitising.
 After these: close the validation phase (README settings page), as planned in DECISIONS above.
 

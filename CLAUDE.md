@@ -177,7 +177,7 @@ python validation/phase5at/junction.py; python validation/phase5at/addition.py  
 bash validation/phase5au/regress.sh; python validation/phase5au/reference.py; python validation/phase5au/thickness_ced.py; python validation/phase5au/check_fig54.py; python validation/phase5au/addition.py   # Phase 5au (amorphous layers by deposited energy), about 15 min
 python validation/phase5av/scan.py               # Phase 5av (diagnosis: boron 10 keV at 15-30 deg tilt), about 10 min
 python validation/phase5aw/digitise_klein.py; python validation/phase5aw/compare_klein.py   # Phase 5aw (boron at tilt 0 / 4 / 9 deg, Klein 1990), about 10 min
-python validation/phase5ax/compare_conditions.py; python validation/phase5ax/plot_conditions.py   # Phase 5ax (the Klein curves with 10 A oxide and the stated divergence), about 10 min
+python validation/phase5ax/compare_conditions.py; python validation/phase5ax/plot_conditions.py   # Phase 5ax (the Klein curves with 10 A oxide and the stated divergence), 11 min of runs on the PC
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

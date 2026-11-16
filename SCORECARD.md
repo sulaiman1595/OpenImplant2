@@ -100,7 +100,7 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5ax; presets: bo
 | off axis (tilt 4, 9), eight curves | boron_imsil, bare | 4 of 8 within 10 %; the others 10.6-14 % off (too shallow at rotation 30) | Phase 5aw |
 | the same | boron_imsil, 15 A oxide (oxide not stated) | 8 of 8 within 8 % | Phase 5aw |
 | on axis, 15 and 35 keV | boron_imsil | 15 keV within 7 %; 35 keV +3 to +10 %; default 11-21 % too shallow | Phase 5aw |
-| off axis, eight curves | boron_imsil, 10 A oxide (inferred from sister wafers) + divergence 0.5 deg half angle (stated) | 7 fitted, 1 undecided (15 keV 30/4: 9-10 % too shallow), 0 missed; 6 / 1 / 1 with the other reading of the divergence | Phase 5ax |
+| off axis, eight curves | boron_imsil, 10 A oxide (inferred from sister wafers) + divergence 0.5 deg half angle (stated) | 7 fitted, 1 undecided (15 keV 30/4: 9-10 % too shallow), 0 missed; 6 / 1 / 1 with the other reading of the divergence; by the plain rule of Phase 5aw 7 of 8 at either reading | Phase 5ax |
 | on axis, 15 and 35 keV | the same | both within 6 % | Phase 5ax |
 
 ## Tilt angle 0-60 deg, junction depth at 1e18 (Claudio 2004; Phase 5at)

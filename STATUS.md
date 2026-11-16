@@ -718,7 +718,9 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Preset, 10 A oxide (inferred, not stated for these wafers), divergence 0.25 deg (= cone of half angle 0.5 deg, stated):
   7 of 8 off-axis curves fitted, 1 undecided (15 keV at 30 / 4: 9-10 % too shallow at all levels), none missed; both on-axis
   curves within 6 %. With the other reading of the divergence (0.167 deg): 6 fitted, 1 undecided, 1 missed.
-- By the rule fixed beforehand: this code is not too shallow off axis at low energy on this data set (15 keV, tilt 4-9 deg).
+- By the plain rule of Phase 5aw (no borderline class): 7 of 8 at either reading (bare 4, 15 A oxide 8).
+- By the rule fixed beforehand: this code is not too shallow off axis at low energy on this data set (15 keV, tilt 4-9 deg),
+  at the verdict setting only; with the 0.167 deg reading, and bare, the same rule says "undecided".
   The Surrey wafers (Phase 5av) remain the odd data set.
 - Correction: Phase 5aw's "all twelve" curves were ten distinct curves (the on-axis curve is drawn in both panels).
 - No code change; nothing adopted.
