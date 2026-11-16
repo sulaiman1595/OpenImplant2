@@ -2757,16 +2757,21 @@ level just outside; Bohmayr's curve 12-15 % too shallow at the lower levels with
 Sensitivity, Tian with a 16 A oxide: model A +3, -2 % (5e14), +7, +1 % (2e15), +5 % (8e15); boron alone
 +17, +18 % and +18, +15 %; the 1e13 ratios become 1.37, 1.03, 0.87 (model A) against 0.74, 0.99, 1.16 bare.
 VERDICT fixed beforehand (model A with boron_imsil, nominal rows): fits 2 of 4 curves (Tian 5e14 and
-2e15); "needed" on those two (boron alone is 28-41 % too deep there); "does harm" on one (Bohmayr's
+2e15; the 5e14 one MARGINALLY: +9.6 % at one level, where the reading error of the SIMS depth alone is
+about 1 %, each SIMS depth rests on two digitised points, and the default stopping gives +10.8 %); "needed" on those two (boron alone is 28-41 % too deep there); "does harm" on one (Bohmayr's
 5e13 curve, which boron alone fits and model A makes 12-15 % too shallow at three levels).
 What the numbers show:
-- At 5e14-8e15 near the axis the fluorine damage is essential and model A captures it: from 28-41 %
-  too deep to within 10 % (within 7 % with a 16 A oxide), with numbers fitted in another simulator
-  and nothing adjusted here.
-- At 5e13 through 10 nm of oxide model A de-channels too much: boron alone, or model A with the
-  five-times-weaker rule, fits. But the weaker rule is 17-32 % too deep on Tian's curves. So the two
-  data sets pull the de-channeling strength in opposite directions, as phosphorus and arsenic did
-  against boron earlier; no single number serves both.
+- The robust result is the GAIN at 5e14-8e15 near the axis: 28-41 % too deep without the fluorine
+  damage, 3-10 % with model A (3-7 % with a 16 A oxide), with numbers fitted in another simulator and
+  nothing adjusted here. Whether a given level lands inside 10 % is within the reading error.
+- At 5e13 through 10 nm of oxide model A is 12-15 % too shallow at three levels; boron alone, or
+  model A with the five-times-weaker rule, fits; that weaker rule is 17-32 % too deep on Tian's
+  curves. What was run is two rule strengths at one (f_rec, N_sat) pair, on curves that differ in
+  dose, oxide, tilt and energy; no value in between was tried. Two cautions: Bohmayr's numbers were
+  fitted in a simulator whose de-channeling constant is not printed, so pairing them with this
+  code's default rule is a transfer (R5); and Bohmayr's curve is 6-7 % too shallow at its top level
+  with EVERY setting, before any damage effect. Whether following the fluorine atoms (model B) would
+  change the 5e13 result is not tested.
 - Tian's 1e13 curve fits with no setting: the simulated profile is 26-33 % low at 60 nm on a bare
   surface and 27-37 % high with a 16 A oxide. It is governed by the unknown oxide, not by the BF2
   model (damage hardly matters at 1e13: boron alone and model A differ by 0.05-0.11).

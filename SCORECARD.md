@@ -76,7 +76,7 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5ar; presets: bo
 ## BF2 in (100) silicon (opt-in: ion 'BF2' with bf2_damage='bohmayr'; boron atom only; Phase 5ar)
 | Data | Setting | Result | Where |
 |---|---|---|---|
-| BF2 65 keV, 5e14 and 2e15, 1 / 0 (Tian Fig. 7a; two levels each) | model A + boron_imsil | fits (within 10 %; within 7 % with 16 A oxide); without the fluorine damage 28-41 % too deep | Phase 5ar |
+| BF2 65 keV, 5e14 and 2e15, 1 / 0 (Tian Fig. 7a; two levels each) | model A + boron_imsil | 3-10 % too deep (one level at +9.6 %: a marginal fit; 3-7 % with 16 A oxide); without the fluorine damage 28-41 % too deep | Phase 5ar |
 | the same, 8e15 (one level, 4 points) | model A + boron_imsil | +5 % | Phase 5ar |
 | BF2 40 keV, 5e13, 7 / 63, 10 nm oxide (Bohmayr) | model A + boron_imsil | 12-15 % too shallow at three levels; boron alone, or model A with the weak rule, fits | Phase 5ar |
 | BF2 65 keV, 1e13, 1 / 0 (Tian) | any | no fit: 26-33 % low at 60 nm bare, 27-37 % high with 16 A oxide | Phase 5ar |

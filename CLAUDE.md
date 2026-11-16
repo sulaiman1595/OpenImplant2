@@ -105,7 +105,7 @@ repository root so that `import openimplant` finds the package.
 python -m openimplant run path/to/TRIM.IN -n 100000 -t 16 -o out      # amorphous, fast mode
 python -m openimplant run path/to/TRIM.IN --sequential                 # random numbers as TRIM
 python -m openimplant crystal B 35 1e13 --depth 20000 --tilt 0 --twist 0 --oxide 16 --no-damage --preset boron_imsil -o out   # crystal
-python -m openimplant crystal BF2 65 2e15 --depth 4000 --preset boron_imsil --bf2-damage bohmayr -o out_bf2                  # BF2 (boron atom only)
+python -m openimplant crystal BF2 65 2e15 --depth 4000 --tilt 1 --twist 0 --preset boron_imsil --bf2-damage bohmayr -o out_bf2   # BF2 (boron atom only)
 python examples/phase2_demo.py                                          # TCAD outputs demo
 ```
 Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
