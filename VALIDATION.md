@@ -1506,14 +1506,33 @@ with rho_a = 2 N_Si):
 | As 180 keV 0/0 | +29, +15 % | -48, -58 % | -18, -16 % |
 | As 15 keV 8/30 | -9 to 0 % (fits) | -6 to -22 % | -5 to -12 % |
 | As 100 keV 8/30 | -8 to -10 % (fits) | -3 to -16 % | -6 to -9 % (fits) |
-- With the default dose model arsenic at 1e13 cm^-2 on axis is 40-58 % too shallow at the deeper
-  levels (15 keV: -40 to -49 %; 50 keV: -42 to -52 %; 180 keV: -48, -58 %): the default rule
-  de-channels far too strongly already at this dose (arsenic: f_rec 2.1, so its damage is the
-  heaviest of the three species). Cai et al. neglect damage at 1e13 and reproduce these SIMS curves
-  with their own stopping. The weak rule W lies between.
-- So for arsenic too, as for phosphorus (Phases 5r, 5u, 5w), the default de-channeling strength is
-  too high; here it shows without any oxide question (the oxide is stated) and at a dose where the
-  reference simulation of the paper has no damage at all.
+The levels of that table are relative to each profile's own maximum, and a de-channelled profile has
+a higher maximum (simulated maxima, damage off / REF: 10^18.66 / 18.73 at 15 keV, 18.06 / 18.28 at
+50 keV, 17.43 / 17.79 at 180 keV; SIMS 18.53, 18.14, 17.43), which by itself moves the levels. Redone
+at ABSOLUTE concentrations (addition after the result was seen, absolute_levels.py; valid because the
+SIMS curves integrate to 1e13), depth error at 3e17, 1e17, 3e16 cm^-3:
+| curve | damage off | REF (default) | W |
+|---|---|---|---|
+| As 15 keV 8/30 | +3, +1, -4 % | -12, -16, -22 % | -1, -4, -9 % |
+| As 100 keV 8/30 | -4, -5, -11 % | -2, -9, -19 % | -4, -7, -11 % |
+| As 15 keV 0/0 | -7, -12, -26 % | -34, -38, -43 % | -15, -18, -29 % |
+| As 50 keV 0/0 | +13, +6, -5 % | -16, -44, -44 % | +8, -12, -17 % |
+| As 180 keV 0/0 | -, +14, +18 % | -, -34, -47 % | -, -10, -8 % |
+- Cleanest evidence, off axis at 15 keV: there the srim stopping is right with damage off (all three
+  absolute levels within 4 %), and the default dose model at 1e13 makes the profile 12-22 % too
+  shallow; the weak rule W 1-9 %.
+- On axis the default dose model is 34-47 % too shallow at the 1e17 and 3e16 levels at all three
+  energies. That number also contains the stopping error of srim (damage off: -26 to +18 %, different
+  sign at different energies), so only its direction and rough size are to be read: the default rule
+  de-channels arsenic far too strongly already at 1e13. How strong the rule should be is NOT
+  determined for arsenic (W is still 8-29 % too shallow at 15 and 50 keV on axis, with a stopping that
+  is itself off).
+- With a beam divergence of 0.5 deg (not stated by Cai; damage off) the on-axis errors change by
+  less than 9 points (15 keV -7, -14, -23 %; 50 keV +11, +3, -7 %; 180 keV +7, +9 %): at absolute levels
+  srim is within 14 % on axis at 50 and 180 keV and too shallow in the tail at 15 keV.
+- Cai et al. neglect damage at 1e13 and reproduce these curves; that is a simulation assumption
+  inside a model whose one stopping parameter was calibrated on the same curves, not an independent
+  proof that damage is negligible.
 
 Part 3 - boron 5 keV, damage off:
 | curve | srim | preset 'boron_imsil' |
@@ -1522,7 +1541,9 @@ Part 3 - boron 5 keV, damage off:
 | 7/7, oxide 16 A | +6, -4, -9, -11 % | +3, -3, -7, -5 % (FITS) |
 | 0/0, oxide 3 A (sensitivity) | +62, +14, -5, -12 % | +74, +33, +13, +7 % |
 | 7/7, oxide 3 A (sensitivity) | +16, +2, -9, -14 % | +14, +4, -4, -8 % |
-- With the 16 A oxide the boron preset fits both 5 keV curves (all eight levels within 7 %); the
-  default srim stopping is 16-19 % too shallow in the on-axis tail. The preset's checked range now
-  runs from 5 to 150 keV (5, 15, 35, 45, 80, 100, 150 keV; slightly shallow, 4-14 %, at 5-17 keV).
-  With a 3 A oxide both are far too deep near the maximum: this data set wants a real native oxide.
+- IF the oxide of those samples was about 16 A (not stated for them), the boron preset fits both
+  5 keV curves (all eight levels within 7 %) and the default srim stopping is 16-19 % too shallow in
+  the on-axis tail. With a 3 A oxide both are far too deep near the maximum (+62 / +74 % at the first
+  level). The curves are second-hand (13-14 points each, Cai's rendering of Gaertner's SIMS). So: the
+  preset is consistent with 5 keV data under a normal native oxide; its checked range with stated
+  conditions remains 15-150 keV.

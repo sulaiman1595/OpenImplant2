@@ -393,11 +393,16 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Arsenic, 1e13, damage off: srim fits both off-axis curves (15, 100 keV at 8/30); on axis nothing
   fits (15 keV 15-36 % too shallow; 50 / 180 keV wrong shape). None of the eight unverified Hobler-table
   readings for arsenic is singled out.
-- Arsenic with the DEFAULT dose model at 1e13 on axis: 40-58 % too shallow at the deeper levels: the
-  default de-channeling rule is far too strong for arsenic already at 1e13 (oxide stated here).
-- Boron 5 keV: the preset fits both curves with 16 A oxide (within 7 %); srim 16-19 % too shallow in
-  the on-axis tail. Preset range checked: 5-150 keV.
+- Arsenic with the DEFAULT dose model at 1e13: off axis at 15 keV, where srim is right without damage,
+  12-22 % too shallow (absolute levels); on axis 34-47 % too shallow (contains srim's own stopping
+  error): the default rule de-channels arsenic far too strongly already at 1e13. The right strength
+  for arsenic is not determined.
+- Boron 5 keV: the preset fits both curves if the oxide was about 16 A (not stated for those
+  samples; with 3 A both stoppings are far too deep at the maximum); srim 16-19 % too shallow in the
+  on-axis tail.
 - PENDING USER DECISION (evidence from 5r, 5u, 5v, 5w, 5x): the default strength of the de-channeling
-  rule (rho_a = 2e22 cm^-3, from the MCIMPL theses) is too high for P and As near axis by about a
-  factor five; changing the default (to 2 N_Si, or to the interstitial mode) would change default
-  results and is NOT done.
+  rule (rho_a = 2e22 cm^-3, from the MCIMPL theses; ONE number for all species) is too high for
+  phosphorus by about a factor five (with a thin oxide assumed) and too high for arsenic by an
+  undetermined factor. Counter-evidence: for boron near axis at 8e15 the default is within 4 % and
+  the five times weaker rule is 15-31 % too deep on a bare surface (Phase 5v; oxide unstated).
+  A per-species strength, a new default, or the interstitial mode: the user's call; NOT done.

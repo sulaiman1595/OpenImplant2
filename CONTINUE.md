@@ -97,18 +97,21 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
        dechanneling='interstitial', vacancy_sites='remove', f_rec 0.8, N_sat = N_Si?
    (b4) DONE (Phase 5x): Cai Figs. 4-6 extracted. Arsenic 1e13: srim fits off axis, nothing fits on
        axis (no arsenic channel stopping; the eight table readings do not single one out); the DEFAULT
-       dose model makes arsenic 40-58 % too shallow on axis already at 1e13. Boron 5 keV: preset fits
-       (16 A oxide), so its checked range is 5-150 keV.
+       dose model makes arsenic 12-22 % too shallow off axis at 15 keV (where srim is right without
+       damage) and 34-47 % on axis already at 1e13. Boron 5 keV: preset fits if the oxide was 16 A
+       (unstated for those samples).
        PENDING USER DECISION (do not decide for him): the default de-channeling strength (rho_a =
-       2e22) is too high for P and As by about five (Phases 5r-5x); change the default to
-       rho_a = 2 N_Si / the interstitial mode? It changes default results (R6).
+       2e22, one number for all species) is too high for P by about five (thin oxide assumed) and
+       for As by an undetermined factor, but about right for boron near axis on a bare surface
+       (Phase 5v). Options: per-species rho_a, a new default, the interstitial mode. Changes default
+       results (R6): his call.
    (b5) NEXT candidates: (1) the same question for boron on data with a stated oxide: Park 1991
        screen-oxide cases at 1e14 (Phase 5i tests T1-T5) with the weak rule and the preset: do the
        tests still pass? (2) item (d): Tian's RBS amorphous-layer data against the weak rule (the
        interstitial mode has no amorphisation criterion; W = rho_dechannel 2 N_Si keeps one);
        (3) Cai Fig. 8 (As 5 keV, oxide 3 A stated) and Fig. 7 (As 180 keV into amorphous Si: a check
        of the amorphous engine against SIMS) are on page 11, not extracted.
-   (c) low-energy shallowness of boron at 5-17 keV (-4 to -14 %; Phase 5x added 5 keV: -5 to -7 %);
+   (c) low-energy shallowness of boron at 15-17 keV (-6 to -14 %; at 5 keV -5 to -7 % if the oxide was 16 A, Phase 5x);
    (d) digitise Tian's RBS panel 9(b) and Fig. 11 (boron amorphous thickness), see Phase 5q.
    For new metrics: count ions per candidate; the default is now 400 dose steps (n_ions must be a
    multiple of 400); compare gate4 with validation/phase5s/gate4_default400.log, not with pc_run.

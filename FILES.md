@@ -708,4 +708,5 @@ Total files listed below: 589
 | `validation/phase5w/compare_posselt.py` (+ steps.log, compare_posselt.log, json) | step check and comparison (runs cached, not in git) |
 | `validation/phase5x/METRIC.md` | Phase 5x: arsenic (stopping candidates, damage at 1e13) and boron 5 keV against Cai Figs. 4-6, fixed before the runs |
 | `validation/phase5x/extract_cai_p10.py` (+ log) | vector-path extraction of Cai Figs. 4-6 (data/cai1999/fig4_*, fig5_*, fig6_*) |
+| `validation/phase5x/absolute_levels.py` (+ log) | addition: Part 2 at absolute concentrations, simulated maxima, 0.5 deg divergence row |
 | `validation/phase5x/compare_cai_as.py` (+ log, json) | the comparison (runs cached, not in git) |
