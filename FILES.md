@@ -738,3 +738,5 @@ Total files listed below: 589
 | `validation/phase5am/METRIC.md`, `compare_cai_damage.py` (+ log, json), `addition.py` (+ log) | Phase 5am: srim and three arsenic table readings, damage off / weak rule / default rule, against Cai's five arsenic curves at absolute levels (16 A oxide); addition: the on-axis curves with 5 A |
 | `validation/phase5an/regress.sh` (+ pytest.log, regress_*.log / .diff), `preset_identity.log` | Phase 5an: presets 'phosphorus_imsil' and 'arsenic_weak': regression and identity with the validated runs |
 | `validation/phase5an/seq_presets.py` (+ log) | Phase 5an addition: the Posselt 2005 sequences with the presets combined (1 of 6 curves) |
+| `validation/phase5ao/METRIC.md`, `read_figs.py` (+ log), `compare_fig.py`, `addition.py`, `compare_dose.py`, `lowdose.py` (+ logs, json), `regress.sh` (+ logs) | Phase 5ao: arsenic values from the figures of Hobler and Murthy 2000; the set printed in Bohmayr's dissertation; sensitivity and comparison with srim |
+| `data/hobler_murthy2000/points.csv` | marker positions measured on Figs. 1-3 of Hobler and Murthy 2000 |

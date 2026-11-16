@@ -86,3 +86,6 @@ papers. Full citations are in MISSING.md.
 | IMSIL manual / arsenic parameters | web search | not found |
 | paywalled papers listed in CONTINUE.md | publisher and repository pages | abstracts only; nothing taken |
 | Current, Kawasaki, Hobler, IWJT 2019 slides | nccavs-usergroups.avs.org/wp-content/uploads/JTG2019/JTG719-3-MCurrent-CurrentScientific.pdf | open; text of all 35 slides read; MeV channeling data, no parameters |
+| Phase 5ao (2026-11-16): IMSIL manual 2021-09 | tuwien.at/index.php?eID=dumpFile&f=125854 (open) | found; stopping and damage sections read; no arsenic stopping numbers |
+| Phase 5ao: Bohmayr dissertation, Tables 2.5, 2.6 | iue.tuwien.ac.at/phd/bohmayr/node37.html, node43.html (tables are images img195.gif, img227.gif) | found; arsenic stopping set and damage parameters read |
+| Phase 5ao: Simionescu et al. 1995; Hobler and Poetzl 1993 | sciencedirect.com, cambridge.org, core.ac.uk | abstract pages or access refused; nothing taken |

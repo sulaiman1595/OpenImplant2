@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5an (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ao (2026-11-16).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -31,6 +31,14 @@ The evidence table behind decision 2, kept for reference:
    | B 80 keV on axis, 2e15 / 5e15 (Tian; 5ae) | within 7 % | within 10 %, deep side | 16 A oxide assumed; short lever |
    | B, P, As off axis and near axis, bare (Tian curves; 5v) | about right for boron | better off axis, too deep near axis | - |
 
+## NEW QUESTION FOR THE USER (Phase 5ao, 2026-11-16; not urgent)
+Should preset 'arsenic_weak' also use the arsenic channel stopping now available (hobler_table='imsil',
+Bohmayr's Table 2.5)? Evidence (VALIDATION.md, Phase 5ao): deep tail repaired (1-3 % instead of 11-17 %
+short); top of the low-dose on-axis profiles 12-13 % too shallow; Posselt's five fluences 3 of 5
+within 10 % either way; Cai mixed. Recommendation given: leave the preset as it is and keep the
+stopping as a documented option, or add a second preset; a preset that was announced should not
+change its meaning. Until he answers: nothing changed.
+
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
 "read CONTINUE.md and continue". Do not resume the old conversation (it is very long).
@@ -38,8 +46,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5an, pushed with its phase
-  branches (latest: `phase5an-presets`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ao, pushed with its phase
+  branches (latest: `phase5ao-arsenic-hobler-murthy`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -101,7 +109,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   (Phase 5ak; same depth and oxide in both calls; give the second call another seed). No preset, no
   default, no command-line form.
 - Command line for the crystal engine: `python -m openimplant crystal ION KEV DOSE --depth A ...`
-  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 83.
+  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 84.
 - Speed on this PC (BENCHMARKS.md): amorphous engine x520-x804 lunasrim on 16 threads (2026-11-14);
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
@@ -109,13 +117,12 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 0. Arsenic: (a) DONE in Phase 5am (the Phase 5al reading is not confirmed by Cai's curves; default
    rule too strong on both data sets at every oxide tried; weak rule fits Cai's 180 keV curve at
    10 A but not the 50 keV one at 5-16 A).
-   (b) Hobler and Murthy 2000 (held, refs/) show the IMSIL values for Z1 = 33 as points in Figs. 1-3
-   (k / k_L about 1.0, (k / k_L) x_nl about 0.3, c and x_nl at the maximum; f from the fit of eq. 6,
-   1.37 / Z1^(1/3)); the figures are scans. Read pages 210-212 closely: if the reference energy and
-   the exponent q for arsenic are stated, a SOURCED arsenic set (values read off the figure, with
-   reading errors, labelled as such) can be tried; if q is not given, it is a required input.
-   Such values are IMSIL calibration values read from a scan: label them CALIBRATION with reading
-   errors (R5), and refuse to run if the exponent or the reference energy for arsenic is not stated.
+   (b) DONE in Phase 5ao: the figures alone are incomplete (no q, no reference energy), but the set is
+   printed in Bohmayr's dissertation (TU Wien 1995, Table 2.5): As 1.00, 0.40, q = 0, 0.30; now in the
+   'imsil' table (opt-in). Result: tail repaired, top of the low-dose profiles 11-13 % shallow.
+   Left: the question to the user above; then close the validation phase (README settings page).
+   Lesson: the TU Wien dissertations (iue.tuwien.ac.at/phd/...) print tables as IMAGES; text search
+   misses them. Open the img*.gif of a table in the browser. Other theses there may hold more.
 1. (FZR-448 done: Phase 5aj.) Next: 1b or 4; or, new, see 3.
 1b. Park et al. 1991: Fig. 1 is left (15-80 keV at 7/30, bare against 22.5 nm oxide: crowded, noisy).
    Open from Phase 5ag: the bare 7/30 profile at 35 keV is 11-18 % too shallow with the preset two
@@ -150,7 +157,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 ## Blocked on sources (do not ask again for those marked *)
 A web search on 2026-11-16 found no open copy of any paper below (abstract pages only); list of what
 was looked for: MISSING.md, "Web search of 2026-11-16". Most wanted now, for arsenic: Simionescu et
-al., NIM B 100, 483 (1995); Hobler and Poetzl, MRS Proc. 279, 165 (1993); Yang et al., IEEE Trans.
+al., NIM B 100, 483 (1995) (its stopping set was found in Bohmayr's dissertation, Phase 5ao; the paper
+would add the conditions of the fit and the damage settings); Hobler and Poetzl, MRS Proc. 279, 165 (1993); Yang et al., IEEE Trans.
 Semicond. Manuf. 9, 49 (1996).
 - Hobler, J. Appl. Phys. 77, 3697 (1995): <110> data, IMSIL damage details (asked 2026-11-16).
 - G. Hobler et al., NASECODE VII Proc., p. 85 (1991): the <100> / <110> boron channeling experiments

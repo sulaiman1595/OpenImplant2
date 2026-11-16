@@ -137,6 +137,10 @@ What each was checked against (run with exactly these options unless a note says
   early (profiles end near 450 nm at 50 keV where the measurement runs past 500 nm); near a channel on a
   bare surface it overshoots (Tian 1e14 at 1 deg: +19 %); results move by tens of percent between 0 and 15 A
   of oxide. HIGHEST DOSE CHECKED: 5e14 off axis, 1.3e14 on axis: below typical source / drain doses.
+- **arsenic, optional channel stopping** (Phase 5ao; not part of any preset): `stopping='hobler', hobler_table='imsil'`
+  (IMSIL's 1995 arsenic set, from Bohmayr's dissertation). Together with the weak rule (`rho_dechannel=2 * N_SI`)
+  it repairs the deep tail (1-3 % instead of 11-17 % short on Posselt's curves) but puts the top of the
+  low-dose on-axis profiles 12-13 % too shallow; three of Posselt's five curves within 10 % either way.
 - **amorphous layers**: with the phosphorus and arsenic presets amorphous_layers() has not been compared
   with any measurement.
 - **Implant sequences** (prior_damage): the presets as they are do NOT reproduce the measured sequences of

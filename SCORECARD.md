@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5an; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
+default unless it says so. Last updated 2026-11-16 (after Phase 5ao; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
 
 ## How to read the settings
 - srim = the default stopping (SRIM-2013), right for amorphous targets and off axis.
@@ -63,7 +63,7 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5an; presets: bo
 | B 35 keV 5.6e15 then As 50 keV; As 50 keV then B 35 keV; on axis (Posselt 2005): change of depth caused by the first implant | weak rule, 5 A oxide | the change: 5 of 6 curves within 10 % (mean 4-5 %). The second profile itself: boron after arsenic within 9 %, arsenic after boron off by up to 11-22 % | Phase 5ak |
 | the same | default rule | 0 of 6 (mean 13-28 %) | Phase 5ak |
 
-## Arsenic in (100) silicon (no channel stopping available)
+## Arsenic in (100) silicon (channel stopping: opt-in since Phase 5ao, hobler_table='imsil'; rows say which stopping)
 | Data | Setting | Result | Where |
 |---|---|---|---|
 | 1e12-1e13, 5 / 15 / 100 keV off axis (Cai Figs. 6, 8) | srim, no damage | fits (within 4-11 %) | Phases 5x, 5aa |
@@ -75,6 +75,8 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5an; presets: bo
 | 50 keV on axis, 1.2e13-1.3e14 (Posselt 2005) | default dose model | 18-45 % too shallow: de-channeling far too strong | Phase 5aj |
 | the same | weak rule (rho_dechannel = 2 N_Si) | with the assumed 5 A oxide: fits 7.6e13 and 1.3e14, 1.2e13 within 12 %; without oxide up to 22 % too deep, with 15 A 10-23 % too shallow | Phase 5aj |
 | 50 keV on axis, all five fluences 8e10-1.3e14 (Posselt 2005) | one unverified table reading (a_keV_H) + weak rule, 5 A oxide | four of five curves within 10 %, the fifth -10.4 % at one level (default stopping: three of five); not confirmed by Cai's arsenic curves (Phase 5am: 0 of 5 with the weak rule); not adopted | Phases 5al, 5am |
+| 50 keV on axis, five fluences (Posselt 2005), 5 A oxide | IMSIL arsenic stopping (Bohmayr Table 2.5) + weak rule | 3 of 5 curves within 10 % (1.2e13, 7.6e13, 1.3e14); the two lowest fluences 12-13 % too shallow at the top level; deep tail within 1-3 % (srim + weak rule: also 3 of 5, tail 11-17 % short) | Phase 5ao |
+| 1e13 (Cai 1999), 16 A oxide | IMSIL arsenic stopping | fits 15 keV 8/30, 50 keV on axis without damage, 180 keV on axis with the weak rule; 100 keV 8/30 7-13 % too shallow; 50 keV on axis with the weak rule 14-15 % too shallow below the top | Phase 5ao |
 | 15-180 keV, 1e13, on axis and 8/30 (Cai 1999), 16 A oxide | default rule | fails every curve (on axis 5-47 % too shallow at 5, 10 and 16 A oxide), any stopping | Phase 5am |
 | the same, on axis | weak rule | 180 keV: fits with a 10 A oxide (16 A: 8-10 % too shallow); 50 keV: no fit at 5, 10 or 16 A (profile too steep), there the table readings without damage fit at 16 A | Phase 5am |
 

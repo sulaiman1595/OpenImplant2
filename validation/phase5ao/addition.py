@@ -54,7 +54,7 @@ def depths(x, grp, flu, depth, binw, lv):
 
 
 res = {}; matters = []
-log('Phase 5ao: arsenic, ADDITION: exponent as IMSIL's default rule would give it (i15, i87), e0 and srim for reference; %d ions; deviation in depth from SIMS (%%)' % IONS)
+log('Phase 5ao: arsenic, ADDITION: exponent as the default rule of IMSIL would give it (i15, i87), e0 and srim for reference; %d ions; deviation in depth from SIMS (%%)' % IONS)
 for key, cv in CURVES.items():
     (ds, binw), csv, kev, flu, tilt, twist, depth, ox, dmg, lv = cv
     d = np.loadtxt(os.path.join(root, 'data', ds, csv + '.csv'), delimiter=',', skiprows=2); d = d[np.argsort(d[:, 0], kind='stable')]

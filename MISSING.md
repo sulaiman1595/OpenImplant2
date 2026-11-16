@@ -392,3 +392,19 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   the oxides unknown, the de-channeling strength for arsenic at 1e13 is known as "weaker than the
   default", and "five times weaker" fits six of the seven on-axis curves at some oxide of 5-10 A.
   Would be settled by a data set with a measured oxide (ellipsometry / XPS) and stated beam alignment.
+
+## Phase 5ao (2026-11-16)
+- FOUND: the IMSIL arsenic stopping set (Bohmayr, dissertation TU Wien 1995, Table 2.5: k_corr 1.00,
+  f 0.40, q 0.00, y_nl 0.30), consistent with Figs. 1 and 3 of Hobler and Murthy 2000. Secondary
+  source; the primary paper (Simionescu et al., NIM B 100, 483 (1995)) is still not held: it would
+  say at which energies and doses the set was fitted (R5 conditions) and give the damage settings
+  that go with it.
+- Still missing: c for arsenic (no measured point in Hobler and Murthy Fig. 2); today's IMSIL default
+  for arsenic (the manual of 2021 refers to Hobler and Murthy without numbers: f = 0.427 and an
+  energy-dependent x_nl whose reference energy is not printed). The runs of this phase show that
+  these choices move the profiles by less than 10 points.
+- Not explained: with the sourced set the top of the low-dose on-axis arsenic profiles (Posselt
+  2005, 8.1e10 and 1.2e12) is 11-13 % too shallow at 5 A oxide; the oxide of those wafers was not
+  measured (0 A would move it deeper).
+- Noted, not acted on: IMSIL's f_rec for arsenic is 2.0 in both sources read (the code has 2.1 from
+  Hoessinger), for boron 0.125 (1995) / 0.3 (2021 manual) against 0.139 here.

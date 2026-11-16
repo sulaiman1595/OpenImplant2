@@ -605,3 +605,15 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   5e14 off axis / 1.3e14 on axis.
 - Decisions 1 and 2 of CONTINUE.md are closed by this (no default was changed). Decision 3
   (amorphisation criterion) is unchanged and still the user's.
+
+### Phase 5ao - arsenic channel stopping (branch phase5ao-arsenic-hobler-murthy)
+- The figures of Hobler and Murthy alone do not give a complete arsenic set (no q, no reference energy).
+- A web search found it printed: Bohmayr, dissertation TU Wien 1995, Table 2.5 (As: 1.00, 0.40, q = 0,
+  0.30), in agreement with the figure readings. Now in the 'imsil' table, opt-in; 84 tests; default
+  path bit for bit.
+- Against the data: deep tail repaired (1-3 % instead of 12-18 % short); top of the low-dose on-axis
+  profiles 11-13 % too shallow. With the weak rule on Posselt's five fluences: 3 of 5 with either
+  stopping, the misses in different places.
+- Open for the user: whether preset 'arsenic_weak' should use this stopping (CONTINUE.md).
+- Also read: the IMSIL manual 2021 (confirms the boron and phosphorus stopping sets; gives f_rec
+  defaults B 0.3, P 0.8, As 2.0) and Bohmayr's Table 2.6 (As: N_sat 5e22, f_rec 2.0).

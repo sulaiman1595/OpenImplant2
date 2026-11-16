@@ -78,7 +78,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (83 tests)
+  tests/                pytest suite (84 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -112,7 +112,7 @@ Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
 
 ## Tests and gates
 ```
-python -m pytest openimplant/tests -q                    # 83 tests, about 1.5-2 min on 2 cores
+python -m pytest openimplant/tests -q                    # 84 tests, about 1.5-2 min on 2 cores
 python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
 python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
 python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
@@ -167,6 +167,7 @@ bash validation/phase5ak/regress.sh; python validation/phase5ak/extract_seq.py; 
 python validation/phase5al/compare_as_tables.py   # Phase 5al (arsenic table readings against Posselt 2005), about 15 min
 python validation/phase5am/compare_cai_damage.py; python validation/phase5am/addition.py   # Phase 5am (arsenic candidates with damage against Cai), about 10 min
 bash validation/phase5an/regress.sh              # Phase 5an (presets phosphorus_imsil, arsenic_weak): tests and regression
+bash validation/phase5ao/regress.sh; python validation/phase5ao/read_figs.py; python validation/phase5ao/compare_fig.py; python validation/phase5ao/addition.py; python validation/phase5ao/compare_dose.py; python validation/phase5ao/lowdose.py   # Phase 5ao (arsenic channel stopping), about 1 h
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

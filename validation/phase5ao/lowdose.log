@@ -1,0 +1,17 @@
+Phase 5ao Part D, ADDITION (lowest fluences): arsenic, the set of Table 2.5 of the Bohmayr dissertation (imsil) and srim with the dose model; deviation in depth from SIMS (%)
+
+=== D Posselt 50 keV [001] 8.1e+10 default rule (oxide 5 A) | levels 2.6e+15 1.4e+15 8.1e+14 cm^-3 | SIMS 1367 2359 3353 A
+   srim    +3.2 +- 1.6 |  +1.4 +- 1.7 |  -8.2 +- 0.7   every level within 10 %
+   imsil  -15.1 +- 3.2 |  -4.6 +- 1.6 |  -7.8 +- 0.4
+
+=== D Posselt 50 keV [001] 8.1e+10 weak rule (oxide 5 A) | levels 2.6e+15 1.4e+15 8.1e+14 cm^-3 | SIMS 1367 2359 3353 A
+   srim    +3.1 +- 1.2 |  +2.2 +- 1.3 |  -8.2 +- 0.6   every level within 10 %
+   imsil  -13.4 +- 1.0 |  -6.6 +- 0.8 |  -7.5 +- 0.6
+
+=== D Posselt 50 keV [001] 1.2e+12 default rule (oxide 5 A) | levels 3.8e+16 2.1e+16 1.2e+16 6.7e+15 3.8e+15 cm^-3 | SIMS 1337 2245 3218 3828 4552 A
+   srim    +7.3 +- 1.1 |  -5.4 +- 1.3 | -15.0 +- 0.5 | -16.2 +- 0.3 | -21.5 +- 0.5
+   imsil   -1.6 +- 1.8 |  -9.9 +- 1.5 | -15.4 +- 0.8 | -11.5 +- 0.8 | -11.0 +- 1.3
+
+=== D Posselt 50 keV [001] 1.2e+12 weak rule (oxide 5 A) | levels 3.8e+16 2.1e+16 1.2e+16 6.7e+15 3.8e+15 cm^-3 | SIMS 1337 2245 3218 3828 4552 A
+   srim    +7.6 +- 1.0 |  +6.2 +- 1.1 |  -7.2 +- 0.7 | -10.9 +- 0.3 | -17.4 +- 0.3
+   imsil  -11.9 +- 1.6 |  -5.1 +- 0.9 |  -5.1 +- 5.2 |  -2.6 +- 0.4 |  -2.1 +- 0.6
