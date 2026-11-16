@@ -753,4 +753,5 @@ Total files listed below: 589
 | `validation/phase5au/METRIC.md`, `reference.py`, `thickness_ced.py`, `check_fig54.py`, `addition.py` (+ logs, json; v1_* = the first run, before the correction), `regress.sh` (+ logs) | Phase 5au: amorphous layers by deposited energy (CED criterion) against the measured arsenic and phosphorus thicknesses |
 | `validation/phase5av/METRIC.md`, `scan.py` (+ log) | Phase 5av: diagnosis of the weak channeling of 10 keV boron at 15-30 deg tilt (one change at a time) |
 | `validation/phase5aw/METRIC.md`, `digitise_klein.py` (+ log), `compare_klein.py` (+ log, json) | Phase 5aw: boron at tilt 0, 4, 9 deg and rotation 0, 30 deg (Klein, Park, Tasch 1990) against the default and the preset |
+| `validation/phase5ax/METRIC.md`, `compare_conditions.py` (+ log, json), `plot_conditions.py` | Phase 5ax: the same curves with a 10 A oxide (inferred) and the stated beam divergence; picture runs/profiles.png |
 | `data/klein1990/crossings.csv` | depths at which the SIMS curves of Klein 1990, Figs. 3, 4 fall through three levels |

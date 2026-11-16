@@ -1,0 +1,54 @@
+Phase 5ax: boron 1e13, (100) Si, preset boron_imsil, oxide 10 A (INFERRED), 409600 ions; depth (nm) +- jackknife error at 1e17, 10^16.5, 1e16
+   and deviation from SIMS; ~ = the 4 and 9 deg SIMS curves are one band there; ? = borderline (within 2 errors of the tolerance line)
+
+##### VERDICT SETTING: divergence 0.25 deg (cone of half angle 0.5 deg, same variance)
+=== 15 keV, rotation 0 deg
+   tilt 0: SIMS 253.3 +- 2.9 | 280.3 +- 2.1 | 296.0 +- 1.6 nm
+       252.6 +-  0.3 ( -0.3 %)   |  270.8 +-  0.4 ( -3.4 %)   |  281.9 +-  0.6 ( -4.8 %)     FITTED   (on axis: reported separately)
+   tilt 4: SIMS 172.2 +- 6.7 | 218.9 +- 2.9 | 246.8 +- 5.5 nm
+       178.4 +-  0.5 ( +3.6 %)~  |  211.1 +-  1.0 ( -3.5 %)   |  235.4 +-  0.7 ( -4.6 %)     FITTED
+   tilt 9: SIMS 172.2 +- 6.7 | 198.7 +- 2.4 | 227.6 +- 1.6 nm
+       176.0 +-  0.7 ( +2.2 %)~  |  199.4 +-  0.6 ( +0.3 %)   |  215.4 +-  1.1 ( -5.4 %)     FITTED
+=== 15 keV, rotation 30 deg
+   tilt 4: SIMS 178.0 +- 3.3 | 223.4 +- 2.9 | 259.7 +- 2.1 nm
+       161.1 +-  0.6 ( -9.5 %) ? |  204.1 +-  1.6 ( -8.6 %) ? |  232.7 +-  0.6 (-10.4 %) ?   UNDECIDED
+   tilt 9: SIMS 132.2 +- 2.1 | 165.1 +- 2.9 | 202.8 +- 5.5 nm
+       127.5 +-  1.2 ( -3.6 %)   |  158.2 +-  1.3 ( -4.2 %)   |  186.8 +-  1.4 ( -7.9 %)     FITTED
+=== 35 keV, rotation 0 deg
+   tilt 0: SIMS 402.8 +- 4.0 | 432.9 +- 3.4 | 456.6 +- 3.1 nm
+       425.5 +-  0.5 ( +5.6 %)   |  446.3 +-  0.4 ( +3.1 %)   |  459.7 +-  0.5 ( +0.7 %)     FITTED   (on axis: reported separately)
+   tilt 4: SIMS 297.1 +- 9.2 | 334.6 +- 13.6 | 375.5 +- 5.2 nm
+       309.7 +-  0.5 ( +4.3 %)~  |  351.5 +-  0.6 ( +5.1 %)~  |  380.7 +-  2.7 ( +1.4 %)~    FITTED
+   tilt 9: SIMS 297.1 +- 9.2 | 334.6 +- 13.6 | 375.5 +- 5.2 nm
+       313.8 +-  0.7 ( +5.6 %)~  |  348.5 +-  0.7 ( +4.2 %)~  |  368.4 +-  0.6 ( -1.9 %)~    FITTED
+=== 35 keV, rotation 30 deg
+   tilt 4: SIMS 253.4 +- 4.9 | 315.6 +- 4.3 | 376.3 +- 7.1 nm
+       241.5 +-  0.8 ( -4.7 %)   |  301.9 +-  2.3 ( -4.4 %)   |  350.2 +-  1.0 ( -7.0 %)     FITTED
+   tilt 9: SIMS 216.0 +- 4.0 | 261.6 +- 4.0 | 313.1 +- 6.2 nm
+       220.7 +-  0.5 ( +2.2 %)   |  255.9 +-  1.2 ( -2.2 %)   |  301.1 +-  1.8 ( -3.8 %)     FITTED
+VERDICT (off axis, oxide 10 A, divergence 0.250): fitted 7, undecided 1, missed 0 of 8: 15 keV 0/4 F, 15 keV 0/9 F, 15 keV 30/4 U, 15 keV 30/9 F, 35 keV 0/4 F, 35 keV 0/9 F, 35 keV 30/4 F, 35 keV 30/9 F
+PHASE 5av QUESTION (15 keV off axis): it is NOT too shallow off axis at low energy (3 of 4 fitted; 0 of 4 missed with every level negative)
+ON AXIS (two curves): 15 keV FITTED, 35 keV FITTED
+
+##### SENSITIVITY: divergence 0.167 deg (three sigma = 0.5 deg)
+=== 15 keV, rotation 0 deg
+   tilt 4: SIMS 172.2 +- 6.7 | 218.9 +- 2.9 | 246.8 +- 5.5 nm
+       178.5 +-  0.5 ( +3.7 %)~  |  214.0 +-  3.1 ( -2.2 %)   |  234.9 +-  0.6 ( -4.8 %)     FITTED
+   tilt 9: SIMS 172.2 +- 6.7 | 198.7 +- 2.4 | 227.6 +- 1.6 nm
+       178.8 +-  1.3 ( +3.8 %)~  |  199.2 +-  0.4 ( +0.2 %)   |  215.0 +-  0.3 ( -5.5 %)     FITTED
+=== 15 keV, rotation 30 deg
+   tilt 4: SIMS 178.0 +- 3.3 | 223.4 +- 2.9 | 259.7 +- 2.1 nm
+       162.4 +-  0.6 ( -8.8 %)   |  200.6 +-  0.8 (-10.2 %) ? |  230.2 +-  0.5 (-11.4 %)     MISSED
+   tilt 9: SIMS 132.2 +- 2.1 | 165.1 +- 2.9 | 202.8 +- 5.5 nm
+       127.6 +-  0.4 ( -3.5 %)   |  156.5 +-  1.1 ( -5.2 %)   |  183.5 +-  1.9 ( -9.5 %) ?   UNDECIDED
+=== 35 keV, rotation 0 deg
+   tilt 4: SIMS 297.1 +- 9.2 | 334.6 +- 13.6 | 375.5 +- 5.2 nm
+       311.6 +-  1.3 ( +4.9 %)~  |  349.9 +-  0.9 ( +4.6 %)~  |  380.6 +-  1.3 ( +1.4 %)~    FITTED
+   tilt 9: SIMS 297.1 +- 9.2 | 334.6 +- 13.6 | 375.5 +- 5.2 nm
+       316.8 +-  0.8 ( +6.6 %)~  |  349.8 +-  0.7 ( +4.5 %)~  |  368.8 +-  0.6 ( -1.8 %)~    FITTED
+=== 35 keV, rotation 30 deg
+   tilt 4: SIMS 253.4 +- 4.9 | 315.6 +- 4.3 | 376.3 +- 7.1 nm
+       240.1 +-  0.4 ( -5.2 %)   |  298.4 +-  1.5 ( -5.5 %)   |  349.7 +-  0.8 ( -7.1 %)     FITTED
+   tilt 9: SIMS 216.0 +- 4.0 | 261.6 +- 4.0 | 313.1 +- 6.2 nm
+       220.4 +-  0.4 ( +2.0 %)   |  256.1 +-  1.1 ( -2.1 %)   |  299.4 +-  1.4 ( -4.4 %)     FITTED
+SENSITIVITY (off axis, oxide 10 A, divergence 0.167): fitted 6, undecided 1, missed 1 of 8: 15 keV 0/4 F, 15 keV 0/9 F, 15 keV 30/4 M, 15 keV 30/9 U, 35 keV 0/4 F, 35 keV 0/9 F, 35 keV 30/4 F, 35 keV 30/9 F

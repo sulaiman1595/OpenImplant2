@@ -713,3 +713,12 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - New for Phase 5aw: divergence 0.5 deg stated; rotation reference agrees with twist; oxide of the boron wafers still open.
 - Phase 5aw overlays inspected: all 36 points on the curves.
 - New validation data, not yet used: arsenic against tilt 0-10 deg (Yang 1992); BF2 against tilt, rotation and dose (Gupta 1992).
+
+### Phase 5ax - the Klein boron curves with the stated divergence and an inferred 10 A oxide (branch phase5ax-klein-conditions)
+- Preset, 10 A oxide (inferred, not stated for these wafers), divergence 0.25 deg (= cone of half angle 0.5 deg, stated):
+  7 of 8 off-axis curves fitted, 1 undecided (15 keV at 30 / 4: 9-10 % too shallow at all levels), none missed; both on-axis
+  curves within 6 %. With the other reading of the divergence (0.167 deg): 6 fitted, 1 undecided, 1 missed.
+- By the rule fixed beforehand: this code is not too shallow off axis at low energy on this data set (15 keV, tilt 4-9 deg).
+  The Surrey wafers (Phase 5av) remain the odd data set.
+- Correction: Phase 5aw's "all twelve" curves were ten distinct curves (the on-axis curve is drawn in both panels).
+- No code change; nothing adopted.

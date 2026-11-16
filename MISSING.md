@@ -568,3 +568,9 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 - The J. Electrochem. Soc. 138, 2102 and 2107 (1991) papers (the full boron tilt / rotation study) are still not held.
 - Read only in part: the two dissertations (Li 2002, Chen 2001). Held but not read: four papers on two-dimensional and
   dual-Pearson models.
+
+## Phase 5ax (2026-11-16)
+- Unchanged and still missing: the native-oxide thickness of the Klein boron wafers (10 A was USED as an inference in
+  Phase 5ax, not found); which divergence model their simulations used; the SIMS position on the wafer.
+- This code has no cone model of the beam divergence; a Gaussian of equal variance was used in its place (a choice of
+  the comparison, stated in validation/phase5ax/METRIC.md).

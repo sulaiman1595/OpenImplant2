@@ -163,6 +163,8 @@ What each was checked against (run with exactly these options unless a note says
 - **boron off axis at low dose** (Phase 5aw; Klein, Park, Tasch 1990: 15 and 35 keV, tilt 4 and 9 deg, rotation 0 and 30 deg):
   by the rule fixed beforehand boron_imsil fits 4 of 8 off-axis curves on a bare surface (misses 11-14 %, too shallow at
   rotation 30). As a sensitivity only (the oxide of those wafers is not stated): with a 15 A oxide all curves are within 8 %.
+  Phase 5ax: with a 10 A oxide (inferred from sister wafers of the same implanter) and the stated beam divergence
+  (`oxide=10, divergence=0.25`) 7 of 8 curves fit, one is undecided at 9-10 % too shallow (15 keV, rotation 30, tilt 4), none is missed.
 - **arsenic, optional channel stopping** (Phase 5ao; not part of any preset): `stopping='hobler', hobler_table='imsil'`
   (IMSIL's 1995 arsenic set, from Bohmayr's dissertation). Together with the weak rule (`rho_dechannel=2 * N_SI`)
   it repairs the deep tail (1-3 % instead of 11-17 % short on Posselt's curves) but puts the top of the
