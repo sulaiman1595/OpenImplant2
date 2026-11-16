@@ -84,6 +84,15 @@ Two more files supplied by the user at the very end of the session of 2026-11-16
 OPENED (context limit): Yang_Chen_Dissertation__806068a8.pdf (0.5 MB) and content__bafbaa28.pdf (2.1 MB; title unknown).
 Identify them first (title page), ask the user what he wants from them, then read.
 
+## USER ANSWER (2026-11-16, end of session): the sixteen files in refs/uploaded_2026-11-16 are LEGITIMATE copies
+The user states he holds them legitimately: treat them as normal sources (do not ask again). His instruction for the new
+session: READ them and file them in refs with proper names and SOURCES.md rows. Order: (1) identify the two untitled ones
+(Yang_Chen_Dissertation, content); (2) Yang et al., arsenic against tilt and rotation (the open tilted-arsenic question,
+Phases 5ap-5aq); (3) Gupta et al., BF2 against tilt and rotation (tests the BF2 option, Phase 5ar); (4) the Klein / Park / Tasch
+papers (the journal versions may state the oxide and beam divergence that Phase 5aw lacks); (5) the rest. Notes go to
+refs/IEEE_PAPERS_NOTES.md in the usual form (what was read, in full or which section). Before that, the unfinished check of
+Phase 5aw (overlay of the digitised points), as noted above.
+
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
 "read CONTINUE.md and continue". Do not resume the old conversation (it is very long).
