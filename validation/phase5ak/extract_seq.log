@@ -1,0 +1,26 @@
+fig1b (page index 30): frame x 119.58-234.18 pt = 0-500 nm; long y ticks 554.72-646.58 pt = 1e14-1e19
+   As50_1.0e13_afterB5.6e15 SIMS: 122 points, 6.5-500.3 nm, maximum 10^18.06 at 35 nm; integral 9.03e+12 cm^-2 = 0.90 x fluence
+   As50_1.0e12_afterB5.6e15 SIMS: 117 points, 6.5-500.3 nm, maximum 10^17.11 at 35 nm; integral 1.03e+12 cm^-2 = 1.03 x fluence
+   As50_1.3e11_afterB5.6e15 SIMS: 119 points, 10.5-488.5 nm, maximum 10^16.19 at 10 nm; integral 1.19e+11 cm^-2 = 0.92 x fluence
+fig2b (page index 31): frame x 138.84-245.40 pt = 0-500 nm; long y ticks 421.82-489.62 pt = 1e17-1e21
+   B35_1.0e16_afterAs1.3e14 SIMS: 142 points, 3.1-500.3 nm, maximum 10^20.97 at 128 nm; integral 1.02e+16 cm^-2 = 1.02 x fluence
+   B35_6.4e15_afterAs7.6e13 SIMS: 138 points, 3.1-500.3 nm, maximum 10^20.76 at 135 nm; integral 6.36e+15 cm^-2 = 0.99 x fluence
+   B35_5.5e15_afterAs1.1e13 SIMS: 108 points, 4.2-503.4 nm, maximum 10^20.59 at 155 nm; integral 5.49e+15 cm^-2 = 1.00 x fluence
+
+Data only: depth (nm) at fixed C / fluence, deepest crossing (first crossing in brackets)
+
+ARSENIC 50 keV: alone (Fig. 1(c)) and after B 35 keV 5.6e15 (Fig. 1(b))
+   C / fluence (cm^-1): 10^4.50 | 10^4.25 | 10^4.00 | 10^3.75 | 10^3.50 | 10^3.00
+   alone 8.1e10                       137 (116) | 236 (238) | 335 (299) | 466 (409) | - | -
+   alone 1.2e12                       134 (136) | 225 (227) | 322 (296) | 383 (387) | 455 (456) | -
+   alone 1.2e13                       131 (134) | 184 (185) | 247 (249) | 311 (313) | 376 (377) | 498 (498)
+   after B: 1.3e11                    109 (111) | 144 (147) | 177 (179) | 204 (207) | 228 (215) | 356 (259)
+   after B: 1.0e12                    125 (128) | 153 (156) | 179 (180) | 199 (201) | 216 (217) | 251 (253)
+   after B: 1.0e13                    113 (117) | 140 (141) | 166 (170) | 189 (190) | 210 (210) | 249 (251)
+
+BORON 35 keV: alone 5.6e15 (Fig. 1(a)) and after As 50 keV (Fig. 2(b))
+   C / fluence (cm^-1): 10^4.50 | 10^4.00 | 10^3.50 | 10^3.00 | 10^2.50 | 10^2.00
+   alone 5.6e15                       246 (248) | 297 (297) | 348 (350) | 407 (407) | 440 (440) | 460 (460)
+   5.5e15 after As 1.1e13             232 (233) | 276 (279) | 318 (320) | 371 (375) | 412 (412) | 433 (435)
+   6.4e15 after As 7.6e13             191 (194) | 219 (222) | 245 (247) | 278 (281) | 317 (320) | 349 (351)
+   1.0e16 after As 1.3e14             189 (191) | 214 (215) | 238 (240) | 267 (271) | 304 (305) | 338 (340)
