@@ -1251,3 +1251,29 @@ chunk); chunk is reduced automatically to divide the ions per step and does not 
   Phase 5a run (B 15 keV, 5e14, 7/30, 64,000 ions) with identical stopped depths.
 - Speed: the automatic chunk gives a step about 16 chunks for the threads (As 5e14, 6400 ions, 400
   steps: 2.2 s with one chunk per step, 0.4 s with chunk 1).
+
+# VALIDATION - Phase 5t (the Phase 5e test of damage_model='tian1997' with 400 dose steps), 2026-11-15
+
+No code change. validation/phase5t/METRIC.md committed (e83369c) before the runs; tian1997_steps.py
+(log, json); 13 Tian 1998 curves, default srim stopping, 64,000 ions, amorphous_at 0.90 / 0.95 / 0.99.
+The 50-step re-run reproduces the Phase 5e log (median |z| 6.6 / 10.4 / 6.0 against 3.4).
+| dose steps | quantity | default dose model | tian1997 at 0.90 | at 0.95 | at 0.99 |
+|---|---|---|---|---|---|
+| 50 | median abs z over 39 levels | 3.4 | 6.6 | 10.4 | 6.0 |
+| 50 | levels with abs z < 3 | 19 | 10 | 11 | 14 |
+| 50 | near-axis curves, mean depth error (18 levels) | -4.8 % | +38.3 % | +38.3 % | +38.3 % |
+| 400 | median abs z over 40 levels | 2.9 | 6.0 | 7.5 | 5.8 |
+| 400 | levels with abs z < 3 | 21 | 14 | 9 | 14 |
+| 400 | near-axis curves, mean depth error (19 levels) | -10.3 % | +37.2 % | +37.2 % | +37.2 % |
+STATEMENT by the rule fixed beforehand (400 steps): 'tian1997', as mapped onto this code, is WORSE than
+the default dose model. The Phase 5e verdict stands; the number of dose steps was not the reason.
+- Near axis (As 1e14 at 1/0, P 5e14 at 0/0, B 8e15 at 1/0) its profiles stay 37 % too deep on
+  average, hardly different from 50 steps (38 %), and converged (400 against 800 steps at 0.95:
+  every level within 0.8 %). Too little de-channeling: with gamma = 0.1 the probability of meeting a
+  defect stays at or below 10 % until a bin is amorphous.
+- Off axis (7/30) it is mixed as before: better than the default on some deep arsenic levels, too
+  deep on phosphorus.
+- Arsenic amorphous layer against the RBS edges, 400 steps: 197-203 +- 5 A at 1e14 (RBS 338 +- 12) and
+  466-481 +- 9 A at 5e14 (RBS 562 +- 12): too thin, unchanged from 50 steps.
+The suspect named in Phase 5e remains: this code randomises the collision partner where the paper
+adds an interstitial (a kernel change, next step (b) in CONTINUE.md).

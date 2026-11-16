@@ -144,6 +144,7 @@ python validation/phase5p/tian_reruns.py; python validation/phase5p/park_preset.
 python validation/phase5q/onset_flux.py; python validation/phase5q/retention.py; python validation/phase5q/amorph_switch.py   # Phase 5q (KADM boron diagnosis), about 40 min
 cd validation/phase5r; python digitise_herzog_doses.py; python predisclosure.py; python compare_doses.py 400 204800   # Phase 5r (phosphorus dose dependence), about 30 min
 python validation/phase5s/steps.py; python validation/phase5s/spot.py   # Phase 5s (dose-step convergence), about 30 min
+python validation/phase5t/tian1997_steps.py     # Phase 5t ('tian1997' with 400 dose steps), about 15 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

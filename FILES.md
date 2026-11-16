@@ -692,3 +692,4 @@ Total files listed below: 589
 | `validation/phase5s/steps800.py` (+ log) | addition: 800 steps on the four curves that agreed only within their errors |
 | `validation/phase5s/spot.py` (+ log) | spot checks of the low-dose callers, 50 against 400 steps |
 | `validation/phase5s/gate4_default400.log`, `pin_check.log`, `regress_gate3.log` | gate4 with the new default of 400 dose steps: the reference from 2026-11-15 on |
+| `validation/phase5t/METRIC.md`, `tian1997_steps.py` (+ log, json) | Phase 5t: the Phase 5e comparison of damage_model='tian1997' with 50 / 400 (/ 800) dose steps (runs cached, not in git) |

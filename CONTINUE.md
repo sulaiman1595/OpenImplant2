@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15, Phases 5r and 5s done; default dose steps raised to 400 (merged and pushed).
+Last updated: 2026-11-15, Phases 5r, 5s, 5t done; default dose steps raised to 400 (merged and pushed). Next: item (b).
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -13,8 +13,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root.
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5s, pushed with its phase branches
-  (latest: `phase5s-dose-steps`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5t, pushed with its phase branches
+  (latest: `phase5t-tian1997-steps`). Start the next phase on a new branch from master.
 - Standing instruction from the user (2026-11-15): keep moving phase to phase without waiting for
   "go"; at the end of each phase fast-forward master, push master and the phase branch, then go on.
   Stop only for decisions that are the user's (sources he must supply, changing defaults).
@@ -76,8 +76,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    the earlier phases pinned to 50; VALIDATION.md last section).
    NEXT (start here in a new session; the user wants work to continue without being asked, see
    'Git' above):
-   (a) Phase 5e ('tian1997') verdict was obtained with 50 dose steps: re-run its SIMS part with 400
-       (small; same metric).
+   (a) DONE (Phase 5t): 'tian1997' with 400 dose steps is still worse than the default (near axis
+       37 % too deep); the Phase 5e verdict stands.
    (b) the de-channeling mechanism: Herzog's numbers need rho_a of N_Si to 2 N_Si (Phase 5r); an added
        random interstitial in the kernel (the Phase 5e idea) would remove the need for rho_a. A kernel
        change: OFF by default, all earlier gates bit for bit, its own METRIC; test on Herzog a / c at

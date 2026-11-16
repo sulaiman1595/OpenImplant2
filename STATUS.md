@@ -353,4 +353,8 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   srim 4-8 % RMS (too shallow), preset 2-5 % RMS. Gate 5a and the KADM results are unaffected.
 - RESOLVED 2026-11-15 (the user's decision): default n_batches raised from 50 to 400; gate4 passes,
   changes within errors (VALIDATION.md, last section); earlier phase scripts pinned to 50 so their
-  logs reproduce; pytest 75. Phase 5e's verdict on 'tian1997' is still open (run with 50 steps).
+  logs reproduce; pytest 75. Phase 5e's verdict on 'tian1997' was re-checked with 400 steps in Phase 5t: it stands.
+
+### Phase 5t - 'tian1997' damage model with 400 dose steps (branch phase5t-tian1997-steps)
+- The Phase 5e verdict stands: worse than the default dose model (median |z| 5.8-7.5 against 2.9);
+  near-axis profiles 37 % too deep with 50 or 400 steps; As amorphous layer too thin. Not adopted.
