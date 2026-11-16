@@ -66,10 +66,10 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5ap; presets: bo
 ## Stated 10 nm oxide, 7 deg tilt (Bohmayr 1995; Phase 5ap): all three ions
 | Data | Setting | Result | Where |
 |---|---|---|---|
-| B 40 keV, 5e13 | boron_imsil | fits (within 6 %); default up to 11 % too shallow | Phase 5ap |
+| B 40 keV, 5e13 | boron_imsil | fits (within 6 %) with the twist read as 0; with twist 45 one level at -13 %; default up to 11 % too shallow | Phase 5ap |
 | P 50 keV, 3e14 | phosphorus_imsil | five of six levels within 4 %, one at +14 +- 7 %; default 18-24 % too shallow in the tail | Phase 5ap |
-| As 50 keV, 1e14 | arsenic_weak | fits (within 8 %); default 10-12 % too shallow | Phase 5ap |
-| As 30 keV, 1e14, 30 deg tilt | any | 10-14 % too shallow, the same with every setting | Phase 5ap |
+| As 50 keV, 1e14 | arsenic_weak | fits (within 8 %); default 10-12 % too shallow at two levels: a gain of 2-5 points only | Phase 5ap |
+| As 30 keV, 1e14, 30 deg tilt | any | 10-14 % too shallow, the same with every setting; the maximum itself 13 % too shallow | Phase 5ap |
 | B 280 keV, 5e13 | default (the preset refuses above about 150 keV) | within 8 % | Phase 5ap |
 | B 5 and 10 keV, bare | default / boron_imsil | 13-30 % too deep against one SIMS curve; a second SIMS of the same implant lies deeper: no verdict | Phase 5ap |
 

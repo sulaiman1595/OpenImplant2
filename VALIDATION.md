@@ -2596,7 +2596,7 @@ the GIF figures of chapter 6 (digitise.py; integrals 0.88-1.04 of the stated dos
 in depth at fixed concentrations, jackknife errors in the log (mostly 0.2-2 points).
 | curve | default | preset | note |
 |---|---|---|---|
-| B 40 keV, 5e13, 7 / 0 (printed 180), 10 nm oxide | -2, -7, -10, -9, -11 % | boron_imsil: -4, -6, 0, +1, +1 %: FITS | twist 45 instead: preset -6, -13, -7, +1, -1 % |
+| B 40 keV, 5e13, 7 / 0 (printed 180), 10 nm oxide | -2, -7, -10, -9, -11 % | boron_imsil: -4, -6, 0, +1, +1 %: FITS (with twist read as 0; not with 45) | twist 45 instead: preset -6, -13, -7, +1, -1 % |
 | P 50 keV, 3e14, 7 / 0, 10 nm | +2, -2, -8, -18, -24 %, lowest level not reached | phosphorus_imsil: -1, +1, +2, 0, +14 +- 7, +4 %: five of six levels within 4 %, one miss | twist 45: -1, +1, +1, 0, +10, 0 % |
 | As 50 keV, 1e14, 7 / 0, 10 nm | -1, -10, -12 % | arsenic_weak: -3, -8, -7 %: FITS; 'imsil' stopping + weak rule: -5, -10, -8 %: FITS | twist 45: the same within 2 points |
 | As 30 keV, 1e14, 30 / 0, 10 nm | -10, -13 % | arsenic_weak -12, -12 %; 'imsil' + weak -13, -13 % | every setting 10-14 % too shallow |
@@ -2606,21 +2606,39 @@ in depth at fixed concentrations, jackknife errors in the log (mostly 0.2-2 poin
 Verdicts fixed beforehand (nominal rows): boron_imsil fits its curve (1 of 1); arsenic_weak fits 1 of 2;
 the Phase 5ao option ('imsil' stopping + weak rule) fits 1 of 2; phosphorus_imsil does not fit by the
 rule (one level of six at +14 +- 7 %); the default fits none of the four.
+ADDITIONS after the result was seen (addition.py):
+- Depth origin (assumed in METRIC: oxide surface). Centre of the region above 70 % of the maximum,
+  simulated / measured: B40 +2.5 %, P50 +1.0 %, As50 -4.2 %, As30 -13.0 % with depth from the oxide
+  surface; -4, -15, -31, -56 % if it were from the silicon surface. So the oxide-surface reading is
+  right, and the verdicts above do not hinge on it. For As30 the MAXIMUM itself is 13 % too shallow:
+  the whole profile is shifted, not only its tail.
+- Phosphorus 50 keV, what the preset gains from what (same levels):
+  | setting | deviation |
+  |---|---|
+  | default | +2, -2, -8, -18, -24 %, lowest level not reached |
+  | IMSIL stopping, default dose model | -2, -6, -11, -21, -17, -19 % |
+  | IMSIL stopping, f_rec 0.8, N_sat = N_Si, default rule | -2, -5, -12, -17, -17 +- 8, -16 +- 38 % |
+  | preset (the same with the weak rule) | -1, +1, +2, 0, +14 +- 7, +4 % |
+  The stopping and the damage numbers do not remove the shortfall; the weak rule does.
 What the numbers show:
 - First comparison with a thick, stated oxide (10 nm). The presets hold: boron within 6 %, arsenic
   at 50 keV within 8 %, phosphorus within 4 % at five of six levels. The default is 9-24 % too
   shallow in the tails of all three ions, the same direction as on the thin-oxide data.
-- So the weak de-channeling rule is not an artefact of the unknown thin oxides of the earlier data:
-  with 10 nm of oxide stated it is still needed for phosphorus (3e14) and arsenic (1e14).
+- So the weak de-channeling rule is not an artefact of the unknown thin oxides of the earlier data.
+  For phosphorus (3e14) the additions isolate it: 17-21 % too shallow in the tail with the default
+  rule whatever the stopping and damage numbers, within 4 % (one level +14 +- 7) with the weak rule.
+  For arsenic (1e14) the evidence is MARGINAL: default -1, -10, -12 % against -3, -8, -7 %, a gain of
+  2-5 points, and the two 'fits' rest on levels at -8 to -10 %.
 - Arsenic 30 keV at 30 deg tilt: all three settings are 10-14 % too shallow and equal to each
   other, so this is not the dose model or the channel stopping. Not explained: at this energy much
   of the profile lies within 30-50 nm, where the oxide thickness, the depth origin of the SIMS and
   its surface transient all matter (the dissertation's own simulation is also too shallow in the
   tail of this figure).
 - Boron 5 and 10 keV on a bare surface: 13-30 % too deep at the upper levels against the SIMS
-  curve digitised. The figures show a second SIMS measurement of the same implants (primary beam at
-  40 deg) that lies clearly deeper than the first; the simulation is nearer to that one. No verdict
-  (as fixed); the data cannot decide at the 10 % level.
+  curve digitised (primary beam at 0 deg, 2 keV primary ions). The figures show a second SIMS
+  measurement of the same implants (primary beam at 40 deg) that lies clearly deeper than the first;
+  it was not digitised, so how the simulation compares with it is not quantified. No verdict (as
+  fixed); the data cannot decide at the 10 % level.
 - Twist: with 45 instead of 0 the boron curve changes by up to 7 points at one level, phosphorus and
   arsenic by less than 4.
 No code was changed in this phase.

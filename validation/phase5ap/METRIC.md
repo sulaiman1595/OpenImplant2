@@ -58,3 +58,15 @@ these SIMS curves closely, as the figures show; that is their calibration data o
 of this code under these conditions exists. Expected from earlier phases: boron with the preset
 within 5-10 % at 40 keV; phosphorus and arsenic at 1e14-3e14 through 10 nm oxide not known (all earlier
 comparisons had 0-16 A): a 10 nm oxide scatters the beam strongly, so the dose model should matter less.
+
+## Additions after the result was seen (2026-11-16; addition.py, addition.log)
+1. The depth origin was an assumption. Test on the cached runs: centre of the region above 70 % of
+   the maximum, simulated against measured, with depth counted from the oxide surface and from the
+   silicon surface.
+2. Phosphorus: the preset changes stopping, f_rec / N_sat and the de-channeling rule together. Two
+   runs separate them: IMSIL stopping with the default dose model; the same with f_rec 0.8, N_sat = N_Si
+   and the default rule.
+3. The captions of Figs. 6.17 and 6.20 were re-read in full (a filter had dropped lines): alpha is the
+   angle of incidence of the primary sputtering beam; the SIMS was done with 2 keV primary ions (the
+   species is an image). Who measured the profiles is not said there either.
+All seven overlays of the final digitiser were inspected (points sit on the markers; legends excluded).

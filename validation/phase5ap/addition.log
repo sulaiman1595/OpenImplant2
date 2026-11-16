@@ -1,0 +1,11 @@
+(1) centre of the region above 70 % of the maximum (A); SIMS surface region below 100 A left out (surface transient)
+   B40   boron_imsil       SIMS  1485 | simulated, depth from the oxide surface  1522 +- 4 (+2.5 %) | from the silicon surface  1422 (-4.2 %)
+   P50   phosphorus_imsil  SIMS   640 | simulated, depth from the oxide surface   647 +- 2 (+1.0 %) | from the silicon surface   547 (-14.6 %)
+   As50  arsenic_weak      SIMS   368 | simulated, depth from the oxide surface   353 +- 1 (-4.2 %) | from the silicon surface   253 (-31.3 %)
+   As30  arsenic_weak      SIMS   233 | simulated, depth from the oxide surface   203 +- 0 (-13.0 %) | from the silicon surface   103 (-55.9 %)
+
+(2) P 50 keV, 3e14, 7 / 0, oxide 100 A: deviation in depth (%) at 1e19, 3e18, 1e18, 3e17, 1e17, 3e16
+   default (srim, default dose model)                          +1.8 +- 0.2 |  -2.1 +- 0.5 |  -8.1 +- 0.7 | -18.1 +- 1.8 | -24.4 +- 2.6 |     no tail
+   IMSIL stopping, default dose model                          -2.1 +- 0.3 |  -5.8 +- 0.2 | -10.7 +- 0.6 | -21.0 +- 1.1 | -17.4 +- 0.4 | -18.5 +- 0.9
+   IMSIL stopping, f_rec 0.8, N_sat = N_Si, default rule       -1.8 +- 0.3 |  -5.3 +- 0.4 | -11.8 +- 0.5 | -16.8 +- 1.9 | -17.2 +- 8.3 | -16.1 +- 37.6
+   preset 'phosphorus_imsil' (the same with the weak rule)     -0.6 +- 0.4 |  +1.1 +- 0.4 |  +1.9 +- 2.1 |  -0.0 +- 2.1 | +13.8 +- 6.7 |  +4.1 +- 0.5

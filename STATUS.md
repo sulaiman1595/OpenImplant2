@@ -620,10 +620,13 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 
 ### Phase 5ap - Bohmayr's SIMS profiles with stated 10 nm oxide (branch phase5ap-bohmayr-sims)
 - Seven profiles digitised from the dissertation's figures (data/bohmayr1995).
-- boron_imsil fits B 40 keV (within 6 %); arsenic_weak fits As 50 keV (within 8 %); phosphorus_imsil
+- Depth origin checked on the profile maxima: the SIMS depth starts at the oxide surface.
+- boron_imsil fits B 40 keV (within 6 %, with the twist read as 0 = 180; with 45 one level is at
+  -13 %); arsenic_weak fits As 50 keV (within 8 %; against the default the gain is only 2-5 points); phosphorus_imsil
   is within 4 % at five of six levels of P 50 keV (one level +14 +- 7 %); the default is 9-24 % too
   shallow in all three tails.
-- As 30 keV at 30 deg tilt: every setting 10-14 % too shallow (not explained).
+- Phosphorus: the gain comes from the weak rule, not from the stopping or f_rec / N_sat (additions).
+- As 30 keV at 30 deg tilt: every setting 10-14 % too shallow, the maximum itself by 13 % (not explained).
 - B 5 / 10 keV, bare: 13-30 % too deep against one SIMS curve; a second SIMS of the same implant lies
   deeper; no verdict.
 - No code change.
