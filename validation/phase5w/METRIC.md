@@ -21,6 +21,8 @@ Figs. 1 and 2, thick black lines, digitised by digitise_posselt.py (axes from th
 Limits of the digitisation: near the maximum the lines of both orientations and the histograms lie on
 top of each other (not digitised); fig2a 7 deg only down to 3e18 (below that the line is noisy and its
 histogram runs beside it); fig2b 0 deg down to 2e18; fig1b 0 deg from 484 nm on.
+(Added after the first comparison: fig2b 0 deg had a gap from about 520 to 755 nm under two of its
+levels; it was closed with a third segment and the curve now runs to 1009 nm; see VALIDATION.md.)
 
 ## Quantities
 Depth of the deepest crossing of a level (absolute concentration; simulation: counts per 200 A bin x

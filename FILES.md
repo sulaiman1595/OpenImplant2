@@ -703,4 +703,6 @@ Total files listed below: 589
 | `validation/phase5w/METRIC.md` | Phase 5w: Posselt 2003 comparison (hot curves without damage; RT curves with damage), fixed before the runs |
 | `validation/phase5w/digitise_posselt.py`, `curves.json` (+ log, overlays) | digitiser of the eight SIMS curves (line following in columns or rows, segments) |
 | `data/posselt2003/` | the eight curves (depth nm, log10 concentration) and digitise.json |
+| `validation/phase5w/weak_rule.py` (+ log) | addition: old rule with rho_a = 2 N_Si on the two on-axis RT curves |
+| `validation/phase5w/compare_posselt_v1.log`, `_v1.json` | the comparison as first run, before the digitising gap of one curve was closed |
 | `validation/phase5w/compare_posselt.py` (+ steps.log, compare_posselt.log, json) | step check and comparison (runs cached, not in git) |

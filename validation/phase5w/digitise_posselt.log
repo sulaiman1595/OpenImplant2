@@ -8,5 +8,5 @@ fig2a axes: 0 / 500 / 1000 nm at px 195.5 / 427.0 / 659.0 (500 nm tick maps to 4
    fig2a_0deg_RT          P 140 keV, [001], 4.8e15 cm^-2, RT: 286 points, 318-959 nm, 10^19.67 ... 10^16.91; maximum 10^19.67 at 318 nm
    fig2a_7deg_RT          P 140 keV, 7 deg / 22.5 deg, 6.71e15 cm^-2, RT: 139 points, 309-376 nm, 10^19.47 ... 10^18.48; maximum 10^19.54 at 329 nm
 fig2b axes: 0 / 500 / 1000 nm at px 190.0 / 421.5 / 653.0 (500 nm tick maps to 500.0 nm); decades 1e17 at 1057.0 1e18 at 927.0 1e19 at 796.5 1e20 at 666.5; residual of the decade ticks 0.001 decades
-   fig2b_0deg_300C        P 140 keV, [001], 5.16e15 cm^-2, 300 C: 167 points, 302-933 nm, 10^20.13 ... 10^18.33; maximum 10^20.13 at 317 nm
+   fig2b_0deg_300C        P 140 keV, [001], 5.16e15 cm^-2, 300 C: 312 points, 302-1009 nm, 10^20.13 ... 10^17.61; maximum 10^20.13 at 317 nm
    fig2b_7deg_350C        P 140 keV, 7 deg / 22.5 deg, 5.98e15 cm^-2, 350 C: 273 points, 276-529 nm, 10^20.01 ... 10^17.92; maximum 10^20.16 at 295 nm

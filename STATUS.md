@@ -379,10 +379,12 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 
 ### Phase 5w - phosphorus 140 keV against Posselt et al. 2003 (branch phase5w-posselt2003)
 - Eight SIMS curves digitised (data/posselt2003): on axis and 7 deg, 5e13 and 5e15, RT and 300 / 350 C.
-- Nothing passes the pre-set rules. Hot curves (no damage model): IMSIL P stopping with 15 A oxide
-  fits 3 of 4 (one level +14 %); srim 11-22 % too shallow on axis. RT curves: default de-channeling
+- Hot curves (no damage model): the IMSIL P stopping with 15 A oxide PASSES (all four curves within
+  10 %, after a digitising gap was closed; first version: 3 of 4); srim 11-22 % too shallow on axis.
+  RT curves: no pair passes. RT curves: default de-channeling
   rule 20-33 % too shallow on axis at both doses and gives the wrong sign of the temperature effect
-  at low dose; the weak rule (interstitial mode) with IMSIL stopping fits 3 of 4 (one level -10.3 %)
-  and gives the right sign.
+  at low dose; the weak rule (interstitial mode, or the old rule with rho_a = 2 N_Si) with IMSIL
+  stopping and 15 A oxide has all 12 levels within 10.3 % and the right sign; without oxide it is up
+  to 29 % too deep. Neither oxide (Herzog, Posselt) was measured.
 - PENDING USER DECISION: a named phosphorus setting (IMSIL stopping + interstitial mode, vacant
   sites removed, f_rec 0.8, N_sat = N_Si)? Evidence: Phases 5n, 5r, 5u, 5w (no complete pass anywhere).

@@ -87,11 +87,12 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
        +13 % with 16 A oxide, unstated in the paper); the default rule does the opposite. The old rule
        with rho_dechannel = 2 N_Si gives the same numbers: the mode is the old rule five times
        weaker (density from atom conservation), nothing more. Not adopted.
-   (b3) DONE (Phase 5w): Posselt 2003 digitised (data/posselt2003), P 140 keV. Nothing passes
-       completely. With 15 A oxide: IMSIL P stopping fits 3 of 4 hot (no-damage) curves, srim is
-       11-22 % too shallow on axis; at RT the default de-channeling rule is 20-33 % too shallow on
+   (b3) DONE (Phase 5w): Posselt 2003 digitised (data/posselt2003), P 140 keV. With 15 A oxide
+       (the authors' simulation setting, not measured): IMSIL P stopping PASSES the four hot
+       (no-damage) curves, srim is 11-22 % too shallow on axis; no damage treatment passes fully; at RT the default de-channeling rule is 20-33 % too shallow on
        axis at 6e13 AND 5e15 and has the wrong sign of the temperature effect, the weak rule
-       (interstitial mode) fits 3 of 4 curves (one level -10.3 %).
+       (interstitial mode = old rule with rho_a = 2 N_Si) has all 12 levels within 10.3 % with the
+       oxide and is up to 29 % too deep without it.
        PENDING USER DECISION (do not decide for him): name a phosphorus setting = IMSIL stopping +
        dechanneling='interstitial', vacancy_sites='remove', f_rec 0.8, N_sat = N_Si?
    (b4) NEXT candidates: (1) arsenic: the weak rule fixed As off axis (Phase 5v); Cai's As curves

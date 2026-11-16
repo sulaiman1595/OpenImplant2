@@ -1414,10 +1414,16 @@ Part A - the four curves at 300 / 350 C, no damage model (the paper: no damage b
 stopping and lattice vibrations only. Depth error per level:
 | row | stopping | [001] 5.77e13 (3e17, 1e17) | 7 deg 5.42e13 | [001] 5.16e15 (3e19, 1e19, 3e18) | 7 deg 5.98e15 (4 levels) |
 |---|---|---|---|---|---|
-| oxide 15 A | srim | -4, -13 % | -5, -4 % (fits) | +2, -11, -22 % | +3 to -5 % (fits) |
-| | IMSIL P set | +7, +7 % (fits) | -10, -6 % (fits) | +14, +10, +2 % | -2 to +5 % (fits) |
-| no oxide | srim | +1, -11 % | -6, -6 % (fits) | +7, -9, -21 % | +2 to -6 % (fits) |
-| | IMSIL P set | +21, +15 % | -10, -9 % | +30, +17, +7 % | -4 to +1 % (fits) |
+| oxide 15 A | srim | -4, -13 % | -5, -4 % (fits) | -2, -12, -22 % | +3 to -5 % (fits) |
+| | IMSIL P set | +7, +7 % (fits) | -10, -6 % (fits) | +9, +9, +2 % (fits) | -2 to +5 % (fits) |
+| no oxide | srim | +1, -11 % | -6, -6 % (fits) | +2, -9, -21 % | +2 to -6 % (fits) |
+| | IMSIL P set | +21, +15 % | -10, -9 % | +25, +17, +7 % | -4 to +1 % (fits) |
+(Table as CORRECTED after the result was first seen: the on-axis 5.16e15 curve had been digitised
+with a gap from about 520 to 755 nm, and its 3e19 and 1e19 levels lay in the straight-line
+interpolation across it; the stretch is now traced (overlay inspected; every used level of all eight
+curves now has digitised neighbours within 9 nm). SIMS depths of that curve: 5775 / 7161 / 8455 A
+before, 6048 / 7187 / 8455 A now. First version: compare_posselt_v1.log, where the IMSIL set had
++14, +10, +2 % on that curve and nothing passed.)
 Part B - the four room-temperature curves, with damage: REF = default dose model; I2 = interstitial
 mode, vacant sites removed, f_rec 0.8, N_sat = N_Si (equivalent to the old rule five times weaker,
 Phase 5v):
@@ -1430,30 +1436,39 @@ Phase 5v):
 | no oxide | IMSIL, REF | -22, -18, -11 % | +4, -7, -14 % | -14, -21, -27, -14, -5 % | -5 % (fits) |
 | | IMSIL, I2 | +29, +9, -1 % | +8, +2, -1 % (fits) | -5, -1, +15, +22, +2 % | -3 % (fits) |
 
-RESULT by the rule fixed beforehand: NOTHING passes (no stopping fits all four hot curves in one
-row; no pair fits all four RT curves). Nothing is adopted.
+RESULT by the rule fixed beforehand, with the corrected curve: Part A: the IMSIL phosphorus stopping
+PASSES with the 15 A oxide (all four hot curves within 10 %); srim does not. Part B: no pair passes.
+(With the first digitisation nothing passed.) Nothing is adopted.
 What the numbers show:
-- Stopping (Part A): with the 15 A oxide the IMSIL phosphorus set fits three of the four hot curves
-  and misses one level of the fourth (3e19 on axis at 5.16e15: +14 %, the shallowest level, where
-  the profile is flat); the default srim stopping is 11-22 % too shallow at the deep on-axis levels,
+- Stopping (Part A): with the 15 A oxide the IMSIL phosphorus set fits all four hot curves (every
+  level within 10 %, on axis +2 to +9 %); the default srim stopping is 11-22 % too shallow at the deep on-axis levels,
   as at 25 keV. The IMSIL set, whose published values come from 25 keV and "higher-energy data",
   holds at 140 keV. Off axis both are within 10 %. Without oxide the IMSIL set is 15-30 % too deep on
   axis: this data set wants the oxide.
 - Damage (Part B), same oxide: the default de-channeling rule is 20-33 % too shallow on axis at BOTH
   doses, already at 5.94e13 cm^-2, with either stopping. The weak rule (I2) with the IMSIL stopping
-  fits three of the four RT curves and misses one level of the fourth by 0.3 point (3e18 on axis at
-  4.8e15: -10.3 +- 0.6 %); all its 12 levels are within 10.3 %.
+  fits the two low-dose RT curves, misses one level of the on-axis high-dose curve by 0.3 point (3e18:
+  -10.3 +- 0.6 %); all its 12 levels are within 10.3 %. (The fourth RT curve, 7 deg at 6.71e15, has one
+  usable level, which every model fits: it does not discriminate.) Without the oxide the weak rule is
+  up to 29 % too deep on axis; REF is too shallow in both oxide rows.
+- Rule or parameters? (addition after the result was seen, weak_rule.py): the OLD rule with
+  rho_dechannel = 2 N_Si and REF's own f_rec / N_sat gives, with the IMSIL stopping, +6, 0, -6 % on
+  the low-dose on-axis curve and -8, -11, -5, +6, -5 % on the high-dose one, i.e. the same as I2. It
+  is the strength of the rule, not f_rec / N_sat, at 140 keV as well.
 - The paper's main finding, the sign of the temperature effect on axis: at low dose the profile is
   deeper at RT than at 350 C (SIMS: +1349 A at the 1e17 level). REF gets the wrong sign (-495 +- 21 A
   with srim, -1917 +- 36 A with IMSIL: its damage at 6e13 outweighs the vibrations); I2 gets the right
   sign (+547 +- 8, +925 +- 35 A). At high dose (3e18 level) the SIMS is 4058 A shallower at RT; all
   models have that sign (-2664 to -5194 A; IMSIL with I2: -4690 +- 28 A).
-- Dose steps (steps.log, fig2a on axis, 400 against 800): srim REF, srim I2 and IMSIL I2 agree; IMSIL
+- Dose steps (steps.log, fig2a on axis, 400 against 800): srim I2 and IMSIL I2 agree; srim REF agrees
+  only through its error at one level (5719 +- 1133 against 4593 +- 33 A); IMSIL
   REF is 7-8 % shallower still at its two deepest levels with 800 steps (so REF is no better than
   shown).
-Taken together with Phases 5r / 5u (25 keV): for phosphorus, on two independent data sets with thin
-oxide, the default de-channeling rule is too strong by a wide margin and the rule five times weaker
-is about right; nothing passed a pre-set rule completely, the misses of the best combination being
-0.3 to 4 points outside 10 %. For boron and arsenic the Tian curves (oxide unstated) do not decide
+Taken together with Phases 5r / 5u (25 keV): for phosphorus, on two independent data sets, the
+default de-channeling rule is too strong by a wide margin whatever the oxide; the rule five times
+weaker is about right IF a thin oxide is assumed (10 A by this code's row for Herzog, 15 A by the
+authors' simulation setting for Posselt; neither measured) and too deep without one. No damage
+treatment passed a pre-set rule completely, the misses of the best combination being 0.3 to 3
+points outside 10 %. For boron and arsenic the Tian curves (oxide unstated) do not decide
 (Phase 5v). Whether to offer "IMSIL stopping + interstitial mode" as a named phosphorus setting is
 the user's decision; it is NOT made here.

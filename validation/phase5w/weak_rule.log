@@ -1,0 +1,5 @@
+W = old rule, rho_dechannel = 2 N_Si, f_rec 1.0, N_sat 2e22; oxide 15 A; depth error per level against SIMS (REF and I2: compare_posselt.log)
+fig1a_0deg_RT  srim  W: 3e+17: 6277 +- 11 (-0.1 %) | 1e+17: 6779 +- 4 (-20.3 %) | 3e+16: 6987 +- 5 (-30.3 %)
+fig1a_0deg_RT  imsil W: 3e+17: 6632 +- 18 (+5.6 %) | 1e+17: 8528 +- 37 (+0.3 %) | 3e+16: 9466 +- 27 (-5.6 %)
+fig2a_0deg_RT  srim  W: 1e+19: 3547 +- 6 (-5.2 %) | 3e+18: 3944 +- 13 (-10.3 %) | 1e+18: 4893 +- 122 (-8.3 %) | 3e+17: 6580 +- 120 (-8.6 %) | 1e+17: tail missing (8 ions)
+fig2a_0deg_RT  imsil W: 1e+19: 3461 +- 7 (-7.6 %) | 3e+18: 3932 +- 35 (-10.6 %) | 1e+18: 5052 +- 234 (-5.3 %) | 3e+17: 7648 +- 115 (+6.3 %) | 1e+17: 8895 +- 320 (-5.0 %)

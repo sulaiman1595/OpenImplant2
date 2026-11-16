@@ -138,19 +138,27 @@
       655
      ],
      "first": 330,
-     "last": 520
+     "last": 440
     },
     {
      "seed": [
-      620,
-      860
+      470,
+      725
+     ],
+     "first": 441,
+     "last": 539
+    },
+    {
+     "seed": [
+      600,
+      890
      ],
      "first": 540,
      "last": 690
     }
    ],
    "figure": "fig2b",
-   "points": 167
+   "points": 312
   },
   "fig2b_7deg_350C": {
    "what": "P 140 keV, 7 deg / 22.5 deg, 5.98e15 cm^-2, 350 C",
