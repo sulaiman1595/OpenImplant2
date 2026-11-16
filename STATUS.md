@@ -776,3 +776,8 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   twice too fast, along rotation 0 not (planar plateau beyond 6 deg, consistent with the map).
 - A 10 % change of the depth moves the trend by 0.1-0.4 in log10: the map cannot decide the question.
 - Verdict by the rule fixed beforehand: mixed. Same sign as Phase 5ay. No code change; nothing adopted.
+
+### VALIDATION PHASE CLOSED (2026-11-16, after Phase 5bb; branch phase5bc-close-validation)
+- All planned comparisons done; SCORECARD.md and the README settings page carry the state at the close.
+- pytest: 86 passed at the close. No package code changed since Phase 5au.
+- NEXT MILESTONE: not set. It is the user's choice (CONTINUE.md lists the candidates).

@@ -112,6 +112,20 @@ second = C.implant_si('As', 50, 1e13, tilt=0, twist=0, depth=12000, oxide=5, n_i
 The second implant starts from the damage of the first (same depth and oxide in both calls).
 
 ## Recommended settings for (100) silicon, and their known limits (2026-11-16)
+State at the close of the validation phase (2026-11-16, Phases 5a-5bb; one page: SCORECARD.md; every number: VALIDATION.md):
+- USABLE with the limits listed below: amorphous targets (the SRIM-2013 physics); boron with `boron_imsil` at 15-150 keV on
+  and off the <100> axis, low and high dose; BF2 with the opt-in damage numbers at 35-65 keV from 1e14 to 8e15 (within about
+  15 %); arsenic with `arsenic_weak` off axis at 50 and 180 keV; phosphorus with `phosphorus_imsil` on a wafer with a thin
+  oxide (within 10-13 %, never a complete pass).
+- NOT SOLVED: arsenic on axis (needs the optional channel stopping, which costs elsewhere), at 15 keV and at 30 deg tilt;
+  boron below about 15 keV off axis (the data disagree among themselves); boron along <110>; the kinetic damage model for
+  boron; one de-channeling strength for all ions; the amorphisation criterion near its threshold.
+- ERRORS (Phase 5az): the statistical scatter of a level depth is 0.3-2.3 % of the depth at 102,400 ions. Take it from
+  repeated runs with different `seed=` or from disjoint parts of one run; the delete-one-group jackknife used in the
+  older validation logs is right on average but unreliable for a single run. No dependence of the result on the number
+  of ions was found (bounded at about 2 %). Choose the ion number from the lowest concentration wanted: about
+  dose / (ions x bin width) should be a hundred times below it (example: 1.6 million ions for 1e18 at a dose of 8e15).
+
 Defaults are unchanged; each line below is an opt-in preset, a CALIBRATION valid for its ion only.
 | ion | use | what it sets |
 |---|---|---|
@@ -152,7 +166,7 @@ What each was checked against (run with exactly these options unless a note says
 - **BF2** (Phase 5ar; an option, not a preset): `C.implant_si('BF2', 65, 2e15, tilt=1, twist=0, depth=4000, n_ions=102400,
   preset='boron_imsil', bf2_damage='bohmayr')` runs the boron atom of the molecule at 22.5 % of the energy with damage
   numbers fitted for the molecule; the dose counts boron atoms; fluorine is not followed (no fluorine profile).
-  Checked on two data sets only: 65 keV at 1 / 0 on a bare surface, 5e14-2e15: 3-10 % too deep (without the fluorine
+  Checked on three data sets: 65 keV at 1 / 0 on a bare surface, 5e14-2e15: 3-10 % too deep (without the fluorine
   damage 28-41 %); 40 keV at 7 / 63 through 10 nm oxide, 5e13: 12-15 % too shallow (there plain boron at the reduced
   energy fits). Phase 5ay (35 keV, 1e14 and 8e15, on axis and at 8 / 30, stated 1 nm oxide, -20 C): by the rule fixed beforehand
   with 102,400 ions no curve passed (two for lack of ions); with 1.6 million ions: 8e15 on axis within 6 %, the 8 / 30 curves
@@ -168,6 +182,10 @@ What each was checked against (run with exactly these options unless a note says
   rotation 30). As a sensitivity only (the oxide of those wafers is not stated): with a 15 A oxide all curves are within 8 %.
   Phase 5ax: with a 10 A oxide (inferred from sister wafers of the same implanter) and the stated beam divergence
   (`oxide=10, divergence=0.25`) 7 of 8 curves fit; the eighth (15 keV, rotation 30, tilt 4) is 9-10 % too shallow, on the 10 % line (a miss by the plain rule of Phase 5aw).
+- **boron from BF2 at low dose against tilt** (Phase 5bb; Gupta 1992, map of the boron concentration at a fixed depth, 35 and
+  65 keV, 1e13, tilt 0-10 deg): on axis the simulation is 1.2-1.45 times the map; beyond 4 deg it is 0.4-0.55 times at 35 keV and
+  0.56-1.13 times at 65 keV. At the nominal depth the concentration falls about twice too fast with tilt (not along
+  rotation 0 at 65 keV), but the paper's depth scale (10 %) is enough to remove that: not decided.
 - **arsenic against tilt and rotation** (Phase 5ba; Yang 1992: 15 / 50 / 180 keV, 1e14, tilt 0 / 2 / 10 deg, stated 1 nm oxide):
   read by energy, at 50 and 180 keV arsenic_weak fits off axis (five of six curves within 8 %, one at -11 %) and reproduces
   the rotation effect; on axis it is 9-20 % too shallow below 1e17 unless the optional channel stopping is added (then within 8 %).

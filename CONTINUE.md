@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5bb (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after the CLOSE OF THE VALIDATION PHASE (2026-11-16).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -139,6 +139,20 @@ consider comparing the simulated concentration at that depth against the contour
 Lesson of 5ay: choose the ion number from the lowest level (dose / (ions x bin width) well below it) BEFORE the METRIC.
 After these: close the validation phase (README settings page), as planned in DECISIONS above.
 
+## VALIDATION PHASE CLOSED (2026-11-16)
+Everything planned is done (Phases 5aw-5bb in the block above). README.md ("Recommended settings": state at the close),
+SCORECARD.md ("What this adds up to") and VALIDATION.md ("Close of the validation phase") hold the result. pytest 86 passed.
+THE NEXT MILESTONE IS THE USER'S CHOICE (asked on 2026-11-16; if no answer is recorded below, ask again, once):
+ a. speed / usability: speeds are measured for both engines (BENCHMARKS.md); packaging, a (111) / (110) wafer option,
+    a cone model for the beam divergence, command-line access to sequences are not built;
+ b. the open physics items, each blocked on data or papers: arsenic on axis and at 15 keV; boron below 15 keV off axis;
+    boron along <110> (Hobler, J. Appl. Phys. 77, 3697 (1995) or the NASECODE VII paper); KADM for boron (Tian's thesis:
+    the user could not find it, do not ask again);
+ c. the rest of what is held: Gupta Figs. 1, 2 and Yang Figs. 3, 4 (not digitised); four unread papers (two-dimensional
+    and dual-Pearson models: outside what the code does); the rest of the two dissertations;
+ d. the error estimate of the KADM amorphous-layer depth (a small check in the style of Phase 5az).
+His two open decisions (not urgent, do not block): decision 3 (amorphisation criterion) and BF2 model B.
+
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
 "read CONTINUE.md and continue". Do not resume the old conversation (it is very long).
@@ -146,8 +160,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5bb, pushed with its phase
-  branches (latest: `phase5bb-gupta-contours`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through the close of the validation phase, pushed with its phase
+  branches (latest: `phase5bc-close-validation`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources

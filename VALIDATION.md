@@ -3349,3 +3349,13 @@ What this shows: the sign agrees with Phase 5ay (on axis a little high, off axis
 independent of Phase 5ay (same implants) and is the authors' interpolation; SIMS beam mixing (not modelled) raises
 measured tails on steep off-axis profiles.
 Nothing adopted or changed; no code change; no other value tried.
+
+## Close of the validation phase (2026-11-16)
+Phases 5a-5bb are complete: every data set held was compared, each with its rule fixed before the comparison. The state
+is summarised in SCORECARD.md ("What this adds up to") and in README.md ("Recommended settings ...: state at the close").
+At the close: pytest 86 passed (validation/phase5bc/pytest.log); no package code was changed in Phases 5av-5bb (last change: Phase 5au).
+Open at the close (none blocks use within the stated limits): arsenic on axis / at 15 keV / at 30 deg tilt; boron below
+about 15 keV off axis; boron along <110>; KADM for boron; one de-channeling strength for all species; the amorphisation
+criterion near threshold; the error of the KADM amorphous-layer depth (same kind of estimator as the level depths of
+Phase 5az, not examined). Not digitised: Gupta Figs. 1, 2; Yang Figs. 3, 4. Held unread: four papers on two-dimensional
+and dual-Pearson models. The user's decisions still open: the amorphisation criterion (decision 3), BF2 model B.
