@@ -684,6 +684,6 @@ Total files listed below: 589
 | `validation/phase5r/digitise_herzog_doses.py`, `seeds.json` (+ log, overlays) | digitiser of the two higher-dose SIMS curves of Herzog Fig. 1 a, c (line following from seeds; common tail of panel c) |
 | `data/herzog1995/*_sims_middose.csv`, `*_sims_highdose.csv`, `c_sims_merged_tail.csv`, `digitise_doses.json` | those curves |
 | `validation/phase5r/common.py` | candidates D0-D3, levels, runs (cached, not in git), ratios with jackknife errors |
-| `validation/phase5r/predisclosure.py` (+ log, json), `steps800.log` | de-channeling probability against dose; dose-step convergence (50 / 200 / 400 / 800) |
+| `validation/phase5r/predisclosure.py` (+ log, json), `steps800.log`, `steps800_204800.log` | de-channeling probability against dose; dose-step convergence (50 / 200 / 400 / 800) |
 | `validation/phase5r/compare_doses.py` (+ log, json) | the comparison and the rule |
 | `validation/phase5r/pytest.log`, `regress_gate4.log` | tests and default-path regression |

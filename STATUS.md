@@ -339,7 +339,8 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Herzog 1995 Fig. 1 a, c: SIMS curves of the two higher doses digitised (data/herzog1995).
 - No candidate passes the pre-set rule. Default rule (rho_a = 2e22) 15-27 % too shallow in the
   channeling tail at 1.5e14 and 1.5e15, with the default or with Herzog's f_rec / N_sat; with rho_a =
-  2 N_Si and 10 A oxide all but two ratios fit (+12 %). Nothing adopted.
+  2 N_Si and 10 A oxide all but two ratios fit (+12 %, inside the uncertainties of the digitised
+  common tail and of the run). Nothing adopted.
 - KNOWN ISSUE found here: implant_si's default of 50 dose steps is not converged for phosphorus at
-  1.5e15 on axis (needs about 400). The Tian comparisons of Phases 5a / 5e / 5p (up to 8e15) used 50
-  steps and are not yet re-checked. The default is unchanged (R6).
+  1.5e15 on axis (needs about 400). Every earlier implant_si comparison used 50 steps (phase5a
+  compare.py, 5e, 5i, 5m, 5n, 5o, 5p scripts) and is not yet re-checked. The default is unchanged (R6).

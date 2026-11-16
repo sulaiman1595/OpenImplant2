@@ -67,8 +67,10 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    Herzog's f_rec 0.8, N_sat = N_Si with rho_a = 2 N_Si and 10 A oxide misses two ratios by 12 %.
    FOUND: 50 dose steps (implant_si default) are not converged for P at 1.5e15 on axis (400 needed).
    NEXT, FIRST: Phase 5s = re-check the dose-step convergence of the earlier high-dose implant_si
-   results (Tian boron / other curves of Phases 5a, 5e, 5p, up to 8e15, run with 50 steps): same
-   quantities as Phase 5p, 50 vs 200 vs 400 steps; report which earlier statements change.
+   results: find every implant_si caller (grep in validation/; at least phase5a compare.py, 5e, 5i,
+   5m, 5n, 5o, 5p; all used the default 50 steps), re-run the high-dose ones with 50 vs 200 vs 400
+   steps on their own quantities; report which earlier statements change. (The D3 near-miss of
+   Phase 5r is inside the uncertainties: see the last paragraph of its VALIDATION section.)
    NEXT (start here in a new session; the user wants work to continue without being asked, see
    'Git' above): (i) IMSIL's phosphorus damage settings (f_rec 0.8,
    N_sat = N_Si) as an option, own metric (Herzog data, Phase 5n); (ii) low-energy shallowness of

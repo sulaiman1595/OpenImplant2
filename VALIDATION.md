@@ -1105,7 +1105,8 @@ share one tail beyond 0.17 um, taken as one straight line, scatter 0.042 decades
 
 Preconditions (predisclosure.log, steps800.log):
 - The default of 50 dose steps is NOT converged for phosphorus at 1.5e15 on axis: ratio at the 1e18
-  level 0.79 (50 steps), 0.54 (200), 0.51 (400), 0.51 (800). 400 steps used; 204,800 ions per run.
+  level, D1, 51,200 ions: 0.790 +- 0.013 (50 steps), 0.540 +- 0.018 (200), 0.510 +- 0.059 (400),
+  0.512 +- 0.163 (800). 400 steps used; 204,800 ions per run.
   Earlier high-dose results of implant_si (Phases 5a, 5e, 5p: Tian curves up to 8e15) were run with
   50 steps and have NOT been re-checked for this (next step).
 - De-channeling probability at the damage peak, 1.5e14: D0 0.29, D1 0.24, D2 0.10, D3 0.05; at 1.5e15:
@@ -1135,8 +1136,9 @@ candidate passes. Nearest: D3 with 10 A oxide, which fits panel a at both doses 
 14 % on panel a. Nothing is adopted.
 What the numbers show:
 - With this code's rule and rho_a = 2e22 (D0, D1) the tail collapses too early: 15-27 % too shallow at
-  the levels of the channeling tail at both higher doses, with or without oxide, whatever f_rec and
-  N_sat. For phosphorus on axis the default dose model de-channels too strongly.
+  the levels of the channeling tail at both higher doses, with or without oxide, for the two
+  (f_rec, N_sat) sets tested. For phosphorus on axis the default dose model, run here with the IMSIL
+  stopping (not the default srim stopping), de-channels too strongly.
 - Herzog's f_rec and N_sat only work together with a weaker de-channeling rule (rho_a of N_Si to
   2 N_Si), i.e. they belong to IMSIL's mechanism, as expected. The data lie between D2 and D3.
 - The near-surface levels at 1.5e15 (3e19, 1e19) are 9-18 % too shallow in ratio for D2 / D3 without
@@ -1144,3 +1146,18 @@ What the numbers show:
   in absolute depth they are within 0-11 %.
 - This is the phosphorus counterpart of the Phase 5e / 5q finding: the unstated part is how defects
   act on the ion (random partner against added interstitial), not the defect count.
+
+How firm the nearest miss is (checked after the comparison; steps800_204800.log; the formal result stands):
+D3 with 10 A oxide fails on two panel-c ratios at 1.5e15 (1e18: +11.6 %, 3e17: +11.7 %; limit 10 %).
+- Statistics: 0.762 +- 0.013 and 1.043 +- 0.049, i.e. +11.6 +- 1.9 % and +11.7 +- 5.2 %.
+- Dose steps, 800 instead of 400 at 204,800 ions: 1e18 0.762 +- 0.024 (+11.6 %), 3e17 0.983 +- 0.011
+  (+5.3 %); the other three levels within 4 %. D2: 3e18 -13.5 % (400 steps: -11.3 %), 1e18 -7.7 %.
+- Digitising: both levels come from the common tail of panel c. The separately traced 1.5e15 line
+  lies 0.06-0.13 decades ABOVE that straight line where it ends (0.142-0.169 um), the 1.5e14 line
+  0.01-0.05 decades below; 0.085 decades are about 110 A, i.e. 6 % at the 1e18 level, in the direction
+  that makes the D3 miss smaller.
+So the +12 % is inside the combined uncertainty of the data and the run; "no candidate passes" is the
+result of the rule, and "D3 with 10 A oxide is not distinguishable from a fit" is the fair reading.
+Erratum to the METRIC.md addendum: "400 and 800 steps agree within 2 % at every level that has enough
+ions" is not true for D3 at 3e18 with 51,200 ions (0.620 +- 0.055 against 0.531 +- 0.180; a plateau
+shoulder where the deepest crossing jumps); with 204,800 ions that level agrees (0.530 against 0.520).
