@@ -47,7 +47,7 @@ def data_levels(name):
         if r is not None:
             out[k] = r[0] * 1e4
     return out
-log('Phase 5ab, part A: Cai boron SIMS, 1e13, damage off, 102,400 ions; depth error per level k (C_max x 10^(-k/2)); FITS = all within 10 %')
+log('Phase 5ab, part A: Cai boron SIMS, 1e13, damage off, 102,400 ions; depth error per level k (C_max x 10^(-k/2)) +- jackknife error; FITS = all within 10 %')
 fitsA = {c: {} for c in CAND}
 for fig, role, tilt, twist, ox, fac, kevs, nm in FIGS:
     for kev in kevs:
@@ -60,7 +60,7 @@ for fig, role, tilt, twist, ox, fac, kevs, nm in FIGS:
                 d, e, nb = s[k]
                 if not np.isfinite(d) or nb < M.MIN_IONS:
                     cells.append('(no tail)'); ok = False; rel[k] = None; continue
-                r = d / dl[k] - 1; rel[k] = r; ok = ok and abs(r) <= TOL; cells.append('%+5.1f%%' % (100 * r))
+                r = d / dl[k] - 1; rel[k] = r; ok = ok and abs(r) <= TOL; cells.append('%+5.1f+-%.1f%%' % (100 * r, 100 * e / dl[k]))
             fitsA[c]['%s_%d' % (fig, kev)] = ok; res['A|%s|%d|%s' % (fig, kev, c)] = dict(fits=ok, rel=rel)
             log('   %-5s ' % c + ' '.join(cells) + ('   FITS' if ok else ''))
 log('')
@@ -92,7 +92,13 @@ for row, ox in (('oxide 20 A (nominal)', 20.0), ('oxide 10 A', 10.0)):
                 if q is None or np.count_nonzero(x >= q[0]) < 20:
                     out.append('n/a')
                 else:
-                    out.append('%+.0f' % (100 * (q[0] / sd - 1))); res['B|%s|%d|%g|%s' % (c, kev, ox, key)] = q[0] / sd - 1
+                    jk = []
+                    for g in range(NG):
+                        with np.errstate(divide='ignore'):
+                            lg = np.log10(np.histogram(x[grp != g], edges)[0] / (n * (NG - 1) / NG * BIN * 1e-8))
+                        lg[~np.isfinite(lg)] = -30.0; qq = M.deepest_crossing(cc, lg, np.log10(L)); jk.append(np.nan if qq is None else qq[0])
+                    jk = np.array(jk); e = np.sqrt((NG - 1) / NG * np.nansum((jk - np.nanmean(jk)) ** 2))
+                    out.append('%+.1f+-%.1f (%d ions)' % (100 * (q[0] / sd - 1), 100 * e / sd, np.count_nonzero(x >= q[0]))); res['B|%s|%d|%g|%s' % (c, kev, ox, key)] = q[0] / sd - 1
             cells.append('%d keV: %s %%' % (kev, ', '.join(out)))
         log('   %-5s ' % c + ' | '.join(cells))
 json.dump(res, open(os.path.join(here, 'compare_h91.json'), 'w', newline='\n'), indent=1, default=float)

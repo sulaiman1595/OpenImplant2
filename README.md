@@ -91,6 +91,7 @@ r = C.implant_si('B', 35, 1e13, tilt=0, twist=0, n_ions=51200, depth=20000, oxid
 # K1: IMSIL's boron calibration (Hobler and Murthy, Proc. IIT 2000); boron only, up to about 150 keV
 r = C.implant_si('B', 35, 1e13, tilt=0, twist=0, n_ions=51200, depth=20000, oxide=16, damage=False,
                  stopping='hobler', hobler_table='imsil')
+# also available, equivalent on the data held (Phase 5ab): hobler_table='hobler1991' / 'hobler1991_const' (Hobler and Poetzl 1991)
 # K2: the same local / non-local partition applied to the SRIM stopping (a construction of this code)
 r = C.implant_si('B', 35, 1e13, tilt=0, twist=0, n_ions=51200, depth=20000, oxide=16, damage=False,
                  stopping='hobler_srim', hobler_table='imsil')

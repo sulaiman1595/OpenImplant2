@@ -1747,7 +1747,7 @@ Part A, Cai boron SIMS, 1e13, oxide 16 A, damage off, 102,400 ions; depth error 
 | <100> 0/0, 15 keV | -8, -7, -6 % | -6, -6, -7 % | -6, -5, -5 % |
 | <100> 0/0, 35 keV | +6, +4, +1 % | +8, +5, +2 % | +7, +5, +3 % |
 | <100> 0/0, 80 keV | +3, 0 % | +6, +3 % | +4, +2 % |
-| 7/30, 15 / 35 / 80 keV | +1 to -10 % | 0 to -8 % | 0 to -8 % |
+| 7/30, 15 / 35 / 80 keV | +2 to -10 % | +2 to -8 % | +2 to -8 % |
 | <110> (emulated), 15 keV | +58, +44, +38 % | +52, +37, +31 % | +65, +54, +48 % |
 | <110>, 35 keV | +56, +50 % | +55, +49 % | +66, +60 % |
 | <110>, 80 keV | +40, +32 % | +47, +38 % | +46, +38 % |
@@ -1765,15 +1765,24 @@ Part B, Hobler et al. 1990 <100> edges (depth error at concentration / dose = 1e
 | | H91c | -8, -10 % | 0, -3 % | 0, -3 % | +2, -1 % |
 | | H91 | -7, -9 % | +1, -2 % | -2, -5 % | -1, -5 % |
 What the numbers show:
+(Jackknife errors of the simulated depths, in compare_h91.log: 0.1-0.8 % at every level of part A and
+0.1-0.5 % in part B, where the 1e3 level has 24-52 ions beyond it; so differences of 2-4 points
+between the sets are statistically real, though small.)
 - Three published boron calibrations of the same model (IMSIL's later default and the two 1991 sets)
-  give the same results in this engine wherever data are held: within 3 points of each other on
-  <100> and off axis from 5 to 150 keV. The preset is not improved upon; H91c is 2-4 points closer at
-  100-150 keV. Nothing changes: the preset stays the user's choice.
-- The 17 keV shortfall (11-14 % with 20 A oxide) is the same for all three: not a matter of the
-  parameter set.
-- <110> is 31-66 % too deep against Cai's SIMS with all three, although the 1991 sets were calibrated
-  by their authors on <110> (and <100>) channeling experiments at 17 and 150 keV. So the <110>
-  discrepancy is not the parameter set either. What remains: this engine's <110> (but it reproduces
-  Herzog's phosphorus [110] range within 3 %, Phase 5n), the emulation of a (110) wafer on a (100)
-  crystal (Phase 5l: differs only at the surface), or Cai's <110> boron data against Hobler's (not
-  held: the 1990 paper has <111> and <100> only; ref. [7] of the 1991 paper is the source to get).
+  give nearly the same results in this engine wherever data are held: within about 4 points of each
+  other on <100> and off axis from 5 to 150 keV. H91c is 2-4 points closer to the Hobler 1990 edges
+  at 100-150 keV; K1 is 2-3 points closer to Cai's 80 keV curve. Nothing changes: the preset stays
+  the user's choice.
+- The 17 keV shortfall (11-14 % with 20 A oxide) is the same for all three: choosing among these
+  three sets does not remove it.
+- <110> is 31-66 % too deep against Cai's SIMS with all three: choosing among these three sets does
+  not help there either. That is a narrower statement than "not the parameters": the three share
+  k = 1.5 k_L and have non-local shares of 0.4-0.6 at these energies, and the <110> channel is
+  dominated by the non-local part, so they could hardly differ there. The sharper evidence is one
+  number: the refined 1991 set, calibrated by its authors on <100> and <110> channeling experiments
+  at 17 and 150 keV, is 48-65 % deeper than Cai's <110> SIMS at 15 keV, 2 keV from its own
+  calibration energy. So either this engine's <110> is off for boron (it reproduces Herzog's
+  phosphorus [110] range within 3 %, Phase 5n; the emulation of a (110) wafer differs only at the
+  surface, Phase 5l), or Cai's <110> boron curves differ from the data the 1991 sets were fitted
+  to. Those data are not held: ref. [7] of the 1991 paper is G. Hobler et al., NASECODE VII Proc.,
+  p. 85 (1991). (The ESSDERC 90 paper that is held has <111> and <100>, checked on the page.)

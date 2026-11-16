@@ -451,7 +451,9 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 ### Phase 5ab - the Hobler-Poetzl 1991 boron sets (branch phase5ab-hobler-poetzl)
 - hobler_table='hobler1991' / 'hobler1991_const' (boron; OFF by default; kernel f_var, earlier paths
   bit for bit; pytest 80). All three boron calibrations (preset, the two 1991 sets) pass the Cai
-  <100> / 7/30 rule, fit the 5 keV curves and agree within 3 points with each other from 5 to 150 keV.
+  <100> / 7/30 rule, fit the 5 keV curves and agree within about 4 points with each other from 5 to
+  150 keV (simulation errors 0.1-0.8 %).
 - None changes the two open boron items: 17 keV is 11-14 % too shallow with all three; <110> is
   31-66 % too deep against Cai's SIMS with all three, although the 1991 sets were calibrated on <110>
-  data. The <110> discrepancy is therefore not a matter of the parameter set. Preset unchanged.
+  data (ref. [7]: Hobler et al., NASECODE VII Proc., 85 (1991), not held). Choosing among the three sets
+  does not help; they share k and have similar non-local shares. Preset unchanged.

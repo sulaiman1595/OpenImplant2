@@ -49,8 +49,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   with the preset is within 2-5 % RMS on the Tian curves (Phase 5s, 400 dose steps). Open: <110> is
   30-66 % too deep against Cai Fig. 2 with ALL THREE published boron sets (preset and the two
   Hobler-Poetzl 1991 sets, which were calibrated on <110> data; Phase 5ab), so it is not the
-  parameter set (blocked on independent <110> boron data: ref. [7] of Hobler-Poetzl 1991, or
-  Hobler, J. Appl. Phys. 77, 3697 (1995)); the 17 keV shortfall is also the same for all three; KADM is
+  choice among these sets (blocked on independent <110> boron data: Hobler et al., NASECODE VII
+  Proc., 85 (1991), or Hobler, J. Appl. Phys. 77, 3697 (1995)); the 17 keV shortfall is also the same for all three; KADM is
   7-13 % too shallow for boron (blocked on Tian's thesis; the user could not find it: do not ask again).
 - Phosphorus: the IMSIL stopping set (in hobler_table='imsil', OFF by default) gets channelled ranges
   right at 25 keV (Herzog) and passes the four no-damage curves of Posselt 2003 at 140 keV with a
@@ -65,7 +65,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   near axis at high dose). Scripts of phases up to 5p are pinned to 50 so their logs reproduce.
 - Options added this round, all OFF by default: implant_si(rho_dechannel=...), implant_si(
   dechanneling='interstitial', vacancy_sites='keep'|'remove') (kernel dmode 1), implant_si(
-  amorphous_density=...) (criterion of amorphous_layers(), separate from the rule). pytest: 78.
+  amorphous_density=...) (criterion of amorphous_layers(), separate from the rule), hobler_table=
+  'hobler1991' / 'hobler1991_const' (two more boron sets; equivalent to the preset, Phase 5ab).
 - Amorphous layers (Phase 5y): the dose model's layer thickness is within 10 % of the stated values
   (P 140 keV 5e15: 280 nm; As 50 keV 5e14: 650 A), but that test is insensitive to the criterion
   (0.1-0.3 of the atom density all pass); near threshold (As 1e14 and below) the default criterion
@@ -82,6 +83,12 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
 ## Next steps (start at the top)
+0. Hobler et al. ESSDERC 90 (held; data/hobler1990 has only the <100> edges of Fig. 6): digitise
+   the <111> energy series (Fig. 5) and the tilt series at 150 keV (Fig. 4), emulate <111> on the
+   (100) crystal the way <110> is emulated (beam along [111]: tilt 54.74, twist 45; depth along
+   the beam), compare with the preset. It is the one available test of this engine on an off-normal
+   axis for BORON, and so the way to separate engine / emulation from Cai's <110> data. Absolute
+   levels; check digitising gaps under each level; print errors.
 1. Low-energy shallowness of boron at 15-17 keV (-6 to -14 %): the same with three parameter sets
    (Phase 5ab); no idea beyond the unstated oxide (10 A instead of 20 A brings it to -8 to -10 %).
 2. Low value / blocked: Tian boron RBS panel 9(b) (normalisation unstated; techniques disagree for
@@ -90,6 +97,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 
 ## Blocked on sources (do not ask again for those marked *)
 - Hobler, J. Appl. Phys. 77, 3697 (1995): <110> data, IMSIL damage details (asked 2026-11-16).
+- G. Hobler et al., NASECODE VII Proc., p. 85 (1991): the <100> / <110> boron channeling experiments
+  (17, 150 keV) behind the Hobler-Poetzl 1991 parameters.
 - Simionescu et al., NIM B 100, 483 and B 106, 47 (1995): IMSIL arsenic and boron numbers.
 - * S. Tian's Ph.D. thesis (UT Austin 1997), Tian et al. IEDM 1996, Klein et al. TED 39, 1614 (1992):
   the KADM quench step. The user looked and could not find them.

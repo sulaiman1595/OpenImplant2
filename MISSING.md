@@ -327,7 +327,7 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   (their general statement) is used.
 
 ## Phase 5ab (2026-11-15)
-- The <110> boron channeling data on which Hobler and Poetzl calibrated (their ref. [7]; 17 and
-  150 keV): not held. With their own parameters this engine is 31-66 % deeper than Cai's <110> SIMS;
+- The <110> boron channeling data on which Hobler and Poetzl calibrated (their ref. [7] = G. Hobler
+  et al., NASECODE VII Proc., p. 85 (1991); 17 and 150 keV): not held. With their own parameters this engine is 31-66 % deeper than Cai's <110> SIMS;
   an independent <110> boron profile is the one thing that would tell whether the engine, the
   emulation or Cai's data is off.

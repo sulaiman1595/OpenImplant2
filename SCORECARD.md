@@ -27,7 +27,7 @@ default unless it says so. Last updated 2026-11-15 (after Phase 5ab).
 | 1e13, 17-150 keV on axis (Hobler 1990) | preset | within 8 % at 45-150 keV; 12-14 % too shallow at 17 keV (oxide assumed 20 A) | Phase 5o |
 | 5 keV, on axis and 7/7 (Cai Fig. 4) | preset | within 7 % IF the oxide was 16 A (not stated for these samples) | Phase 5x |
 | <110> direction, 15-80 keV (Cai Fig. 2) | preset, and the two Hobler-Poetzl 1991 sets | 31-66 % too deep with all three: NOT understood, and not a matter of the parameter set | Phases 5l, 5ab |
-| all of the <100> and off-axis boron data above, 5-150 keV | the two Hobler-Poetzl 1991 sets | same as the preset within 3 points | Phase 5ab |
+| all of the <100> and off-axis boron data above, 5-150 keV | the two Hobler-Poetzl 1991 sets | same as the preset within about 4 points | Phase 5ab |
 | 5e14-8e15, 15 keV at 7/30 and 15-80 keV at 1/0 (Tian Figs. 9, 10) | preset + dose model, default rule | 2-5 % RMS on every curve | Phases 5p, 5s |
 | the same | preset + weak rule | off axis as good; near axis 9-31 % too deep on a bare surface (oxide not stated) | Phase 5v |
 | the same | KADM (kinetic damage model) | 7-13 % too shallow near axis | Phases 5p, 5q |
@@ -66,8 +66,9 @@ default unless it says so. Last updated 2026-11-15 (after Phase 5ab).
 | boron | default numbers | the model never reaches the criterion; Tian reports amorphisation near 7e15 | Phase 5y |
 
 ## What this adds up to
-- Usable now, with stated limits: amorphous targets; boron at 5-150 keV on and off the <100> axis
-  with the preset, low and high dose (statistical dose model).
+- Usable now, with stated limits: amorphous targets; boron at 15-150 keV on and off the <100> axis
+  with the preset, low and high dose (statistical dose model); at 5 keV only if the surface oxide
+  was about 16 A (not stated for that data set).
 - Close, awaiting a decision: phosphorus with the IMSIL stopping and the weak rule (needs a thin
   oxide; never a complete pass).
 - Not solved: arsenic on axis (no channel stopping); boron along <110>; KADM for boron; the right
