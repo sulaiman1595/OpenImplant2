@@ -687,3 +687,6 @@ Total files listed below: 589
 | `validation/phase5r/predisclosure.py` (+ log, json), `steps800.log`, `steps800_204800.log` | de-channeling probability against dose; dose-step convergence (50 / 200 / 400 / 800) |
 | `validation/phase5r/compare_doses.py` (+ log, json) | the comparison and the rule |
 | `validation/phase5r/pytest.log`, `regress_gate4.log` | tests and default-path regression |
+| `validation/phase5s/METRIC.md` | Phase 5s: what is re-run and what counts as converged, fixed before the runs |
+| `validation/phase5s/steps.py` (+ log, json), `chunk_check.log` | Tian curves, statistical model, srim and preset, 50 / 200 / 400 dose steps (runs cached, not in git) |
+| `validation/phase5s/spot.py` (+ log) | spot checks of the low-dose callers, 50 against 400 steps |

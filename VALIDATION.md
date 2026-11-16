@@ -1161,3 +1161,49 @@ result of the rule, and "D3 with 10 A oxide is not distinguishable from a fit" i
 Erratum to the METRIC.md addendum: "400 and 800 steps agree within 2 % at every level that has enough
 ions" is not true for D3 at 3e18 with 51,200 ions (0.620 +- 0.055 against 0.531 +- 0.180; a plateau
 shoulder where the deepest crossing jumps); with 204,800 ions that level agrees (0.530 against 0.520).
+
+# VALIDATION - Phase 5s (dose-step convergence of the earlier implant_si results), 2026-11-17
+
+A numerical check; no code change apart from a note in the implant_si docstring; nothing chosen, no
+default changed. validation/phase5s/METRIC.md committed (b0ca533) before the runs. steps.py (log,
+json), spot.py (log); 64,000 ions as in Phases 5a / 5p; the 50-step runs are the cached ones;
+chunk does not change results (chunk_check.log, bit for bit).
+
+Result: implant_si's default of 50 dose steps was enough for every off-axis (7/30) curve and for
+every low-dose run, and NOT enough for the high-dose curves implanted near a channel (tilt 1/0 or
+0/0): there the deep levels come out 5-18 % too deep with 50 steps (the first steps see too little
+damage). 200 and 400 steps agree on every curve.
+
+RMS depth error against the Tian 1998 SIMS (Phase 5a / 5p quantities), 50 steps -> 400 steps:
+| curve | default srim | preset 'boron_imsil' | by the pre-set rule |
+|---|---|---|---|
+| fig10b B 80 keV 1e13, 0/0 | 21.8 -> 21.7 % | 2.9 -> 2.9 % | converged at 50 |
+| fig10a B 15 keV 5e14 / 2e15 / 8e15, 7/30 | 1.3 -> 1.4, 4.9 -> 4.3, 2.6 -> 2.0 % | 1.5 -> 2.7, 2.2 -> 1.6, 3.9 -> 5.0 % | converged at 50 |
+| fig9a B 15 keV 8e15, 1/0 | 1.9 -> 7.3 % | 2.0 -> 3.3 % | NOT converged (both) |
+| fig9a B 35 keV 8e15, 1/0 | 1.6 -> 4.2 % | 4.6 -> 2.9 % | srim "converged" only by the 2-sigma clause (one level -7 %); preset NOT |
+| fig9a B 80 keV 8e15, 1/0 | 7.1 -> 8.2 % | 3.7 -> 3.8 % | "converged" by the 2-sigma clause (deepest levels -3 / -9 %) |
+| As 50 keV 1e14, 7/30 (fig1a, fig2a) and 5e14 (fig2a) | 25.1 -> 25.4, 18.3 -> 18.4, 9.5 -> 9.7 % | - | converged at 50 |
+| As 50 keV 1e14, 1/0 (fig1a) | 22.6 -> 32.4 % | - | NOT converged (levels -4, -18, -15 %) |
+| P 80 keV 5e14, 7/30 (fig4a) | 4.8 -> 6.2 % | - | converged at 50 |
+| P 80 keV 5e14, 0/0 (fig4a) | 10.2 -> 8.2 % | - | NOT converged (deepest level +14 % -> -7 %) |
+Spot checks, 400 against 50 steps: B 80 keV 1e14 bare 0/0 (Park case): 0.0 / -0.1 %; B 15 keV 1e13 0/0
+with the preset: 0.0 %. The 1e13-1.5e13 comparisons (Phases 5f-5o) and the screen-oxide tests are
+not affected.
+
+Earlier statements that change (the earlier sections are left as written; this is the correction):
+- Phase 5p, "the statistical dose model stays within 5 % RMS on every boron curve with either
+  stopping": true with the preset (1.6-5.0 %), NOT with the default srim stopping, where the 8e15
+  near-axis curves are 4.2-8.2 % RMS (mean -3.6 to -7.9 %): the channel-stopping deficit shows at all
+  three energies, not only at 80 keV.
+- Phase 5p, mean depth error of the statistical model on the 8e15 near-axis curves (15 / 35 / 80
+  keV): srim -1 / -1 / -7 % becomes -6 / -4 / -8 %; preset -1 / +2 / -1 % becomes -3 / 0 / -3 %. Deepest
+  measurable level with the preset: +0.1 / +3.8 / +5.6 % becomes -2.4 / +1.0 / -1.2 %. The "+9 % at one
+  level" of the 35 keV curve with the preset becomes +5 %.
+- Phase 5a consistency rows: As 50 keV 1e14 at 1/0 is 32 % too shallow in RMS (not 23 %); P 80 keV
+  5e14 at 0/0 no longer overshoots at its deepest level.
+- NOT changed: Gate 5a (decision curve at 1e13 and the 7/30 veto curves are converged); the KADM
+  results (no dose steps of this kind); the conclusion of Phases 5p / 5q that the statistical model
+  fits the boron curves and KADM is 7-13 % too shallow (with the preset the statistical model is
+  now -3 / 0 / -3 % in the mean, KADM -13 / -7 / -7 %).
+- Phase 5e (damage_model 'tian1997', "near-axis high-dose profiles far too deep") was run with 50
+  steps and is NOT re-checked; more steps would make those profiles shallower, so that verdict is open.

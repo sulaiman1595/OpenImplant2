@@ -453,7 +453,10 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     Ions scattered back out of the crystal are counted as backscattered (they are not
     followed in the oxide again).
     Damage: the dose is applied in `n_batches` steps; within a step all ions see the same
-    damage.  Each simulated ion stands for dose / n_ions real ions per cm^2.
+    damage (the first step a perfect crystal).  The default 50 is enough off axis and at low dose;
+    for doses above about 1e14 cm^-2 within a few degrees of a channel use 200 or more
+    (VALIDATION.md, Phases 5r / 5s: with 50 steps the tails are 5-18 % too deep).
+    Each simulated ion stands for dose / n_ions real ions per cm^2.
     depth: thickness of the simulated crystal (A) = range of the damage grid (100 bins).
     damage_model: 'mcimpl' (default; Wittmann Table 3.4) or 'tian1997' (UT-MARLOWE's Kinchin-Pease
     damage model, see TIAN97_FREC above; needs amorphous_at, e.g. 0.95: fraction of N_alpha at

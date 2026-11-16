@@ -1,0 +1,206 @@
+
+=== statistical dose model, stopping srim
+   run fig10b_sims_1e13 srim 200 steps: 36 s
+   run fig10b_sims_1e13 srim 400 steps: 42 s
+fig10b_sims_1e13 (B 80 keV, 1e+13 cm^-2, 0/0)
+   level k                         1                  2                  3
+   SIMS (A)              6660 +- 43         7098 +- 32         7356 +- 31 
+     50 steps        5422 +- 5  (-18.6%)   5519 +- 3  (-22.3%)   5586 +- 4  (-24.1%)   RMS 21.8 %, mean -21.6 %
+    200 steps        5423 +- 6  (-18.6%)   5520 +- 3  (-22.2%)   5586 +- 5  (-24.1%)   RMS 21.7 %, mean -21.6 %
+    400 steps        5423 +- 6  (-18.6%)   5520 +- 3  (-22.2%)   5586 +- 5  (-24.1%)   RMS 21.7 %, mean -21.6 %
+   50 against 400 steps: CONVERGED AT 50 (largest difference 0.0 %); 200 against 400: agree (0.0 %); RMS error against SIMS on common levels 21.8 % -> 21.7 %
+   run fig10a_sims_5e14 srim 200 steps: 10 s
+   run fig10a_sims_5e14 srim 400 steps: 10 s
+fig10a_sims_5e14 (B 15 keV, 5e+14 cm^-2, 7/30)
+   level k                         1
+   SIMS (A)              1022 +- 21 
+     50 steps        1035 +- 5  ( +1.3%)   RMS 1.3 %, mean +1.3 %
+    200 steps        1036 +- 5  ( +1.4%)   RMS 1.4 %, mean +1.4 %
+    400 steps        1037 +- 5  ( +1.4%)   RMS 1.4 %, mean +1.4 %
+   50 against 400 steps: CONVERGED AT 50 (largest difference 0.2 %); 200 against 400: agree (0.1 %); RMS error against SIMS on common levels 1.3 % -> 1.4 %
+   run fig10a_sims_2e15 srim 200 steps: 10 s
+   run fig10a_sims_2e15 srim 400 steps: 10 s
+fig10a_sims_2e15 (B 15 keV, 2e+15 cm^-2, 7/30)
+   level k                         1
+   SIMS (A)               992 +- 18 
+     50 steps        1040 +- 4  ( +4.9%)   RMS 4.9 %, mean +4.9 %
+    200 steps        1041 +- 4  ( +4.9%)   RMS 4.9 %, mean +4.9 %
+    400 steps        1034 +- 3  ( +4.3%)   RMS 4.3 %, mean +4.3 %
+   50 against 400 steps: CONVERGED AT 50 (largest difference 0.6 %); 200 against 400: agree (0.7 %); RMS error against SIMS on common levels 4.9 % -> 4.3 %
+   run fig10a_sims_8e15 srim 200 steps: 10 s
+   run fig10a_sims_8e15 srim 400 steps: 11 s
+fig10a_sims_8e15 (B 15 keV, 8e+15 cm^-2, 7/30)
+   level k                         1                  2
+   SIMS (A)              1015 +- 14         1212 +- 14 
+     50 steps        1019 +- 6  ( +0.4%)   1168 +- 6  ( -3.6%)   RMS 2.6 %, mean -1.6 %
+    200 steps        1022 +- 5  ( +0.7%)   1181 +- 4  ( -2.6%)   RMS 1.9 %, mean -0.9 %
+    400 steps        1025 +- 5  ( +1.0%)   1179 +- 3  ( -2.7%)   RMS 2.0 %, mean -0.8 %
+   50 against 400 steps: CONVERGED AT 50 (largest difference 1.0 %); 200 against 400: agree (0.3 %); RMS error against SIMS on common levels 2.6 % -> 2.0 %
+   run fig1a_sims_7_30 srim 200 steps: 5 s
+   run fig1a_sims_7_30 srim 400 steps: 5 s
+fig1a_sims_7_30 (As 50 keV, 1e+14 cm^-2, 7/30)
+   level k                         4                  5                  6
+   SIMS (A)              1125 +- 17         1497 +- 24         2097 +- 18 
+     50 steps         955 +- 11 (-15.1%)   1129 +- 36 (-24.6%)   1414 +- 48 (-32.6%)   RMS 25.1 %, mean -24.1 %
+    200 steps         948 +- 9  (-15.8%)   1141 +- 22 (-23.8%)   1427 +- 274(-32.0%)   RMS 24.7 %, mean -23.8 %
+    400 steps         936 +- 6  (-16.9%)   1130 +- 128(-24.5%)   1419 +- 36 (-32.4%)   RMS 25.4 %, mean -24.6 %
+   50 against 400 steps: CONVERGED AT 50 (largest difference 2.0 %); 200 against 400: agree (1.3 %); RMS error against SIMS on common levels 25.1 % -> 25.4 %
+   run fig2a_sims_1e14 srim 200 steps: 5 s
+   run fig2a_sims_1e14 srim 400 steps: 5 s
+fig2a_sims_1e14 (As 50 keV, 1e+14 cm^-2, 7/30)
+   level k                         1                  2                  3                  4                  5                  6
+   SIMS (A)               598 +- 18          735 +- 12          872 +- 9          1136 +- 17         1512 +- 18         2105 +- 20 
+     50 steps         609 +- 3  ( +1.7%)    722 +- 3  ( -1.8%)    828 +- 5  ( -5.1%)    955 +- 11 (-15.9%)   1129 +- 36 (-25.3%)   1414 +- 48 (-32.8%)   RMS 18.3 %, mean -13.2 %
+    200 steps         609 +- 4  ( +1.9%)    721 +- 3  ( -1.8%)    830 +- 4  ( -4.8%)    948 +- 9  (-16.5%)   1141 +- 22 (-24.5%)   1427 +- 274(-32.2%)   RMS 18.0 %, mean -13.0 %
+    400 steps         611 +- 3  ( +2.1%)    727 +- 2  ( -1.0%)    830 +- 5  ( -4.8%)    936 +- 6  (-17.6%)   1130 +- 128(-25.2%)   1419 +- 36 (-32.6%)   RMS 18.4 %, mean -13.2 %
+   50 against 400 steps: CONVERGED AT 50 (largest difference 2.0 %); 200 against 400: agree (1.3 %); RMS error against SIMS on common levels 18.3 % -> 18.4 %
+   run fig4a_sims_7_30 srim 200 steps: 14 s
+   run fig4a_sims_7_30 srim 400 steps: 15 s
+fig4a_sims_7_30 (P 80 keV, 5e+14 cm^-2, 7/30)
+   level k                         2                  3                  4                  5
+   SIMS (A)              1952 +- 28         2245 +- 28         2539 +- 28         3051 +- 33 
+     50 steps        2000 +- 8  ( +2.4%)   2197 +- 14 ( -2.2%)   2427 +- 39 ( -4.4%)   2807 +- 64 ( -8.0%)   RMS 4.8 %, mean -3.0 %
+    200 steps        1986 +- 9  ( +1.7%)   2193 +- 15 ( -2.4%)   2432 +- 57 ( -4.2%)   2729 +- 211(-10.6%)   RMS 5.9 %, mean -3.8 %
+    400 steps        1998 +- 13 ( +2.4%)   2200 +- 9  ( -2.0%)   2481 +- 6  ( -2.3%)   2692 +- 193(-11.8%)   RMS 6.2 %, mean -3.4 %
+   50 against 400 steps: CONVERGED AT 50 (largest difference 4.1 %); 200 against 400: agree (2.0 %); RMS error against SIMS on common levels 4.8 % -> 6.2 %
+   run fig1a_sims_1_0 srim 200 steps: 5 s
+   run fig1a_sims_1_0 srim 400 steps: 6 s
+fig1a_sims_1_0 (As 50 keV, 1e+14 cm^-2, 1/0)
+   level k                         3                  4                  5
+   SIMS (A)              1271 +- 14         1849 +- 29         2873 +- 15 
+     50 steps         963 +- 16 (-24.2%)   1454 +- 29 (-21.3%)   2233 +- 369(-22.3%)   RMS 22.6 %, mean -22.6 %
+    200 steps         918 +- 5  (-27.8%)   1277 +- 141(-30.9%)   1822 +- 491(-36.6%)   RMS 32.0 %, mean -31.8 %
+    400 steps         924 +- 8  (-27.3%)   1189 +- 17 (-35.7%)   1905 +- 20 (-33.7%)   RMS 32.4 %, mean -32.2 %
+   50 against 400 steps: NOT CONVERGED AT 50 (largest difference 18.2 %); 200 against 400: agree (6.9 %); RMS error against SIMS on common levels 22.6 % -> 32.4 %
+   run fig2a_sims_5e14 srim 200 steps: 5 s
+   run fig2a_sims_5e14 srim 400 steps: 5 s
+fig2a_sims_5e14 (As 50 keV, 5e+14 cm^-2, 7/30)
+   level k                         1                  2                  3                  4
+   SIMS (A)               653 +- 10          787 +- 11          905 +- 11         1048 +- 12 
+     50 steps         610 +- 3  ( -6.5%)    732 +- 3  ( -6.9%)    819 +- 4  ( -9.5%)    908 +- 8  (-13.3%)   RMS 9.5 %, mean -9.1 %
+    200 steps         614 +- 3  ( -6.0%)    726 +- 3  ( -7.7%)    816 +- 3  ( -9.8%)    926 +- 11 (-11.7%)   RMS 9.0 %, mean -8.8 %
+    400 steps         613 +- 3  ( -6.1%)    728 +- 2  ( -7.4%)    818 +- 5  ( -9.7%)    904 +- 7  (-13.7%)   RMS 9.7 %, mean -9.2 %
+   50 against 400 steps: CONVERGED AT 50 (largest difference 0.6 %); 200 against 400: agree (2.3 %); RMS error against SIMS on common levels 9.5 % -> 9.7 %
+   run fig4a_sims_0_0 srim 200 steps: 15 s
+   run fig4a_sims_0_0 srim 400 steps: 16 s
+fig4a_sims_0_0 (P 80 keV, 5e+14 cm^-2, 0/0)
+   level k                         1                  2                  3                  4
+   SIMS (A)              1866 +- 30         2323 +- 31         2864 +- 38         3936 +- 50 
+     50 steps        1858 +- 10 ( -0.4%)   2137 +- 12 ( -8.0%)   2516 +- 14 (-12.1%)   4502 +- 87 (+14.4%)   RMS 10.2 %, mean -1.5 %
+    200 steps        1848 +- 10 ( -1.0%)   2149 +- 27 ( -7.5%)   2500 +- 9  (-12.7%)   3638 +- 828( -7.6%)   RMS 8.3 %, mean -7.2 %
+    400 steps        1859 +- 7  ( -0.4%)   2146 +- 14 ( -7.6%)   2493 +- 13 (-12.9%)   3682 +- 329( -6.5%)   RMS 8.2 %, mean -6.8 %
+   50 against 400 steps: NOT CONVERGED AT 50 (largest difference 18.2 %); 200 against 400: agree (1.2 %); RMS error against SIMS on common levels 10.2 % -> 8.2 %
+   run fig9a_sims_15keV srim 200 steps: 11 s
+   run fig9a_sims_15keV srim 400 steps: 11 s
+fig9a_sims_15keV (B 15 keV, 8e+15 cm^-2, 1/0)
+   level k                         1                  2                  3                  4                  5                  6
+   SIMS (A)              1134 +- 33         1347 +- 32         1606 +- 32         2013 +- 37         2434 +- 28         2529 +- 29 
+     50 steps        1128 +- 5  ( -0.6%)   1306 +- 6  ( -3.1%)   1571 +- 14 ( -2.2%)   2025 +- 178( +0.6%)                  -                  -   RMS 1.9 %, mean -1.3 %
+    200 steps        1121 +- 5  ( -1.2%)   1296 +- 5  ( -3.8%)   1500 +- 11 ( -6.6%)   1815 +- 16 ( -9.8%)   2056 +- 12 (-15.5%)                  -   RMS 8.9 %, mean -7.4 %
+    400 steps        1111 +- 5  ( -2.0%)   1291 +- 4  ( -4.2%)   1509 +- 13 ( -6.0%)   1764 +- 14 (-12.4%)                  -                  -   RMS 7.3 %, mean -6.1 %
+   50 against 400 steps: NOT CONVERGED AT 50 (largest difference 12.9 %); 200 against 400: agree (2.8 %); RMS error against SIMS on common levels 1.9 % -> 7.3 %
+   run fig9a_sims_35keV srim 200 steps: 20 s
+   run fig9a_sims_35keV srim 400 steps: 21 s
+fig9a_sims_35keV (B 35 keV, 8e+15 cm^-2, 1/0)
+   level k                         1                  2                  3                  4                  5                  6
+   SIMS (A)              2151 +- 34         2452 +- 33         2790 +- 35         3284 +- 44         3850 +- 43         4215 +- 34 
+     50 steps        2141 +- 6  ( -0.4%)   2402 +- 20 ( -2.0%)   2737 +- 70 ( -1.9%)   3337 +- 62 ( +1.6%)                  -                  -   RMS 1.6 %, mean -0.7 %
+    200 steps        2136 +- 9  ( -0.7%)   2377 +- 7  ( -3.1%)   2661 +- 9  ( -4.6%)   3084 +- 71 ( -6.1%)                  -                  -   RMS 4.1 %, mean -3.6 %
+    400 steps        2144 +- 6  ( -0.3%)   2370 +- 8  ( -3.4%)   2646 +- 13 ( -5.2%)   3095 +- 176( -5.8%)                  -                  -   RMS 4.2 %, mean -3.6 %
+   50 against 400 steps: CONVERGED AT 50 (largest difference 7.3 %); 200 against 400: agree (0.6 %); RMS error against SIMS on common levels 1.6 % -> 4.2 %
+   run fig9a_sims_80keV srim 200 steps: 32 s
+   run fig9a_sims_80keV srim 400 steps: 35 s
+fig9a_sims_80keV (B 80 keV, 8e+15 cm^-2, 1/0)
+   level k                         1                  2                  3                  4                  5
+   SIMS (A)              3946 +- 36         4356 +- 36         4775 +- 36         5374 +- 47         6054 +- 55 
+     50 steps        3781 +- 7  ( -4.2%)   4079 +- 5  ( -6.4%)   4284 +- 30 (-10.3%)   5042 +- 185( -6.2%)                  -   RMS 7.1 %, mean -6.8 %
+    200 steps        3783 +- 7  ( -4.1%)   4018 +- 7  ( -7.8%)   4276 +- 25 (-10.4%)   4842 +- 13 ( -9.9%)                  -   RMS 8.4 %, mean -8.1 %
+    400 steps        3765 +- 11 ( -4.6%)   4045 +- 14 ( -7.1%)   4264 +- 10 (-10.7%)   4880 +- 371( -9.2%)                  -   RMS 8.2 %, mean -7.9 %
+   50 against 400 steps: CONVERGED AT 50 (largest difference 3.2 %); 200 against 400: agree (0.8 %); RMS error against SIMS on common levels 7.1 % -> 8.2 %
+
+=== statistical dose model, stopping preset
+   run fig10b_sims_1e13 preset 200 steps: 41 s
+   run fig10b_sims_1e13 preset 400 steps: 47 s
+fig10b_sims_1e13 (B 80 keV, 1e+13 cm^-2, 0/0)
+   level k                         1                  2                  3
+   SIMS (A)              6660 +- 43         7098 +- 32         7356 +- 31 
+     50 steps        6978 +- 14 ( +4.8%)   7163 +- 5  ( +0.9%)   7291 +- 6  ( -0.9%)   RMS 2.9 %, mean +1.6 %
+    200 steps        6978 +- 14 ( +4.8%)   7164 +- 5  ( +0.9%)   7289 +- 7  ( -0.9%)   RMS 2.9 %, mean +1.6 %
+    400 steps        6978 +- 13 ( +4.8%)   7163 +- 5  ( +0.9%)   7290 +- 6  ( -0.9%)   RMS 2.9 %, mean +1.6 %
+   50 against 400 steps: CONVERGED AT 50 (largest difference 0.0 %); 200 against 400: agree (0.0 %); RMS error against SIMS on common levels 2.9 % -> 2.9 %
+   run fig10a_sims_5e14 preset 200 steps: 10 s
+   run fig10a_sims_5e14 preset 400 steps: 10 s
+fig10a_sims_5e14 (B 15 keV, 5e+14 cm^-2, 7/30)
+   level k                         1
+   SIMS (A)              1022 +- 21 
+     50 steps        1006 +- 4  ( -1.5%)   RMS 1.5 %, mean -1.5 %
+    200 steps         994 +- 4  ( -2.8%)   RMS 2.8 %, mean -2.8 %
+    400 steps         995 +- 4  ( -2.7%)   RMS 2.7 %, mean -2.7 %
+   50 against 400 steps: CONVERGED AT 50 (largest difference 1.2 %); 200 against 400: agree (0.1 %); RMS error against SIMS on common levels 1.5 % -> 2.7 %
+   run fig10a_sims_2e15 preset 200 steps: 10 s
+   run fig10a_sims_2e15 preset 400 steps: 10 s
+fig10a_sims_2e15 (B 15 keV, 2e+15 cm^-2, 7/30)
+   level k                         1
+   SIMS (A)               992 +- 18 
+     50 steps        1013 +- 6  ( +2.2%)   RMS 2.2 %, mean +2.2 %
+    200 steps        1010 +- 5  ( +1.8%)   RMS 1.8 %, mean +1.8 %
+    400 steps        1008 +- 4  ( +1.6%)   RMS 1.6 %, mean +1.6 %
+   50 against 400 steps: CONVERGED AT 50 (largest difference 0.5 %); 200 against 400: agree (0.2 %); RMS error against SIMS on common levels 2.2 % -> 1.6 %
+   run fig10a_sims_8e15 preset 200 steps: 10 s
+   run fig10a_sims_8e15 preset 400 steps: 10 s
+fig10a_sims_8e15 (B 15 keV, 8e+15 cm^-2, 7/30)
+   level k                         1                  2
+   SIMS (A)              1015 +- 14         1212 +- 14 
+     50 steps         994 +- 3  ( -2.1%)   1150 +- 5  ( -5.1%)   RMS 3.9 %, mean -3.6 %
+    200 steps         993 +- 3  ( -2.1%)   1142 +- 6  ( -5.7%)   RMS 4.3 %, mean -3.9 %
+    400 steps         992 +- 4  ( -2.2%)   1130 +- 5  ( -6.8%)   RMS 5.0 %, mean -4.5 %
+   50 against 400 steps: CONVERGED AT 50 (largest difference 1.8 %); 200 against 400: agree (1.1 %); RMS error against SIMS on common levels 3.9 % -> 5.0 %
+   run fig9a_sims_15keV preset 200 steps: 11 s
+   run fig9a_sims_15keV preset 400 steps: 11 s
+fig9a_sims_15keV (B 15 keV, 8e+15 cm^-2, 1/0)
+   level k                         1                  2                  3                  4                  5                  6
+   SIMS (A)              1134 +- 33         1347 +- 32         1606 +- 32         2013 +- 37         2434 +- 28         2529 +- 29 
+     50 steps        1107 +- 4  ( -2.4%)   1301 +- 4  ( -3.4%)   1599 +- 12 ( -0.5%)   2048 +- 17 ( +1.8%)   2437 +- 12 ( +0.1%)                  -   RMS 2.0 %, mean -0.9 %
+    200 steps        1111 +- 5  ( -2.1%)   1297 +- 5  ( -3.7%)   1513 +- 15 ( -5.8%)   1953 +- 15 ( -3.0%)   2292 +- 16 ( -5.8%)                  -   RMS 4.3 %, mean -4.1 %
+    400 steps        1110 +- 6  ( -2.1%)   1294 +- 6  ( -4.0%)   1525 +- 22 ( -5.0%)   1981 +- 104( -1.6%)   2376 +- 219( -2.4%)                  -   RMS 3.3 %, mean -3.0 %
+   50 against 400 steps: NOT CONVERGED AT 50 (largest difference 4.6 %); 200 against 400: agree (3.6 %); RMS error against SIMS on common levels 2.0 % -> 3.3 %
+   run fig9a_sims_35keV preset 200 steps: 20 s
+   run fig9a_sims_35keV preset 400 steps: 21 s
+fig9a_sims_35keV (B 35 keV, 8e+15 cm^-2, 1/0)
+   level k                         1                  2                  3                  4                  5                  6
+   SIMS (A)              2151 +- 34         2452 +- 33         2790 +- 35         3284 +- 44         3850 +- 43         4215 +- 34 
+     50 steps        2155 +- 6  ( +0.2%)   2417 +- 9  ( -1.5%)   2826 +- 118( +1.3%)   3592 +- 17 ( +9.4%)   3996 +- 96 ( +3.8%)                  -   RMS 4.6 %, mean +2.6 %
+    200 steps        2137 +- 7  ( -0.6%)   2414 +- 12 ( -1.6%)   2751 +- 19 ( -1.4%)   3329 +- 126( +1.4%)   3980 +- 183( +3.4%)                  -   RMS 1.9 %, mean +0.2 %
+    400 steps        2128 +- 13 ( -1.0%)   2392 +- 9  ( -2.5%)   2727 +- 24 ( -2.3%)   3461 +- 14 ( +5.4%)   3889 +- 7  ( +1.0%)                  -   RMS 2.9 %, mean +0.1 %
+   50 against 400 steps: NOT CONVERGED AT 50 (largest difference 3.7 %); 200 against 400: agree (4.0 %); RMS error against SIMS on common levels 4.6 % -> 2.9 %
+   run fig9a_sims_80keV preset 200 steps: 33 s
+   run fig9a_sims_80keV preset 400 steps: 36 s
+fig9a_sims_80keV (B 80 keV, 8e+15 cm^-2, 1/0)
+   level k                         1                  2                  3                  4                  5
+   SIMS (A)              3946 +- 36         4356 +- 36         4775 +- 36         5374 +- 47         6054 +- 55 
+     50 steps        3896 +- 6  ( -1.3%)   4235 +- 9  ( -2.8%)   4590 +- 27 ( -3.9%)   5572 +- 512( +3.7%)   6390 +- 207( +5.6%)   RMS 3.7 %, mean +0.3 %
+    200 steps        3872 +- 8  ( -1.9%)   4225 +- 24 ( -3.0%)   4514 +- 13 ( -5.5%)   5243 +- 346( -2.4%)                  -   RMS 3.5 %, mean -3.2 %
+    400 steps        3894 +- 10 ( -1.3%)   4208 +- 16 ( -3.4%)   4531 +- 45 ( -5.1%)   5079 +- 51 ( -5.5%)   5980 +- 48 ( -1.2%)   RMS 3.8 %, mean -3.3 %
+   50 against 400 steps: CONVERGED AT 50 (largest difference 8.9 %); 200 against 400: agree (3.1 %); RMS error against SIMS on common levels 3.7 % -> 3.8 %
+
+summary: curve | stopping | converged at 50? | RMS depth error against SIMS, 50 steps -> largest step number
+   fig10b_sims_1e13|srim          converged at 50         21.8 % ->  21.7 %
+   fig10a_sims_5e14|srim          converged at 50          1.3 % ->   1.4 %
+   fig10a_sims_2e15|srim          converged at 50          4.9 % ->   4.3 %
+   fig10a_sims_8e15|srim          converged at 50          2.6 % ->   2.0 %
+   fig1a_sims_7_30|srim           converged at 50         25.1 % ->  25.4 %
+   fig2a_sims_1e14|srim           converged at 50         18.3 % ->  18.4 %
+   fig4a_sims_7_30|srim           converged at 50          4.8 % ->   6.2 %
+   fig1a_sims_1_0|srim            NOT converged at 50     22.6 % ->  32.4 %
+   fig2a_sims_5e14|srim           converged at 50          9.5 % ->   9.7 %
+   fig4a_sims_0_0|srim            NOT converged at 50     10.2 % ->   8.2 %
+   fig9a_sims_15keV|srim          NOT converged at 50      1.9 % ->   7.3 %
+   fig9a_sims_35keV|srim          converged at 50          1.6 % ->   4.2 %
+   fig9a_sims_80keV|srim          converged at 50          7.1 % ->   8.2 %
+   fig10b_sims_1e13|preset        converged at 50          2.9 % ->   2.9 %
+   fig10a_sims_5e14|preset        converged at 50          1.5 % ->   2.7 %
+   fig10a_sims_2e15|preset        converged at 50          2.2 % ->   1.6 %
+   fig10a_sims_8e15|preset        converged at 50          3.9 % ->   5.0 %
+   fig9a_sims_15keV|preset        NOT converged at 50      2.0 % ->   3.3 %
+   fig9a_sims_35keV|preset        NOT converged at 50      4.6 % ->   2.9 %
+   fig9a_sims_80keV|preset        converged at 50          3.7 % ->   3.8 %

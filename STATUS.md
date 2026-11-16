@@ -344,3 +344,12 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - KNOWN ISSUE found here: implant_si's default of 50 dose steps is not converged for phosphorus at
   1.5e15 on axis (needs about 400). Every earlier implant_si comparison used 50 steps (phase5a
   compare.py, 5e, 5i, 5m, 5n, 5o, 5p scripts) and is not yet re-checked. The default is unchanged (R6).
+
+### Phase 5s - dose-step convergence of the earlier results (branch phase5s-dose-steps)
+- 50 dose steps (implant_si default) were enough off axis and at low dose; for high doses near a
+  channel (1/0, 0/0) the deep levels were 5-18 % too deep. 200 and 400 steps agree.
+- Corrected numbers in VALIDATION.md (Phase 5s): statistical model on the 8e15 boron near-axis curves:
+  srim 4-8 % RMS (too shallow), preset 3-4 % RMS. Gate 5a and the KADM results are unaffected.
+- KNOWN ISSUE (user's decision): the default n_batches=50 is unchanged (R6). Use n_batches >= 200 for
+  doses above about 1e14 implanted within a few degrees of a channel. Phase 5e's verdict on
+  'tian1997' is open (run with 50 steps).

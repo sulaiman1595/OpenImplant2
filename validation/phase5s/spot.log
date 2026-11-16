@@ -1,0 +1,8 @@
+B 80 keV, 1e14, bare, 0/0, srim: depth (A) at 1e17, 3e16
+    50 steps: 5610 +- 5  5666 +- 7
+   400 steps: 5608 +- 5  5662 +- 9
+   400 against 50: -0.0 % (0.2 sigma)  -0.1 % (0.3 sigma)
+B 15 keV, 1e13, 0/0, preset: depth (A) at C_max 10^(-k/2), k = 2, 4, 6
+    50 steps: 2776 +- 6  2926 +- 13  3007 +- 31
+   400 steps: 2776 +- 7  2926 +- 13  3007 +- 31
+   400 against 50: -0.0 % (0.0 sigma)  +0.0 % (0.0 sigma)  +0.0 % (0.0 sigma)

@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-17, Phase 5r done (merged and pushed); Phase 5s (dose-step convergence of earlier results) is next.
+Last updated: 2026-11-17, Phases 5r and 5s done (merged and pushed).
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -13,8 +13,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root.
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5r, pushed with its phase branches
-  (latest: `phase5r-imsil-damage`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5s, pushed with its phase branches
+  (latest: `phase5s-dose-steps`). Start the next phase on a new branch from master.
 - Standing instruction from the user (2026-11-15): keep moving phase to phase without waiting for
   "go"; at the end of each phase fast-forward master, push master and the phase branch, then go on.
   Stop only for decisions that are the user's (sources he must supply, changing defaults).
@@ -66,11 +66,16 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    rule (rho_a = 2e22) is 15-27 % too shallow in the tail at 1.5e14 / 1.5e15 with either parameter set;
    Herzog's f_rec 0.8, N_sat = N_Si with rho_a = 2 N_Si and 10 A oxide misses two ratios by 12 %.
    FOUND: 50 dose steps (implant_si default) are not converged for P at 1.5e15 on axis (400 needed).
-   NEXT, FIRST: Phase 5s = re-check the dose-step convergence of the earlier high-dose implant_si
-   results: find every implant_si caller (grep in validation/; at least phase5a compare.py, 5e, 5i,
-   5m, 5n, 5o, 5p; all used the default 50 steps), re-run the high-dose ones with 50 vs 200 vs 400
-   steps on their own quantities; report which earlier statements change. (The D3 near-miss of
-   Phase 5r is inside the uncertainties: see the last paragraph of its VALIDATION section.)
+   Phase 5s DONE (VALIDATION.md): 50 dose steps were enough off axis and at low dose; high-dose
+   near-axis curves were 5-18 % too deep at the deep levels. Corrected: statistical model on the 8e15
+   boron near-axis curves is 4-8 % RMS with srim, 3-4 % with the preset (mean -3 / 0 / -3 %); Gate 5a
+   and KADM unaffected. RULE FROM NOW ON: n_batches >= 200 (400 for P / As) for doses above 1e14 near
+   a channel; check 200 against 400 in every new metric. Default n_batches=50 unchanged: changing it
+   is the USER'S decision (ask once; it changes default results, R6).
+   Open from 5r / 5s: (a) Phase 5e ('tian1997') verdict was obtained with 50 steps: re-run with 400;
+   (b) the de-channeling mechanism: Herzog's numbers need rho_a of N_Si to 2 N_Si; an added random
+   interstitial in the kernel (Phase 5e idea) would remove the need for rho_a (kernel change, OFF by
+   default; test on Herzog a / c at three doses, data and metric of Phase 5r are ready).
    NEXT (start here in a new session; the user wants work to continue without being asked, see
    'Git' above): (i) IMSIL's phosphorus damage settings (f_rec 0.8,
    N_sat = N_Si) as an option, own metric (Herzog data, Phase 5n); (ii) low-energy shallowness of
