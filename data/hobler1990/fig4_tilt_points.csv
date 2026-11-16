@@ -1,0 +1,7 @@
+# Hobler et al., ESSDERC 90, Fig. 4: B 150 keV into <111> Si, 1e13 cm^-2, SIMS line read at 0.50 and 0.85 um; validation/phase5ad/read_fig4.py; pdf sha256 70b3065f1c06d8f262437f143107ffc9c3c7861fb7fc7e5c341d3ba4ea88958f
+# reading uncertainty about 0.03 decades per value (line width 6 px = 0.027 decades; position picked by eye, refined on the pixels)
+tilt_deg,log10_conc_per_dose_at_0.50um,log10_conc_per_dose_at_0.85um
+0.0,3.926,4.505
+0.4,4.006,4.421
+0.8,4.254,4.311
+1.2,4.409,4.123

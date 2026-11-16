@@ -1,0 +1,5 @@
+frame lines in the crop: x = 120.2 621.9 1122.1; y = 137.0 814.4 1491.4; panel 500.9 x 677.2 px
+tilt 0.0 deg: 0.50 um: picked y 378, found 379.6 (9 columns, spread 3.6 px) -> log10 C/dose = 3.926; 0.85 um: picked y 250, found 248.8 (9 columns, spread 1.4 px) -> log10 C/dose = 4.505 | R = log10[C(0.85) / C(0.50)] = +0.579
+tilt 0.4 deg: 0.50 um: picked y 362, found 361.5 (9 columns, spread 3.2 px) -> log10 C/dose = 4.006; 0.85 um: picked y 268, found 267.7 (8 columns, spread 1.4 px) -> log10 C/dose = 4.421 | R = log10[C(0.85) / C(0.50)] = +0.415
+tilt 0.8 deg: 0.50 um: picked y 975, found 982.7 (5 columns, spread 2.8 px) -> log10 C/dose = 4.254; 0.85 um: picked y 970, found 969.8 (6 columns, spread 0.4 px) -> log10 C/dose = 4.311 | R = log10[C(0.85) / C(0.50)] = +0.057
+tilt 1.2 deg: 0.50 um: picked y 945, found 947.9 (9 columns, spread 1.5 px) -> log10 C/dose = 4.409; 0.85 um: picked y 1012, found 1012.4 (8 columns, spread 3.1 px) -> log10 C/dose = 4.123 | R = log10[C(0.85) / C(0.50)] = -0.286
