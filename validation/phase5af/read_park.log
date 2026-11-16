@@ -1,0 +1,6 @@
+fig2 (B 80 keV, 1e14, tilt 0 / rotation 0): depth axis residual 0.0005 um (647.5 px per um); concentration axis residual 0.002 decades (98.9 px per decade)
+   3e+17 cm^-3 (row 297): 40 nm oxide: 0.5287 um (group of 8 px); 20 nm oxide: 0.5634 um (group of 9 px); 10 nm oxide: 0.6190 um (group of 7 px);  0 nm oxide: 0.6939 um (group of 6 px)
+   1e+17 cm^-3 (row 344): 40 nm oxide: 0.6106 um (group of 6 px); 20 nm oxide: 0.6376 um (group of 5 px); 10 nm oxide: 0.6646 um (group of 4 px);  0 nm oxide: 0.7241 um (group of 5 px)
+fig3 (B 80 keV, 1e14, tilt 7 / rotation 30): depth axis residual 0.0003 um (636.3 px per um); concentration axis residual 0.003 decades (99.6 px per decade)
+   3e+17 cm^-3 (row 287):  0 nm oxide: 0.4270 um (group of 6 px); 10 nm oxide: 0.4592 um (group of 5 px); 20 nm oxide: 0.4749 um (group of 7 px); 40 nm oxide: 0.4914 um (group of 8 px)
+   1e+17 cm^-3 (row 334):  0 nm oxide: 0.4867 um (group of 6 px); 10 nm oxide: 0.5331 um (group of 3 px); 20 nm oxide: 0.5456 um (group of 5 px); 40 nm oxide: 0.5669 um (group of 4 px)

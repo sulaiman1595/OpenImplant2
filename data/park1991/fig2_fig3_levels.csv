@@ -1,0 +1,19 @@
+# Park et al., IEDM 1991, Figs. 2, 3: B 80 keV, 1e14 cm^-2 into (100) Si; depth (um, from the top surface, oxide included) where the SIMS curve
+# crosses the level on its falling side; validation/phase5af/read_park.py; pdf sha256 be5711a212c7405585ef390b2700da458991d87138ac64c29203a92445f36a67; half_width_um = half the width of the line crossing
+figure,tilt_deg,rotation_deg,oxide_nm,level_cm3,depth_um,half_width_um
+fig2,0,0,40,3e+17,0.5287,0.0062
+fig2,0,0,20,3e+17,0.5634,0.0069
+fig2,0,0,10,3e+17,0.6190,0.0054
+fig2,0,0,0,3e+17,0.6939,0.0046
+fig2,0,0,40,1e+17,0.6106,0.0046
+fig2,0,0,20,1e+17,0.6376,0.0039
+fig2,0,0,10,1e+17,0.6646,0.0031
+fig2,0,0,0,1e+17,0.7241,0.0039
+fig3,7,30,0,3e+17,0.4270,0.0047
+fig3,7,30,10,3e+17,0.4592,0.0039
+fig3,7,30,20,3e+17,0.4749,0.0055
+fig3,7,30,40,3e+17,0.4914,0.0063
+fig3,7,30,0,1e+17,0.4867,0.0047
+fig3,7,30,10,1e+17,0.5331,0.0024
+fig3,7,30,20,1e+17,0.5456,0.0039
+fig3,7,30,40,1e+17,0.5669,0.0031
