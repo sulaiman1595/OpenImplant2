@@ -179,6 +179,7 @@ python validation/phase5av/scan.py               # Phase 5av (diagnosis: boron 1
 python validation/phase5aw/digitise_klein.py; python validation/phase5aw/compare_klein.py   # Phase 5aw (boron at tilt 0 / 4 / 9 deg, Klein 1990), about 10 min
 python validation/phase5ax/compare_conditions.py; python validation/phase5ax/plot_conditions.py   # Phase 5ax (the Klein curves with 10 A oxide and the stated divergence), 11 min of runs on the PC
 python validation/phase5ay/digitise_gupta.py; python validation/phase5ay/compare_gupta.py; python validation/phase5ay/addition.py; python validation/phase5ay/plot_gupta.py   # Phase 5ay (BF2 35 keV dose series, Gupta 1992), a few minutes; the digitiser needs the PDF in refs/uploaded_2026-11-16
+python validation/phase5az/subsets.py; python validation/phase5az/seeds.py; python validation/phase5az/screen.py   # Phase 5az (errors of level depths, screening), about 15 min; needs the cached runs of Phases 5k, 5ar, 5aw, 5ax, 5ay
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

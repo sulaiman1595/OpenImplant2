@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ay (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5az (2026-11-16).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -95,10 +95,14 @@ and divergence are STATED for those very wafers. Use the conversion of Phase 5ax
    6 %), both 8 / 30 curves inside 10 % but borderline, 1e14 on axis 9-15 % too deep; boron alone 14-59 % too deep except at
    1e14, 8 / 30 (fits). 1e13: 8 / 30 fitted, on axis 12-15 % too deep. The simulation separates the orientations 5-17 % more
    than measured, but that is within the depth error of two SIMS craters (10 % each): no conclusion.
-   R7 FINDING, carry into every later phase: the jackknife error of a 102,400-ion run understates the scatter of level
-   depths (up to 8 errors against a 16-times-larger run; two seeds of the large run agree within 2.5 errors). Choose the
-   ion number from the lowest level BEFORE the METRIC, and consider judging "borderline" from two seeds. Earlier phases
-   with few ions per bin at their lowest levels were not re-examined (a possible small phase: repeat a sample of them).
+   R7 FINDING, explained in Phase 5az (the user asked for the re-check): the simulation does not depend on the ion number
+   and the reading is not biased; the delete-one-group jackknife error of a level depth is right on average but ERRATIC
+   for a single run (2.5 to 63 A for a true 18 A). True scatter at 102,400 ions: 0.6-2.3 % of the depth.
+   FOR EVERY LATER PHASE: error of a level depth from 8 disjoint subsets (sd / sqrt 8) or from seeds, as in
+   validation/phase5az/screen.py; ion number chosen from the lowest level BEFORE the METRIC.
+   Screened from cached runs (5k, 5aw, 5ax, 5ar): no verdict changes; exposed only what was already marginal, plus the two
+   7 / 30 curves of Phase 5k (fit by about one honest error). NOT screened: 5af, 5ag, 5p / 5s, 5n, 5r, 5w, 5aj, 5am (rule of
+   thumb: a level within about 4 % of its tolerance line is not decided at 102,400 ions).
 3. Gupta Fig. 1 (boron at 3.4-14.6 keV from BF2, 1e13, tilt 0-10 deg): low-energy boron off axis (the question of Phase 5av).
 4. Yang Figs. 1, 3, 4: arsenic against tilt and rotation with the preset `arsenic_weak` and the optional channel stopping.
 Notes for 2 and 3: the Gupta wafers were at -20 C: implant_si passes `temperature=` to the crystal setup (checked with a
@@ -118,8 +122,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ay, pushed with its phase
-  branches (latest: `phase5ay-gupta-bf2-dose`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5az, pushed with its phase
+  branches (latest: `phase5az-error-check`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources

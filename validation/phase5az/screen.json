@@ -1,0 +1,42 @@
+{
+ "5aw": {
+  "levels": 30,
+  "exposed": 5.0,
+  "na": 0,
+  "curves": 10,
+  "curves_exposed": 4.0,
+  "under": 3.0
+ },
+ "5ax": {
+  "levels": 30,
+  "exposed": 2.0,
+  "na": 0,
+  "curves": 10,
+  "curves_exposed": 1.0,
+  "under": 3.0
+ },
+ "5ax b": {
+  "levels": 24,
+  "exposed": 2.0,
+  "na": 0,
+  "curves": 8,
+  "curves_exposed": 2.0,
+  "under": 3.0
+ },
+ "5ar": {
+  "levels": 18,
+  "exposed": 2.0,
+  "na": 0,
+  "curves": 6,
+  "curves_exposed": 2.0,
+  "under": 2.0
+ },
+ "5k": {
+  "levels": 18,
+  "exposed": 2.0,
+  "na": 0,
+  "curves": 6,
+  "curves_exposed": 2.0,
+  "under": 3.0
+ }
+}

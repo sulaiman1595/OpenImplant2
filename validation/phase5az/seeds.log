@@ -1,0 +1,45 @@
+Phase 5az step 2: eight independent seeds at 102400 ions; depth (A) +- jackknife error of that run
+
+=== A: BF2 35 keV, model A, 1e13, 0 / 0 (Phase 5ay setting V); level 10^17.5
+   seed 0:   1289 +- 36.1
+   seed 1:   1273 +-  4.1
+   seed 2:   1253 +- 36.6
+   seed 3:   1247 +-  2.5
+   seed 4:   1266 +- 18.0
+   seed 5:   1258 +-  7.7
+   seed 6:   1243 +-  9.2
+   seed 7:   1289 +- 63.4
+   10^17.5: mean   1265, sd 17.7 (1.4 % of depth); jackknife of the single runs 2.5 ... 63.4 (mean 22.2); R = sd / mean jackknife 0.8; large run   1257: mean - large = +8 A (+1.2 standard errors)
+
+=== B: boron alone at 7.86 keV, 1e14, 8 / 30 (Phase 5ay setting B); levels 10^18.5, 18, 17.5, 17
+   seed 0:    713 +-  5.5 |    913 +- 10.1 |   1194 +-  3.7 |   1349 +-  6.5
+   seed 1:    705 +-  2.0 |    899 +- 12.2 |   1139 +- 56.7 |   1418 +- 59.6
+   seed 2:    700 +-  2.4 |    915 +- 15.1 |   1119 +-  8.5 |   1377 +-  7.2
+   seed 3:    704 +-  3.9 |    916 +-  5.5 |   1189 +- 101.4 |   1396 +-  4.4
+   seed 4:    706 +-  4.3 |    890 +-  7.1 |   1153 +- 61.2 |   1419 +- 159.3
+   seed 5:    700 +-  4.7 |    912 +-  7.3 |   1169 +-  9.2 |   1414 +-  7.6
+   seed 6:    701 +-  2.0 |    915 +- 20.2 |   1165 +- 58.8 |   1358 +- 82.5
+   seed 7:    699 +-  2.6 |    898 +- 15.3 |   1148 +- 27.5 |   1440 +- 103.4
+   10^18.5: mean    704, sd  4.5 (0.6 % of depth); jackknife of the single runs 2.0 ... 5.5 (mean 3.4); R = sd / mean jackknife 1.3; large run    701: mean - large = +3 A (+1.7 standard errors)
+   10^18.0: mean    907, sd 10.0 (1.1 % of depth); jackknife of the single runs 5.5 ... 20.2 (mean 11.6); R = sd / mean jackknife 0.9; large run    905: mean - large = +2 A (+0.5 standard errors)
+   10^17.5: mean   1159, sd 25.2 (2.2 % of depth); jackknife of the single runs 3.7 ... 101.4 (mean 40.9); R = sd / mean jackknife 0.6; large run   1140: mean - large = +19 A (+2.2 standard errors)
+   10^17.0: mean   1397, sd 32.3 (2.3 % of depth); jackknife of the single runs 4.4 ... 159.3 (mean 53.8); R = sd / mean jackknife 0.6; large run   1383: mean - large = +14 A (+1.2 standard errors)
+
+=== C: CONTROL without damage: boron 15 keV, 1e13, rotation 30 / tilt 4 (Phase 5ax setting, damage=False); levels 1e17, 10^16.5, 1e16
+   seed 0:   1617 +- 27.9 |   2088 +- 127.4 |   2318 +-  3.4
+   seed 1:   1622 +-  6.6 |   1986 +- 82.6 |   2342 +- 16.2
+   seed 2:   1622 +- 10.4 |   2028 +-  7.0 |   2334 +- 22.8
+   seed 3:   1665 +-  6.2 |   2040 +- 24.0 |   2331 +- 13.9
+   seed 4:   1624 +- 13.5 |   2013 +- 14.7 |   2309 +- 18.7
+   seed 5:   1642 +- 17.5 |   2036 +- 12.9 |   2369 +- 71.5
+   seed 6:   1604 +-  7.9 |   1996 +- 18.3 |   2336 +- 13.8
+   seed 7:   1662 +- 11.4 |   2038 +- 70.2 |   2314 +- 66.5
+   10^17.0: mean   1632, sd 22.0 (1.3 % of depth); jackknife of the single runs 6.2 ... 27.9 (mean 12.7); R = sd / mean jackknife 1.7; large run   1640: mean - large = -8 A (-1.1 standard errors)
+   10^16.5: mean   2028, sd 31.5 (1.6 % of depth); jackknife of the single runs 7.0 ... 127.4 (mean 44.6); R = sd / mean jackknife 0.7; large run   2035: mean - large = -7 A (-0.7 standard errors)
+   10^16.0: mean   2331, sd 19.2 (0.8 % of depth); jackknife of the single runs 3.4 ... 71.5 (mean 28.3); R = sd / mean jackknife 0.7; large run   2322: mean - large = +9 A (+1.4 standard errors)
+
+=== D: convergence of the large run: BF2 model A, 1e14, 0 / 0 with 6553600 ions (16,384 per dose step) against 1638400
+   10^18.5:    879 +- 1.2  ->     881 +- 0.7   (+0.26 %)
+   10^18.0:   1220 +- 5.3  ->    1222 +- 1.6   (+0.14 %)
+   10^17.5:   1553 +- 6.1  ->    1552 +- 2.1   (-0.11 %)
+   -> converged (1 % rule)

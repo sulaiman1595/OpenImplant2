@@ -738,4 +738,15 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - R7 finding: jackknife errors of 102,400-ion runs understate the scatter of level depths (up to 8 errors against the
   16-times-larger run; two seeds of the large run agree within 2.5). Choose the ion number from the lowest level
   (dose / (ions x bin) well below it); earlier phases with few ions per bin at their lowest levels were not re-examined.
+  (Explained and corrected in Phase 5az, below.)
 - No code change; nothing adopted.
+
+### Phase 5az - errors of level depths; screening of earlier verdicts (branch phase5az-error-check)
+- The simulation does NOT depend on the ion number (eight seeds at 102,400 ions agree in the mean with 1,638,400; that
+  run agrees within 0.3 % with 6,553,600), and the level reading is not biased.
+- The jackknife error logged for a single run is right on average but erratic (2.5 to 63 A for a true 18 A): single
+  logged errors can be several times too small. True scatter at 102,400 ions: 0.6-2.3 % of the depth.
+- Screening of Phases 5k, 5aw, 5ax, 5ar from their cached runs: no verdict changes; exposed are the levels already
+  recorded as marginal and the two 7 / 30 curves of Phase 5k (fit by about one honest error).
+- Not screened: 5af, 5ag, 5p / 5s, 5n, 5r, 5w, 5aj, 5am. KNOWN ISSUE (R7): logged jackknife errors of level depths in all
+  phases are unreliable one by one; use disjoint subsets or seeds in later phases.

@@ -3149,8 +3149,57 @@ difference changed a state from missed to fitted). Two seeds at 1,638,400 ions a
 the wiggly level 10^18.5). Borderline flags and states from 102,400-ion runs at these doses are therefore not reliable;
 the states of the addition are the ones to read. Earlier phases that used 102,400 ions and levels with few ions per bin
 may carry the same understatement (not re-examined).
+(CORRECTED in Phase 5az: the single-run jackknife is erratic, not systematically too small; the simulation does not depend on the ion number.)
 What this shows: the fluorine damage numbers are necessary on axis and at 8e15, and about right at 35 keV (third data set
 after Phase 5ar; here oxide, divergence and temperature are stated). What it does not show: the depth scale of this paper
 is good to 10 % only; the damage numbers were fitted elsewhere, not for -20 C wafers (R5); SIMS beam mixing is not
 modelled; one figure, 19 readings, curve assignment by eye.
 Picture inspected: runs/profiles.png (plot_gupta.py). Nothing adopted or changed; no code change; no other value tried.
+
+## Phase 5az - why small and large runs differ; screening of earlier verdicts (2026-11-16)
+Branch phase5az-error-check; METRIC.md fixed before the analysis; the user asked for the re-check. No code change.
+Question (from Phase 5ay): the same curves with 102,400 and 1,638,400 ions differed by up to 8 logged jackknife errors.
+Candidates: (a) the jackknife error is wrong, (b) the reading is biased at low counts, (c) the simulation depends on the
+number of ions per dose step.
+Step 1, no new runs (subsets.py): each 1,638,400-ion run of Phase 5ay split into 16 disjoint 102,400-ion subsets; 51 levels
+(6 left out: not reached by every subset).
+- (a) scatter of the subsets / mean jackknife error of the subsets: median 0.90, maximum 1.5 -> by the rule the jackknife
+  is ADEQUATE on average.
+- (b) subset mean against the full run: beyond three standard errors and 1 % at 1 of 51 levels -> reading not biased.
+- (c) the actual small runs against the subsets: |z| > 3 at 3 of 51 levels (6 %; by 1-2 % of the depth), rms z 1.31 -> no
+  ion-number dependence indicated by the rule (10 %); slightly more outliers than chance.
+Step 2, new runs (seeds.py): eight independent seeds at 102,400 ions:
+| case | level | mean of 8 seeds | scatter (sd) | jackknife error of the single runs | large run |
+|---|---|---|---|---|---|
+| A: BF2 model A, 1e13, 0 / 0 | 10^17.5 | 1265 A | 17.7 A (1.4 %) | 2.5 ... 63 (mean 22) | 1257 |
+| B: boron alone, 1e14, 8 / 30 | 10^18.5 | 704 | 4.5 (0.6 %) | 2.0 ... 5.5 | 701 |
+| | 10^18 | 907 | 10.0 (1.1 %) | 5.5 ... 20 | 905 |
+| | 10^17.5 | 1159 | 25.2 (2.2 %) | 3.7 ... 101 (mean 41) | 1140 |
+| | 10^17 | 1397 | 32.3 (2.3 %) | 4.4 ... 159 (mean 54) | 1383 |
+| C: control, no damage: B 15 keV, 1e13, 30 / 4 | 1e17 | 1632 | 22.0 (1.3 %) | 6.2 ... 28 | 1640 |
+| | 10^16.5 | 2028 | 31.5 (1.6 %) | 7.0 ... 127 | 2035 |
+| | 10^16 | 2331 | 19.2 (0.8 %) | 3.4 ... 72 | 2322 |
+The means of the small runs agree with the large runs (all within 2.2 standard errors; under 1.7 % of the depth).
+D, convergence: BF2 model A, 1e14, 0 / 0 with 6,553,600 ions against 1,638,400: +0.26, +0.14, -0.11 % -> converged (1 % rule).
+ANSWER: neither (b) nor (c). The simulation does not depend on the ion number, the reading is not biased, and the large
+runs are converged. The cause is (a) in a particular form: the delete-one-group jackknife of the "deepest crossing" depth
+is right ON AVERAGE but ERRATIC for a single run: for a true scatter of 18 A it returned anything from 2.5 to 63 A (the
+depth of a crossing of a noisy histogram is a step-like statistic; the control without damage shows the same, so it is
+not the dose model). The "8 errors" of Phase 5ay were a real difference of 2-5 % divided by an error that happened to
+come out several times too small. The true scatter of a level depth at 102,400 ions is 0.6-2.3 % of the depth.
+This CORRECTS the wording of Phase 5ay ("understates"): single logged errors can be several times too small OR too
+large; verdicts are affected only where a level lies within about 2-5 % of its tolerance line.
+Step 3, screening without new runs (screen.py): honest error = scatter of 8 disjoint subsets of the cached run / sqrt 8.
+| phase (verdict then) | levels | within two honest errors of the tolerance line | curves concerned |
+|---|---|---|---|
+| 5k Cai boron, preset set (all six curves fit) | 18 | 2 | 7 / 30 at 15 keV (-8.7 +- 1.8 %) and 35 keV (-8.9 +- 1.4 %): fits that could be misses |
+| 5aw Klein bare (4 of 8) | 30 | 5 | 15 keV 0/9, 30/9; 35 keV 0/9, 30/4: the count could be 3 to 6 of 8 |
+| 5ax Klein, 10 A + divergence 0.25 (7 fitted, 1 undecided) | 30 | 2 | only 15 keV 30/4, the curve already undecided |
+| 5ax, divergence 0.167 (6 / 1 / 1) | 24 | 2 | 15 keV 30/4 and 30/9, already missed / undecided |
+| 5ar BF2 model A (2 of 4) | 18 | 2 | Tian 5e14 at 3e19 (+9.6 +- 0.5 %: the marginal fit already noted); Bohmayr at 1e17 (a miss either way: other levels out) |
+Honest errors are 0.1-2.2 % of the depth throughout. No verdict changes; the exposed levels are the ones already recorded
+as marginal, plus the two 7 / 30 curves of Phase 5k (the basis of the boron preset): they fit by about one honest error.
+NOT screened (no time-free route found; their logs use other quantities): Phases 5af, 5ag, 5p / 5s, 5n, 5r, 5w, 5aj, 5am.
+Rule of thumb from this phase for reading them: a level within about 4 % of its tolerance line is not decided at 102,400 ions.
+For later phases: take the error of a level depth from disjoint subsets (or independent seeds), not from the
+delete-one-group jackknife of a single run; choose the ion number from the lowest level.
