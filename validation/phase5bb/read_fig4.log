@@ -1,0 +1,20 @@
+Fig. 4(a): BF2 35 keV, 1e13, boron concentration at 1500 A; label at tilt 0: 140 x 1e15
+   rotation  0: contour 100 x 1e15 at tilt 2.33 +- 0.2 deg
+   rotation  0: contour  50 x 1e15 at tilt 4.35 +- 0.2 deg
+   rotation  0: contour  20 x 1e15 at tilt 7.53 +- 0.2 deg
+   rotation  0: contour  10 x 1e15 at tilt 9.80 +- 0.2 deg
+   rotation 45: contour 100 x 1e15 at tilt 1.85 +- 0.2 deg
+   rotation 45: contour  50 x 1e15 at tilt 3.82 +- 0.2 deg
+   rotation 45: contour  20 x 1e15 at tilt 5.90 +- 0.3 deg
+   rotation 45: contour  10 x 1e15 at tilt 7.84 +- 0.3 deg
+   rotation 45: contour   5 x 1e15 at tilt 8.81 +- 0.2 deg
+Fig. 4(b): BF2 65 keV, 1e13, boron concentration at 2000 A; label at tilt 0: 200 x 1e15
+   rotation  0: contour 100 x 1e15 at tilt 2.26 +- 0.2 deg
+   rotation  0: contour  60 x 1e15 at tilt 4.30 +- 0.2 deg
+   rotation  0: contour  25 x 1e15 at tilt 7.85 +- 0.2 deg
+   rotation 45: contour 100 x 1e15 at tilt 2.00 +- 0.3 deg
+   rotation 45: contour  60 x 1e15 at tilt 4.00 +- 0.3 deg
+   rotation 45: contour  25 x 1e15 at tilt 5.25 +- 0.3 deg
+   rotation 45: contour  15 x 1e15 at tilt 5.95 +- 0.3 deg
+   rotation 45: contour  10 x 1e15 at tilt 8.30 +- 0.2 deg
+written data/gupta1992/fig4_contours.csv (19 rows), runs/overlay_fig4a.png, overlay_fig4b.png
