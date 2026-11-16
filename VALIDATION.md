@@ -3099,3 +3099,43 @@ divergence model of the original simulations is unknown; the verdict depends mil
 Picture inspected: runs/profiles.png (plot_conditions.py): the simulated curves pass through or just inside the SIMS points
 as the table says; the 15 keV 30 / 4 curve runs to the shallow side of all three points.
 Nothing adopted or changed; no code change; no further oxide, divergence or tilt value tried.
+
+## Phase 5ay - BF2 35 keV dose series at 0 / 0 and 8 / 30 (Gupta et al. 1992, Fig. 3a) (2026-11-16)
+Branch phase5ay-gupta-bf2-dose; METRIC.md, the digitised data (19 crossings, overlay inspected) and the scripts committed
+before any run (commit c5ccf7e). Conditions STATED for these wafers: native oxide about 1 nm, half-angle divergence about
+0.5 deg, wafers at -20 C; SIMS depth within 10 %, concentration within 50 %. Runs: boron at 7.86 keV, preset 'boron_imsil',
+oxide 10 A, divergence 0.25 deg (conversion of Phase 5ax), 253 K (vibration amplitude only; nothing else in the dose model
+depends on temperature, by a search of crystal.py), 102,400 ions. V = model A (bf2_damage='bohmayr'), B = boron alone,
+W = model A with the weak rule. Deviation of the depth from SIMS in % (compare_gupta.log has depths and jackknife errors):
+| curve | levels (log10) | V model A | B boron alone | W weak rule |
+|---|---|---|---|---|
+| 1e13, 0 / 0 | 17.5 | +14.6: missed, within 20 % | +21.0: missed | +19.9: missed, within 20 % |
+| 1e13, 8 / 30 | 17.5, 17, 16.5 | -5.4, -6.9, -6.6: FITTED | -7.3, -5.3, -5.7: undecided (error 69 A) | -7.2, -5.3, -5.7: undecided |
+| 1e14, 0 / 0 | 18.5, 18, 17.5 | +12.5, +14.9, +8.0: missed, within 20 % | +58, +53, +27: missed | +50, +49, +26: missed |
+| 1e14, 8 / 30 | 18.5, 18, 17.5, 17 | -2.8, -2.9, -3.1, -7.0: undecided (last level, error 61 A) | +0.5, +5.7, +13.0, -2.5: missed, within 20 % | -1.7, +3.2, +8.2, -1.5: undecided |
+| 8e15, 0 / 0 | 20.5 ... 18 | -0.5, -2.2, -3.8, -3.9, +0.4, no tail: missed (statistics) | +5.7, +7.2, +14, +30, +55, no tail: missed | +0.3, +0.8, +4.4, +20, +35, no tail: missed |
+| 8e15, 8 / 30 | 18.5, 18 | -4.4, no tail: missed (statistics) | +11.4, no tail: missed | +1.5, no tail: missed |
+VERDICT 1 by the rule as fixed (BF2 damage option, four curves at 1e14 and 8e15): model A fits 0 of 4 (1 undecided, 1 missed
+within 20 %, 2 missed for lack of ions); needed on 0, harm on 0. Boron alone: 0 of 4.
+VERDICT 2 (low-energy boron at 1e13): 8 / 30 FITTED (5-7 % shallow); 0 / 0 missed at +14.6 % (within the data's error class).
+Scale-free 1 (ratio of depths 8 / 30 to 0 / 0): NOT reproduced: measured 0.67 (1e13), 0.91 / 0.81 / 0.74 (1e14), 0.97 (8e15);
+simulated 0.55, 0.78 / 0.69 / 0.67, 0.93: 10-17 % low at 1e13 and 1e14. The simulation separates the two orientations more
+than the measurement does (on axis 8-15 % too deep, off axis 3-7 % too shallow).
+Scale-free 2 (8e15: both orientations one curve from 10^20.5 to 10^19): reproduced with model A (0.6-2.6 % apart); NOT with
+boron alone (6-16 %) nor with the weak rule (up to 19 %).
+Maxima (simulated / measured, 0 / 0): model A 0.97, 1.03, 0.82; boron alone 0.91, 0.71, 0.79: all consistent within 1.5.
+ADDITION after the result (addition.py; statistics only, no parameter changed): at 8e15 the level 1e18 is 3 ions per bin
+with 102,400 ions, so "no tail" said nothing about the physics. With 1,638,400 ions:
+| curve | V model A | B boron alone | W weak rule |
+|---|---|---|---|
+| 8e15, 0 / 0 (six levels) | -0.1, -1.4, -3.4, -4.7, -1.0, +5.9: FITTED | +6 to +48: missed | +1.5 to +34: missed |
+| 8e15, 8 / 30 (two levels) | -7.6, -9.6: undecided (borderline) | +14.5, +19.2: missed, within 20 % | +4.5, +9.9: undecided |
+Read with the addition: model A 1 fitted, 2 undecided (3-10 % shallow), 1 missed at +8 to +15 %; boron alone misses all four
+by up to 58 %. Model A is then "needed" on one curve (8e15, 0 / 0) and does harm on none. The ratio at 8e15: 0.91 against
+0.97 (10^18.5), 0.76 against 0.89 (10^18).
+What this shows: the fluorine damage numbers are necessary and about right at 35 keV from 1e14 to 8e15 (third data set
+after Phase 5ar; here oxide and divergence are stated); the remaining pattern is the orientation contrast, as in Phase 5ax
+at 15 keV (rotation 30 / tilt 4 shallow, weaker there). What it does not show: the
+depth scale of this paper is good to 10 % only; the damage numbers were fitted elsewhere, not for -20 C wafers (R5); SIMS
+beam mixing is not modelled; one figure, 19 readings, curve assignment by eye.
+Picture inspected: runs/profiles.png (plot_gupta.py). Nothing adopted or changed; no code change; no other value tried.

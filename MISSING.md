@@ -574,3 +574,10 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   Phase 5ax, not found); which divergence model their simulations used; the SIMS position on the wafer.
 - This code has no cone model of the beam divergence; a Gaussian of equal variance was used in its place (a choice of
   the comparison, stated in validation/phase5ax/METRIC.md).
+
+## Phase 5ay (2026-11-16)
+- Gupta et al. 1992: the conditions for which Bohmayr's BF2 damage numbers were fitted (wafer temperature) are not known
+  to match these wafers (-20 C); this code's dose model has no temperature dependence.
+- Not modelled: SIMS beam mixing (O2+, 3 keV per O atom), which broadens steep profiles of 8 keV boron; fluorine.
+- Not digitised: Gupta Figs. 1, 2 (tilt and rotation series at 1e13; six overlapping curves per panel) and Fig. 4 (contours
+  of the boron concentration at a fixed depth in tilt / rotation space).

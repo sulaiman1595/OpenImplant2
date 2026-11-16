@@ -754,4 +754,5 @@ Total files listed below: 589
 | `validation/phase5av/METRIC.md`, `scan.py` (+ log) | Phase 5av: diagnosis of the weak channeling of 10 keV boron at 15-30 deg tilt (one change at a time) |
 | `validation/phase5aw/METRIC.md`, `digitise_klein.py` (+ log), `compare_klein.py` (+ log, json) | Phase 5aw: boron at tilt 0, 4, 9 deg and rotation 0, 30 deg (Klein, Park, Tasch 1990) against the default and the preset |
 | `validation/phase5ax/METRIC.md`, `compare_conditions.py` (+ log, json), `plot_conditions.py` | Phase 5ax: the same curves with a 10 A oxide (inferred) and the stated beam divergence; picture runs/profiles.png |
+| `validation/phase5ay/METRIC.md`, `digitise_gupta.py` (+ log), `compare_gupta.py` (+ log, json), `addition.py` (+ log), `plot_gupta.py`; `data/gupta1992/fig3a_crossings.csv` | Phase 5ay: BF2 35 keV dose series at 0 / 0 and 8 / 30 (Gupta et al. 1992, Fig. 3a) against model A, boron alone, weak rule; the addition repeats 8e15 with 16 times the ions |
 | `data/klein1990/crossings.csv` | depths at which the SIMS curves of Klein 1990, Figs. 3, 4 fall through three levels |

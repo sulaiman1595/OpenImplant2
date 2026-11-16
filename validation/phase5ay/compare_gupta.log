@@ -1,0 +1,60 @@
+Phase 5ay: BF2 35 keV (boron at 7.86 keV), preset boron_imsil, oxide 10 A, divergence 0.25 deg, 253 K, 102400 ions
+   depth (A) +- jackknife error at each level and deviation from SIMS; ? = borderline
+
+=== 1e13 cm^-2, tilt 0 / rotation 0 | SIMS: 10^17.5: 1125 +- 42
+   V model A             10^17.5:   1289 +-  3 (+14.6 %)    MISSED (within the data's error, 20 %)
+   B boron alone         10^17.5:   1360 +- 11 (+21.0 %)    MISSED
+   W model A, weak rule  10^17.5:   1349 +-  9 (+19.9 %)    MISSED (within the data's error, 20 %)
+
+=== 1e13 cm^-2, tilt 8 / rotation 30 | SIMS: 10^17.5: 755 +- 10  10^17.0: 970 +- 11  10^16.5: 1233 +- 44
+   V model A             10^17.5:    714 +-  3 ( -5.4 %)  | 10^17.0:    903 +-  7 ( -6.9 %)  | 10^16.5:   1152 +-  6 ( -6.6 %)    FITTED
+   B boron alone         10^17.5:    699 +-  3 ( -7.3 %)  | 10^17.0:    918 +- 10 ( -5.3 %)  | 10^16.5:   1163 +- 69 ( -5.7 %)?   UNDECIDED
+   W model A, weak rule  10^17.5:    701 +-  3 ( -7.2 %)  | 10^17.0:    919 +-  6 ( -5.3 %)  | 10^16.5:   1163 +- 88 ( -5.7 %)?   UNDECIDED
+
+=== 1e14 cm^-2, tilt 0 / rotation 0 | SIMS: 10^18.5: 781 +- 12  10^18.0: 1061 +- 16  10^17.5: 1423 +- 35
+   V model A             10^18.5:    879 +- 14 (+12.5 %)? | 10^18.0:   1220 +-  8 (+14.9 %)  | 10^17.5:   1538 +- 11 ( +8.0 %)    MISSED (within the data's error, 20 %)
+   B boron alone         10^18.5:   1234 +- 12 (+58.1 %)  | 10^18.0:   1628 +-  5 (+53.4 %)  | 10^17.5:   1811 +- 11 (+27.3 %)    MISSED
+   W model A, weak rule  10^18.5:   1172 +-  7 (+50.1 %)  | 10^18.0:   1578 +-  6 (+48.7 %)  | 10^17.5:   1792 +-  6 (+25.9 %)    MISSED
+
+=== 1e14 cm^-2, tilt 8 / rotation 30 | SIMS: 10^18.5: 709 +- 11  10^18.0: 864 +- 15  10^17.5: 1057 +- 59  10^17.0: 1385 +- 10
+   V model A             10^18.5:    690 +-  3 ( -2.8 %)  | 10^18.0:    839 +- 11 ( -2.9 %)  | 10^17.5:   1024 +-  9 ( -3.1 %)  | 10^17.0:   1288 +- 61 ( -7.0 %)?   UNDECIDED
+   B boron alone         10^18.5:    713 +-  6 ( +0.5 %)  | 10^18.0:    913 +-  9 ( +5.7 %)  | 10^17.5:   1194 +-  4 (+13.0 %)  | 10^17.0:   1349 +-  7 ( -2.5 %)    MISSED (within the data's error, 20 %)
+   W model A, weak rule  10^18.5:    697 +-  5 ( -1.7 %)  | 10^18.0:    892 +- 14 ( +3.2 %)  | 10^17.5:   1144 +- 14 ( +8.2 %)? | 10^17.0:   1364 +- 19 ( -1.5 %)    UNDECIDED
+
+=== 8e15 cm^-2, tilt 0 / rotation 0 | SIMS: 10^20.5: 652 +- 10  10^20.0: 748 +- 10  10^19.5: 836 +- 10  10^19.0: 929 +- 10  10^18.5: 1051 +- 10  10^18.0: 1302 +- 10
+   V model A             10^20.5:    649 +-  2 ( -0.5 %)  | 10^20.0:    732 +-  3 ( -2.2 %)  | 10^19.5:    804 +-  5 ( -3.8 %)  | 10^19.0:    892 +-  9 ( -3.9 %)  | 10^18.5:   1056 +-  7 ( +0.4 %)  | 10^18.0: no tail   MISSED
+   B boron alone         10^20.5:    690 +-  2 ( +5.7 %)  | 10^20.0:    803 +-  3 ( +7.2 %)  | 10^19.5:    955 +- 58 (+14.2 %)? | 10^19.0:   1207 +- 150 (+30.0 %)? | 10^18.5:   1627 +- 17 (+54.8 %)  | 10^18.0: no tail   MISSED
+   W model A, weak rule  10^20.5:    655 +-  2 ( +0.3 %)  | 10^20.0:    754 +-  3 ( +0.8 %)  | 10^19.5:    873 +-  9 ( +4.4 %)  | 10^19.0:   1117 +-  7 (+20.3 %)  | 10^18.5:   1419 +- 16 (+34.9 %)  | 10^18.0: no tail   MISSED
+
+=== 8e15 cm^-2, tilt 8 / rotation 30 | SIMS: 10^18.5: 1025 +- 11  10^18.0: 1163 +- 23
+   V model A             10^18.5:    980 +-  8 ( -4.4 %)  | 10^18.0: no tail   MISSED
+   B boron alone         10^18.5:   1141 +-  6 (+11.4 %)  | 10^18.0: no tail   MISSED
+   W model A, weak rule  10^18.5:   1040 +- 174 ( +1.5 %)? | 10^18.0: no tail   MISSED
+
+VERDICT 1 (BF2 damage option, setting V, the four curves at 1e14 and 8e15):
+   V model A             1e14 0/0 MISSED (within the data's error, 20 %); 1e14 8/30 UNDECIDED; 8e15 0/0 MISSED; 8e15 8/30 MISSED
+   B boron alone         1e14 0/0 MISSED; 1e14 8/30 MISSED (within the data's error, 20 %); 8e15 0/0 MISSED; 8e15 8/30 MISSED
+   W model A, weak rule  1e14 0/0 MISSED; 1e14 8/30 UNDECIDED; 8e15 0/0 MISSED; 8e15 8/30 MISSED
+   model A fits 0 of 4; needed on 0 (fits where boron alone does not), does harm on 0
+VERDICT 2 (low-energy boron at 1e13, setting V): 0/0 MISSED (within the data's error, 20 %); 8/30 FITTED   (boron alone: MISSED; UNDECIDED)
+
+SCALE-FREE 1: depth(8/30) / depth(0/0) at shared levels, measured | simulated (V) +- error | relative difference
+   1e13 10^17.5: 0.67 | 0.55 +- 0.00 | -17.4 %   OUT
+   1e14 10^18.5: 0.91 | 0.78 +- 0.01 | -13.6 %   OUT
+   1e14 10^18.0: 0.81 | 0.69 +- 0.01 | -15.5 %   OUT
+   1e14 10^17.5: 0.74 | 0.67 +- 0.01 | -10.3 %   OUT
+   8e15 10^18.5: 0.97 | 0.93 +- 0.01 |  -4.8 %
+   8e15 10^18.0: 0.89 | nan +- nan |  +nan %   OUT
+   -> NOT reproduced at every level
+SCALE-FREE 2: 8e15, simulated depth at 8/30 against 0/0 at 10^20.5 ... 10^19 (measured: one curve)
+   V model A             10^20.5:  -1.0 % | 10^20.0:  -0.7 % | 10^19.5:  -0.6 % | 10^19.0:  -2.6 %
+   B boron alone         10^20.5:  -6.1 % | 10^20.0:  -7.0 % | 10^19.5:  -9.5 % | 10^19.0: -16.0 %
+   W model A, weak rule  10^20.5:  -1.5 % | 10^20.0:  -2.6 % | 10^19.5:  -6.2 % | 10^19.0: -19.1 %
+   -> reproduced (setting V, 5 % rule)
+MAXIMA of the 0/0 curves: simulated (three-bin mean) / measured; consistent within a factor 1.5
+   1e13 V model A      1.14e+18 at  362 A / 1.17e+18 = 0.97
+   1e13 B boron alone  1.06e+18 at  362 A / 1.17e+18 = 0.91
+   1e14 V model A      1.68e+19 at  388 A / 1.62e+19 = 1.03
+   1e14 B boron alone  1.16e+19 at  362 A / 1.62e+19 = 0.71
+   8e15 V model A      1.75e+21 at  338 A / 2.14e+21 = 0.82
+   8e15 B boron alone  1.68e+21 at  362 A / 2.14e+21 = 0.79

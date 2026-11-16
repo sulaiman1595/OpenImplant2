@@ -154,7 +154,9 @@ What each was checked against (run with exactly these options unless a note says
   numbers fitted for the molecule; the dose counts boron atoms; fluorine is not followed (no fluorine profile).
   Checked on two data sets only: 65 keV at 1 / 0 on a bare surface, 5e14-2e15: 3-10 % too deep (without the fluorine
   damage 28-41 %); 40 keV at 7 / 63 through 10 nm oxide, 5e13: 12-15 % too shallow (there plain boron at the reduced
-  energy fits). Other tilts: not checked. Amorphous layers for BF2 come out mostly TOO THIN with the default criterion (Phase 5as: 25-49 % at 5e14,
+  energy fits). Phase 5ay (35 keV, 1e14 and 8e15, on axis and at 8 / 30, stated 1 nm oxide, -20 C): 8e15 on axis within 6 %,
+  the 8 / 30 curves 3-10 % shallow, 1e14 on axis 8-15 % too deep; without the fluorine damage up to 58 % too deep. At high
+  dose use enough ions for the lowest level wanted (1.6 million for 1e18 at 8e15). Amorphous layers for BF2 come out mostly TOO THIN with the default criterion (Phase 5as: 25-49 % at 5e14,
   10-28 % at 15-35 keV; right only at 65 keV and 2e15-8e15); with `amorphous_density=1e22` (0.1 of the atom density in
   pairs, Tian's criterion) nine of eleven measured points are within 10 %. Do not rely on the default there.
 - **amorphous layers, optional energy criterion** (Phase 5au): `r.amorphous_layers(criterion='energy')` uses the published
