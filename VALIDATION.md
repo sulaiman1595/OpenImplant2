@@ -3414,3 +3414,19 @@ error_check_orderstat.py, error_check_amorph.py and their logs; read again today
   single run varies by up to a factor of about 12 between seeds within one case (4 to 49 A for a scatter of 14 A): the
   same erratic behaviour as the level depths of Phase 5az, of similar size.
 So: right on average, a single value can be off by a factor of about 3 either way. Nothing new was run for this note.
+
+## Phase 5be - a cone model for the beam divergence (opt-in) and what it changes (2026-11-16)
+Branch phase5be-cone-divergence; code, test, METRIC.md and scripts committed before the comparison (commit after 93be781).
+Option: `divergence_model='cone'` (beam_directions, engine.simulate, simulate_si, implant_si, implant_kadm; `--divergence-model
+cone`): directions uniform in solid angle within a cone of half angle `divergence`; the first of the two UT-MARLOWE models
+described in Klein, Park, Tasch, IEEE TED 39, 1614 (1992). Default 'gaussian': unchanged.
+Regression (regress.sh): pytest 87 passed (one new test); gate4 identical to its reference log (0 differing lines); four
+cached runs reproduced exactly with the default model (no divergence, Phase 5aw; divergence 0.25 through 10 A oxide, 5ax;
+8e15 with damage, 5bd; BF2 at 253 K, 5ay).
+Comparison (compare_cone.py): the ten Klein boron curves of Phase 5ax (preset, 10 A oxide, 409,600 ions) with the cone of
+half angle 0.5 deg against the Gaussian of standard deviation 0.25 deg (equal variance): the 30 level depths differ by
+at most 1.05 % of the depth (errors of the differences 0.1-1.2 %); no curve changes state: both models give 7 fitted,
+1 undecided (15 keV, 30 / 4), 0 missed off axis and both on-axis curves fitted (states with honest errors).
+By the rule fixed beforehand: the Gaussian of equal variance WAS an adequate stand-in; Phases 5ax, 5ay, 5ba, 5bb, 5bd are
+not affected by having used it (shown here for boron at 15 and 35 keV, 1e13, tilt 0-9 deg only).
+Nothing becomes a default; no preset changes.

@@ -127,6 +127,10 @@ State at the close of the validation phase (2026-11-16, Phases 5a-5bb; one page:
   that worked had about 40-160 ions per bin at that level, i.e. the level 40-160 times above dose / (ions x bin width)
   (example: 1.6 million ions and 25 A bins for 1e18 at a dose of 8e15: about 50 ions per bin).
 
+- BEAM DIVERGENCE: `divergence=` is by default the standard deviation of a Gaussian spread (degrees). If the implanter's
+  half-angle divergence is known, use `divergence=half_angle, divergence_model='cone'` (Phase 5be; `--divergence-model cone`
+  on the command line). For boron at 15-35 keV the cone of 0.5 deg and a Gaussian of 0.25 deg agree within 1 %.
+
 Defaults are unchanged; each line below is an opt-in preset, a CALIBRATION valid for its ion only.
 | ion | use | what it sets |
 |---|---|---|

@@ -78,7 +78,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (86 tests)
+  tests/                pytest suite (87 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -113,7 +113,7 @@ Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
 
 ## Tests and gates
 ```
-python -m pytest openimplant/tests -q                    # 86 tests, about 1.5-2 min on 2 cores
+python -m pytest openimplant/tests -q                    # 87 tests, about 1.5-2 min on 2 cores
 python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
 python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
 python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
@@ -183,6 +183,7 @@ python validation/phase5az/subsets.py; python validation/phase5az/seeds.py; pyth
 python validation/phase5ba/digitise_yang.py; python validation/phase5ba/compare_yang.py; python validation/phase5ba/plot_yang.py   # Phase 5ba (arsenic against tilt and rotation, Yang 1992), 43 min of runs; the digitiser needs the PDF in refs/uploaded_2026-11-16
 python validation/phase5bb/read_fig4.py; python validation/phase5bb/compare_contours.py   # Phase 5bb (Gupta Fig. 4: concentration at fixed depth against tilt), 56 min of runs
 python validation/phase5bd/digitise_klein91.py; python validation/phase5bd/compare_klein91.py   # Phase 5bd (boron 15 keV on axis, dose series, Klein 1991), about 15 min; the digitiser needs the PDF in refs/uploaded_2026-11-16
+bash validation/phase5be/regress.sh; python validation/phase5be/compare_cone.py   # Phase 5be (cone model of the beam divergence, opt-in), about 15 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

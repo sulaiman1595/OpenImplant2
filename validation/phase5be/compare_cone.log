@@ -1,0 +1,17 @@
+Phase 5be: boron 1e13, preset, oxide 10 A, 409600 ions: cone (half angle 0.5 deg) against Gaussian (sd 0.25 deg, Phase 5ax runs)
+   per level (1e17, 10^16.5, 1e16): deviation from SIMS in % with the cone +- honest error | cone minus Gaussian in % of the depth +- error of the difference
+   15 keV  0 / 0:  -0.3 +- 0.1   -3.5 +- 0.1   -4.6 +- 0.1 | +0.00 +- 0.33  -0.10 +- 0.17  +0.14 +- 0.19 | cone FITTED, Gaussian FITTED
+   15 keV  0 / 4:  +4.0 +- 0.3   -3.9 +- 0.4   -3.9 +- 0.3 | +0.33 +- 0.37  -0.40 +- 0.64  +0.76 +- 0.50 | cone FITTED, Gaussian FITTED
+   15 keV  0 / 9:  +1.9 +- 0.3   +0.5 +- 0.3   -5.6 +- 0.3 | -0.26 +- 0.49  +0.17 +- 0.55  -0.29 +- 0.45 | cone FITTED, Gaussian FITTED
+   15 keV 30 / 4:  -8.7 +- 0.8   -8.7 +- 0.6  -10.5 +- 0.8 | +0.96 +- 1.18  -0.06 +- 0.81  -0.15 +- 1.18 | cone UNDECIDED, Gaussian UNDECIDED
+   15 keV 30 / 9:  -4.6 +- 0.4   -5.0 +- 0.7   -8.4 +- 0.7 | -1.05 +- 0.56  -0.89 +- 0.98  -0.58 +- 1.21 | cone FITTED, Gaussian FITTED
+   35 keV  0 / 0:  +5.3 +- 0.2   +3.1 +- 0.1   +0.5 +- 0.1 | -0.28 +- 0.16  +0.03 +- 0.14  -0.15 +- 0.14 | cone FITTED, Gaussian FITTED
+   35 keV  0 / 4:  +4.6 +- 0.1   +4.6 +- 0.3   +0.8 +- 0.4 | +0.31 +- 0.36  -0.47 +- 0.36  -0.57 +- 0.55 | cone FITTED, Gaussian FITTED
+   35 keV  0 / 9:  +5.5 +- 0.3   +4.4 +- 0.2   -1.8 +- 0.3 | -0.14 +- 0.38  +0.22 +- 0.29  +0.04 +- 0.35 | cone FITTED, Gaussian FITTED
+   35 keV 30 / 4:  -4.8 +- 0.4   -5.1 +- 0.3   -6.0 +- 0.3 | -0.11 +- 0.47  -0.82 +- 0.80  +1.03 +- 0.56 | cone FITTED, Gaussian FITTED
+   35 keV 30 / 9:  +2.4 +- 0.2   -1.6 +- 0.4   -4.0 +- 0.7 | +0.22 +- 0.35  +0.54 +- 0.58  -0.19 +- 1.01 | cone FITTED, Gaussian FITTED
+
+largest difference between the models: 1.05 % of the depth; curves changing between FITTED and MISSED: 0
+   off-axis curves, cone: fitted 7, undecided 1, missed 0 of 8
+   off-axis curves, gaussian: fitted 7, undecided 1, missed 0 of 8
+-> the Gaussian of equal variance was an adequate stand-in (rule: every level under 2 %, no curve between FITTED and MISSED)
