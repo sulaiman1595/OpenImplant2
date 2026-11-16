@@ -2642,3 +2642,34 @@ What the numbers show:
 - Twist: with 45 instead of 0 the boron curve changes by up to 7 points at one level, phosphorus and
   arsenic by less than 4.
 No code was changed in this phase.
+
+### Phase 5ap, investigation: arsenic 30 keV at 30 deg tilt (asked by the user, 2026-11-16; as30.py, as30.log)
+Diagnosis only (no rule fixed beforehand, nothing adopted). 102,400 ions; deviation from the SIMS of
+Bohmayr's Fig. 6.24 in: centre of the top 30 % of the profile / depth at 1e19 / depth at 3e18.
+| run | deviation | maximum against SIMS |
+|---|---|---|
+| amorphous (TRIM) engine, 10 nm oxide, tilt 30 | -10 / -10 / -13 % | +35 % |
+| crystal, arsenic_weak, 10 nm oxide, tilt 30 (nominal) | -13 / -12 / -12 % | +32 % |
+| crystal, no damage | -17 / -13 / -4 % | +33 % |
+| amorphous, 5 nm oxide / no oxide, tilt 30 | -8 / -8 / -12 % and -6 / -7 / -10 % | +27, +23 % |
+| amorphous, 10 nm oxide, tilt 7 / tilt 0 | +5 / 0 / -5 % and +5 / 0 / -4 % | +26, +25 % |
+| crystal, arsenic_weak, 10 nm oxide, tilt 20 | -6 / -6 / -7 % | +27 % |
+| crystal, arsenic_weak, 10 nm oxide, tilt 7 | 0 / -2 / -3 % | +22 % |
+For comparison, As 50 keV at 7 deg (Fig. 6.14): amorphous -1 / -1 / -10 %, crystal with the preset
+-4 / -3 / -8 %, maximum +35 and +29 %.
+What this shows:
+- The shortfall is NOT in the crystal, damage or channel-stopping models: the amorphous engine, which
+  is SRIM-2013 physics checked against the reference, has the same 10-13 %.
+- It is the size of the tilt effect: cos 30 deg = 0.87. Run at 7 deg (or 0), both engines reproduce
+  the measured depths within 0-5 %. The measured profile has the depth of a nearly untilted implant.
+- The oxide cannot explain it: removing it altogether recovers only 3-4 points.
+- So either the measured wafer was not at 30 deg to the beam (or the tilt is defined differently for
+  this figure), or the SIMS depth scale of this shallow profile is off by about 13 %. The data held
+  cannot say which. At 50 keV and 7 deg the same amorphous engine is within 1 % at the maximum, so
+  there is no sign that the arsenic range itself is short.
+- By eye, the dissertation's own simulation in Fig. 6.24 follows the SIMS depth more closely than
+  ours does at 30 deg; why is not known (its tilt handling is not described on the pages read).
+- In both arsenic figures every simulation has a maximum 22-35 % above the SIMS, and the SIMS curves
+  hold 0.88-0.90 of the stated dose: the measured profiles are lower and broader than any simulated
+  one. Broadening of a shallow arsenic profile by the SIMS itself would do that and would also push
+  the measured tail levels deeper; this is a possibility, not shown.

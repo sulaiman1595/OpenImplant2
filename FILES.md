@@ -742,3 +742,4 @@ Total files listed below: 589
 | `data/hobler_murthy2000/points.csv` | marker positions measured on Figs. 1-3 of Hobler and Murthy 2000 |
 | `validation/phase5ap/METRIC.md`, `digitise.py` (+ log), `compare_bohmayr.py` (+ log, json), `addition.py` (+ log) | Phase 5ap: seven SIMS profiles of Bohmayr's dissertation (stated oxide) against the default and the presets |
 | `data/bohmayr1995/*_sims.csv` | the digitised SIMS points (B 5, 10, 40, 280 keV; P 50 keV; As 30, 50 keV) |
+| `validation/phase5ap/as30.py` (+ log) | Phase 5ap investigation: As 30 keV at 30 deg tilt on the amorphous and the crystal engine, other oxides and tilts |

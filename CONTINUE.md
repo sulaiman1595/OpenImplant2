@@ -121,7 +121,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
    misses them. Open the img*.gif of a table in the browser. Other theses there may hold more.
 0c. DONE in Phase 5ap: Bohmayr's seven SIMS profiles (10 nm oxide stated) digitised and compared: the
    three presets hold (boron fits, arsenic 50 keV fits, phosphorus one level of six out); default too
-   shallow; As 30 keV at 30 deg tilt 10-14 % too shallow with every setting (open). Left from that
+   shallow; As 30 keV at 30 deg tilt 10-14 % too shallow with every setting: investigated, the amorphous
+   engine shows the same and a 7 deg run matches, so it is the data (tilt or SIMS depth), not the model. Left from that
    dissertation: the amorphisation chapter (energy-density criterion, Maszara's data; decision 3),
    not read in full; BF2 40 keV (needs molecular ions in the crystal engine).
 1. (FZR-448 done: Phase 5aj.) Next: 1b or 4; or, new, see 3.

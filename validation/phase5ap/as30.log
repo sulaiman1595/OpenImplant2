@@ -1,0 +1,19 @@
+
+=== As30 (As 30 keV, 1e14, tilt 30, 10 nm oxide): centre of the top 30 % (A) | maximum (cm^-3) | depth at 1e19 | at 3e18
+   SIMS (points beyond 100 A)                             233 | 3.40e+19 |   423 |   520
+   amorphous engine, oxide 100 A                          210 ( -9.9 %) | 4.58e+19 (+35 %) |   381 ( -9.9 %) |   451 (-13.2 %)   [100.0 % of the ions in the profile]
+   crystal, arsenic_weak, oxide 100 A (nominal)           203 (-13.0 %) | 4.48e+19 (+32 %) |   374 (-11.5 %) |   457 (-12.0 %)   [99.3 % of the ions in the profile]
+   crystal, no damage, oxide 100 A                        194 (-17.0 %) | 4.52e+19 (+33 %) |   368 (-12.8 %) |   501 ( -3.5 %)   [99.3 % of the ions in the profile]
+   amorphous engine, oxide 50 A                           214 ( -8.1 %) | 4.33e+19 (+27 %) |   388 ( -8.1 %) |   457 (-12.1 %)   [100.0 % of the ions in the profile]
+   amorphous engine, no oxide                             218 ( -6.4 %) | 4.17e+19 (+23 %) |   395 ( -6.5 %) |   466 (-10.3 %)   [100.0 % of the ions in the profile]
+   amorphous engine, oxide 100 A, tilt 7                  244 ( +4.6 %) | 4.27e+19 (+26 %) |   422 ( -0.1 %) |   493 ( -5.1 %)   [100.0 % of the ions in the profile]
+   amorphous engine, oxide 100 A, tilt 0                  246 ( +5.3 %) | 4.26e+19 (+25 %) |   423 ( +0.2 %) |   497 ( -4.4 %)   [100.0 % of the ions in the profile]
+   crystal, arsenic_weak, oxide 50 A                      205 (-11.9 %) | 4.17e+19 (+23 %) |   382 ( -9.7 %) |   478 ( -8.1 %)   [99.6 % of the ions in the profile]
+   crystal, arsenic_weak, oxide 100 A, tilt 20            220 ( -5.6 %) | 4.33e+19 (+27 %) |   398 ( -5.7 %) |   484 ( -6.9 %)   [99.7 % of the ions in the profile]
+   crystal, arsenic_weak, oxide 100 A, tilt 7             234 ( +0.3 %) | 4.16e+19 (+22 %) |   414 ( -2.0 %) |   506 ( -2.7 %)   [99.8 % of the ions in the profile]
+
+=== As50 (As 50 keV, 1e14, tilt 7, 10 nm oxide): centre of the top 30 % (A) | maximum (cm^-3) | depth at 1e19 | at 3e18
+   SIMS (points beyond 100 A)                             368 | 2.11e+19 |   593 |   784
+   amorphous engine, oxide 100 A                          365 ( -0.8 %) | 2.85e+19 (+35 %) |   586 ( -1.2 %) |   703 (-10.2 %)   [100.0 % of the ions in the profile]
+   crystal, arsenic_weak, oxide 100 A (nominal)           353 ( -4.2 %) | 2.73e+19 (+29 %) |   574 ( -3.2 %) |   719 ( -8.2 %)   [99.9 % of the ions in the profile]
+   crystal, no damage, oxide 100 A                        324 (-12.0 %) | 2.61e+19 (+23 %) |   543 ( -8.4 %) |   769 ( -1.8 %)   [99.8 % of the ions in the profile]

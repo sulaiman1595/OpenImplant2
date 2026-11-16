@@ -454,8 +454,11 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   the pages read (node112-124, 128; captions in full). The depth axis starts at the oxide surface
   (checked on the profile maxima, Phase 5ap additions). SIMS of B 5 / 10 keV: 2 keV primary ions.
 - As 30 keV, 30 deg tilt, 10 nm oxide: 10-14 % too shallow with every setting, the maximum itself
-  by 13 % (23.3 against 20.3 nm); cause not known (oxide thickness? tilt? range of 30 keV arsenic
-  through oxide?). Worth a look: the amorphous engine on the same case.
+  by 13 % (23.3 against 20.3 nm). Investigated (VALIDATION.md, Phase 5ap investigation): the amorphous
+  engine has the same shortfall, the oxide explains at most 3-4 points, and at 7 deg tilt both
+  engines match the measured depths. So it is either the tilt of the measured wafer (or its
+  definition in that figure) or the SIMS depth scale: a question about the data, not the model.
+  Would be settled by the source of the measurement (not stated in the dissertation pages read).
 - B 5 and 10 keV: two SIMS measurements of the same implant (primary beam 0 and 40 deg) disagree by
   more than the 10 % rule; only the 0 deg curve is digitised (the digitiser does not separate the
   square markers reliably).
