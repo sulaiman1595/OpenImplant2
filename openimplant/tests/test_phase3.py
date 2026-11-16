@@ -339,3 +339,41 @@ def test_hobler_poetzl_1991_tables():
         C.simulate_si('B', 15, stopping='hobler_srim', hobler_table='hobler1991', **kw)
     with pytest.raises(KeyError):
         C.simulate_si('P', 15, stopping='hobler', hobler_table='hobler1991', **kw)
+
+
+def test_prior_damage_sequence():
+    """Phase 5ak: implant sequences (prior_damage / prior_rule), OFF by default"""
+    import copy
+    kw = dict(tilt=0.0, twist=0.0, depth=6000.0, oxide=5.0)
+    a = C.implant_si('As', 50, 1e14, n_ions=3200, n_batches=200, **kw)
+    # refusals
+    with pytest.raises(ValueError):
+        C.implant_si('B', 35, 1e13, n_ions=800, prior_rule='sum', **kw)
+    with pytest.raises(ValueError):
+        C.implant_si('B', 35, 1e13, n_ions=800, prior_damage=a, **kw)                      # mcimpl: the rule is required
+    with pytest.raises(ValueError):
+        C.implant_si('B', 35, 1e13, n_ions=800, prior_damage=a, prior_rule='sum', tilt=0.0, twist=0.0, depth=5000.0, oxide=5.0)
+    with pytest.raises(ValueError):
+        C.implant_si('B', 35, 1e13, n_ions=800, prior_damage=a, prior_rule='sum', damage=False, **kw)
+    # a prior without damage changes nothing (both rules)
+    z = copy.copy(a); z.frenkel = np.zeros(100)
+    for rule in ('continue', 'sum'):
+        r = C.implant_si('As', 50, 1e14, n_ions=3200, n_batches=200, prior_damage=z, prior_rule=rule, **kw)
+        assert np.array_equal(r.FIN, a.FIN) and np.array_equal(r.frenkel, a.frenkel)
+    # split dose: half + half with 'continue' reproduces the damage of the single implant (statistically);
+    # 'sum' ignores the earlier damage in the recombination and ends higher
+    full = C.implant_si('As', 50, 2e14, n_ions=6400, n_batches=400, **kw)
+    cont = C.implant_si('As', 50, 1e14, n_ions=3200, n_batches=200, prior_damage=a, prior_rule='continue', seed=(7, 11), **kw)
+    summ = C.implant_si('As', 50, 1e14, n_ions=3200, n_batches=200, prior_damage=a, prior_rule='sum', seed=(7, 11), **kw)
+    assert abs(cont.frenkel.sum() / full.frenkel.sum() - 1) < 0.06
+    assert summ.frenkel.sum() > 1.02 * cont.frenkel.sum()
+    assert np.allclose(cont.frenkel, cont.frenkel_prior + cont.frenkel_own) and np.allclose(summ.frenkel, a.frenkel + summ.frenkel_own)
+    # unlike species: boron (N_sat 4e21) after arsenic damage above that: nothing is removed
+    assert a.frenkel.max() > C.RECOMB_SI[5][1]
+    b0 = C.implant_si('B', 35, 1e14, n_ions=3200, n_batches=200, **kw)
+    bc = C.implant_si('B', 35, 1e14, n_ions=3200, n_batches=200, prior_damage=a, prior_rule='continue', **kw)
+    bs = C.implant_si('B', 35, 1e14, n_ions=3200, n_batches=200, prior_damage=a, prior_rule='sum', **kw)
+    assert np.all(bc.frenkel >= a.frenkel) and np.all(bc.frenkel_own >= 0) and np.all(bs.frenkel >= a.frenkel)
+    # and the earlier damage de-channels the boron
+    md = lambda r: r.FIN[r.FIN[:, 4] == 0, 0].mean()
+    assert md(bc) < 0.9 * md(b0) and md(bs) < 0.9 * md(b0)

@@ -470,7 +470,8 @@ class ImplantSiResult(object):
 def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=None, oxide=0.0,
                damage=True, f_rec=None, n_sat=None, n_batches=400, threads=None, chunk=64, seed=(0, 0),
                divergence=0.0, damage_model='mcimpl', amorphous_at=None, rho_dechannel=None,
-               dechanneling='partner', vacancy_sites=None, amorphous_density=None, **kw):
+               dechanneling='partner', vacancy_sites=None, amorphous_density=None, prior_damage=None,
+               prior_rule=None, **kw):
     """Implant `dose` (cm^-2) into (100) silicon, optionally through an amorphous SiO2 layer
     of thickness `oxide` (A), with damage accumulation (see RECOMB_SI above).
 
@@ -508,6 +509,23 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     (rho_dechannel, 2e22 by default), as before; with dechanneling='interstitial' there is no
     criterion unless one is given here.  (Phases 5y / 5z: the layer thickness at high dose hardly
     depends on it; Tian's arsenic RBS thicknesses want about twice the default.)
+    prior_damage (Phase 5ak; OFF by default): the result of an EARLIER implant_si call into the same
+    target (same depth and oxide, same damage_model; refused otherwise).  Its damage profile is the
+    starting damage of this implant, so that a sequence of implants can be simulated (the implanted
+    atoms of the earlier step are not included, as in Tian et al. 1997, sect. III).
+    prior_rule says how the earlier damage and the new damage combine:
+      damage_model='tian1997': 'continue' (the only rule; Tian et al. 1997, sect. III: the earlier
+        damage profile is the initial damage profile and eq. 2 goes on from it; N_alpha is the same
+        for every species).
+      damage_model='mcimpl': REQUIRED input, because N_sat differs between species in this model and
+        no source read says what happens then (MISSING.md):
+        'continue': the accumulation law d C / d G = f_rec (1 - C / N_sat) of the new ion acts on the
+          total density; where the total already exceeds the new ion's N_sat nothing is added (and
+          nothing removed).  A split dose of one species reproduces the single implant.
+        'sum': the new implant accumulates its own damage as a single implant would, and the
+          de-channeling sees earlier + own (the rule Posselt et al. 2005 (FZR-448) state for
+          Crystal-TRIM's damage probability, transferred to this model's defect density).
+    The result has frenkel (the total, read by amorphous_layers()), frenkel_own and frenkel_prior.
     """
     n = int(n_ions)
     if n % n_batches:
@@ -582,6 +600,29 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
             f_rec, n_sat = RECOMB_SI[z1]
     binw = st.thickness / 100.0
     C = np.zeros(100)                      # stable Frenkel pairs / cm^3 (N_V = N_I = C)
+    C0 = None                              # damage of an earlier implant (prior_damage)
+    if prior_damage is None:
+        if prior_rule is not None:
+            raise ValueError('prior_rule belongs to prior_damage')
+    else:
+        if not damage:
+            raise ValueError('prior_damage: with damage=True only')
+        pr = prior_damage
+        if pr.__dict__.get('damage_model') != damage_model or pr.__dict__.get('frenkel') is None:
+            raise ValueError('prior_damage: the result of an implant_si call with damage and the same damage_model')
+        if abs(pr.binw - binw) > 1e-9 * binw or abs(pr.oxide - float(oxide)) > 1e-9:
+            raise ValueError('prior_damage: same depth and oxide as the earlier implant (its damage grid is used as it is; '
+                             'Tian et al. 1997: the oxide should not be modified)')
+        if tian:
+            if prior_rule not in (None, 'continue'):
+                raise ValueError("damage_model='tian1997': prior_rule is 'continue' (Tian et al. 1997, sect. III)")
+            prior_rule = 'continue'
+        elif prior_rule not in ('continue', 'sum'):
+            raise ValueError("prior_damage with damage_model='mcimpl': give prior_rule='continue' or 'sum' (N_sat differs "
+                             "between species and no source read says how earlier damage enters; MISSING.md)")
+        C0 = np.array(pr.frenkel, dtype=float)
+        if prior_rule == 'continue':
+            C = C0.copy()
     gen = np.zeros(100)
     nb = n // n_batches
     w = dose / n / (binw * 1e-8)           # cm^-3 per defect of one simulated ion in one bin
@@ -591,13 +632,14 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     for b in range(n_batches):
         sl = slice(b * nb, (b + 1) * nb)
         PV = None
+        Ct = C if (C0 is None or prior_rule == 'continue') else C0 + C      # density seen by the ions
         if inter:
-            PD = C * 1e-24                                   # interstitials per A^3
-            PV = np.minimum(C / n_si, 1.0) if vacancy_sites == 'remove' else np.zeros(100)
+            PD = Ct * 1e-24                                  # interstitials per A^3
+            PV = np.minimum(Ct / n_si, 1.0) if vacancy_sites == 'remove' else np.zeros(100)
         elif tian:
-            PD = np.where(C >= amorphous_at * n_sat, 1.0, TIAN97_GAMMA * C / n_sat)
+            PD = np.where(Ct >= amorphous_at * n_sat, 1.0, TIAN97_GAMMA * Ct / n_sat)
         else:
-            PD = np.minimum(2 * C / rho_d, 1.0) if damage else np.zeros(100)
+            PD = np.minimum(2 * Ct / rho_d, 1.0) if damage else np.zeros(100)
         FIN, T, S = st.run(D[sl], E[sl], s, b * nb, PD=PD, threads=threads, chunk=chunk, PV=PV)
         Ts.append(T)
         Ss.append(S)
@@ -611,15 +653,23 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
             g = T[:, 2, :].sum(axis=0) * w
             gen += g
             # d C / d G = f_rec (1 - C / N_sat), integrated over the step
-            C = n_sat - (n_sat - C) * np.exp(-f_rec * g / n_sat)
+            if C0 is not None and prior_rule == 'continue':
+                C = np.where(C < n_sat, n_sat - (n_sat - C) * np.exp(-f_rec * g / n_sat), C)
+            else:
+                C = n_sat - (n_sat - C) * np.exp(-f_rec * g / n_sat)
             hist.append(C.copy())
+    extra = {}
+    if C0 is not None:
+        own = C - C0 if prior_rule == 'continue' else C
+        C = C if prior_rule == 'continue' else C0 + C
+        extra = dict(frenkel_own=own, frenkel_prior=C0, prior_rule=prior_rule)
     return ImplantSiResult(FIN=FINALL, T=np.concatenate(Ts), S=np.concatenate(Ss), dose=float(dose), n_ions=n,
                            oxide=float(oxide), binw=binw, depth_grid=oxide + binw * (np.arange(100) + 0.5),
                            frenkel=C, generated=gen, history=hist, info=st.info, f_rec=f_rec, n_sat=n_sat,
                            seconds=time.perf_counter() - t0, entered=int((~pre).sum()), damage_model=damage_model,
                            amorphous_pairs=(amorphous_density / 2 if amorphous_density is not None
                                             else np.inf if inter else amorphous_at * n_sat if tian else rho_d / 2),
-                           dechanneling=dechanneling, vacancy_sites=vacancy_sites)
+                           dechanneling=dechanneling, vacancy_sites=vacancy_sites, **extra)
 
 
 # ---------------------------------------------------------------------------
