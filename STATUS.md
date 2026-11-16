@@ -486,4 +486,7 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - B 80 keV, 1e14, bare and through 10 / 20 / 40 nm of thermal oxide, at 0/0 and 7/30: with the preset
   every level of all eight curves is within 5.6 % of the SIMS readings (PASSES the pre-set rule; also
   with 16 A native oxide on the bare wafers and with 0.5 deg divergence); the oxide-induced shifts
-  come out at -1354 A (SIMS -1135) and +687 A (SIMS +802). srim fits one curve of eight.
+  come out at -1354 A (SIMS -1135) and +687 A (SIMS +802), i.e. 119 % and 86 % of the measured size (98 %
+  and 70 % with divergence). srim fits one curve of eight. The Fig. 3 oxide curves are close together
+  (their fit is weak evidence; the shift is the informative number); the preset's error drifts from
+  +2 % bare to -3 to -6 % through 40 nm.

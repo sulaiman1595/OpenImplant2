@@ -17,6 +17,8 @@ oxide included) where each SIMS curve crosses 3e17 and 1e17 cm^-3 on its falling
 Fig. 3 at 7/30; bare, 10, 20, 40 nm oxide (axes: tick residuals 0.0005 um and 0.003 decades; line
 half-width 0.002-0.007 um). The assignment of the three oxide curves within a figure rests on their
 line styles and on the order the paper states in words; the bare (solid) curve is unambiguous.
+(The overlays overlay_fig2.png / overlay_fig3.png were written and inspected AFTER the comparison:
+VALIDATION.md.)
 Values (um), 3e17 / 1e17: Fig. 2: bare 0.694 / 0.724, 10 nm 0.619 / 0.665, 20 nm 0.563 / 0.638, 40 nm
 0.529 / 0.611. Fig. 3: bare 0.427 / 0.487, 10 nm 0.459 / 0.533, 20 nm 0.475 / 0.546, 40 nm 0.491 / 0.567.
 

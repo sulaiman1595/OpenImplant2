@@ -12,11 +12,13 @@ at 3e16 some coincide: not used).  Assignment: the solid line (bare silicon) is 
 and the innermost in Fig. 3; the three oxide curves follow in the order of thickness, as their line styles show
 on the enlarged figure and as the paper states in words (thicker oxide: shallower at 0/0, deeper at 7/30).
 Depth is from the top surface, oxide included, as plotted.
-Output: data/park1991/fig2_fig3_levels.csv, log.   usage: python validation/phase5af/read_park.py
+Output: data/park1991/fig2_fig3_levels.csv, overlay_fig2.png / overlay_fig3.png (red ticks above and below each
+crossing), log.   usage: python validation/phase5af/read_park.py
 """
 import os, hashlib
 import numpy as np
 import pypdfium2 as pdfium
+from PIL import Image
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, '..', '..')
 PDF = os.path.join(root, 'refs', 'IEEE', 'Paradoxical_boron_profile_broadening_caused_by_implantation_through_a_screen_oxide_layer.pdf')
 OUT = os.path.join(root, 'data', 'park1991'); os.makedirs(OUT, exist_ok=True)
@@ -34,6 +36,7 @@ LEVELS = (3e17, 1e17)
 rows = []
 for name, (box, xt, yt, (tilt, rot), order) in CAL.items():
     A = np.asarray(img.crop(box)) < 128
+    rgb = np.stack([np.where(A, 90, 255)] * 3, -1).astype(np.uint8)
     kx, cx = np.polyfit(xt, [0.2, 0.4, 0.6], 1); ky, cy = np.polyfit(list(yt.values()), list(yt.keys()), 1)
     log('%s (B 80 keV, 1e14, tilt %g / rotation %g): depth axis residual %.4f um (%.1f px per um); concentration axis residual %.3f decades (%.1f px per decade)'
         % (name, tilt, rot, max(abs(kx * np.array(xt) + cx - np.array([0.2, 0.4, 0.6]))), 1 / kx, max(abs(ky * v + cy - k) for k, v in yt.items()), -1 / ky))
@@ -44,7 +47,10 @@ for name, (box, xt, yt, (tilt, rot), order) in CAL.items():
         assert len(g) == 4, (name, L, len(g))
         log('   %.0e cm^-3 (row %.0f): ' % (L, y) + '; '.join('%2d nm oxide: %.4f um (group of %d px)' % (ox, kx * q.mean() + cx, len(q)) for ox, q in zip(order, g)))
         for ox, q in zip(order, g):
+            rgb[int(round(y)) - 14:int(round(y)) - 4, int(round(q.mean()))] = (255, 0, 0)       # tick above each crossing
+            rgb[int(round(y)) + 5:int(round(y)) + 15, int(round(q.mean()))] = (255, 0, 0)
             rows.append((name, tilt, rot, ox, L, kx * q.mean() + cx, 0.5 * len(q) * kx))
+    Image.fromarray(rgb).save(os.path.join(here, 'overlay_%s.png' % name))
 sha = hashlib.sha256(open(PDF, 'rb').read()).hexdigest()
 with open(os.path.join(OUT, 'fig2_fig3_levels.csv'), 'w', newline='\n') as fh:
     fh.write('# Park et al., IEDM 1991, Figs. 2, 3: B 80 keV, 1e14 cm^-2 into (100) Si; depth (um, from the top surface, oxide included) where the SIMS curve\n')

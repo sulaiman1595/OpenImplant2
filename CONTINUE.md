@@ -97,11 +97,19 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
 ## Next steps (start at the top)
-1. Low-energy shallowness of boron at 15-17 keV (-6 to -14 %): the same with three parameter sets
-   (Phase 5ab); no idea beyond the unstated oxide (10 A instead of 20 A brings it to -8 to -10 %).
-2. Low value / blocked: Tian boron RBS panel 9(b) (normalisation unstated; techniques disagree for
-   boron in the paper's own words); Tian P curves fig5a (peak not digitised); BF2 (needs molecular
-   ions in the crystal engine); Qin 2016 high-dose data; "A compact model ..." (page 1 only held).
+1. Park et al. 1991, the other figures (same paper and reader as Phase 5af, validation/phase5af/
+   read_park.py): Fig. 1 (15-80 keV at 7/30, bare against 22.5 nm oxide), Figs. 6, 7 (35 and 80 keV, 0/0
+   against 7/30, bare and through 40 nm), Fig. 8 (35 keV through 40 nm against preamorphised Si).
+   Magnitudes at two levels, preset against srim; extends the stated-oxide boron test to 15-50 keV.
+2. Herzog et al. 1995, the panels not yet digitised: b ((110) wafer at 38 deg), e ((111) plane), f
+   ([211]); phosphorus 25 keV, three doses; tests planar and minor-axis channeling with the IMSIL P set.
+3. FZR-448 (Posselt et al., "Multiple implantations into Si", pp. 29-32 of HZDR-Publications-1013): B
+   35 keV and As 50 keV with a 0.5 nm oxide stated (HF clean). First check that its figures show single
+   implants with a stated tilt; if so, an arsenic data set with a stated surface.
+4. Low-energy shallowness of boron at 15-17 keV on <100> (-6 to -14 %): the same with three parameter
+   sets, absent along <111> (Phases 5ab, 5ac); no idea beyond the unstated oxide.
+5. Low value / blocked: Tian boron RBS panel 9(b); Tian P curves fig5a (peak not digitised); BF2
+   (needs molecular ions in the crystal engine); Qin 2016 high-dose data.
 
 ## Blocked on sources (do not ask again for those marked *)
 - Hobler, J. Appl. Phys. 77, 3697 (1995): <110> data, IMSIL damage details (asked 2026-11-16).

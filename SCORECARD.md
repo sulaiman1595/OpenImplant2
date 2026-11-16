@@ -36,7 +36,7 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5af).
 | 80 keV on axis, 2e15 and 5e15 (Tian Fig. 10b; oxide 16 A assumed, as in Cai's simulations) | preset + default rule | every level within 7 % | Phase 5ae |
 | the same | preset + weak rule | every level within 10 %, deep side at the upper levels | Phase 5ae |
 | screen-oxide trends, 1e14 (Park 1991) | default | all five stated trends reproduced (signs, not magnitudes) | Phase 5i |
-| 80 keV, 1e14, bare and through 10 / 20 / 40 nm of thermal oxide (stated), 0/0 and 7/30 (Park 1991 Figs. 2, 3) | preset | all eight curves within 6 %; oxide effect right in size both ways (srim: one of eight) | Phase 5af |
+| 80 keV, 1e14, bare and through 10 / 20 / 40 nm of thermal oxide (stated), 0/0 and 7/30 (Park 1991 Figs. 2, 3) | preset | all eight curves within 6 %; oxide-induced shift 119 % (0/0) and 86 % (7/30) of the measured size (srim: one curve of eight, 30-35 % of the shift) | Phase 5af |
 
 ## Phosphorus in (100) silicon
 | Data | Setting | Result | Where |

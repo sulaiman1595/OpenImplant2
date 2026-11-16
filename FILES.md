@@ -727,4 +727,4 @@ Total files listed below: 589
 | `validation/phase5ad/METRIC.md`, `read_fig4.py` (+ log, fig4_overlay.png), `compare_tilt.py` (+ log, json) | Phase 5ad: tilt series of Hobler 1990 Fig. 4 (data/hobler1990/fig4_tilt_points.csv): peak-to-shoulder ratio against the tilt |
 | `validation/phase5ae/more_ions.py` (+ log) | addition: the same with 1,638,400 ions (the deepest levels need them) |
 | `validation/phase5ae/METRIC.md`, `compare_fig10b.py` (+ log, json) | Phase 5ae: Tian Fig. 10(b) boron 80 keV on axis at 2e15 / 5e15 (curves assigned by monotonicity in dose): default against weak rule |
-| `validation/phase5af/METRIC.md`, `read_park.py` (+ log), `compare_park.py` (+ log, json) | Phase 5af: Park 1991 Figs. 2, 3 read at two levels (data/park1991/fig2_fig3_levels.csv); boron through screen oxides in magnitude |
+| `validation/phase5af/METRIC.md`, `read_park.py` (+ log, overlay_fig2.png, overlay_fig3.png), `compare_park.py` (+ log, json) | Phase 5af: Park 1991 Figs. 2, 3 read at two levels (data/park1991/fig2_fig3_levels.csv); boron through screen oxides in magnitude |

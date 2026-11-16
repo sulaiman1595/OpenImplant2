@@ -1964,18 +1964,31 @@ Size of the oxide effect, D(40 nm) - D(bare) at 1e17:
 |---|---|---|---|---|
 | 0/0 (oxide makes it shallower) | -1135 A | -344 +- 16 A | -1354 +- 18 A | -1111 +- 27 A |
 | 7/30 (oxide makes it deeper: the "paradox") | +802 A | +280 +- 31 A | +687 +- 43 A | +565 +- 61 A |
+Checked after the run (overlay_fig2.png, overlay_fig3.png, written by read_park.py and inspected
+enlarged): at both levels each of the four marked crossings lies on a separate curve; the solid line
+(bare) is the outermost in Fig. 2 and the innermost in Fig. 3; the dotted line (10 nm) is next to it in
+both; the dashed and dash-dotted lines follow. The depth axis includes the oxide: both figures carry
+vertical lines at about 8.5, 18 and 38 nm from the origin, drawn in the line styles of the 10, 20 and
+40 nm curves, i.e. the oxide / silicon interfaces (without the oxide in the depth the 40 nm curves
+would read 7-8 % differently).
 What the numbers show:
 - With the preset this engine reproduces boron at 80 keV through a measured screen oxide of 0-40 nm
-  in magnitude, at normal incidence and at 7/30: the first complete pass of a pre-set rule on data
-  whose surface layer is stated. It tests the chain oxide (amorphous engine) -> hand-over of energy,
-  direction and position at the interface -> crystal with the channel stopping.
+  in magnitude: every level of all eight curves within 5.6 %; the pre-set rule is passed. It tests
+  the chain oxide (amorphous engine) -> hand-over of energy, direction and position at the interface
+  -> crystal with the channel stopping.
+- How much each figure weighs: in Fig. 2 (0/0) the four curves are 3-17 % apart, so fitting each is
+  informative. In Fig. 3 (7/30) the three oxide curves lie within 7 % of each other and would fit
+  under any assignment (worst permutation -9 %); the informative number there is the shift.
+- The oxide-induced shift D(40 nm) - D(bare): at 0/0 the simulation gives 119 % of the measured size
+  (98 % with 0.5 deg divergence); at 7/30, the "paradox" (deeper through thicker oxide), 86 % (70 %
+  with divergence). The default srim stopping gives 30 % and 35 %.
+- The preset's error drifts with the oxide thickness, from about +2 % bare to -3 to -6 % through
+  40 nm, in both figures. Not explained; the SiO2 density used (2.32 g/cm^3) and the stopping in the
+  oxide (SRIM) are candidates.
 - The default srim stopping is too shallow by 8-23 % in seven of the eight curves, including the
   implants through 40 nm of oxide, where the beam is largely randomised: ions scattered into
-  channels behind the oxide matter there too, and the "paradox" of the paper (deeper profiles
-  through thicker oxide at 7/30) is reproduced at 86 % of its size with the preset and at 35 % with
-  srim.
-- Not tested here: the damage model (1e14 of boron hardly damages); the assignment of the three
-  oxide curves within each figure rests on line styles and the paper's stated order.
-Scope: one energy, one dose, two levels per curve read from a scan; the preset was calibrated by
-its authors on other data (not on these UT Austin measurements), so this is an independent check of
-both the engine and the parameters at 80 keV.
+  channels behind the oxide matter there too.
+- Not tested here: the damage model (1e14 of boron hardly damages).
+Scope: one energy, one dose, two levels per curve read from a scan. As far as the papers held show,
+the preset was calibrated by its authors on other measurements (TU Wien / Erlangen), not on these UT
+Austin data; its calibration sources are not all held, so "independent" is not verified.
