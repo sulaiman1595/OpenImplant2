@@ -453,7 +453,7 @@ class ImplantSiResult(object):
 def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=None, oxide=0.0,
                damage=True, f_rec=None, n_sat=None, n_batches=400, threads=None, chunk=64, seed=(0, 0),
                divergence=0.0, damage_model='mcimpl', amorphous_at=None, rho_dechannel=None,
-               dechanneling='partner', vacancy_sites=None, **kw):
+               dechanneling='partner', vacancy_sites=None, amorphous_density=None, **kw):
     """Implant `dose` (cm^-2) into (100) silicon, optionally through an amorphous SiO2 layer
     of thickness `oxide` (A), with damage accumulation (see RECOMB_SI above).
 
@@ -484,7 +484,13 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     happens to the vacated lattice sites is not stated in the paper, so vacancy_sites is a REQUIRED
     input then: 'keep' (the lattice stays complete) or 'remove' (a lattice partner is absent with
     probability N_V / N_Si, which conserves the atom density).  amorphous_layers() is empty in this
-    mode (no amorphisation criterion is involved).
+    mode unless amorphous_density is given.
+    amorphous_density (cm^-3; damage_model='mcimpl' only): the criterion used by amorphous_layers(),
+    a depth bin is amorphous where rho_V + rho_I >= amorphous_density.  It is only a way of reading
+    the damage profile: it does not act on the ions.  Default None = the de-channeling density
+    (rho_dechannel, 2e22 by default), as before; with dechanneling='interstitial' there is no
+    criterion unless one is given here.  (Phases 5y / 5z: the layer thickness at high dose hardly
+    depends on it; Tian's arsenic RBS thicknesses want about twice the default.)
     """
     n = int(n_ions)
     if n % n_batches:
@@ -534,6 +540,8 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     elif vacancy_sites is not None:
         raise ValueError("vacancy_sites belongs to dechanneling='interstitial'")
     n_si = 8.0 / A_SI ** 3 * 1e24
+    if amorphous_density is not None and (damage_model != 'mcimpl' or not amorphous_density > 0):
+        raise ValueError("amorphous_density: a positive density (cm^-3), with damage_model='mcimpl' only")
     if rho_dechannel is None:
         rho_d = RHO_AMORPH
     else:
@@ -592,7 +600,8 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
                            oxide=float(oxide), binw=binw, depth_grid=oxide + binw * (np.arange(100) + 0.5),
                            frenkel=C, generated=gen, history=hist, info=st.info, f_rec=f_rec, n_sat=n_sat,
                            seconds=time.perf_counter() - t0, entered=int((~pre).sum()), damage_model=damage_model,
-                           amorphous_pairs=(np.inf if inter else amorphous_at * n_sat if tian else rho_d / 2),
+                           amorphous_pairs=(amorphous_density / 2 if amorphous_density is not None
+                                            else np.inf if inter else amorphous_at * n_sat if tian else rho_d / 2),
                            dechanneling=dechanneling, vacancy_sites=vacancy_sites)
 
 

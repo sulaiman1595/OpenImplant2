@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5aa and the crystal benchmark.
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5aa, the crystal benchmark and the amorphous_density input.
 
 ## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
 1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
@@ -16,8 +16,8 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
    undetermined factor (Phase 5x, 1e13), about right for boron near axis on a bare surface (Phase 5v).
    Options: per-species rho_a, a new default, the interstitial mode. Any of them changes default
    results (R6). Note: amorphous_layers() uses the same density as its criterion, and the interstitial
-   mode has no criterion; a weaker default would silently change or empty the amorphous layers unless
-   the criterion is separated from the rule first (Phase 5y).
+   mode has no criterion; a weaker default would silently change or empty the amorphous layers. The
+   criterion is now a separate input (amorphous_density), so a change of the rule can keep it.
 3. The amorphisation criterion (rho_V + rho_I >= 2e22, i.e. 0.2 of the atom density): for arsenic
    the RBS thicknesses of Tian Fig. 3 want about 2.3 times more generated damage at the edge (Phase
    5z): either a criterion of about 0.4, or f_rec about 0.9 instead of 2.1 (the same thing for the
@@ -32,7 +32,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 
 ## Git
 - GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5aa, pushed with its phase
-  branches (latest: `benchmark-pc`). Start the next phase on a new branch from master.
+  branches (latest: `amorphous-criterion`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -60,7 +60,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 - Dose model numerics: default n_batches = 400 since 2026-11-15 (the user's decision; 50 was too few
   near axis at high dose). Scripts of phases up to 5p are pinned to 50 so their logs reproduce.
 - Options added this round, all OFF by default: implant_si(rho_dechannel=...), implant_si(
-  dechanneling='interstitial', vacancy_sites='keep'|'remove') (kernel dmode 1). pytest: 77.
+  dechanneling='interstitial', vacancy_sites='keep'|'remove') (kernel dmode 1), implant_si(
+  amorphous_density=...) (criterion of amorphous_layers(), separate from the rule). pytest: 78.
 - Amorphous layers (Phase 5y): the dose model's layer thickness is within 10 % of the stated values
   (P 140 keV 5e15: 280 nm; As 50 keV 5e14: 650 A), but that test is insensitive to the criterion
   (0.1-0.3 of the atom density all pass); near threshold (As 1e14 and below) the default criterion
@@ -75,10 +76,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
 ## Next steps (start at the top)
-1. Separate the amorphisation criterion from the de-channeling density in implant_si (an explicit
-   input, default = today's value, bit for bit): needed before decision 2 can be taken cleanly.
-2. Low-energy shallowness of boron at 15-17 keV (-6 to -14 %): no idea yet beyond the unstated oxide.
-3. Low value / blocked: Tian boron RBS panel 9(b) (normalisation unstated; techniques disagree for
+1. Low-energy shallowness of boron at 15-17 keV (-6 to -14 %): no idea yet beyond the unstated oxide.
+2. Low value / blocked: Tian boron RBS panel 9(b) (normalisation unstated; techniques disagree for
    boron in the paper's own words); Tian P curves fig5a (peak not digitised); BF2 (needs molecular
    ions in the crystal engine); Qin 2016 high-dose data; "A compact model ..." (page 1 only held).
 

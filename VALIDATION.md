@@ -1718,3 +1718,15 @@ was seen; valid because both SIMS curves integrate to 1.00e12), srim, depth erro
   and 15 keV and slightly too deep at 180 keV: the error changes sign with energy, and none of the
   eight readings of the unverified table removes it. "No candidate fits on axis" holds at every
   energy; "too shallow" only at the low ones.
+
+# VALIDATION - implant_si(amorphous_density=...): the amorphisation criterion as its own input, 2026-11-15
+
+Code change, no physics: the density used by amorphous_layers() (a depth bin is amorphous where
+rho_V + rho_I >= that density) can now be given separately from the de-channeling density. Default
+None = as before (the de-channeling density; none for the interstitial mode). It only reads the
+damage profile; the ions are not affected (unit test: FIN and the Frenkel profile identical for any
+value). Reason: with the criterion tied to the rule, the weak rule (rho_dechannel = 2 N_Si) removed
+the amorphous layers and the interstitial mode had none (Phases 5y, 5z); the user's pending decision
+on the rule strength can now be taken without that side effect.
+pytest: 78 passed. gate4 identical to validation/phase5s/gate4_default400.log
+(validation/amorphous_criterion/regress_gate4.log; only timings differ). No kernel change.

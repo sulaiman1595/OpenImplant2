@@ -64,6 +64,7 @@ Kinetic accumulative damage model (Tian et al. 1998; B, P, As, Si):
     r.stopped_depths()                   # ion depths, for the dopant profile
     # implant_si dose model: 400 dose steps by default (n_ions must be a multiple of n_batches). Options, OFF by default:
     #   rho_dechannel=...            density of the de-channeling rule (default 2e22 cm^-3)
+    #   amorphous_density=...        criterion of amorphous_layers() (default: the same density)
     #   dechanneling='interstitial', vacancy_sites='remove' | 'keep'
     #                                defects as added random interstitials (Phase 5u; not adopted, see VALIDATION.md)
 

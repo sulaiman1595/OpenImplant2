@@ -277,3 +277,25 @@ def test_dechanneling_interstitial_threads():
     a = C.implant_si('P', 25, 1.5e15, threads=1, **kw)
     b = C.implant_si('P', 25, 1.5e15, threads=4, chunk=8, **kw)
     assert np.array_equal(a.FIN, b.FIN)
+
+
+def test_amorphous_density_input():
+    # the amorphisation criterion as its own input: reading of the damage profile only, the ions are untouched
+    kw = dict(tilt=7, twist=30, n_ions=800, depth=2000, n_batches=10)
+    n_si = 8 / C.A_SI ** 3 * 1e24
+    a = C.implant_si('As', 50, 5e14, **kw)
+    b = C.implant_si('As', 50, 5e14, amorphous_density=C.RHO_AMORPH, **kw)
+    c = C.implant_si('As', 50, 5e14, amorphous_density=0.8 * n_si, **kw)
+    assert np.array_equal(a.FIN, b.FIN) and np.array_equal(a.FIN, c.FIN) and np.array_equal(a.frenkel, c.frenkel)
+    assert a.amorphous_layers() == b.amorphous_layers() and len(a.amorphous_layers()) == 1
+    assert c.amorphous_layers()[0][1] < a.amorphous_layers()[0][1]            # a higher criterion: a thinner layer
+    w = C.implant_si('As', 50, 5e14, rho_dechannel=2 * n_si, **kw)
+    assert w.amorphous_layers() == []                                         # the weak rule alone raises the criterion with it
+    w2 = C.implant_si('As', 50, 5e14, rho_dechannel=2 * n_si, amorphous_density=C.RHO_AMORPH, **kw)
+    assert np.array_equal(w.FIN, w2.FIN) and len(w2.amorphous_layers()) == 1
+    i = C.implant_si('As', 50, 5e14, dechanneling='interstitial', vacancy_sites='remove', amorphous_density=C.RHO_AMORPH, **kw)
+    assert len(i.amorphous_layers()) == 1
+    with pytest.raises(ValueError):
+        C.implant_si('As', 50, 5e14, amorphous_density=0.0, **kw)
+    with pytest.raises(ValueError):
+        C.implant_si('As', 50, 5e14, damage_model='tian1997', amorphous_at=0.95, amorphous_density=2e22, **kw)

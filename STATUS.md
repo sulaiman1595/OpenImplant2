@@ -438,3 +438,7 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   on axis the tail is 16 % too shallow (40-47 % with a 16 A oxide); none of the eight table readings
   passes. On-axis error of srim for arsenic by energy: 5 and 15 keV too shallow (to -26 %), 50 keV
   +13 to -5 %, 180 keV +14 to +18 %: it changes sign with energy.
+
+### amorphous_density input (branch amorphous-criterion)
+- implant_si(amorphous_density=...): the criterion of amorphous_layers() separate from the
+  de-channeling density; default unchanged (gate4 identical; pytest 78). Reads the damage profile only.
