@@ -1615,7 +1615,7 @@ before the runs. thickness.py (log, json): As, 7/30, srim, default dose model an
 | 50 | 1e14 | RBS | 29 | 47.9 (+65 %) | 41.6 (+43 %) | 35.4 (+22 %) |
 | 50 | 1e14 | reflectometry | 17 | 47.9 (+182 %) | 41.6 | 35.4 (+108 %) |
 | 50 | 5e14 | RBS | 57 | 64.1 (+12 %) | 59.9 (+5 %) F | 56.6 (-1 %) F |
-| 50 | 5e14 | reflectometry | 62 | 64.1 (+3 %) F | 59.9 (-3 %) F | 56.6 (-9 %) F |
+| 50 | 5e14 | reflectometry | 65 (stated in the text) | 64.1 (-1 %) F | 59.9 (-8 %) F | 56.6 (-13 %) |
 | 50 | 2e15 | reflectometry | 84 | 74.8 (-11 %) | 71.5 (-15 %) | 68.7 (-18 %) |
 | 50 | 8e15 | reflectometry | 96 | 83.7 (-13 %) | 81.0 (-16 %) | 78.6 (-18 %) |
 | 180 | 5e14 | RBS | 165 | 193.6 (+17 %) | 183.2 (+11 %) | 174.2 (+6 %) F |
@@ -1626,8 +1626,13 @@ before the runs. thickness.py (log, json): As, 7/30, srim, default dose model an
 | 15 | 8e15 | reflectometry | 47 | 34.1 (-27 %) | 32.8 (-30 %) | 31.6 (-33 %) |
 | 100 | 5e14 | RBS | 104 | 115.2 (+11 %) | 108.6 (+4 %) F | 103.0 (-1 %) F |
 (seed scatter of the model 0.0-1.7 nm; F = fitted: within 10 % or the reading uncertainty)
-Counts fixed beforehand: f = 0.2: RBS 0 of 6, reflectometry 2 of 7; f = 0.3: RBS 4 of 6, reflectometry
-1 of 7; f = 0.4: RBS 5 of 6, reflectometry 1 of 7. No criterion is adopted.
+Counts by the statement fixed beforehand: f = 0.2: RBS 0 of 6, reflectometry 2 of 7; f = 0.3: RBS 4 of
+6, reflectometry 1 of 7; f = 0.4: RBS 5 of 6, reflectometry 0 of 7. No criterion is adopted.
+(One data value corrected after the first run, thickness_v1.log: the 50 keV / 5e14 reflectometry
+point is taken as the 650 A stated in the paper's text instead of the 62 nm read from the symbol,
+which reads 62 nm in panel b and 64 / 70 nm in panel a; with 62 nm f = 0.4 had fitted it. The symbol
+check shows that the listed positions are where the symbols are, not that a reading is exact:
+triangles are good to about 3 nm.)
 What the numbers show:
 - Against RBS the code's criterion (0.2 of the atom density) is 11-17 % too thick at 5e14-8e15 for
   every energy from 15 to 180 keV, and 65 % too thick at 1e14; a criterion of 0.4 is within 6 % at
@@ -1636,11 +1641,22 @@ What the numbers show:
 - The two techniques do not agree with each other: reflectometry gives a thinner layer than RBS at
   1e14 (17 against 29 nm) and a thicker one at 5e14 (62 against 57 nm at 50 keV; 210 against 165 nm
   at 180 keV). No single criterion can fit both sets.
-- Dose dependence above 5e14: the measured (reflectometry) layer grows from 62 to 96 nm between
-  5e14 and 8e15 at 50 keV; the model's from 64 to 84 nm (f = 0.2). The model's growth is too slow by
-  about a third, for any criterion, and at 15 keV, 8e15 it is 27-33 % too thin. The dose model has
-  no mechanism that moves the amorphous / crystalline interface other than the damage profile
-  itself reaching the criterion deeper down.
+- Criterion or retained damage? They are one knob in this test (degeneracy.py, an addition after
+  the result was seen): in implant_si the stable pairs of a bin are a fixed function of the pairs
+  generated there, C = N_sat (1 - exp(-f_rec G / N_sat)), so a criterion on C is a criterion on G.
+  For arsenic "criterion 0.4" equals "f_rec 0.92 instead of 2.1, read at 0.2": 56.5 +- 0.2 against
+  56.4 +- 0.2 nm at 50 keV, 5e14. What the RBS points constrain is therefore the GENERATED damage at
+  the amorphous / crystalline edge: about 2.3 times more of it than the code's criterion asks for.
+  The two readings differ elsewhere: a smaller f_rec would also weaken arsenic de-channeling (the
+  direction Phase 5x asks for), a higher criterion would not. Nothing is fitted (R2, R5).
+- Dose dependence above 5e14: against RBS at 180 keV the measured layer grows by 50 nm between 5e14
+  and 8e15 (165 -> 215 nm) and the model's by 46 / 50 / 53 nm for f = 0.2 / 0.3 / 0.4: right. Against
+  reflectometry at 50 keV the measured layer grows from 65 to 96 nm and the model's from 64 to 84 nm,
+  and at 15 keV, 8e15 the model is 27-33 % too thin; there is no RBS point above 5e14 at those
+  energies, so this shortfall is seen against reflectometry only.
+- For scale: UT-MARLOWE's own points in the same figure (filled circles) lie 9 % and 14 % above the
+  RBS points at 180 keV (180 against 165 nm, 245 against 215 nm): the 11-17 % of this code's criterion
+  is the size of the reference model's own deviation there.
 - Near threshold (1e14) the model is too thick for every criterion tested and both techniques:
   damage builds up too early in dose (the same direction as the de-channeling findings of Phase 5x
   for arsenic at 1e13).

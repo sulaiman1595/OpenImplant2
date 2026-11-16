@@ -8,7 +8,7 @@ panel,energy_keV,dose_cm2,technique,thickness_nm,reading_err_nm,px_x,px_y,note
 b,50,1e14,RBS,29,2,177,466,
 b,50,1e14,DR,17,2,177,488,
 b,50,5e14,RBS,57,5,412,413,overlaps the triangle
-b,50,5e14,DR,62,5,412,402,text: 650 A by differential reflectometry
+b,50,5e14,DR,65,3,412,402,value STATED in the text (650 A by differential reflectometry); the symbol reads 62 nm in panel b and 64 / 70 nm (two triangles) in panel a
 b,50,2e15,DR,84,2,614,361,
 b,50,8e15,DR,96,2,816,338,
 b,180,5e14,RBS,165,2,412,207,

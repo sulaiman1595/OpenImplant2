@@ -18,9 +18,11 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
    results (R6). Note: amorphous_layers() uses the same density as its criterion, and the interstitial
    mode has no criterion; a weaker default would silently change or empty the amorphous layers unless
    the criterion is separated from the rule first (Phase 5y).
-3. The amorphisation criterion itself (rho_V + rho_I >= 2e22, i.e. 0.2 of the atom density): for
-   arsenic the RBS thicknesses of Tian Fig. 3 want about 0.4 (Phase 5z; reflectometry disagrees with
-   RBS). Only matters for amorphous_layers(); tied to decision 2 in the code today.
+3. The amorphisation criterion (rho_V + rho_I >= 2e22, i.e. 0.2 of the atom density): for arsenic
+   the RBS thicknesses of Tian Fig. 3 want about 2.3 times more generated damage at the edge (Phase
+   5z): either a criterion of about 0.4, or f_rec about 0.9 instead of 2.1 (the same thing for the
+   thickness; only the second would also weaken arsenic de-channeling, which Phase 5x asks for).
+   Reflectometry disagrees with RBS. Nothing fitted; his call whether to pursue either.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -60,23 +62,22 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   (0.1-0.3 of the atom density all pass); near threshold (As 1e14 and below) the default criterion
   (0.2) amorphises too early against Tian's RBS edges, 0.4 would match them; boron never reaches the
   criterion in this model (max 0.08 N_Si at 8e15) although Tian reports amorphisation near 7e15.
+- Arsenic amorphous thickness against Tian's measured points (Phase 5z, data/tian1998/
+  fig3_thickness_points.csv): code criterion (0.2 N_Si) 11-17 % too thick against RBS at 5e14-8e15
+  and 65 % at 1e14; 0.4 fits 5 of 6 RBS points; RBS and reflectometry disagree with each other.
+  Criterion and f_rec are one knob in the dose model (0.4 at f_rec 2.1 = 0.2 at f_rec 0.92).
 - 'tian1997' damage model: worse than the default with 50 or 400 steps (Phases 5e, 5t). Not adopted.
 
 ## Next steps (start at the top)
-1. DONE (Phase 5z): Tian Fig. 3 measured arsenic thickness points (data/tian1998/
-   fig3_thickness_points.csv). Code criterion 0.2 N_Si: 11-17 % too thick against RBS at 5e14-8e15,
-   65 % at 1e14; 0.4 fits 5 of 6 RBS points; RBS and reflectometry disagree with each other; the
-   model's growth with dose above 5e14 is about a third too slow. Nothing adopted. (Fig. 6,
-   phosphorus: triangles not assignable to the four conditions, not used.)
-2. Cai Fig. 8 (As 5 keV, oxide 3 A stated) and Fig. 7 (As 180 keV into AMORPHOUS Si: a check of the
+1. Cai Fig. 8 (As 5 keV, oxide 3 A stated) and Fig. 7 (As 180 keV into AMORPHOUS Si: a check of the
    amorphous engine and the srim stopping against SIMS), page 11 of the PDF: extract as
    validation/phase5x/extract_cai_p10.py does; same quantities.
-3. Record benchmark on this PC: benchmarks/bench.py and the timing of the gates (BENCHMARKS.md has
+2. Record benchmark on this PC: benchmarks/bench.py and the timing of the gates (BENCHMARKS.md has
    only the 2-core cloud machine). No physics.
-4. Separate the amorphisation criterion from the de-channeling density in implant_si (an explicit
+3. Separate the amorphisation criterion from the de-channeling density in implant_si (an explicit
    input, default = today's value, bit for bit): needed before decision 2 can be taken cleanly.
-5. Low-energy shallowness of boron at 15-17 keV (-6 to -14 %): no idea yet beyond the unstated oxide.
-6. Low value / blocked: Tian boron RBS panel 9(b) (normalisation unstated; techniques disagree for
+4. Low-energy shallowness of boron at 15-17 keV (-6 to -14 %): no idea yet beyond the unstated oxide.
+5. Low value / blocked: Tian boron RBS panel 9(b) (normalisation unstated; techniques disagree for
    boron in the paper's own words); Tian P curves fig5a (peak not digitised); BF2 (needs molecular
    ions in the crystal engine); Qin 2016 high-dose data; "A compact model ..." (page 1 only held).
 

@@ -93,7 +93,7 @@
   "energy": "50",
   "dose": "5e14",
   "technique": "DR",
-  "measured": 62.0,
+  "measured": 65.0,
   "f": 0.2,
   "model": 64.07873202376003,
   "err": 0.05211011409911113,
@@ -103,7 +103,7 @@
   "energy": "50",
   "dose": "5e14",
   "technique": "DR",
-  "measured": 62.0,
+  "measured": 65.0,
   "f": 0.3,
   "model": 59.87171658632834,
   "err": 0.11091071286598343,
@@ -113,11 +113,11 @@
   "energy": "50",
   "dose": "5e14",
   "technique": "DR",
-  "measured": 62.0,
+  "measured": 65.0,
   "f": 0.4,
   "model": 56.61353878818711,
   "err": 0.15256775375738899,
-  "fitted": true
+  "fitted": false
  },
  {
   "energy": "50",

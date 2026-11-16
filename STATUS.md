@@ -422,6 +422,9 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 ### Phase 5z - arsenic amorphous-layer thickness against Tian's measured points (branch phase5z-thickness-points)
 - 13 measured points of Tian Fig. 3 (RBS, differential reflectometry; 15-180 keV, 1e14-8e15).
 - Code criterion (0.2 of the atom density): 11-17 % too thick against RBS at 5e14-8e15, 65 % at 1e14
-  (0 of 6 RBS points within 10 %); a criterion of 0.4 fits 5 of 6 RBS points. Reflectometry and RBS
-  disagree with each other; against reflectometry the model's growth with dose is about a third too
-  slow and it is too thin at 2e15-8e15. Nothing adopted.
+  (0 of 6 RBS points within 10 %); a criterion of 0.4 fits 5 of 6 RBS points (and none of the
+  7 reflectometry points). In this model criterion and retained damage are one knob (0.4 at f_rec 2.1
+  = 0.2 at f_rec 0.92): the RBS points ask for about 2.3 times more generated damage at the edge.
+  Reflectometry and RBS disagree with each other; growth with dose is right against RBS at 180 keV
+  and too slow against reflectometry at 15 / 50 keV. UT-MARLOWE's own points are 9-14 % above RBS at
+  180 keV. Nothing adopted.
