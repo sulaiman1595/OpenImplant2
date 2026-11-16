@@ -1,0 +1,13 @@
+thickness (A) at the code criterion C >= 1e22 cm^-3 (20 %% of the atom density); 5 seeds; stated value; threshold that would give the stated value
+P 140 keV [001] 4.8e15, srim, REF          3004 +- 14  | stated 2800:  +7.3 %  FITS | threshold for it: 0.33 +- 0.00 of N_Si | max C 0.40 N_Si
+P 140 keV 7/22.5 6.71e15, srim, REF        3038 +- 17  | stated 2800:  +8.5 %  FITS | threshold for it: 0.35 +- 0.00 of N_Si | max C 0.40 N_Si
+P 140 keV [001] 4.8e15, srim, H            3114 +- 6   | stated 2800: +11.2 % | threshold for it: 0.49 +- 0.01 of N_Si | max C 1.00 N_Si
+P 140 keV 7/22.5 6.71e15, srim, H          3049 +- 14  | stated 2800:  +8.9 %  FITS | threshold for it: 0.50 +- 0.01 of N_Si | max C 1.00 N_Si
+P 140 keV [001] 4.8e15, imsil, REF         2843 +- 7   | stated 2800:  +1.5 %  FITS | threshold for it: 0.23 +- 0.00 of N_Si | max C 0.40 N_Si
+P 140 keV 7/22.5 6.71e15, imsil, REF       2876 +- 9   | stated 2800:  +2.7 %  FITS | threshold for it: 0.26 +- 0.01 of N_Si | max C 0.40 N_Si
+P 140 keV [001] 4.8e15, imsil, H           2982 +- 20  | stated 2800:  +6.5 %  FITS | threshold for it: 0.34 +- 0.02 of N_Si | max C 1.00 N_Si
+P 140 keV 7/22.5 6.71e15, imsil, H         2877 +- 13  | stated 2800:  +2.7 %  FITS | threshold for it: 0.28 +- 0.01 of N_Si | max C 1.00 N_Si
+As 50 keV 7/30 1e+14, srim, REF             477 +- 3   | RBS edge (Tian measure)  338: +41.2 %; threshold 0.43 of N_Si | max C 0.65 N_Si
+As 50 keV 7/30 5e+14, srim, REF             641 +- 2   | stated  650:  -1.4 %  FITS | threshold for it: 0.18 +- 0.01 of N_Si | RBS edge (Tian measure)  562: +14.1 %; threshold 0.41 of N_Si | max C 1.00 N_Si
+As 50 keV 7/30 1e+14, srim, W               466 +- 2   | RBS edge (Tian measure)  338: +37.8 %; threshold 0.40 of N_Si | max C 0.69 N_Si
+As 50 keV 7/30 5e+14, srim, W               638 +- 1   | stated  650:  -1.9 %  FITS | threshold for it: 0.17 +- 0.00 of N_Si | RBS edge (Tian measure)  562: +13.4 %; threshold 0.40 of N_Si | max C 1.00 N_Si

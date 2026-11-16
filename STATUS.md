@@ -406,3 +406,11 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   undetermined factor. Counter-evidence: for boron near axis at 8e15 the default is within 4 % and
   the five times weaker rule is 15-31 % too deep on a bare surface (Phase 5v; oxide unstated).
   A per-species strength, a new default, or the interstitial mode: the user's call; NOT done.
+
+### Phase 5y - amorphous-layer thickness of the dose model (branch phase5y-amorphous-layers)
+- With its existing criterion (20 % of the atom density) the default dose model gives P 140 keV,
+  5e15: 284-304 nm against 280 nm stated (Posselt, RBS/C; both orientations, either stopping) and
+  As 50 keV, 5e14: 641 A against 650 A (Tian, differential reflectometry): all within 10 %.
+- The thickness does not depend on the de-channeling rule (damage profile near its maximum decides).
+- Against Tian's RBS edges by his extrapolation measure (unstated normalisation) the model is 14-41 %
+  too thick, as found for KADM in Phases 5c / 5d.

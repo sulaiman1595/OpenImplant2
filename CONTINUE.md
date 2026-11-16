@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15, Phases 5r-5x done; default dose steps raised to 400 (merged and pushed). Next: (b5).
+Last updated: 2026-11-15, Phases 5r-5y done; default dose steps raised to 400 (merged and pushed). Next: (b6).
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -13,8 +13,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root.
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5x, pushed with its phase branches
-  (latest: `phase5x-cai-arsenic`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5y, pushed with its phase branches
+  (latest: `phase5y-amorphous-layers`). Start the next phase on a new branch from master.
 - Standing instruction from the user (2026-11-15): keep moving phase to phase without waiting for
   "go"; at the end of each phase fast-forward master, push master and the phase branch, then go on.
   Stop only for decisions that are the user's (sources he must supply, changing defaults).
@@ -105,12 +105,19 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
        for As by an undetermined factor, but about right for boron near axis on a bare surface
        (Phase 5v). Options: per-species rho_a, a new default, the interstitial mode. Changes default
        results (R6): his call.
-   (b5) NEXT candidates: (1) the same question for boron on data with a stated oxide: Park 1991
-       screen-oxide cases at 1e14 (Phase 5i tests T1-T5) with the weak rule and the preset: do the
-       tests still pass? (2) item (d): Tian's RBS amorphous-layer data against the weak rule (the
-       interstitial mode has no amorphisation criterion; W = rho_dechannel 2 N_Si keeps one);
-       (3) Cai Fig. 8 (As 5 keV, oxide 3 A stated) and Fig. 7 (As 180 keV into amorphous Si: a check
-       of the amorphous engine against SIMS) are on page 11, not extracted.
+   (b5) DONE (Phase 5y): amorphous-layer thickness of the dose model with its existing criterion:
+       P 140 keV 5e15: 284-304 nm against 280 nm (Posselt RBS/C); As 50 keV 5e14: 641 A against 650 A
+       (Tian, reflectometry): fits; independent of the de-channeling rule. (Park cases skipped: boron
+       at 1e14 has about 2 % de-channeling probability, the two rules cannot differ there.)
+   (b6) NEXT candidates, in this order:
+       (1) Cai Fig. 8 (As 5 keV, oxide 3 A stated) and Fig. 7 (As 180 keV into AMORPHOUS Si: checks
+           the amorphous engine and srim stopping against SIMS) on page 11: extract with
+           validation/phase5x/extract_cai_p10.py as a model; same quantities.
+       (2) Tian P curves (fig4a, fig5a incl. the two 'excluded' 2e15 ones) and BF2: not much left.
+       (3) Speed / PC benchmark: benchmarks/bench.py and the gates have never been run for the
+           record on this PC (Ryzen 7 7700): run, write BENCHMARKS.md (no physics).
+       (4) item (d) Tian boron RBS panel 9(b): low value (normalisation unstated; techniques
+           disagree for boron by the paper's own words).
    (c) low-energy shallowness of boron at 15-17 keV (-6 to -14 %; at 5 keV -5 to -7 % if the oxide was 16 A, Phase 5x);
    (d) digitise Tian's RBS panel 9(b) and Fig. 11 (boron amorphous thickness), see Phase 5q.
    For new metrics: count ions per candidate; the default is now 400 dose steps (n_ions must be a

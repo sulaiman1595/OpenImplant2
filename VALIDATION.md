@@ -1547,3 +1547,39 @@ Part 3 - boron 5 keV, damage off:
   level). The curves are second-hand (13-14 points each, Cai's rendering of Gaertner's SIMS). So: the
   preset is consistent with 5 keV data under a normal native oxide; its checked range with stated
   conditions remains 15-150 keV.
+
+# VALIDATION - Phase 5y (amorphous-layer thickness of the dose model against stated values), 2026-11-15
+
+No code change. validation/phase5y/METRIC.md committed before the runs; layers.py (log, json). Thickness
+= deeper edge of the layer where the dose model's stable Frenkel pairs C(z) >= 1e22 cm^-3 (the code's
+criterion rho_V + rho_I >= rho_a; 20 % of the atom density), linear interpolation between bins; 25,600
+ions, 400 dose steps, error = scatter of 5 seeds.
+| case | model | thickness (A) | stated | difference | threshold that would match |
+|---|---|---|---|---|---|
+| P 140 keV [001] 4.8e15, 15 A oxide | srim, REF | 3004 +- 14 | 2800 (RBS/C, Posselt 2003) | +7.3 % FITS | 0.33 N_Si |
+| P 140 keV 7/22.5 6.71e15 | srim, REF | 3038 +- 17 | 2800 | +8.5 % FITS | 0.35 |
+| P 140 keV [001] | IMSIL, REF | 2843 +- 7 | 2800 | +1.5 % FITS | 0.23 |
+| P 140 keV 7/22.5 | IMSIL, REF | 2876 +- 9 | 2800 | +2.7 % FITS | 0.26 |
+| P 140 keV [001] | srim, H | 3114 +- 6 | 2800 | +11.2 % | 0.49 |
+| P 140 keV 7/22.5 | srim, H | 3049 +- 14 | 2800 | +8.9 % FITS | 0.50 |
+| P 140 keV [001] | IMSIL, H | 2982 +- 20 | 2800 | +6.5 % FITS | 0.34 |
+| P 140 keV 7/22.5 | IMSIL, H | 2877 +- 13 | 2800 | +2.7 % FITS | 0.28 |
+| As 50 keV 7/30 5e14, no oxide | srim, REF | 641 +- 2 | 650 (diff. reflectometry, Tian 1998) | -1.4 % FITS | 0.18 |
+| As 50 keV 7/30 5e14 | srim, W | 638 +- 1 | 650 | -1.9 % FITS | 0.17 |
+REF = default damage numbers and rule; H = Herzog's f_rec 0.8, N_sat = N_Si with the interstitial mode;
+W = default numbers with rho_dechannel = 2 N_Si (the thickness is still evaluated at C >= 1e22).
+RESULT by the statement fixed beforehand (within 10 %): the default dose model FITS all three stated
+thicknesses (both Posselt orientations with either stopping; Tian's arsenic value); with Herzog's
+damage numbers three of four Posselt cases fit (one +11 %).
+- With the default criterion (20 % of the atom density) the dose model gives the amorphous layer of
+  P 140 keV at 5e15 within 2-9 % of the RBS/C value, the same on axis and tilted as the paper reports,
+  and of As 50 keV at 5e14 within 2 % of the differential-reflectometry value. One criterion serves
+  both data sets; the thresholds that would match exactly are 0.17-0.35 N_Si for the default numbers.
+- The thickness hardly depends on the de-channeling rule (As: 641 against 638 A): it is set by the
+  damage profile near its maximum. So the questions of Phases 5r-5x about the strength of the rule
+  leave the amorphous-layer prediction untouched.
+- Secondary (carries the unstated normalisation of Tian's amorphisation percentage, Phase 5d): against
+  the RBS edges by Tian's extrapolation measure (338 A at 1e14, 562 A at 5e14) the same model is 41 %
+  and 14 % too thick; those edges would need a threshold of about 0.40-0.43 N_Si. At 5e14 the
+  reflectometry value (650 A) and that RBS edge (562 A) are two measurements of the same layer, 15 %
+  apart; the model sits on the former.
