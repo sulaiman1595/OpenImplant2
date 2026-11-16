@@ -78,7 +78,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (79 tests)
+  tests/                pytest suite (80 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -112,7 +112,7 @@ Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
 
 ## Tests and gates
 ```
-python -m pytest openimplant/tests -q                    # 79 tests, about 1.5-2 min on 2 cores
+python -m pytest openimplant/tests -q                    # 80 tests, about 1.5-2 min on 2 cores
 python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
 python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
 python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
@@ -154,6 +154,7 @@ python validation/phase5x/extract_cai_p10.py; python validation/phase5x/compare_
 python validation/phase5y/layers.py              # Phase 5y (amorphous-layer thickness), about 5 min
 python validation/phase5z/thickness.py check; python validation/phase5z/thickness.py   # Phase 5z (As thickness against Tian's points), about 5 min
 python validation/phase5aa/extract_cai_p11.py; python validation/phase5aa/compare_p11.py   # Phase 5aa (As into amorphous Si; As 5 keV), about 5 min
+bash validation/phase5ab/regress.sh; python validation/phase5ab/compare_h91.py   # Phase 5ab (Hobler-Poetzl 1991 boron sets), about 40 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

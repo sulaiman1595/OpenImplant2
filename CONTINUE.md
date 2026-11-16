@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5aa, the crystal benchmark, the amorphous_density input and the crystal command line.
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ab.
 
 ## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
 1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
@@ -32,8 +32,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5aa, pushed with its phase
-  branches (latest: `scorecard`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ab, pushed with its phase
+  branches (latest: `phase5ab-hobler-poetzl`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -47,7 +47,10 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   about 10 % at 15-150 keV on and off axis (Cai, Hobler 1990, Tian), and at 5 keV if the oxide was
   16 A (Phase 5x); slightly shallow at 15-17 keV (-6 to -14 %). High dose: the statistical dose model
   with the preset is within 2-5 % RMS on the Tian curves (Phase 5s, 400 dose steps). Open: <110> is
-  30-40 % too deep against Cai Fig. 2 (blocked on Hobler, J. Appl. Phys. 77, 3697 (1995)); KADM is
+  30-66 % too deep against Cai Fig. 2 with ALL THREE published boron sets (preset and the two
+  Hobler-Poetzl 1991 sets, which were calibrated on <110> data; Phase 5ab), so it is not the
+  parameter set (blocked on independent <110> boron data: ref. [7] of Hobler-Poetzl 1991, or
+  Hobler, J. Appl. Phys. 77, 3697 (1995)); the 17 keV shortfall is also the same for all three; KADM is
   7-13 % too shallow for boron (blocked on Tian's thesis; the user could not find it: do not ask again).
 - Phosphorus: the IMSIL stopping set (in hobler_table='imsil', OFF by default) gets channelled ranges
   right at 25 keV (Herzog) and passes the four no-damage curves of Posselt 2003 at 140 keV with a
@@ -74,12 +77,13 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   Criterion and f_rec are one knob in the dose model (0.4 at f_rec 2.1 = 0.2 at f_rec 0.92).
 - 'tian1997' damage model: worse than the default with 50 or 400 steps (Phases 5e, 5t). Not adopted.
 - Command line for the crystal engine: `python -m openimplant crystal ION KEV DOSE --depth A ...`
-  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 79.
+  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 80.
 - Speed on this PC (BENCHMARKS.md): amorphous engine x520-x804 lunasrim on 16 threads (2026-11-14);
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
 ## Next steps (start at the top)
-1. Low-energy shallowness of boron at 15-17 keV (-6 to -14 %): no idea yet beyond the unstated oxide.
+1. Low-energy shallowness of boron at 15-17 keV (-6 to -14 %): the same with three parameter sets
+   (Phase 5ab); no idea beyond the unstated oxide (10 A instead of 20 A brings it to -8 to -10 %).
 2. Low value / blocked: Tian boron RBS panel 9(b) (normalisation unstated; techniques disagree for
    boron in the paper's own words); Tian P curves fig5a (peak not digitised); BF2 (needs molecular
    ions in the crystal engine); Qin 2016 high-dose data; "A compact model ..." (page 1 only held).

@@ -1730,3 +1730,50 @@ the amorphous layers and the interstitial mode had none (Phases 5y, 5z); the use
 on the rule strength can now be taken without that side effect.
 pytest: 78 passed. gate4 identical to validation/phase5s/gate4_default400.log
 (validation/amorphous_criterion/regress_gate4.log; only timings differ). No kernel change.
+
+# VALIDATION - Phase 5ab (the boron sets of Hobler and Poetzl, IEDM 1991), 2026-11-15
+
+Code change: hobler_table='hobler1991' (x_nl = min(0.035 E^0.25, 1), f = 1 - 0.5 x_nl) and
+'hobler1991_const' (x_nl = 0.4, f = 0.8), k = 1.5 k_L, boron only, OFF by default; kernel argument f_var
+(screening length depending on x_nl), 0 on every earlier path. Regression (validation/phase5ab/
+regress.sh): pytest 80 passed; determinism, gate3, gate4, gate_cascades, gate_kadm identical to the
+Phase 5u logs (timings apart); the preset path (stopping 'hobler', f_var 0) reproduces a cached Phase
+5x run with identical stopped depths. METRIC.md committed (9c3cb42) before the comparison.
+compare_h91.py (log, json). K1 = preset 'boron_imsil'; H91c, H91 = the two 1991 sets.
+
+Part A, Cai boron SIMS, 1e13, oxide 16 A, damage off, 102,400 ions; depth error per level:
+| curve | K1 (preset) | H91c | H91 |
+|---|---|---|---|
+| <100> 0/0, 15 keV | -8, -7, -6 % | -6, -6, -7 % | -6, -5, -5 % |
+| <100> 0/0, 35 keV | +6, +4, +1 % | +8, +5, +2 % | +7, +5, +3 % |
+| <100> 0/0, 80 keV | +3, 0 % | +6, +3 % | +4, +2 % |
+| 7/30, 15 / 35 / 80 keV | +1 to -10 % | 0 to -8 % | 0 to -8 % |
+| <110> (emulated), 15 keV | +58, +44, +38 % | +52, +37, +31 % | +65, +54, +48 % |
+| <110>, 35 keV | +56, +50 % | +55, +49 % | +66, +60 % |
+| <110>, 80 keV | +40, +32 % | +47, +38 % | +46, +38 % |
+| 5 keV, 0/0 (oxide 16 A assumed) | -7, -7, -7, -5 % | -7, -7, -8, -7 % | -7, -7, -8, -6 % |
+| 5 keV, 7/7 | +3 to -7 % | +3 to -7 % | +4 to -6 % |
+RESULT by the rule fixed beforehand: all three candidates PASS part A (every level of the three <100>
+and the three 7/30 curves within 10 %); all three fit both 5 keV curves; none fits any <110> curve.
+Part B, Hobler et al. 1990 <100> edges (depth error at concentration / dose = 1e4, 1e3 cm^-1):
+| row | set | 17 keV | 45 keV | 100 keV | 150 keV |
+|---|---|---|---|---|---|
+| oxide 20 A | K1 | -14, -12 % | -4, -5 % | -5, -8 % | -4, -6 % |
+| | H91c | -14, -13 % | -3, -4 % | -3, -4 % | 0, -2 % |
+| | H91 | -13, -11 % | -3, -4 % | -4, -6 % | -2, -5 % |
+| oxide 10 A | K1 | -8, -10 % | -1, -4 % | -3, -7 % | -2, -6 % |
+| | H91c | -8, -10 % | 0, -3 % | 0, -3 % | +2, -1 % |
+| | H91 | -7, -9 % | +1, -2 % | -2, -5 % | -1, -5 % |
+What the numbers show:
+- Three published boron calibrations of the same model (IMSIL's later default and the two 1991 sets)
+  give the same results in this engine wherever data are held: within 3 points of each other on
+  <100> and off axis from 5 to 150 keV. The preset is not improved upon; H91c is 2-4 points closer at
+  100-150 keV. Nothing changes: the preset stays the user's choice.
+- The 17 keV shortfall (11-14 % with 20 A oxide) is the same for all three: not a matter of the
+  parameter set.
+- <110> is 31-66 % too deep against Cai's SIMS with all three, although the 1991 sets were calibrated
+  by their authors on <110> (and <100>) channeling experiments at 17 and 150 keV. So the <110>
+  discrepancy is not the parameter set either. What remains: this engine's <110> (but it reproduces
+  Herzog's phosphorus [110] range within 3 %, Phase 5n), the emulation of a (110) wafer on a (100)
+  crystal (Phase 5l: differs only at the surface), or Cai's <110> boron data against Hobler's (not
+  held: the 1990 paper has <111> and <100> only; ref. [7] of the 1991 paper is the source to get).

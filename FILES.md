@@ -721,3 +721,4 @@ Total files listed below: 589
 | `validation/amorphous_criterion/regress_gate4.log` | gate4 after adding implant_si(amorphous_density=...): identical to the reference |
 | `openimplant/__main__.py` | command line: `run` (TRIM.IN, amorphous) and `crystal` (implant into (100) Si: summary.json, profile.csv, damage.csv) |
 | `SCORECARD.md` | one page: every measured data set compared so far, the setting used and how well it fits, with the phase to look up |
+| `validation/phase5ab/METRIC.md`, `compare_h91.py` (+ log, json), `regress.sh`, `pytest.log`, `regress_*.log` | Phase 5ab: the two Hobler-Poetzl 1991 boron sets against the Cai boron curves and the Hobler 1990 edges; regression after the kernel change |
