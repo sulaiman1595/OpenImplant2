@@ -1,0 +1,76 @@
+# SCORECARD - what has been compared with measurements, and how well it fits
+
+One page for the reader who wants the result, not the method. Every line points to its section in
+VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
+comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
+default unless it says so. Last updated 2026-11-15 (after Phase 5aa).
+
+## How to read the settings
+- srim = the default stopping (SRIM-2013), right for amorphous targets and off axis.
+- preset 'boron_imsil' = IMSIL's published boron channel stopping (the user's choice for boron).
+- IMSIL P set = IMSIL's published phosphorus channel stopping (stopping='hobler', hobler_table='imsil').
+- default rule / weak rule = how strongly accumulated damage knocks ions out of channels: the code's
+  default (rho_a = 2e22 cm^-3) or five times weaker (rho_dechannel = 2 N_Si; the interstitial mode
+  with vacant sites removed behaves the same).
+
+## Amorphous targets (SRIM-2013 physics)
+| Data | Setting | Result | Where |
+|---|---|---|---|
+| SRIM-2013 itself (lunasrim, 47 cases) | default | statistically the same; ion by ion in sequential mode | Phase 1 |
+| As 180 keV into amorphous Si, SIMS (Cai Fig. 7) | default | range +4.9 %, straggling -4 %; profile about 60 A deeper around the maximum | Phase 5aa |
+
+## Boron in (100) silicon
+| Data | Setting | Result | Where |
+|---|---|---|---|
+| 1e13, 15 / 35 / 80 keV, on axis and 7/30 (Cai Figs. 1, 3; oxide 16 A stated) | srim | off axis fits; on axis 11-22 % too shallow | Phase 5f |
+| the same | preset | every level of all six curves within 10 % | Phase 5k |
+| 1e13, 17-150 keV on axis (Hobler 1990) | preset | within 8 % at 45-150 keV; 12-14 % too shallow at 17 keV (oxide assumed 20 A) | Phase 5o |
+| 5 keV, on axis and 7/7 (Cai Fig. 4) | preset | within 7 % IF the oxide was 16 A (not stated for these samples) | Phase 5x |
+| <110> direction, 15-80 keV (Cai Fig. 2) | preset | 30-40 % too deep: NOT understood | Phase 5l |
+| 5e14-8e15, 15 keV at 7/30 and 15-80 keV at 1/0 (Tian Figs. 9, 10) | preset + dose model, default rule | 2-5 % RMS on every curve | Phases 5p, 5s |
+| the same | preset + weak rule | off axis as good; near axis 9-31 % too deep on a bare surface (oxide not stated) | Phase 5v |
+| the same | KADM (kinetic damage model) | 7-13 % too shallow near axis | Phases 5p, 5q |
+| screen-oxide trends, 1e14 (Park 1991) | default | all five stated trends reproduced (signs, not magnitudes) | Phase 5i |
+
+## Phosphorus in (100) silicon
+| Data | Setting | Result | Where |
+|---|---|---|---|
+| 25 keV, 1e13, [100] / 7 deg / [110] (Herzog 1995) | IMSIL P set | channelled range right; fit depends on the unstated oxide (0 or 10 A) | Phase 5n |
+| 25 keV, 1e14 and 1e15 (Herzog) | default rule | tail 15-27 % too shallow | Phase 5r |
+| the same | weak rule, 10 A oxide | 15 of 18 depth ratios fit; three misses of 10-13 % | Phases 5r, 5u |
+| 140 keV, 5e13 and 5e15 at 300-350 C, no damage (Posselt 2003; oxide 15 A assumed by the authors) | IMSIL P set | all four curves fit | Phase 5w |
+| the same | srim | 11-22 % too shallow on axis | Phase 5w |
+| 140 keV, room temperature, on axis, 6e13 and 5e15 (Posselt) | default rule | 20-33 % too shallow; wrong sign of the temperature effect at low dose | Phase 5w |
+| the same | IMSIL P set + weak rule, 15 A oxide | all 12 levels within 10.3 %; right sign | Phase 5w |
+| 80 keV, 5e14 (Tian Fig. 4; oxide not stated) | IMSIL P set + weak rule | 7/30: 2 %; on axis: 35 % too deep on a bare surface | Phase 5v |
+| second-hand SIMS, 15-100 keV (Cai phosphorus paper) | IMSIL P set | tail and off-axis right; first level off at 15 and 50 keV | Phase 5m |
+
+## Arsenic in (100) silicon (no channel stopping available)
+| Data | Setting | Result | Where |
+|---|---|---|---|
+| 1e12-1e13, 5 / 15 / 100 keV off axis (Cai Figs. 6, 8) | srim, no damage | fits (within 4-11 %) | Phases 5x, 5aa |
+| 1e12-1e13, on axis, 5-180 keV (Cai Figs. 5, 8) | srim, no damage | does not fit: too shallow at 5 and 15 keV (to -26 %), +14 to +18 % at 180 keV | Phases 5x, 5aa |
+| the same, 1e13 | srim + default rule | 34-47 % too shallow on axis; 12-22 % off axis at 15 keV | Phase 5x |
+| 50 keV, 1e14-5e14 (Tian Figs. 1, 2) | srim + default rule | 10-25 % too shallow off axis, 32 % near axis | Phases 5a, 5s |
+| the same | srim + weak rule | off axis 4-9 %; near axis 21 % too deep (bare) / 8 % too shallow (16 A oxide) | Phase 5v |
+
+## Amorphous layers (dose model)
+| Data | Setting | Result | Where |
+|---|---|---|---|
+| P 140 keV, 5e15: 280 nm by RBS/C (Posselt) | default criterion | 284-304 nm | Phase 5y |
+| As 15-180 keV, 5e14-8e15, RBS (Tian Fig. 3) | default criterion (0.2 of the atom density) | 11-17 % too thick | Phase 5z |
+| the same | criterion 0.4 | within 6 % at five of six points | Phase 5z |
+| As 50 keV, 1e14 (near threshold) | any criterion tested | too thick (22-65 % against RBS) | Phase 5z |
+| the same points by differential reflectometry | - | the two techniques disagree with each other; no criterion fits both | Phase 5z |
+| boron | default numbers | the model never reaches the criterion; Tian reports amorphisation near 7e15 | Phase 5y |
+
+## What this adds up to
+- Usable now, with stated limits: amorphous targets; boron at 5-150 keV on and off the <100> axis
+  with the preset, low and high dose (statistical dose model).
+- Close, awaiting a decision: phosphorus with the IMSIL stopping and the weak rule (needs a thin
+  oxide; never a complete pass).
+- Not solved: arsenic on axis (no channel stopping); boron along <110>; KADM for boron; the right
+  strength of the de-channeling rule as ONE number for all species (boron wants the default,
+  phosphorus and arsenic want less); the amorphisation criterion near threshold.
+- Blocked on papers: Hobler, J. Appl. Phys. 77, 3697 (1995); Simionescu et al., NIM B 100, 483 and
+  B 106, 47 (1995); Tian's thesis.

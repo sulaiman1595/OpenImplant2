@@ -1,6 +1,7 @@
 # OpenImplant 2
 
-Start with CLAUDE.md (project, rules, commands), CONTINUE.md (where the work stands), STATUS.md,
+Start with SCORECARD.md (one page: what has been checked against measurements and how well it fits),
+CLAUDE.md (project, rules, commands), CONTINUE.md (where the work stands), STATUS.md,
 SOURCES.md (every equation and parameter and its source) and FILES.md (file list).
 
 Two engines: a fast multi-core engine with TRIM (SRIM-2013) physics for amorphous targets, next to

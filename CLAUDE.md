@@ -53,6 +53,7 @@ README.md               short usage examples
 INVENTORY.md            Phase 0 report (what lunasrim / SRIM contain, sha256 of the inputs)
 PROVENANCE.md           every physics item -> source -> status, deliberate differences
 VALIDATION.md           all gate results, per phase
+SCORECARD.md            one page: every data set compared, setting, how well it fits (update with VALIDATION.md)
 BENCHMARKS.md           speed measurements (cloud machine and the PC; crystal engine on the PC)
 MISSING.md              sources and details still missing, per phase
 openimplant/            the simulator (package)

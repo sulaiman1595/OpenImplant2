@@ -2,7 +2,8 @@
 
 Purpose: lets a NEW session pick up the work without replaying the old conversation. Keep it short
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
-VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
+VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
+one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
 Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5aa, the crystal benchmark, the amorphous_density input and the crystal command line.
 
@@ -32,7 +33,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 
 ## Git
 - GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5aa, pushed with its phase
-  branches (latest: `cli-crystal`). Start the next phase on a new branch from master.
+  branches (latest: `scorecard`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources

@@ -720,3 +720,4 @@ Total files listed below: 589
 | `benchmarks/bench_crystal.py`, `bench_crystal_pc.log` | speed of the crystal engine (perfect crystal, dose model, options) on 1 / 8 / 16 threads; the PC run of 2026-11-15 |
 | `validation/amorphous_criterion/regress_gate4.log` | gate4 after adding implant_si(amorphous_density=...): identical to the reference |
 | `openimplant/__main__.py` | command line: `run` (TRIM.IN, amorphous) and `crystal` (implant into (100) Si: summary.json, profile.csv, damage.csv) |
+| `SCORECARD.md` | one page: every measured data set compared so far, the setting used and how well it fits, with the phase to look up |
