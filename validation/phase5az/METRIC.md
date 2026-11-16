@@ -41,3 +41,18 @@ If (c): the exposure is limited to damage-affected runs with few ions per step; 
 step, and a sample is re-run at 4,096 ions per step with its own addition to this METRIC before it is run.
 Earlier verdicts stand as logged; this phase reports "state then / state now / changed" as labelled additions.
 No code change. Any change of a default or of the guidance on ion numbers is the user's decision.
+
+## Addendum, written after steps 1-3 and before step 4 (2026-11-16)
+Known when this was written: steps 1-3 (subsets.log, seeds.log, screen.log). The reading "the single-run jackknife is
+erratic" was NOT one of the three fixed above; it was found afterwards.
+Step 4 (rerun.py), fixed here:
+- The levels screen.py found exposed are re-run with 16 times the ions, every setting as then: Phase 5k, Cai 7 / 30 at 15
+  and 35 keV with the preset set (819,200 ions; n_batches 50, no damage, 16 A oxide); Phase 5ar, Tian BF2 5e14 with model A
+  (1,638,400); Phase 5aw, Klein bare at 15 keV 0 / 9, 35 keV 0 / 9, 35 keV 30 / 4 (1,638,400). Judged with the tolerance of
+  their phase and honest errors (8 disjoint subsets / sqrt 8); borderline = within two honest errors. Reported as
+  "state then / state now"; the earlier verdicts stand as logged.
+- Phase 5ay re-judged with honest errors (the 1,638,400-ion runs; sd of the 16 subsets / 4).
+- The honest-error estimator checked on the 24 seed runs; how often the single-run jackknife is under half the true scatter.
+Step 4b (screen_generic.py): the phases not screened in step 3 (5af, 5ag, 5p, 5s, 5n, 5r, 5w, 5aj, 5am): honest relative
+errors of level depths from every cached run, and a count of logged deviations near a 10 % line. Approximate by design
+(it does not redo their comparisons); it says where to look.
