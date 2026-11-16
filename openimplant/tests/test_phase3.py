@@ -442,3 +442,6 @@ def test_hobler_murthy_fig_refuses_incomplete():
     b = C.simulate_si('As', 50, 0.0, 0.0, 400, thickness=6000.0, **kw, hobler_f='eq6', hobler_q=0.11, hobler_e_ref=1e5)
     c = C.simulate_si('As', 50, 0.0, 0.0, 400, thickness=6000.0, **kw, hobler_f='point', hobler_q=0.0)
     assert not np.array_equal(a.FIN, b.FIN) and not np.array_equal(a.FIN, c.FIN)
+    # the set printed in Bohmayr's dissertation (Table 2.5) is the figure reading with f = 0.40 and q = 0
+    s = C.simulate_si('As', 50, 0.0, 0.0, 400, thickness=6000.0, stopping='hobler', hobler_table='imsil')
+    assert np.array_equal(s.FIN, c.FIN)

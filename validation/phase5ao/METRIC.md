@@ -80,3 +80,28 @@ curves and analysis): i15 = eq6, q 0.18, E1 150 keV; i87 = eq6, q 0.245, E1 873 
 IMSIL's default rule would give if E1 lies between those energies; they are NOT IMSIL's arsenic set
 (E1 unknown; Hobler and Murthy themselves say q found this way "seem too high"). The statements
 above are unchanged: no winner, nothing adopted.
+
+## Addition 2: the arsenic set IS printed in an open source (found 2026-11-16; written BEFORE any result of this phase was read)
+W. Bohmayr, "Simulation der Ionenimplantation in kristalline Siliziumstrukturen", dissertation, TU Wien
+1995, section "Electronic stopping power Modell" (https://www.iue.tuwien.ac.at/phd/bohmayr/node37.html;
+text, eqs. 2.41-2.47 and Table 2.5 read in full, equations and table on the page images):
+- eqs. 2.42-2.47 are the model already coded (a_OR = a_I / 0.3, a = f a_OR, the p_max term of eq. 2.44,
+  x_nl = y_nl E^q limited to 1; the page prints "max" for the limit, a misprint, and "q > 0");
+- Table 2.5, "parameters of the electronic stopping power model after Hobler" (k_corr, f, q, y_nl [eV^-q]):
+  B, BF2: 1.50, 0.60, 0.12, 0.16;  P: 1.30, 0.55, 0.05, 0.25;  As: 1.00, 0.40, 0.00, 0.30.
+The phosphorus row is the set already in the code from Herzog et al. (y_nl 0.25 -> 0.26 there). The
+arsenic row agrees with the three values measured on the figures of Hobler and Murthy (1.0, 0.40,
+0.30) and supplies what was missing: q = 0, so no reference energy is needed. (The boron row is the
+1995 set; the code uses the later one printed by Hobler and Murthy.) The primary paper (Simionescu
+et al. 1995) is still not held; this is its set as tabulated in a dissertation of the same university
+and year. Against it: the IMSIL manual of 2021 gives f = 1.37 / Z1^(1/3) = 0.427 and an energy-dependent
+x_nl as today's defaults, so today's IMSIL does not use exactly this set.
+Consequence: the arsenic set (1.00, 0.40, 0.30, q = 0) goes into the 'imsil' table (CALIBRATION, R5,
+opt-in: stopping='hobler', hobler_table='imsil'). It is identical to set p0 of the table above.
+Statements added for it (and only for it):
+- on the curves A, B, C it is compared with srim: curves with every level within 10 %, largest deviation;
+- Part D (compare_dose.py): Posselt 2005, As 50 keV [001], 1.2e13 (102,400 ions), 7.6e13 and 1.3e14 (409,600),
+  oxide 5 A, default rule and weak rule, levels C / fluence = 10^4.5 ... 10^3.5 as in Phase 5al, srim and
+  the sourced set: reported the same way;
+- no preset and no default is changed by this phase: whether 'arsenic_weak' should use this stopping
+  is the user's decision, to be put to him with the numbers.

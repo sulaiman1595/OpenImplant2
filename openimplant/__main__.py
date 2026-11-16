@@ -119,7 +119,7 @@ def main(argv=None):
     c.add_argument('--no-damage', action='store_true', help='perfect crystal for every ion (low dose)')
     c.add_argument('--preset', default=None, help="named calibration: boron_imsil (boron), phosphorus_imsil (phosphorus), arsenic_weak (arsenic); see README.md for what each was checked against")
     c.add_argument('--stopping', default=None, help="srim (default), hobler, hobler_srim")
-    c.add_argument('--hobler-table', dest='hobler_table', default=None, help='imsil (boron, phosphorus); hobler1991, hobler1991_const (boron)')
+    c.add_argument('--hobler-table', dest='hobler_table', default=None, help='imsil (boron, phosphorus, arsenic); hobler1991, hobler1991_const (boron)')
     c.add_argument('--f-rec', dest='f_rec', type=float, default=None)
     c.add_argument('--n-sat', dest='n_sat', type=float, default=None, help='cm^-3')
     c.add_argument('--rho-dechannel', dest='rho_dechannel', type=float, default=None, help='cm^-3 (default 2e22)')

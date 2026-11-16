@@ -52,8 +52,15 @@ HOBLER_SI_HOE = {5: (1.750, 0.450, 0.050, 0.230), 7: (1.6861, 0.436, 0.318, 0.11
 # (0.25 in Hobler and Poetzl 1993, changed to 0.26 by Herzog et al.), q = 0.05.  CALIBRATION of IMSIL (R5).
 # c for phosphorus is not printed as a number: Hobler and Murthy Fig. 2 shows 0.8 <= c <= 1.35 for all
 # 3 <= Z1 <= 33; the lower bound 0.8 is used for the Bethe-Bloch guard only (it gives the largest change).
-HOBLER_IMSIL = {5: (1.5, 0.8, 0.15, 0.11), 15: (1.3, 0.55, 0.26, 0.05)}
-HOBLER_IMSIL_C = {5: 0.9, 15: 0.8}
+# Arsenic (Phase 5ao): W. Bohmayr, dissertation TU Wien 1995, Table 2.5 ("parameters of the electronic stopping
+# power model after Hobler"; https://www.iue.tuwien.ac.at/phd/bohmayr/node37.html, read in full, table and eqs.
+# 2.42-2.47 on the page images): k_corr = 1.00, f = 0.40, q = 0.00, y_nl = 0.30 eV^-q.  The same three values are
+# plotted by Hobler and Murthy 2000 (Figs. 1, 3: measured 0.994, 0.398, 0.295).  The primary paper (Simionescu et
+# al., NIM B 100, 483 (1995)) is not held.  CALIBRATION of IMSIL (R5); the IMSIL manual of 2021 gives other
+# defaults today (f = 1.37 / Z1^(1/3), energy-dependent x_nl).  c for arsenic: not measured (Fig. 2 of Hobler and
+# Murthy, interpolated line near 1.06); 0.8 is used for the Bethe-Bloch guard only, as for phosphorus.
+HOBLER_IMSIL = {5: (1.5, 0.8, 0.15, 0.11), 15: (1.3, 0.55, 0.26, 0.05), 33: (1.0, 0.40, 0.30, 0.0)}
+HOBLER_IMSIL_C = {5: 0.9, 15: 0.8, 33: 0.8}
 # Hobler and Poetzl, IEDM 1991, pp. 693-696 (read; eqs. 1-4 and the parameters on the page image): the
 # earlier boron calibration, from channeling experiments in <100> AND <110> silicon at 17 and 150 keV:
 # S_e = k sqrt(E), k = 1.5 k_L, a = f a_12 / 0.3 (a_12: screening length of the ZBL potential), pmax = 2.35 A;
@@ -68,7 +75,8 @@ HOBLER_1991_CONST = {5: (1.5, 0.8, 0.4, 0.0)}
 # the page image, validation/phase5ao/read_figs.py; the same reading gives 1.502 / 0.806 / 0.550 where the paper
 # prints 1.5 / 0.8 / 0.55): k/k_L = 0.994 -> 1.0, (k/k_L) x_nl = 0.295 -> x_nl = 0.30 ("a value for As determined
 # in [56]", Simionescu et al. 1995, not held), f point 0.398 -> 0.40 (eq. 6 gives 0.427).  Reading error about 0.01.
-# The set is INCOMPLETE: the paper states neither the energy E1 at which x_nl = 0.30 holds nor the exponent q for
+# (The complete set was then found in Bohmayr's dissertation, see HOBLER_IMSIL: this table is kept for the
+# sensitivity runs of Phase 5ao only.)  Taken from that paper alone the set is INCOMPLETE: it states neither the energy E1 at which x_nl = 0.30 holds nor the exponent q for
 # arsenic, nor which f goes with it; c has no measured point at Z1 = 33.  So hobler_q, hobler_e_ref and hobler_f
 # are REQUIRED inputs (R4) and nothing here is a verified arsenic parameter set.  (k/k_L, f point, x_nl at E1)
 HOBLER_MURTHY_FIG = {33: (1.0, 0.40, 0.30)}
@@ -327,7 +335,7 @@ class Setup(object):
                 raise ValueError("hobler_f, hobler_q and hobler_e_ref belong to hobler_table='hobler_murthy_fig' only")
             if hobler_table not in HOBLER_TABLES or (hobler_table not in HOBLER_FIXED and not fig and (
                     hobler_column not in ('f', 'a') or hobler_energy_unit not in ('eV', 'keV'))):
-                raise ValueError("stopping='%s': choose hobler_table ('imsil': boron, phosphorus; 'hobler1991' / 'hobler1991_const': boron, Hobler and Poetzl 1991; "
+                raise ValueError("stopping='%s': choose hobler_table ('imsil': boron, phosphorus, arsenic; 'hobler1991' / 'hobler1991_const': boron, Hobler and Poetzl 1991; "
                                  "'hobler_murthy_fig': arsenic, INCOMPLETE, needs hobler_f / hobler_q / hobler_e_ref; or "
                                  "'wittmann' / 'hoessinger', UNVERIFIED, which also need hobler_column ('f' or 'a') "
                                  "and hobler_energy_unit ('eV' or 'keV')) explicitly; see MISSING.md" % stopping)
