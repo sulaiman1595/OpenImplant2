@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5ao; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
+default unless it says so. Last updated 2026-11-16 (after Phase 5ap; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
 
 ## How to read the settings
 - srim = the default stopping (SRIM-2013), right for amorphous targets and off axis.
@@ -62,6 +62,16 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5ao; presets: bo
 |---|---|---|---|
 | B 35 keV 5.6e15 then As 50 keV; As 50 keV then B 35 keV; on axis (Posselt 2005): change of depth caused by the first implant | weak rule, 5 A oxide | the change: 5 of 6 curves within 10 % (mean 4-5 %). The second profile itself: boron after arsenic within 9 %, arsenic after boron off by up to 11-22 % | Phase 5ak |
 | the same | default rule | 0 of 6 (mean 13-28 %) | Phase 5ak |
+
+## Stated 10 nm oxide, 7 deg tilt (Bohmayr 1995; Phase 5ap): all three ions
+| Data | Setting | Result | Where |
+|---|---|---|---|
+| B 40 keV, 5e13 | boron_imsil | fits (within 6 %); default up to 11 % too shallow | Phase 5ap |
+| P 50 keV, 3e14 | phosphorus_imsil | five of six levels within 4 %, one at +14 +- 7 %; default 18-24 % too shallow in the tail | Phase 5ap |
+| As 50 keV, 1e14 | arsenic_weak | fits (within 8 %); default 10-12 % too shallow | Phase 5ap |
+| As 30 keV, 1e14, 30 deg tilt | any | 10-14 % too shallow, the same with every setting | Phase 5ap |
+| B 280 keV, 5e13 | default (the preset refuses above about 150 keV) | within 8 % | Phase 5ap |
+| B 5 and 10 keV, bare | default / boron_imsil | 13-30 % too deep against one SIMS curve; a second SIMS of the same implant lies deeper: no verdict | Phase 5ap |
 
 ## Arsenic in (100) silicon (channel stopping: opt-in since Phase 5ao, hobler_table='imsil'; rows say which stopping)
 | Data | Setting | Result | Where |

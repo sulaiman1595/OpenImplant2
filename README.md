@@ -137,6 +137,9 @@ What each was checked against (run with exactly these options unless a note says
   early (profiles end near 450 nm at 50 keV where the measurement runs past 500 nm); near a channel on a
   bare surface it overshoots (Tian 1e14 at 1 deg: +19 %); results move by tens of percent between 0 and 15 A
   of oxide. HIGHEST DOSE CHECKED: 5e14 off axis, 1.3e14 on axis: below typical source / drain doses.
+- **thick oxide** (Phase 5ap; Bohmayr 1995, 10 nm oxide stated, 7 deg tilt): boron_imsil fits B 40 keV, arsenic_weak
+  fits As 50 keV at 1e14, phosphorus_imsil is within 4 % at five of six levels of P 50 keV at 3e14; the default
+  is 9-24 % too shallow in the tails. As 30 keV at 30 deg tilt is 10-14 % too shallow with every setting.
 - **arsenic, optional channel stopping** (Phase 5ao; not part of any preset): `stopping='hobler', hobler_table='imsil'`
   (IMSIL's 1995 arsenic set, from Bohmayr's dissertation). Together with the weak rule (`rho_dechannel=2 * N_SI`)
   it repairs the deep tail (1-3 % instead of 11-17 % short on Posselt's curves) but puts the top of the

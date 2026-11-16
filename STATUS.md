@@ -617,3 +617,13 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Open for the user: whether preset 'arsenic_weak' should use this stopping (CONTINUE.md).
 - Also read: the IMSIL manual 2021 (confirms the boron and phosphorus stopping sets; gives f_rec
   defaults B 0.3, P 0.8, As 2.0) and Bohmayr's Table 2.6 (As: N_sat 5e22, f_rec 2.0).
+
+### Phase 5ap - Bohmayr's SIMS profiles with stated 10 nm oxide (branch phase5ap-bohmayr-sims)
+- Seven profiles digitised from the dissertation's figures (data/bohmayr1995).
+- boron_imsil fits B 40 keV (within 6 %); arsenic_weak fits As 50 keV (within 8 %); phosphorus_imsil
+  is within 4 % at five of six levels of P 50 keV (one level +14 +- 7 %); the default is 9-24 % too
+  shallow in all three tails.
+- As 30 keV at 30 deg tilt: every setting 10-14 % too shallow (not explained).
+- B 5 / 10 keV, bare: 13-30 % too deep against one SIMS curve; a second SIMS of the same implant lies
+  deeper; no verdict.
+- No code change.

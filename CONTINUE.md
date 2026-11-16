@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ao (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ap (2026-11-16).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -42,8 +42,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ao, pushed with its phase
-  branches (latest: `phase5ao-arsenic-hobler-murthy`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ap, pushed with its phase
+  branches (latest: `phase5ap-bohmayr-sims`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -119,12 +119,11 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
    Left: the question to the user above; then close the validation phase (README settings page).
    Lesson: the TU Wien dissertations (iue.tuwien.ac.at/phd/...) print tables as IMAGES; text search
    misses them. Open the img*.gif of a table in the browser. Other theses there may hold more.
-0c. NEW (survey of 2026-11-16, MISSING.md): Bohmayr's dissertation, chapter 6, has eight SIMS profiles
-   with STATED oxide, tilt and twist (B 5 / 10 / 40 / 280 keV, BF2 40 keV, P 50 keV, As 30 and 50 keV),
-   as GIF images. Next phase if the user allows saving the images: digitise, METRIC first, compare
-   with the three presets (and arsenic with the 'imsil' stopping). First read Fig. 2.7 (twist
-   reference) and the full-size titles (doses). Also there: an energy-density amorphisation
-   criterion (chapter 5, Maszara's data), relevant to decision 3, not read in full.
+0c. DONE in Phase 5ap: Bohmayr's seven SIMS profiles (10 nm oxide stated) digitised and compared: the
+   three presets hold (boron fits, arsenic 50 keV fits, phosphorus one level of six out); default too
+   shallow; As 30 keV at 30 deg tilt 10-14 % too shallow with every setting (open). Left from that
+   dissertation: the amorphisation chapter (energy-density criterion, Maszara's data; decision 3),
+   not read in full; BF2 40 keV (needs molecular ions in the crystal engine).
 1. (FZR-448 done: Phase 5aj.) Next: 1b or 4; or, new, see 3.
 1b. Park et al. 1991: Fig. 1 is left (15-80 keV at 7/30, bare against 22.5 nm oxide: crowded, noisy).
    Open from Phase 5ag: the bare 7/30 profile at 35 keV is 11-18 % too shallow with the preset two

@@ -168,6 +168,7 @@ python validation/phase5al/compare_as_tables.py   # Phase 5al (arsenic table rea
 python validation/phase5am/compare_cai_damage.py; python validation/phase5am/addition.py   # Phase 5am (arsenic candidates with damage against Cai), about 10 min
 bash validation/phase5an/regress.sh              # Phase 5an (presets phosphorus_imsil, arsenic_weak): tests and regression
 bash validation/phase5ao/regress.sh; python validation/phase5ao/read_figs.py; python validation/phase5ao/compare_fig.py; python validation/phase5ao/addition.py; python validation/phase5ao/compare_dose.py; python validation/phase5ao/lowdose.py   # Phase 5ao (arsenic channel stopping), about 1 h
+python validation/phase5ap/digitise.py; python validation/phase5ap/compare_bohmayr.py   # Phase 5ap (Bohmayr's SIMS profiles, 10 nm oxide), about 15 min; digitise.py needs the GIF figures in validation/phase5ap/runs/img
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

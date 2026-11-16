@@ -740,3 +740,5 @@ Total files listed below: 589
 | `validation/phase5an/seq_presets.py` (+ log) | Phase 5an addition: the Posselt 2005 sequences with the presets combined (1 of 6 curves) |
 | `validation/phase5ao/METRIC.md`, `read_figs.py` (+ log), `compare_fig.py`, `addition.py`, `compare_dose.py`, `lowdose.py` (+ logs, json), `regress.sh` (+ logs) | Phase 5ao: arsenic values from the figures of Hobler and Murthy 2000; the set printed in Bohmayr's dissertation; sensitivity and comparison with srim |
 | `data/hobler_murthy2000/points.csv` | marker positions measured on Figs. 1-3 of Hobler and Murthy 2000 |
+| `validation/phase5ap/METRIC.md`, `digitise.py` (+ log), `compare_bohmayr.py` (+ log, json) | Phase 5ap: seven SIMS profiles of Bohmayr's dissertation (stated oxide) against the default and the presets |
+| `data/bohmayr1995/*_sims.csv` | the digitised SIMS points (B 5, 10, 40, 280 keV; P 50 keV; As 30, 50 keV) |

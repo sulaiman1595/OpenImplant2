@@ -448,3 +448,14 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   (asked 2026-11-16). Open before use: the twist reference (Fig. 2.7, node21, an image not yet
   opened); the origin of the SIMS data (not stated on the pages read); whether "10 nm oxide" was
   measured or nominal.
+
+## Phase 5ap (2026-11-16)
+- Bohmayr's SIMS data: who measured them, whether the 10 nm oxide was measured, and where the depth
+  axis starts are not stated on the pages read.
+- As 30 keV, 30 deg tilt, 10 nm oxide: 10-14 % too shallow with every setting; cause not known.
+- B 5 and 10 keV: two SIMS measurements of the same implant (primary beam 0 and 40 deg) disagree by
+  more than the 10 % rule; only the 0 deg curve is digitised (the digitiser does not separate the
+  square markers reliably).
+- data/bohmayr1995 holds four stale files from the digitiser's development (B5_sims_circles.csv,
+  B5_sims_squares.csv, B10_sims_circles.csv, B10_sims_squares.csv), not in git and not used; they can
+  be deleted by hand.

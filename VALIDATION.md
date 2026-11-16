@@ -2588,3 +2588,39 @@ What the numbers show:
 - The default de-channeling rule fails with either stopping.
 Regression (regress.sh, run again after the last code change): 84 tests; gate4 identical to the
 reference log; three cached runs reproduced bit for bit. Nothing is a default, no preset is changed.
+
+## Phase 5ap - the SIMS profiles of Bohmayr's dissertation: stated oxide, tilt and twist (2026-11-16)
+Branch phase5ap-bohmayr-sims; METRIC.md committed before the runs. Seven SIMS profiles digitised from
+the GIF figures of chapter 6 (digitise.py; integrals 0.88-1.04 of the stated doses; reading error about
+1 pixel). 102,400 ions, oxide and angles as printed, depth from the oxide surface (assumed), deviation
+in depth at fixed concentrations, jackknife errors in the log (mostly 0.2-2 points).
+| curve | default | preset | note |
+|---|---|---|---|
+| B 40 keV, 5e13, 7 / 0 (printed 180), 10 nm oxide | -2, -7, -10, -9, -11 % | boron_imsil: -4, -6, 0, +1, +1 %: FITS | twist 45 instead: preset -6, -13, -7, +1, -1 % |
+| P 50 keV, 3e14, 7 / 0, 10 nm | +2, -2, -8, -18, -24 %, lowest level not reached | phosphorus_imsil: -1, +1, +2, 0, +14 +- 7, +4 %: five of six levels within 4 %, one miss | twist 45: -1, +1, +1, 0, +10, 0 % |
+| As 50 keV, 1e14, 7 / 0, 10 nm | -1, -10, -12 % | arsenic_weak: -3, -8, -7 %: FITS; 'imsil' stopping + weak rule: -5, -10, -8 %: FITS | twist 45: the same within 2 points |
+| As 30 keV, 1e14, 30 / 0, 10 nm | -10, -13 % | arsenic_weak -12, -12 %; 'imsil' + weak -13, -13 % | every setting 10-14 % too shallow |
+| B 280 keV, 5e13, 7 / 63, 10 nm (no verdict) | +8, +6, +2, -3, -6 % (within 10 %) | boron_imsil REFUSES (Bethe-Bloch guard, 1.9 %) | - |
+| B 5 keV, 5e13, 7 / 22, no oxide (no verdict) | +30, +25, +19, +9, -2 % | boron_imsil +28, +22, +17, +13, +4 % | with 15 A oxide +26 to +14 % |
+| B 10 keV, the same (no verdict) | +25, +18, +13, +2 % | boron_imsil +20, +15, +13, +6 % | with 15 A oxide +26 to +16 % |
+Verdicts fixed beforehand (nominal rows): boron_imsil fits its curve (1 of 1); arsenic_weak fits 1 of 2;
+the Phase 5ao option ('imsil' stopping + weak rule) fits 1 of 2; phosphorus_imsil does not fit by the
+rule (one level of six at +14 +- 7 %); the default fits none of the four.
+What the numbers show:
+- First comparison with a thick, stated oxide (10 nm). The presets hold: boron within 6 %, arsenic
+  at 50 keV within 8 %, phosphorus within 4 % at five of six levels. The default is 9-24 % too
+  shallow in the tails of all three ions, the same direction as on the thin-oxide data.
+- So the weak de-channeling rule is not an artefact of the unknown thin oxides of the earlier data:
+  with 10 nm of oxide stated it is still needed for phosphorus (3e14) and arsenic (1e14).
+- Arsenic 30 keV at 30 deg tilt: all three settings are 10-14 % too shallow and equal to each
+  other, so this is not the dose model or the channel stopping. Not explained: at this energy much
+  of the profile lies within 30-50 nm, where the oxide thickness, the depth origin of the SIMS and
+  its surface transient all matter (the dissertation's own simulation is also too shallow in the
+  tail of this figure).
+- Boron 5 and 10 keV on a bare surface: 13-30 % too deep at the upper levels against the SIMS
+  curve digitised. The figures show a second SIMS measurement of the same implants (primary beam at
+  40 deg) that lies clearly deeper than the first; the simulation is nearer to that one. No verdict
+  (as fixed); the data cannot decide at the 10 % level.
+- Twist: with 45 instead of 0 the boron curve changes by up to 7 points at one level, phosphorus and
+  arsenic by less than 4.
+No code was changed in this phase.
