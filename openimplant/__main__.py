@@ -38,7 +38,7 @@ def _crystal(a):
     if n % a.steps:
         n += a.steps - n % a.steps                      # n_ions must be a multiple of the dose steps
     r = C.implant_si(a.ion, a.kev, a.dose, tilt=a.tilt, twist=a.twist, n_ions=n, depth=a.depth, oxide=a.oxide,
-                     damage=not a.no_damage, n_batches=a.steps, threads=a.threads, divergence=a.divergence, **kw)
+                     damage=not a.no_damage, n_batches=a.steps, threads=a.threads, divergence=a.divergence, divergence_model=a.divergence_model, **kw)
     F = r.FIN
     stopped = F[:, 4] == 0
     x = F[stopped, 0]
@@ -116,6 +116,7 @@ def main(argv=None):
     c.add_argument('--twist', type=float, default=30.0)
     c.add_argument('--oxide', type=float, default=0.0, help='amorphous SiO2 on top, A')
     c.add_argument('--divergence', type=float, default=0.0, help='beam divergence, degrees')
+    c.add_argument('--divergence-model', default='gaussian', choices=['gaussian', 'cone'], help="'gaussian' (default: --divergence is a standard deviation) or 'cone' (--divergence is the half angle)")
     c.add_argument('--temperature', type=float, default=None, help='K (default 300)')
     c.add_argument('-n', '--ions', type=int, default=102400)
     c.add_argument('-t', '--threads', type=int, default=None)

@@ -492,7 +492,7 @@ class CrystalResult(object):
 
 
 def simulate_si(ion, energy_kev, tilt=0.0, twist=0.0, n_ions=2000, thickness=1.0e7, divergence=0.0,
-                threads=None, chunk=64, seed=(0, 0), **kw):
+                threads=None, chunk=64, seed=(0, 0), divergence_model='gaussian', **kw):
     """Ions into bare, perfect (100) silicon (no oxide, no damage).  Result coordinates:
     x depth, y perpendicular to the primary flat, z parallel to it ([011], Hoessinger
     sect. 2.2.4); tilt/twist as in engine.beam_directions.  Keywords of Setup:
@@ -502,7 +502,7 @@ def simulate_si(ion, energy_kev, tilt=0.0, twist=0.0, n_ions=2000, thickness=1.0
     st = Setup(ion, energy_kev, thickness, **kw)
     n = int(n_ions)
     s = _rng.default_seeds(*seed)
-    D = beam_directions(n, tilt, twist, divergence, s)[:, :3]
+    D = beam_directions(n, tilt, twist, divergence, s, divergence_model)[:, :3]
     t0 = time.perf_counter()
     FIN, T, S = st.run(D, np.full(n, st.e0), s, 0, threads=threads, chunk=chunk)
     return CrystalResult(FIN, T, S, n, chunk, time.perf_counter() - t0, numba.get_num_threads(), st.thickness, st.info)
@@ -617,7 +617,7 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
                damage=True, f_rec=None, n_sat=None, n_batches=400, threads=None, chunk=64, seed=(0, 0),
                divergence=0.0, damage_model='mcimpl', amorphous_at=None, rho_dechannel=None,
                dechanneling='partner', vacancy_sites=None, amorphous_density=None, prior_damage=None,
-               prior_rule=None, bf2_damage=None, **kw):
+               prior_rule=None, bf2_damage=None, divergence_model='gaussian', **kw):
     """Implant `dose` (cm^-2) into (100) silicon, optionally through an amorphous SiO2 layer
     of thickness `oxide` (A), with damage accumulation (see RECOMB_SI above).
 
@@ -721,7 +721,7 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
         raise ValueError('give depth (A): thickness of the simulated crystal and of the damage grid')
     st = Setup(ion, energy_kev, depth, damage_constants='mcimpl', **kw)
     s = _rng.default_seeds(*seed)
-    D = beam_directions(n, tilt, twist, divergence, s)
+    D = beam_directions(n, tilt, twist, divergence, s, divergence_model)
     E = np.full(n, st.e0)
     lat = np.zeros((n, 2))
     FINALL = np.zeros((n, 5))
@@ -730,7 +730,7 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
         from . import engine
         from .validation import cases
         ti = cases.trim_input(ion, energy_kev, [('SiO2', float(oxide))], 1, tilt, float(oxide))
-        ro = engine.simulate(ti, n_ions=n, threads=threads, chunk=chunk, seed=s, twist=twist, divergence=divergence)
+        ro = engine.simulate(ti, n_ions=n, threads=threads, chunk=chunk, seed=s, twist=twist, divergence=divergence, divergence_model=divergence_model)
         F = ro.FIN
         through = F[:, 4] == 2
         # back to the oxide / silicon interface along the exit direction
@@ -911,7 +911,8 @@ class KadmResult(object):
 
 def implant_kadm(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_windows=32, depth=3000.0, flux=1e-3,
                  window_cells=10, temperature=300.0, r_c=None, pa=None, kcap=3_000_000, amorph_cell=2.0,
-                 maxhops=2_000_000_000, threads=None, seed=(0, 0), divergence=0.0, amorphous_is_si=False, **kw):
+                 maxhops=2_000_000_000, threads=None, seed=(0, 0), divergence=0.0, amorphous_is_si=False,
+                 divergence_model='gaussian', **kw):
     """Implant `dose` (cm^-2) into bare (100) silicon with the kinetic accumulative damage
     model.  Each implant window (window_cells x window_cells lattice constants, periodic
     sideways) receives n = dose x area real ions, one after another, with defect diffusion
@@ -940,7 +941,7 @@ def implant_kadm(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_windows=32, dept
     st.kadm_args = (1, G, int(kcap), float(r_c) * A_SI, float(dt), int(maxhops))
     n = nper * n_windows
     s = _rng.default_seeds(*seed)
-    D = beam_directions(n, tilt, twist, divergence, s)[:, :3]
+    D = beam_directions(n, tilt, twist, divergence, s, divergence_model)[:, :3]
     t0 = time.perf_counter()
     FIN, T, S = st.run(D, np.full(n, st.e0), s, 0, threads=threads, chunk=nper)
     return KadmResult(FIN=FIN, T=T, S=S, n_windows=n_windows, ions_per_window=nper, window_area_cm2=area,

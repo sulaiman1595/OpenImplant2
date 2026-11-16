@@ -182,7 +182,7 @@ class Result(object):
         return f[f[:, 4] == 0][:, :3]
 
 
-def beam_directions(n, tilt_deg, twist_deg=0.0, divergence_deg=0.0, seed=(1, 1)):
+def beam_directions(n, tilt_deg, twist_deg=0.0, divergence_deg=0.0, seed=(1, 1), divergence_model='gaussian'):
     """Direction rows (cx, cy, cz, sine) for n ions.
 
     x is the depth (wafer normal, into the target).  tilt = angle between the
@@ -196,7 +196,18 @@ def beam_directions(n, tilt_deg, twist_deg=0.0, divergence_deg=0.0, seed=(1, 1))
     divergence_deg (OFF = 0): standard deviation of two independent Gaussian
     angular deviations of each ion about the beam axis.  This is a definition
     of the input, not a model taken from a source.
+
+    divergence_model (Phase 5be; default 'gaussian' = the above, unchanged):
+    'cone': the directions are spread isotropically (uniform in solid angle) within a
+    cone of half angle divergence_deg about the beam axis, the first of the two models
+    of UT-MARLOWE described by Klein, Park, Tasch, IEEE Trans. Electron Devices 39, 1614
+    (1992), p. 1615 ("spreads the incoming ion beam isotropically within a cone defined
+    by the divergence angle"; 'uniform in solid angle' is this code's reading of
+    'isotropically').  Their second model (Gaussian with the divergence as the three-sigma
+    angle) is the default model with divergence_deg = angle / 3.
     """
+    if divergence_model not in ('gaussian', 'cone'):
+        raise ValueError("divergence_model must be 'gaussian' or 'cone'")
     PI = 3.1415926                       # TRIM's pi, so that tilt = TRIM's angle
     a = (tilt_deg * PI) / 180.0
     D = np.zeros((n, 4))
@@ -215,6 +226,15 @@ def beam_directions(n, tilt_deg, twist_deg=0.0, divergence_deg=0.0, seed=(1, 1))
     e1 = np.array([-np.sin(a), np.cos(a) * np.cos(t), np.cos(a) * np.sin(t)])
     e2 = np.cross(b, e1)
     g = np.random.default_rng([int(seed[0]), int(seed[1]), 2026])
+    if divergence_model == 'cone':
+        ca = np.cos(np.deg2rad(divergence_deg))
+        ct = 1.0 - g.random(n) * (1.0 - ca)          # cos(polar angle) uniform in [cos a, 1]: uniform in solid angle
+        ph = 2.0 * np.pi * g.random(n)
+        st = np.sqrt(np.maximum(1.0 - ct * ct, 0.0))
+        v = ct[:, None] * b + (st * np.cos(ph))[:, None] * e1 + (st * np.sin(ph))[:, None] * e2
+        D[:, :3] = v
+        D[:, 3] = np.sqrt(np.abs(1.0 - v[:, 0] ** 2))
+        return D
     d = np.deg2rad(divergence_deg) * g.standard_normal((n, 2))
     v = b + np.tan(d[:, :1]) * e1 + np.tan(d[:, 1:]) * e2
     v /= np.linalg.norm(v, axis=1)[:, None]
@@ -224,7 +244,7 @@ def beam_directions(n, tilt_deg, twist_deg=0.0, divergence_deg=0.0, seed=(1, 1))
 
 
 def simulate(ti, n_ions=None, threads=None, chunk=64, seed=None, sequential=False,
-             twist=0.0, divergence=0.0):
+             twist=0.0, divergence=0.0, divergence_model='gaussian'):
     """Run `n_ions` histories of the TRIM calculation `ti` (a lunasrim
     TrimInput or the path of a TRIM.IN file).
 
@@ -242,7 +262,7 @@ def simulate(ti, n_ions=None, threads=None, chunk=64, seed=None, sequential=Fals
     s1, s2 = _rng.default_seeds(ti.seed1, ti.seed2) if seed is None else _rng.default_seeds(*seed)
     j1, j2 = _rng.jump_multipliers()
     args = tg.kernel_args()
-    DIR = beam_directions(n, ti.angle, twist, divergence, (s1, s2))
+    DIR = beam_directions(n, ti.angle, twist, divergence, (s1, s2), divergence_model)
     FIN = np.zeros((n, 8))
     if sequential:
         # units=True: tallies kept per `chunk` ions (random stream carried on).

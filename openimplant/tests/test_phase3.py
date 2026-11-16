@@ -498,3 +498,24 @@ def test_ced_energy_criterion():
         C.implant_si('BF2', 40, 5e14, bf2_damage='bohmayr', **kw).amorphous_layers(criterion='energy')
     with pytest.raises(ValueError):
         C.implant_si('Sb', 70, 5e14, f_rec=2.0, n_sat=5e22, **kw).amorphous_layers(criterion='energy')
+
+
+def test_cone_divergence_directions():
+    """Phase 5be: divergence_model='cone' spreads the beam uniformly in solid angle within the half angle;
+    the default model is untouched and an unknown model is refused."""
+    import pytest
+    from openimplant.engine import beam_directions
+    n = 200000; a = np.deg2rad(0.5)
+    for tilt, twist in ((0.0, 0.0), (7.0, 30.0)):
+        axis = beam_directions(1, tilt, twist)[0, :3]
+        D = beam_directions(n, tilt, twist, 0.5, (3, 4), 'cone')[:, :3]
+        assert np.allclose(np.linalg.norm(D, axis=1), 1.0)
+        c = D @ axis
+        assert c.min() >= np.cos(a) - 1e-12                       # inside the cone
+        u = (1.0 - c) / (1.0 - np.cos(a))                         # uniform in solid angle <=> uniform in cos
+        assert abs(u.mean() - 0.5) < 0.005 and abs(np.mean(u < 0.25) - 0.25) < 0.005
+        assert np.linalg.norm(D.mean(0) / np.linalg.norm(D.mean(0)) - axis) < 1e-4
+    g0 = beam_directions(1000, 7.0, 30.0, 0.5, (3, 4))
+    assert np.array_equal(g0, beam_directions(1000, 7.0, 30.0, 0.5, (3, 4), 'gaussian'))
+    with pytest.raises(ValueError):
+        beam_directions(10, 0.0, 0.0, 0.5, (1, 1), 'box')
