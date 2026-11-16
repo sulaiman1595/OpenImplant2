@@ -52,7 +52,7 @@ def depth_of(p, col, row):
     return a * col + b
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     g = np.asarray(pdfium.PdfDocument(PDF)[2].render(scale=400 / 72, grayscale=True).to_pil()) < 128
     # the diamonds are hollow: fill the small enclosed holes (under 200 px; larger enclosed areas are regions between
     # curves), then remove everything thinner than 7 px (lines, text strokes, ticks)

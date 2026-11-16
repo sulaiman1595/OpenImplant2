@@ -703,3 +703,6 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Preset, bare, off axis: 4 of 8 curves fitted; misses of 10.6-14 %. With a 15 A oxide (sensitivity): 8 of 8
   within 8 %. On axis: 15 keV within 7 %, 35 keV 3-10 % too deep; default 11-21 % too shallow.
 - No 20-30 % shortfall as against the Surrey wafers: those remain the odd data set (Phase 5av).
+- Phase 5aw additions: with a 15 A oxide the on-axis curves fit too (within 5 %): all twelve within 8 %, one cell
+  uncertain; with 0.5 deg divergence 6 of 8 bare; the oxide is not stated, so this is a sensitivity, not a verdict.
+  The overlay of the crossings was not inspected (context limit of the session): do it first in a new session.

@@ -76,6 +76,10 @@ refs/uploaded_2026-11-16 (not in git), NOT READ until the user says how they wer
 download-site tag; project rule). If cleared, the first to use: Yang et al. (arsenic against tilt and rotation: the
 tilted-arsenic question of Phase 5ap) and Gupta et al. (BF2 against tilt and rotation: tests the BF2 option of Phase 5ar).
 
+FIRST THING in a new session (left undone at the context limit, 2026-11-16): open validation/phase5aw/runs/overlay_fig3.png and
+overlay_fig4.png (re-create with python validation/phase5aw/addition.py) and check the 36 crossings by eye, above all Fig. 4(b),
+tilt 4, 1e16 (376 or 401 nm). Then ask the user about the fourteen uploaded papers (above).
+
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
 "read CONTINUE.md and continue". Do not resume the old conversation (it is very long).

@@ -1,0 +1,17 @@
+(1) on axis with a 15 A oxide, preset boron_imsil: depth (nm) at 1e17, 10^16.5, 1e16 and deviation from SIMS
+   15 keV, oxide  0 A: 269.8 (+6.5 %) | 280.9 (+0.2 %) | 288.4 (-2.6 %) | simulated maximum 5.63e+17
+   15 keV, oxide 15 A: 244.0 (-3.7 %) | 267.1 (-4.7 %) | 281.1 (-5.0 %) | simulated maximum 6.91e+17
+   35 keV, oxide  0 A: 444.6 (+10.4 %) | 459.4 (+6.1 %) | 469.1 (+2.7 %) | simulated maximum 4.13e+17
+   35 keV, oxide 15 A: 423.0 (+5.0 %) | 445.6 (+2.9 %) | 457.6 (+0.2 %) | simulated maximum 3.56e+17
+
+(2) highest point of the SIMS bands in each panel (the 4 / 9 deg curves; depth window 20-150 nm) and the 0 deg plateau; simulated maxima for comparison
+   fig3a (15 keV, rotation 0): top of the SIMS bands at 10^18.00 = 1.00e+18 cm^-3
+   fig3b (15 keV, rotation 30): top of the SIMS bands at 10^18.00 = 1.00e+18 cm^-3
+   fig4a (35 keV, rotation 0): top of the SIMS bands at 10^17.83 = 6.83e+17 cm^-3
+   fig4b (35 keV, rotation 30): top of the SIMS bands at 10^17.94 = 8.64e+17 cm^-3
+   simulated, preset, 15 keV, tilt 0, rotation 0: maximum 5.51e+17 cm^-3
+   simulated, preset, 15 keV, tilt 9, rotation 30: maximum 1.34e+18 cm^-3
+   simulated, preset, 35 keV, tilt 0, rotation 0: maximum 4.13e+17 cm^-3
+   simulated, preset, 35 keV, tilt 9, rotation 30: maximum 8.09e+17 cm^-3
+
+(3) overlays written: runs/overlay_fig3.png, runs/overlay_fig4.png (red 0 deg, green 4 deg, blue 9 deg)

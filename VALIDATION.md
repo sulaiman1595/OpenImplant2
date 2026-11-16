@@ -3041,3 +3041,20 @@ What the numbers show:
   Klein 15 keV at 4 and 9 deg) are met within 6-14 % or better, and one (Claudio 10 keV at 15 and 30 deg) is
   not. That leaves the Surrey crystalline wafers as the odd ones, without explaining them.
 No code change; nothing adopted.
+
+ADDITIONS after the result (Phase 5aw, addition.py; review points):
+- On axis with the same 15 A oxide (preset): 15 keV -4, -5, -5 % (bare +7, 0, -3 %); 35 keV +5, +3, 0 % (bare +10.4, +6, +3 %).
+  So with a 15 A oxide all twelve curves, on and off axis, are within 8 %; bare, the on-axis rows have no verdict
+  and four of the eight off-axis ones miss. The other side: on the bare 10 keV curve of Bohmayr (Phase 5ap) a 15 A
+  oxide made the preset worse (from +13-20 % to +16-26 % too deep). The oxide of these wafers is not stated.
+- Beam divergence 0.5 deg (preset, bare): 6 of 8 off-axis curves fitted, not 4: the 35 keV misses at +10.6 % and
+  -11.0 % are marginal (they flip inside the tolerance); the two 15 keV rotation-30 misses (11-14 %) stay.
+- Absolute scale of the SIMS (not checked before the comparison): highest SIMS band about 1.0e18 or more at 15 keV
+  (the reading is capped at the top tick) and 6.8e17 / 8.6e17 at 35 keV; simulated maxima off axis 1.34e18 (15 keV,
+  9 / 30) and 8.1e17 (35 keV, 9 / 30). The scales agree within about 6 % at 35 keV and 30 % at 15 keV; no dose
+  integral could be formed from the figure, so the fixed levels rest on the figure's axis as printed.
+- NOT inspected: the overlay of the 36 crossings on the page (written to runs/overlay_fig3.png, overlay_fig4.png).
+  One cell is uncertain: Fig. 4(b), tilt 4, 1e16: runs at 376 and 401 nm, the second taken as an arrow fragment; if it
+  is the curve, the oxide row there is -11 % and "all twelve within 8 %" becomes eleven.
+- Correction of a sentence above: Bohmayr's 10 keV curve is met within 6 % at the level compared in Phase 5av, but its
+  upper levels are 13-30 % too deep (Phase 5ap); it is not "met within 6-14 % or better".
