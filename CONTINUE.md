@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ag (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ah (2026-11-16).
 
 ## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
 1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
@@ -35,8 +35,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ag, pushed with its phase
-  branches (latest: `phase5ag-park-35kev`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ah, pushed with its phase
+  branches (latest: `phase5ah-herzog-panels`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -100,13 +100,18 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
 ## Next steps (start at the top)
-1. Herzog et al. 1995, the panels not yet digitised (see 2 below): do this first.
+1. FZR-448 (see 3 below): do this first.
 1b. Park et al. 1991: Fig. 1 is left (15-80 keV at 7/30, bare against 22.5 nm oxide: crowded, noisy).
    Open from Phase 5ag: the bare 7/30 profile at 35 keV is 11-18 % too shallow with the preset two
    decades below its maximum; the range comes from Figs. 6 and 8 of the paper labelling the same two
    curves in opposite ways (MISSING.md; J. Electrochem. Soc. 138, 2107 (1991) would settle it).
-2. Herzog et al. 1995, the panels not yet digitised: b ((110) wafer at 38 deg), e ((111) plane), f
-   ([211]); phosphorus 25 keV, three doses; tests planar and minor-axis channeling with the IMSIL P set.
+2. Herzog et al. 1995 panels b, e, f: lowest dose DONE (Phase 5ah: b fits with 10 A oxide; {111} plane
+   and [211]: shape and maximum range right, shoulder height off by up to 1.5-2; no fit by the 10 %
+   rule). Left: the mid and high doses of b, e, f; rows with beam divergence. Phase 5ah also showed
+   that the Phase 5n fit of panel a (tilt 7) needs twist 0; the paper gives no rotation reference.
+   For a (110) or (111) wafer emulated on the (100) crystal: oxide AND dose passed to implant_si are
+   multiplied by cos(tilt in this code) / cos(wafer tilt); depth = projection on the wafer normal
+   (validation/phase5ah/supplement.py).
 3. FZR-448 (Posselt et al., "Multiple implantations into Si", pp. 29-32 of HZDR-Publications-1013): B
    35 keV and As 50 keV with a 0.5 nm oxide stated (HF clean). First check that its figures show single
    implants with a stated tilt; if so, an arsenic data set with a stated surface.

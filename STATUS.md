@@ -500,3 +500,17 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   channeling behind the randomising oxide: preset 87-93 % of the measured size.
 - Open: the bare 7/30 tail at 35 keV (11-18 % short here; Cai's 7/30 curves at 15-35 keV are -5 to -10 %,
   inside the tolerance); at 80 keV it fits.
+
+### Phase 5ah - phosphorus 25 keV, (110) wafers off axis (Herzog et al. 1995, panels b, e, f) (branch phase5ah-herzog-panels)
+- Lowest-dose curves of panels b (7 deg from [100]), e ({111} plane), f ([211]) digitised; the (110)
+  wafer emulated on the (100) crystal (depth = projection on [110]).
+- Pre-set rule (every level within 10 %): nothing fits all three panels. b fits with 10 A oxide (weak
+  rule, no damage, srim); e and f fit with nothing.
+- e and f: shape and end of the channeled shoulder right with the IMSIL P set (end within 2 %); the
+  height of the shoulder off by up to 1.5-2 (oxide, de-channeling rule, divergence: not separable).
+  srim: shoulder 30 % too short along [211].
+- Emulation error found and corrected after the first result (damage dose must be scaled like the
+  oxide); verdicts unchanged.
+- CAVEAT ADDED TO PHASE 5n: the fit of panel a (tilt 7) holds for twist 0 only (beam in a {110}
+  plane); at twist 45 it is 22-33 % too shallow; the paper does not give the rotation reference.
+- Not done: mid and high dose of b, e, f; beam divergence rows.

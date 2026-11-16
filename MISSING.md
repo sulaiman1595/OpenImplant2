@@ -348,3 +348,10 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   not with the solid one (0.02 um shallower). One figure has the two labels exchanged; which, cannot
   be read from the paper. Would be settled by the journal version (Park, Klein, Tasch, Ziegler,
   J. Electrochem. Soc. 138, 2107 (1991), their ref. [2]), not held.
+
+## Phase 5ah (2026-11-16)
+- Herzog et al. 1995: the reference direction of "rotate" is not given, for the (100) wafers either.
+  For panel a (tilt 7, rotate 0) the simulated tail moves by 25-30 % between twist 0 and twist 45.
+  The three verbal descriptions of b, e, f cannot follow from one rotation reference (METRIC.md).
+- Herzog et al. 1995: beam divergence not given; oxide not given (as Phase 5n); whether the dose at
+  38 / 30 deg tilt is per wafer area is not said (integrals of the SIMS curves do not suggest otherwise).

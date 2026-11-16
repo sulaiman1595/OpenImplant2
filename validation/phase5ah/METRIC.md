@@ -45,3 +45,8 @@ Known: Phase 5n (panels a, c, d at the lowest dose: P1 fits a and d without oxid
 were looked at, including the paper's IMSIL staircases, which follow the SIMS in all three panels.
 The data-only ratio b / a was computed before this file was written: 0.75, 0.70, 0.69 at 1e18, 3e17,
 1e17. No simulation has been compared with panels b, e, f. Expected outcome: not known.
+
+## Additions after the result was seen (2026-11-16; validation/phase5ah/supplement.py)
+The damage dose of the emulation was not scaled (it must be, like the oxide): re-run and reported next
+to the pre-set table; SIMS integrals against the dose; overlays of the simulated profiles. See
+VALIDATION.md. The pre-set verdicts are those of compare_bef.log.

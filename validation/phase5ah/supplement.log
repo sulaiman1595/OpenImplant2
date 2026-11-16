@@ -1,0 +1,31 @@
+Phase 5ah supplement (additions after the pre-set comparison)
+
+=== 1. data only: integral of the digitised SIMS curve (trapezium, over the digitised depth range) / stated dose
+   panel a: digitised from 0.009 to 0.295 um; integral 7.5e+12 cm^-2 = 0.58 x dose; cos(tilt) = 0.99
+   panel b: digitised from 0.008 to 0.297 um; integral 8.16e+12 cm^-2 = 0.68 x dose; cos(tilt) = 0.79
+   panel e: digitised from 0.016 to 0.486 um; integral 1.02e+13 cm^-2 = 0.68 x dose; cos(tilt) = 0.98
+   panel f: digitised from 0.026 to 0.372 um; integral 8.17e+12 cm^-2 = 0.63 x dose; cos(tilt) = 0.87
+
+=== 2. damage dose corrected for the emulation (dose to implant_si = dose x cos(tilt code) / cos(wafer tilt)); nominal directions
+--- oxide 0 A
+panel b: factor 1.260 | levels 1e+18 3e+17 1e+17 | SIMS 475 700 983 A
+   P1 REF   491 +- 1 (+3.2 +- 0.2 %; 12559) | 659 +- 2 (-5.9 +- 0.3 %; 4248) | 828 +- 6 (-15.7 +- 0.6 %; 1782)
+   P1 W     485 +- 1 (+2.2 +- 0.2 %; 12700) | 654 +- 3 (-6.5 +- 0.5 %; 4441) | 831 +- 4 (-15.5 +- 0.4 %; 1848)
+panel e: factor 0.779 | levels 1e+18 3e+17 1e+17 | SIMS 557 932 1656 A
+   P1 REF   633 +- 4 (+13.6 +- 0.7 %; 28081) | 1003 +- 6 (+7.7 +- 0.7 %; 14435) | 1795 +- 18 (+8.4 +- 1.1 %; 5728)
+   P1 W     562 +- 2 (+0.8 +- 0.4 %; 41207) | 1082 +- 11 (+16.1 +- 1.2 %; 23060) | 2663 +- 26 (+60.8 +- 1.6 %; 3430)
+panel f: factor 0.943 | levels 3e+17 1e+17 3e+16 | SIMS 1028 2284 3681 A
+   P1 REF   1382 +- 9 (+34.5 +- 0.9 %; 24521) | 2826 +- 52 (+23.8 +- 2.3 %; 5133) | 3703 +- 10 (+0.6 +- 0.3 %; 445)
+   P1 W     1564 +- 24 (+52.2 +- 2.3 %; 37680) | 3641 +- 19 (+59.5 +- 0.8 %; 1770) | 3935 +- 7 (+6.9 +- 0.2 %; 282)
+--- oxide 10 A
+panel b: factor 1.260 | levels 1e+18 3e+17 1e+17 | SIMS 475 700 983 A
+   P1 REF   498 +- 1 (+4.7 +- 0.3 %; 13274) | 672 +- 2 (-3.9 +- 0.3 %; 4760) | 853 +- 6 (-13.2 +- 0.6 %; 2030)
+   P1 W     490 +- 1 (+3.1 +- 0.3 %; 14634) | 681 +- 3 (-2.6 +- 0.4 %; 5295) | 899 +- 5 (-8.5 +- 0.5 %; 2092)   within 10 % at every level
+panel e: factor 0.779 | levels 1e+18 3e+17 1e+17 | SIMS 557 932 1656 A
+   P1 REF   629 +- 3 (+12.8 +- 0.5 %; 23214) | 942 +- 4 (+1.1 +- 0.4 %; 11346) | 1429 +- 13 (-13.7 +- 0.8 %; 5634)
+   P1 W     605 +- 2 (+8.6 +- 0.4 %; 30937) | 989 +- 7 (+6.1 +- 0.8 %; 16843) | 1926 +- 44 (+16.3 +- 2.7 %; 6011)
+panel f: factor 0.943 | levels 3e+17 1e+17 3e+16 | SIMS 1028 2284 3681 A
+   P1 REF   1083 +- 8 (+5.3 +- 0.8 %; 17312) | 1876 +- 13 (-17.8 +- 0.6 %; 6792) | 3210 +- 59 (-12.8 +- 1.6 %; 834)
+   P1 W     1211 +- 7 (+17.8 +- 0.7 %; 25413) | 2768 +- 19 (+21.2 +- 0.8 %; 4768) | 3599 +- 14 (-2.2 +- 0.4 %; 519)
+
+=== 3. overlays written: overlays/sim_panel_b.png, sim_panel_e.png, sim_panel_f.png

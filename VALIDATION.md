@@ -2049,3 +2049,70 @@ What the numbers show:
 - The same kind of inconsistency between figures, smaller, at 80 keV: the 40 nm 0/0 curve reads
   0.529 um at 3e17 in Fig. 2 and 0.544 um in Fig. 7. It does not change Phase 5af (the preset stays
   within about 8 % either way).
+
+## Phase 5ah - phosphorus 25 keV into (110) wafers off the [110] axis: Herzog et al. 1995, panels b, e, f (2026-11-16)
+Branch phase5ah-herzog-panels. METRIC.md, the digitised lowest-dose curves (data/herzog1995/b_, e_,
+f_sims_lowdose.csv) and the script were committed before the comparison (18db832). Logs:
+validation/phase5ah/compare_bef.log (pre-set), supplement.log (additions made after it was seen).
+The (110) wafer is emulated on the (100) crystal: beam direction converted to tilt / twist, depth =
+projection of the stopping point on [110], oxide scaled to the right path length. 102,400 ions, 400
+dose steps, jackknife over 20 groups. P1 = IMSIL phosphorus stopping; REF = default dose model; W =
+weak de-channeling rule (rho_dechannel = 2 N_Si). e and f are run exactly on a channeling plane /
+axis with no beam divergence.
+
+Pre-set result (difference of the depth from SIMS at the three levels of each panel, highest first):
+| panel (nominal direction) | oxide | P1 REF | P1 W | P1 no damage | srim no damage |
+|---|---|---|---|---|---|
+| b, 7 deg from [100], levels 1e18 / 3e17 / 1e17 | 0 | +3, -6, -15 % | +2, -7, -16 % | +2, -8, -17 % | +6, -4, -15 % |
+| b | 10 A | +5, -4, -12 % | +4, -3, -8 % FITS | +3, -3, -9 % FITS | +6, +1, -8 % FITS |
+| e, 10 deg from [110] in a {111} plane, 1e18 / 3e17 / 1e17 | 0 | +14, +4, -5 % | +3, +14, +57 % | -5, +17, +79 % | -1, +111, +39 % |
+| e | 10 A | +14, -2, -18 % | +9, +6, +18 % | +5, +7, +38 % | +8, +19, +31 % |
+| f, along [211], 3e17 / 1e17 / 3e16 | 0 | +34, +19, +0 % | +53, +59, +7 % | +51, +65, +9 % | +136, +10, -30 % |
+| f | 10 A | +3, -20, -16 % | +18, +19, -2 % | +20, +32, +1 % | +71, +6, -32 % |
+Statistical errors 0.2-2 % except where a level runs along a plateau of the simulated profile (errors
+of 12-27 % in the log: e W 1e17 at 10 A, f no-damage 3e17 at 0 A, f srim 3e17 at 10 A: ill-defined
+crossings, not to be read as percentages).
+RESULT by the rule fixed beforehand: no candidate fits all three panels in any row. Without oxide
+nothing fits any panel; with 10 A, P1 W, P1 without damage and srim fit panel b; nothing fits e or f.
+Alternative reading of the directions (oxide 0, P1 REF / no damage): b +9, -3, -15 % / +10, 0, -12 %;
+e +21, +1, -24 % / +27, +23, -11 %; f -16, -51, -60 % / -3, -43, -58 %: f cannot be the alternative
+(tilt towards [001]); the paper's "[211]" stands. For b the two readings cannot be told apart.
+
+ADDITIONS after the result was seen (supplement.py):
+1. Error found in the emulation: the damage profile of implant_si is per unit area of the (100)
+   surface, so the dose given to it has to be dose x cos(tilt in this code) / cos(wafer tilt) (b 1.26,
+   e 0.78, f 0.94), like the oxide. Re-run for REF and W (concentrations still from the stated dose):
+   | panel | oxide | P1 REF | P1 W |
+   |---|---|---|---|
+   | b | 0 / 10 A | +3, -6, -16 % / +5, -4, -13 % | +2, -7, -16 % / +3, -3, -9 % (within 10 %) |
+   | e | 0 / 10 A | +14, +8, +8 % / +13, +1, -14 % | +1, +16, +61 % / +9, +6, +16 % |
+   | f | 0 / 10 A | +35, +24, +1 % / +5, -18, -13 % | +52, +60, +7 % / +18, +21, -2 % |
+   No verdict changes. (Remaining approximation: the damage is still a function of the (100) depth
+   only; exact on the beam axis, not for sideways spread.)
+2. Overlays (overlays/sim_panel_b/e/f.png): in e and f the measured profile is a peak followed by a
+   long, slowly falling shoulder that ends near 0.35-0.40 um. The simulations with P1 have the same
+   shape and the same end of the shoulder (f at 3e16: +1 % REF without oxide, -2 % W with 10 A); what
+   differs is the height of the shoulder, by a factor of about 1.5 to 2 either way, and because the
+   shoulder is flat, a factor of 1.5 in height reads as 20-60 % in depth. In f with 10 A the SIMS runs
+   between REF (below) and W / no damage (above); in e without oxide it follows REF. srim: the shoulder
+   ends abruptly near 0.25 um in f (30 % too shallow at 3e16) and is too high: its channel stopping
+   for phosphorus is wrong along [211] as it is along [100] and [110] (Phase 5n).
+3. Dose convention (is the stated dose per wafer area or per beam area at 38 and 30 deg?): the
+   integrals of the digitised curves are 0.58 (a), 0.68 (b), 0.68 (e), 0.63 (f) of the stated dose (the
+   first 0.01-0.03 um are not digitised). b is not lower than a by cos 38 = 0.79, so nothing points to
+   a beam-area dose, but the missing surface part makes this weak. Per wafer area is used.
+4. Side check of Phase 5n (pre-set in METRIC.md): panel a (tilt 7 on (100)), P1 REF, no oxide: this
+   code's twist 0 (tilt towards [011], beam inside a {110} plane; what Phase 5n ran for "rotate 0"):
+   +5, 0, -6 %; twist 45 (towards [010], inside a {100} plane): -22, -31, -33 %. THE FIT OF PANEL a IN
+   PHASE 5n HOLDS ONLY FOR TWIST 0; the paper does not say from which direction the rotation is
+   counted. Pair b / a (data: depth ratio 0.70 / 0.69 at 3e17 / 1e17): simulation 0.63 / 0.58 with a at
+   twist 0, 0.84 / 0.85 with a at twist 45: neither reproduces the pair; a real twist between the two,
+   or beam divergence, would. The paper's sentence that b has "the same incidence direction with
+   respect to the crystallographic axis" as a fixes the angle to [100] only, not the plane.
+What the numbers show:
+- Off the [100] axis on a (110) wafer (b): within 10 % at 1e18 and 3e17, 8-17 % too shallow at 1e17,
+  for every model including srim: little channeling, little to discriminate.
+- Planar ({111}) and minor-axis ([211]) channeling of phosphorus is reproduced in shape and in
+  maximum range by the IMSIL set; the level of the channeled shoulder is not determined better than
+  a factor 1.5-2 because it depends on the unstated oxide, on the de-channeling rule and (not run) on
+  the beam divergence. No setting is singled out; nothing is adopted or changed.
