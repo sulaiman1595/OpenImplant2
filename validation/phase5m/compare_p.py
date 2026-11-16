@@ -8,6 +8,8 @@ here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, '..
 sys.path.insert(0, root); sys.path.insert(0, os.path.join(here, '..', 'phase5a'))
 import compare as M
 from openimplant import crystal as C
+import functools
+implant_si = functools.partial(C.implant_si, n_batches=50)   # as run: the default was 50 dose steps until 2026-11-15 (Phase 5s)
 ions = int(sys.argv[1]) if len(sys.argv) > 1 else 51200
 DATA = os.path.join(root, 'data', 'cai1999p'); RUNS = os.path.join(here, 'runs'); os.makedirs(RUNS, exist_ok=True)
 TOL = 0.10
@@ -44,7 +46,7 @@ def run(kev, tilt, twist, cand, div):
     if os.path.exists(f):
         z = np.load(f); return z['x'], z['grp']
     t = time.time()
-    r = C.implant_si('P', kev, 1e13, tilt=tilt, twist=twist, n_ions=ions, depth=DEPTH[kev], oxide=16.0, damage=False, divergence=div, **CAND[cand])
+    r = implant_si('P', kev, 1e13, tilt=tilt, twist=twist, n_ions=ions, depth=DEPTH[kev], oxide=16.0, damage=False, divergence=div, **CAND[cand])
     ok = r.FIN[:, 4] == 0; x = r.FIN[ok, 0]; grp = (np.arange(len(r.FIN)) % 20)[ok]
     np.savez_compressed(f, x=x, grp=grp); log('   run P %d keV %g/%g %-14s div %g: %.0f s' % (kev, tilt, twist, cand, div, time.time() - t))
     return x, grp

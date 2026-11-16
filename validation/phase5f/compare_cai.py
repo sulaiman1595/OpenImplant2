@@ -8,6 +8,8 @@ here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, '..
 sys.path.insert(0, root); sys.path.insert(0, os.path.join(here, '..', 'phase5a'))
 import compare as M
 from openimplant import crystal as C
+import functools
+implant_si = functools.partial(C.implant_si, n_batches=50)   # as run: the default was 50 dose steps until 2026-11-15 (Phase 5s)
 ions = int(sys.argv[1]) if len(sys.argv) > 1 else 102400
 DATA = os.path.join(root, 'data', 'cai1999'); RUNS = os.path.join(here, 'runs'); os.makedirs(RUNS, exist_ok=True)
 FLOOR = 16.0; TOL = 0.10; C45 = np.cos(np.pi / 4)
@@ -44,7 +46,7 @@ def run(fig, kev, cand, row):
     if os.path.exists(f):
         z = np.load(f); return z['x'], z['grp'], float(z['sec'])
     t = time.time()
-    r = C.implant_si('B', kev, 1e13, tilt=tilt, twist=cfg['twist'], n_ions=ions, depth=DEPTH[kev] * (1.0 if fig != 'fig2' else 1.0),
+    r = implant_si('B', kev, 1e13, tilt=tilt, twist=cfg['twist'], n_ions=ions, depth=DEPTH[kev] * (1.0 if fig != 'fig2' else 1.0),
                      oxide=cfg['oxide'], damage=False, divergence=div, **CAND[cand])
     ok = r.FIN[:, 4] == 0
     x = r.FIN[ok, 0] / cfg['along_beam']; grp = (np.arange(len(r.FIN)) % 20)[ok]

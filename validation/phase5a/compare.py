@@ -11,6 +11,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, ROOT)
 from openimplant import crystal as C
+import functools
+implant_si = functools.partial(C.implant_si, n_batches=50)   # as run: the default was 50 dose steps until 2026-11-15 (Phase 5s)
 
 DATA = os.path.join(ROOT, 'data', 'tian1998'); RUNS = os.path.join(HERE, 'runs')
 BINW = 50.0                     # A = 0.005 um (METRIC section 2)
@@ -130,7 +132,7 @@ def run(curve, vname, model, row='nominal', ions=None, windows=16, seed=(0, 0)):
         r = C.simulate_si(cfg['ion'], cfg['kev'], tilt=tilt, twist=twist, n_ions=ions, thickness=cfg['depth'], divergence=div, seed=seed, **kw)
         F = r.FIN; grp = np.arange(len(F)) % 20
     elif model == 'stat':
-        r = C.implant_si(cfg['ion'], cfg['kev'], cfg['dose'], tilt=tilt, twist=twist, n_ions=ions, depth=cfg['depth'], divergence=div, seed=seed, **kw)
+        r = implant_si(cfg['ion'], cfg['kev'], cfg['dose'], tilt=tilt, twist=twist, n_ions=ions, depth=cfg['depth'], divergence=div, seed=seed, **kw)
         F = r.FIN; grp = np.arange(len(F)) % 20
     else:
         r = C.implant_kadm(cfg['ion'], cfg['kev'], cfg['dose'], tilt=tilt, twist=twist, n_windows=windows, depth=cfg['depth'], divergence=div, seed=seed, **kw)

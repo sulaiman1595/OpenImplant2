@@ -8,6 +8,8 @@ import os, sys
 import numpy as np
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, '..', '..'); sys.path.insert(0, root)
 from openimplant import crystal as C
+import functools
+implant_si = functools.partial(C.implant_si, n_batches=50)   # as run: the default was 50 dose steps until 2026-11-15 (Phase 5s)
 DATA = os.path.join(root, 'data', 'cai1999')
 out = open(os.path.join(here, 'divergence_110.log'), 'w', newline='\n')
 def log(s):
@@ -26,7 +28,7 @@ for name, kw in (('divergence 0', {}), ('divergence 0.5 deg', dict(divergence=0.
                  ('divergence 2.0 deg', dict(divergence=2.0)), ('sigma_vib x 2 (diagnostic)', dict(sigma_vib=2 * s0)),
                  ('oxide 32 A (diagnostic)', dict(oxide=32.0 * C45))):
     k = dict(tilt=45.0, twist=45.0, n_ions=IONS, depth=12000, oxide=16.0 * C45, damage=False, preset='boron_imsil'); k.update(kw)
-    r = C.implant_si('B', 15, DOSE, **k)
+    r = implant_si('B', 15, DOSE, **k)
     x = r.FIN[r.FIN[:, 4] == 0, 0] / C45
     edges = np.arange(0, 12000 / C45 + BIN, BIN); h = np.histogram(x, edges)[0] * DOSE / (IONS * BIN * 1e-8); c = 0.5 * (edges[:-1] + edges[1:])
     log('   %-34s ' % name + ' '.join(('%6.2f' % np.log10(np.interp(g, c, h))) if np.interp(g, c, h) > 0 else '     -' for g in grid)

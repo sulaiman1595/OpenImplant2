@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15, Phases 5r and 5s done (merged and pushed).
+Last updated: 2026-11-15, Phases 5r and 5s done; default dose steps raised to 400 (merged and pushed).
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -71,8 +71,9 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    near-axis curves were 5-18 % too deep at the deep levels. Corrected: statistical model on the 8e15
    boron near-axis curves is 4-8 % RMS with srim, 2-5 % with the preset (mean -3 to -5 / 0 to -2 / -3 %); Gate 5a
    and KADM unaffected. RULE FROM NOW ON: n_batches >= 200 (400 for P / As) for doses above 1e14 near
-   a channel; check 200 against 400 in every new metric. Default n_batches=50 unchanged: changing it
-   is the USER'S decision (ask once; it changes default results, R6).
+   a channel; check 200 against 400 in every new metric. DONE 2026-11-15, the
+   user's decision: default n_batches is now 400 (gate4 re-run, changes within errors; scripts of
+   the earlier phases pinned to 50; VALIDATION.md last section).
    NEXT (start here in a new session; the user wants work to continue without being asked, see
    'Git' above):
    (a) Phase 5e ('tian1997') verdict was obtained with 50 dose steps: re-run its SIMS part with 400
@@ -83,9 +84,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
        three doses (data and scripts of Phase 5r are ready), then the Tian curves.
    (c) low-energy shallowness of boron at 15-17 keV (-6 to -14 %);
    (d) digitise Tian's RBS panel 9(b) and Fig. 11 (boron amorphous thickness), see Phase 5q.
-   For new metrics: count ions per candidate; n_batches >= 200 near a channel above 1e14.
-   PENDING USER DECISION (ask once, do not change without him): raise the default n_batches of
-   implant_si from 50 (changes default results at high dose near a channel; R6).
+   For new metrics: count ions per candidate; the default is now 400 dose steps (n_ions must be a
+   multiple of 400); compare gate4 with validation/phase5s/gate4_default400.log, not with pc_run.
    Dates: Phases 5r / 5s were done on 2026-11-15 (git commit dates); the "2026-11-16" stamps of the
    phases before were written the same local day by the previous session.
    - <110>: Phase 5l DONE as a diagnosis (VALIDATION.md): with K1 the <110> channelled ions are 30-40 %

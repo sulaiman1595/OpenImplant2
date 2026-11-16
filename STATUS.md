@@ -342,7 +342,7 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   channeling tail at 1.5e14 and 1.5e15, with the default or with Herzog's f_rec / N_sat; with rho_a =
   2 N_Si and 10 A oxide all but two ratios fit (+12 %, inside the uncertainties of the digitised
   common tail and of the run). Nothing adopted.
-- KNOWN ISSUE found here: implant_si's default of 50 dose steps is not converged for phosphorus at
+- Found here (fixed after Phase 5s, default now 400): implant_si's default of 50 dose steps is not converged for phosphorus at
   1.5e15 on axis (needs about 400). Every earlier implant_si comparison used 50 steps (phase5a
   compare.py, 5e, 5i, 5m, 5n, 5o, 5p scripts) and is not yet re-checked. The default is unchanged (R6).
 
@@ -351,6 +351,6 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   channel (1/0, 0/0) the deep levels were 5-18 % too deep. 200 and 400 steps agree.
 - Corrected numbers in VALIDATION.md (Phase 5s): statistical model on the 8e15 boron near-axis curves:
   srim 4-8 % RMS (too shallow), preset 2-5 % RMS. Gate 5a and the KADM results are unaffected.
-- KNOWN ISSUE (user's decision): the default n_batches=50 is unchanged (R6). Use n_batches >= 200 for
-  doses above about 1e14 implanted within a few degrees of a channel. Phase 5e's verdict on
-  'tian1997' is open (run with 50 steps).
+- RESOLVED 2026-11-15 (the user's decision): default n_batches raised from 50 to 400; gate4 passes,
+  changes within errors (VALIDATION.md, last section); earlier phase scripts pinned to 50 so their
+  logs reproduce; pytest 75. Phase 5e's verdict on 'tian1997' is still open (run with 50 steps).

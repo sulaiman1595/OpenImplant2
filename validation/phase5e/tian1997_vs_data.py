@@ -12,6 +12,8 @@ here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, '..
 sys.path.insert(0, root); sys.path.insert(0, os.path.join(here, '..', 'phase5a'))
 import compare as M
 from openimplant import crystal as C
+import functools
+implant_si = functools.partial(C.implant_si, n_batches=50)   # as run: the default was 50 dose steps until 2026-11-15 (Phase 5s)
 ions = int(sys.argv[1]) if len(sys.argv) > 1 else 64000
 AT = (0.90, 0.95, 0.99)
 VALID = {'B': 50, 'P': 100, 'As': 150}                    # keV, stated validity of the model
@@ -30,7 +32,7 @@ for curve, cfg in M.CURVES.items():
         continue
     cmax, dl = M.data_levels(curve); sims = {}
     for a in AT:
-        r = C.implant_si(cfg['ion'], cfg['kev'], cfg['dose'], tilt=cfg['tilt'], twist=cfg['twist'], n_ions=ions, depth=cfg['depth'],
+        r = implant_si(cfg['ion'], cfg['kev'], cfg['dose'], tilt=cfg['tilt'], twist=cfg['twist'], n_ions=ions, depth=cfg['depth'],
                          damage_model='tian1997', amorphous_at=a)
         ok = r.FIN[:, 4] == 0
         sims[a] = M.sim_levels_err(r.FIN[ok, 0], (np.arange(len(r.FIN)) % 20)[ok], cfg['depth'], sorted(dl))
@@ -65,7 +67,7 @@ for dose, ref in ((2e13, None), (5e13, None), (1e14, 338.0), (2e14, None), (5e14
     for a in AT:
         t = []
         for sd in range(5):
-            r = C.implant_si('As', 50, dose, tilt=7, twist=30, n_ions=6400, depth=R.DEPTH, damage_model='tian1997', amorphous_at=a, seed=(sd, sd))
+            r = implant_si('As', 50, dose, tilt=7, twist=30, n_ions=6400, depth=R.DEPTH, damage_model='tian1997', amorphous_at=a, seed=(sd, sd))
             q = R.thickness(xc, np.minimum(100.0 * r.frenkel / r.n_sat, 100.0))
             t.append(q[0] if q else np.nan)
         t = np.array(t)

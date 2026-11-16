@@ -8,6 +8,8 @@ here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, '..
 sys.path.insert(0, root); sys.path.insert(0, os.path.join(here, '..', 'phase5a'))
 import compare as M
 from openimplant import crystal as C, engine
+import functools
+implant_si = functools.partial(C.implant_si, n_batches=50)   # as run: the default was 50 dose steps until 2026-11-15 (Phase 5s)
 from openimplant.validation import cases
 IONS = int(sys.argv[1]) if len(sys.argv) > 1 else 102400
 DOSE = 1e14; BIN = 100.0; LEVELS = (1e17, 3e16); NG = 20
@@ -30,7 +32,7 @@ def run(kev, oxide, tilt, twist, row='nominal'):
         ti = cases.trim_input('B', kev, ['Si'], 1, tilt, float(DEPTH[kev]))
         F = engine.simulate(ti, n_ions=IONS, twist=twist, divergence=div).FIN
     else:
-        F = C.implant_si('B', kev, DOSE, tilt=tilt, twist=twist, n_ions=IONS, depth=DEPTH[kev], oxide=ox, divergence=div, preset='boron_imsil').FIN
+        F = implant_si('B', kev, DOSE, tilt=tilt, twist=twist, n_ions=IONS, depth=DEPTH[kev], oxide=ox, divergence=div, preset='boron_imsil').FIN
     ok = F[:, 4] == 0; grp = np.arange(len(F)) % NG
     np.savez_compressed(f, x=F[ok, 0], grp=grp[ok], n=len(F))
     log('   run %-34s %6.0f s' % (key, time.time() - t))

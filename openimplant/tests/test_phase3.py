@@ -227,3 +227,15 @@ def test_rho_dechannel_input():
         C.implant_si('P', 25, 1.5e14, rho_dechannel=0.0, **kw)
     with pytest.raises(ValueError):
         C.implant_si('P', 25, 1.5e14, damage_model='tian1997', amorphous_at=0.95, rho_dechannel=5e22, **kw)
+
+
+def test_default_dose_steps():
+    # default 400 dose steps since Phase 5s; chunk is reduced to divide the ions per step and does not change results
+    import inspect
+    assert inspect.signature(C.implant_si).parameters['n_batches'].default == 400
+    kw = dict(tilt=0, twist=0, n_ions=800, depth=4000)
+    a = C.implant_si('P', 25, 1.5e15, **kw)                       # 2 ions per step
+    b = C.implant_si('P', 25, 1.5e15, n_batches=400, chunk=1, **kw)
+    assert np.array_equal(a.FIN, b.FIN) and len(a.history) == 400
+    with pytest.raises(ValueError):
+        C.implant_si('P', 25, 1.5e15, tilt=0, twist=0, n_ions=1000, depth=4000)

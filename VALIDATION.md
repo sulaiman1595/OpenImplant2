@@ -1222,3 +1222,24 @@ Earlier statements that change (the earlier sections are left as written; this i
   now -3 to -5 / 0 to -2 / -3 % in the mean, KADM -13 / -7 / -7 %).
 - Phase 5e (damage_model 'tian1997', "near-axis high-dose profiles far too deep") was run with 50
   steps and is NOT re-checked; more steps would make those profiles shallower, so that verdict is open.
+
+# VALIDATION - default number of dose steps raised from 50 to 400 (the user's decision, 2026-11-15)
+
+implant_si(n_batches=400) is now the default (was 50; reason: Phases 5r / 5s). A deliberate change of
+default results, the only one: implant_si with damage on. Not touched: kernels, simulate_si,
+implant_kadm, the amorphous engine; with damage=False implant_si is independent of the step number
+(gate4 check 1: identical arrays). n_ions must now be a multiple of n_batches (before: of n_batches x
+chunk); chunk is reduced automatically to divide the ions per step and does not change results
+(unit test test_default_dose_steps; chunk_check.log).
+- pytest: 75 passed.
+- gate4 PASSED with the new default; old log validation/phase5r/regress_gate4.log, new reference
+  validation/phase5s/gate4_default400.log. Every changed number is within its error (As 50 keV 7/30,
+  99 % depth, 50 -> 400 steps: 1267 +- 38 -> 1302 +- 38 A at 1e12, 1077 +- 36 -> 1146 +- 44 at 1e13,
+  804 +- 9 -> 798 +- 11 at 5e14, 789 +- 13 -> 777 +- 6 at 2e15; amorphous layers the same except
+  P 80 keV 5e14: 1360 -> 1440 A; B 15 keV 8e15: 1229 +- 20 -> 1214 +- 17 A). (Low-dose rows change
+  because the ions are grouped into different steps, not because of convergence.)
+- The scripts of the earlier phases (pc_run error checks, phases 5a-5p) are pinned to the 50 steps
+  they were run with (one line each: functools.partial(C.implant_si, n_batches=50)), so their logs
+  stay reproducible: phase5p tian_reruns.py and phase5n compare_herzog.py re-run from their caches
+  give identical logs. Their statements are corrected in the Phase 5s section above, not rewritten.
+- To reproduce any old default result: pass n_batches=50.

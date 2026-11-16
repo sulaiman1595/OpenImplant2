@@ -50,7 +50,7 @@ info('Tian 1998 for comparison', 'As 50 keV: amorphisation threshold about 1e14 
 # batch convergence
 r25 = C.implant_si('As', 50, 5e14, tilt=7, twist=30, n_ions=6400, depth=4000, n_batches=25)
 r100 = C.implant_si('As', 50, 5e14, tilt=7, twist=30, n_ions=6400, depth=4000, n_batches=100)
-info('dose steps 25 / 50 / 100', 'amorphous layers %s / %s / %s; 99 %% depth %s / %s / %s A' % (r25.amorphous_layers(), ser[5e14][0], r100.amorphous_layers(), *(pm(pct_err(rr.stopped_depths(), 99), 0).strip() for rr in (r25, ser[5e14][5], r100))))
+info('dose steps 25 / default (400; 50 until 2026-11-15) / 100', 'amorphous layers %s / %s / %s; 99 %% depth %s / %s / %s A' % (r25.amorphous_layers(), ser[5e14][0], r100.amorphous_layers(), *(pm(pct_err(rr.stopped_depths(), 99), 0).strip() for rr in (r25, ser[5e14][5], r100))))
 
 # 5. phosphorus and boron
 print('     P 80 keV 7/30 and B 15 keV 7/30: dose, amorphous layer(s), 99 % depth [ions deeper]')

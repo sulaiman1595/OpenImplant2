@@ -9,6 +9,8 @@ import os, sys, time
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from openimplant import crystal as C
+import functools
+implant_si = functools.partial(C.implant_si, n_batches=50)   # as run: the default was 50 dose steps until 2026-11-15 (Phase 5s)
 from openimplant.validation.compare import jackknife, interleaved_groups, window_groups, mean_pct, order_stat_err
 
 ns = int(sys.argv[1]) if len(sys.argv) > 1 else 10
@@ -40,9 +42,9 @@ QS = (None, 99, 99.9)
 cases = [
     ('simulate_si B 15 keV tilt 0 (gate3 scan)', QS, lambda s: ion_stats(C.simulate_si('B', 15, tilt=0, twist=30, n_ions=3000, thickness=20000, seed=s).stopped()[:, 0], QS)),
     ('simulate_si B 80 keV tilt 0 (gate3 Hobler)', (50, 90, 99.9), lambda s: ion_stats(C.simulate_si('B', 80, tilt=0, n_ions=4000, thickness=60000, seed=s).stopped()[:, 0], (50, 90, 99.9))),
-    ('implant_si As 50 keV 1e12 (gate4)', QS, lambda s: ion_stats(C.implant_si('As', 50, 1e12, tilt=7, twist=30, n_ions=6400, depth=4000, seed=s).stopped_depths(), QS)),
-    ('implant_si As 50 keV 1e13 (gate4)', QS, lambda s: ion_stats(C.implant_si('As', 50, 1e13, tilt=7, twist=30, n_ions=6400, depth=4000, seed=s).stopped_depths(), QS)),
-    ('implant_si As 50 keV 5e14 (gate4)', QS, lambda s: ion_stats(C.implant_si('As', 50, 5e14, tilt=7, twist=30, n_ions=6400, depth=4000, seed=s).stopped_depths(), QS)),
+    ('implant_si As 50 keV 1e12 (gate4)', QS, lambda s: ion_stats(implant_si('As', 50, 1e12, tilt=7, twist=30, n_ions=6400, depth=4000, seed=s).stopped_depths(), QS)),
+    ('implant_si As 50 keV 1e13 (gate4)', QS, lambda s: ion_stats(implant_si('As', 50, 1e13, tilt=7, twist=30, n_ions=6400, depth=4000, seed=s).stopped_depths(), QS)),
+    ('implant_si As 50 keV 5e14 (gate4)', QS, lambda s: ion_stats(implant_si('As', 50, 5e14, tilt=7, twist=30, n_ions=6400, depth=4000, seed=s).stopped_depths(), QS)),
     ('implant_kadm As 50 keV 1e13 (gate_kadm)', (99,), lambda s: kadm_stats(C.implant_kadm('As', 50, 1e13, n_windows=32, depth=3000, seed=s), (99,))),
     ('implant_kadm As 50 keV 3e13 (gate_kadm)', (99,), lambda s: kadm_stats(C.implant_kadm('As', 50, 3e13, n_windows=32, depth=3000, seed=s), (99,))),
     ('implant_kadm As 50 keV 5e14 (gate_kadm)', (99,), lambda s: kadm_stats(C.implant_kadm('As', 50, 5e14, n_windows=32, depth=3000, seed=s), (99,))),

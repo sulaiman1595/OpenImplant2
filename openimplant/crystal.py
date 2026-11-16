@@ -2,6 +2,7 @@
 damage accumulation).  See kernels/crystal_kernel.py for the model and
 PROVENANCE.md / MISSING.md for what is sourced, what is not.
 """
+import math
 import time
 import os
 import numpy as np
@@ -443,7 +444,7 @@ class ImplantSiResult(object):
 
 
 def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=None, oxide=0.0,
-               damage=True, f_rec=None, n_sat=None, n_batches=50, threads=None, chunk=64, seed=(0, 0),
+               damage=True, f_rec=None, n_sat=None, n_batches=400, threads=None, chunk=64, seed=(0, 0),
                divergence=0.0, damage_model='mcimpl', amorphous_at=None, rho_dechannel=None, **kw):
     """Implant `dose` (cm^-2) into (100) silicon, optionally through an amorphous SiO2 layer
     of thickness `oxide` (A), with damage accumulation (see RECOMB_SI above).
@@ -453,9 +454,11 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     Ions scattered back out of the crystal are counted as backscattered (they are not
     followed in the oxide again).
     Damage: the dose is applied in `n_batches` steps; within a step all ions see the same
-    damage (the first step a perfect crystal).  The default 50 is enough off axis and at low dose;
-    for doses above about 1e14 cm^-2 within a few degrees of a channel use 200 or more
-    (VALIDATION.md, Phases 5r / 5s: with 50 steps the tails are 5-18 % too deep).
+    damage (the first step a perfect crystal).  Default 400 (until 2026-11-15: 50, which is enough
+    off axis and at low dose, but gives tails 5-18 % too deep for doses above about 1e14 cm^-2
+    within a few degrees of a channel; VALIDATION.md, Phases 5r / 5s).  n_ions must be a multiple
+    of n_batches; chunk (a threading parameter that does not change results) is reduced
+    automatically to divide the ions per step.
     Each simulated ion stands for dose / n_ions real ions per cm^2.
     depth: thickness of the simulated crystal (A) = range of the damage grid (100 bins).
     damage_model: 'mcimpl' (default; Wittmann Table 3.4) or 'tian1997' (UT-MARLOWE's Kinchin-Pease
@@ -468,8 +471,9 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     random positions and no such density is stated) the value is a choice of the user.
     """
     n = int(n_ions)
-    if n % (n_batches * chunk):
-        raise ValueError('n_ions must be a multiple of n_batches * chunk = %d' % (n_batches * chunk))
+    if n % n_batches:
+        raise ValueError('n_ions must be a multiple of n_batches = %d' % n_batches)
+    chunk = math.gcd(int(chunk), n // n_batches)       # batches must start at a multiple of the chunk size
     if depth is None:
         raise ValueError('give depth (A): thickness of the simulated crystal and of the damage grid')
     st = Setup(ion, energy_kev, depth, damage_constants='mcimpl', **kw)

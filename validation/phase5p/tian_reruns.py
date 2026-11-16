@@ -9,6 +9,8 @@ here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, '..
 sys.path.insert(0, root); sys.path.insert(0, os.path.join(here, '..', 'phase5a'))
 import compare as M
 from openimplant import crystal as C
+import functools
+implant_si = functools.partial(C.implant_si, n_batches=50)   # as run: the default was 50 dose steps until 2026-11-15 (Phase 5s)
 RUNS = os.path.join(here, 'runs'); os.makedirs(RUNS, exist_ok=True)
 R5A = os.path.join(here, '..', 'phase5a', 'runs'); R5B = os.path.join(here, '..', 'phase5b', 'runs')
 IONS, NW = 64000, 32
@@ -31,7 +33,7 @@ def get(curve, model, stop):
     kw = dict(preset='boron_imsil') if stop == 'preset' else {}
     t = time.time()
     if model == 'stat':
-        r = C.implant_si(cfg['ion'], cfg['kev'], cfg['dose'], tilt=cfg['tilt'], twist=cfg['twist'], n_ions=IONS, depth=cfg['depth'], **kw)
+        r = implant_si(cfg['ion'], cfg['kev'], cfg['dose'], tilt=cfg['tilt'], twist=cfg['twist'], n_ions=IONS, depth=cfg['depth'], **kw)
         F = r.FIN; grp = np.arange(len(F)) % 20
     else:
         r = C.implant_kadm(cfg['ion'], cfg['kev'], cfg['dose'], tilt=cfg['tilt'], twist=cfg['twist'], n_windows=NW, depth=cfg['depth'], amorphous_is_si=True, **kw)
