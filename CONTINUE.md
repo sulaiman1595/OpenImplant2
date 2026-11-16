@@ -19,7 +19,7 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
    | P 25 keV, 7 deg and on axis, 1e14-1e15 (Herzog; 5r, 5u, 5ai) | 6-35 % too shallow | closer; near-fit with 10 A | oxide assumed |
    | P 140 keV, on axis and 7 deg (Posselt 2003; 5w) | too shallow | within 10-13 % with 15 A | oxide assumed |
    | As 50 keV on axis, 1.2e13-1.3e14 (Posselt 2005; 5aj) | 17-51 % too shallow, any oxide | fits 2 of 3 at 5 A; too weak at 0 A, too strong at 15 A | factor tied to the oxide |
-   | As 15-180 keV, 1e13 (Cai 1999; 5am) | 16-47 % too shallow on axis | 12-19 % too shallow at 50 keV on axis; no damage fits there | 16 A stated for the simulations; with 5 A everything too deep |
+   | As 50 and 180 keV on axis, 1e13 (Cai 1999; 5am) | 5-47 % too shallow at 5, 10, 16 A | 180 keV: fits at 10 A, brackets between 5 and 16 A; 50 keV: no fit at any of the three (too steep; table readings without damage fit at 16 A) | oxide not measured |
    | B 35 keV on axis, 5.6e15 (Posselt 2005; 5aj) | 13-21 % too shallow, any oxide | 12-21 % too deep at 0-5 A; within 8 % at 15 A | between the two |
    | B then As, As then B (Posselt 2005; 5ak): change of depth | 0 of 6 curves | 5 of 6 curves | same samples as 5aj: not independent |
    | B 80 keV on axis, 2e15 / 5e15 (Tian; 5ae) | within 7 % | within 10 %, deep side | 16 A oxide assumed; short lever |
@@ -129,12 +129,15 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 
 ## Next steps (start at the top)
 0. Arsenic: (a) DONE in Phase 5am (the Phase 5al reading is not confirmed by Cai's curves; default
-   rule too strong on both data sets; weak rule against no damage not separable from the oxide).
+   rule too strong on both data sets at every oxide tried; weak rule fits Cai's 180 keV curve at
+   10 A but not the 50 keV one at 5-16 A).
    (b) Hobler and Murthy 2000 (held, refs/) show the IMSIL values for Z1 = 33 as points in Figs. 1-3
    (k / k_L about 1.0, (k / k_L) x_nl about 0.3, c and x_nl at the maximum; f from the fit of eq. 6,
    1.37 / Z1^(1/3)); the figures are scans. Read pages 210-212 closely: if the reference energy and
    the exponent q for arsenic are stated, a SOURCED arsenic set (values read off the figure, with
    reading errors, labelled as such) can be tried; if q is not given, it is a required input.
+   Such values are IMSIL calibration values read from a scan: label them CALIBRATION with reading
+   errors (R5), and refuse to run if the exponent or the reference energy for arsenic is not stated.
 1. (FZR-448 done: Phase 5aj.) Next: 1b or 4; or, new, see 3.
 1b. Park et al. 1991: Fig. 1 is left (15-80 keV at 7/30, bare against 22.5 nm oxide: crowded, noisy).
    Open from Phase 5ag: the bare 7/30 profile at 35 keV is 11-18 % too shallow with the preset two

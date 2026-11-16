@@ -388,6 +388,7 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 ## Phase 5am (2026-11-16)
 - Arsenic on axis near 1e13: the oxide on the measured wafers. Posselt 2005 (HF-cleaned; 5 A assumed
   by the authors) and Cai 1999 (16 A stated for the simulations; 3 A mentioned for low-energy arsenic
-  wafers) give profiles that differ by about what 10 A of oxide does in the simulation; with it
-  unknown, the de-channeling strength for arsenic at 1e13 is known only as "weaker than the default".
+  wafers) give 50 keV profiles that differ by 24 % in depth near the top and 7 % in the tail; with
+  the oxides unknown, the de-channeling strength for arsenic at 1e13 is known as "weaker than the
+  default", and "five times weaker" fits six of the seven on-axis curves at some oxide of 5-10 A.
   Would be settled by a data set with a measured oxide (ellipsometry / XPS) and stated beam alignment.

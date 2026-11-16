@@ -578,8 +578,8 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   readings with the weak rule against Cai is the open check. Not verified, not adopted.
 - CAVEAT ADDED TO PHASE 5x (2026-11-16): its Part 1 (arsenic stopping judged with damage off at 1e13)
   assumed damage is small there; Posselt's data show a 23 % dose effect on axis between 1.2e12 and
-  1.2e13. Its on-axis verdicts ('no reading fits') are open again; the off-axis ones are not affected
-  as far as known.
+  1.2e13. Its on-axis verdicts ('no reading fits') were re-examined with the dose model in Phase 5am
+  (below): still no reading fits all curves.
 - Web search also found Hoessinger sect. 4.5.1: MCIMPL uses stored damage as the initial damage of
   the next implant step (= prior_rule='continue'); recorded in SOURCES.md.
 
@@ -588,7 +588,9 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   arsenic curves (16 A oxide); without damage it fits the 50 keV on-axis one.
 - Default de-channeling rule: fails every curve with every stopping (on axis 16-47 % too shallow), as
   on Posselt's samples: too strong for arsenic at 1e13 on both data sets.
-- Weak rule against no damage: the data sets disagree (Posselt wants the weak rule at 5 A, Cai wants
-  no damage at 16 A); with 5 A on Cai's curves everything is 11-50 % too deep at the upper levels. The
-  measured profiles differ by about what 10 A of oxide does. Rule strength and oxide are not
-  separable with the data held.
+- Default rule also fails Cai's on-axis curves at 5 and 10 A (additions): too strong for arsenic at
+  1e13 on both data sets, whatever the oxide tried.
+- Weak rule: Cai's 180 keV curve agrees with Posselt (brackets the SIMS between 5 and 16 A, fits at
+  10 A; no damage 14-64 % too deep). Cai's 50 keV curve does not fit with the weak rule at 5, 10 or
+  16 A (profile too steep); without damage the table readings fit it at 16 A. The two measured
+  50 keV profiles differ in shape (Posselt 24 % deeper near the top, 7 % in the tail).

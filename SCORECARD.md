@@ -75,8 +75,8 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5am).
 | 50 keV on axis, 1.2e13-1.3e14 (Posselt 2005) | default dose model | 18-45 % too shallow: de-channeling far too strong | Phase 5aj |
 | the same | weak rule (rho_dechannel = 2 N_Si) | with the assumed 5 A oxide: fits 7.6e13 and 1.3e14, 1.2e13 within 12 %; without oxide up to 22 % too deep, with 15 A 10-23 % too shallow | Phase 5aj |
 | 50 keV on axis, all five fluences 8e10-1.3e14 (Posselt 2005) | one unverified table reading (a_keV_H) + weak rule, 5 A oxide | four of five curves within 10 %, the fifth -10.4 % at one level (default stopping: three of five); not confirmed by Cai's arsenic curves (Phase 5am: 0 of 5 with the weak rule); not adopted | Phases 5al, 5am |
-| 15-180 keV, 1e13, on axis and 8/30 (Cai 1999), 16 A oxide | default rule | fails every curve (on axis 16-47 % too shallow), any stopping | Phase 5am |
-| the same | no damage / weak rule | 50 keV on axis: no damage fits, weak rule 12-19 % too shallow: opposite to Posselt's samples; oxide and rule strength not separable | Phase 5am |
+| 15-180 keV, 1e13, on axis and 8/30 (Cai 1999), 16 A oxide | default rule | fails every curve (on axis 5-47 % too shallow at 5, 10 and 16 A oxide), any stopping | Phase 5am |
+| the same, on axis | weak rule | 180 keV: fits with a 10 A oxide (16 A: 8-10 % too shallow); 50 keV: no fit at 5, 10 or 16 A (profile too steep), there the table readings without damage fit at 16 A | Phase 5am |
 
 ## Amorphous layers (dose model)
 | Data | Setting | Result | Where |

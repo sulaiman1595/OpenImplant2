@@ -2427,8 +2427,8 @@ What this is and is not:
   maximum; at 50 keV on axis its two upper levels were 11-20 % too deep). Posselt's data now show
   that on-axis arsenic at 1.2e13 is already 23 % shallower than at 1.2e12, so "damage is small at
   1e13" (the premise of Phase 5x Part 1) does not hold on axis, and upper levels too deep is what
-  missing damage produces. The discriminating test has not been run: the readings with the weak
-  rule against Cai's curves at absolute levels (other samples, stated 16 A oxide): next phase. Which column, unit and table of the TU Wien parameter
+  missing damage produces. The discriminating test (the readings with the weak rule against Cai's
+  curves at absolute levels) was run in Phase 5am: not confirmed; see there. Which column, unit and table of the TU Wien parameter
   list is right is still unknown (MISSING.md), and a reading picked because it fits one data set at
   one assumed oxide is a fit, not a source (R2, R5).
 - The readings with the best deep tail (f_eV_W, f_keV_W: 0.74-1.03 of the SIMS at 400-450 nm, levels
@@ -2455,25 +2455,38 @@ default rule -18, -44, -43 %; srim: off +13, +6, -5 %; weak rule +8, -12, -17 %.
 RESULT by the statements fixed beforehand: no pair passes. THE CHECK of Phase 5al (a_keV_H with the
 weak rule): NOT CONFIRMED (0 of 5 curves; on the 50 keV on-axis curve it is 14-19 % too shallow, and
 the same reading WITHOUT damage fits that curve).
+ADDITIONS after the result was seen (addition.py): Cai's on-axis curves with other oxides (srim and
+a_keV_H; the paper states 16 A for its simulations, the wafers' oxide was not measured), and the two
+measured 50 keV profiles compared directly.
+| curve, oxide | no damage (srim / a_keV_H) | weak rule (srim / a_keV_H) | default rule (srim / a_keV_H) |
+|---|---|---|---|
+| 50 keV, 16 A | +13, +6, -5 / +8, +2, -4 % | +8, -12, -17 / +4, -14, -19 % | -16, -44, -44 / -18, -44, -43 % |
+| 50 keV, 10 A | +30, +24, +3 / +23, +19, +7 % | +18, 0, -11 / +17, -2, -9 % | -11, -36, -37 / -12, -36, -37 % |
+| 50 keV, 5 A | +50, +38, +6 / +30, +36, +17 % | +32, +11, -4 / +25, +13, +2 % | -5, -30, -27 / -5, -29, -30 % |
+| 180 keV, 16 A | +14, +18 / +6, +21 % | -10, -8 / -11, -10 % | -34, -47 / -35, -45 % |
+| 180 keV, 10 A | +41, +22 / +15, +33 % | 0, 0 / -2, -2 % (within 10 %) | -31, -43 / -32, -42 % |
+| 180 keV, 5 A | +64, +25 / +28, +41 % | +11, +8 / +12, +9 % | -28, -39 / -30, -38 % |
+The two measured 50 keV on-axis profiles at equal C / fluence (data only): Posselt 1.2e13 / Cai 1e13 =
+131 / 106, 184 / 150, 247 / 224, 311 / 289, 376 / 351 nm: Posselt's is 24, 23, 10, 8, 7 % deeper.
 What the numbers show:
-- The default de-channeling rule fails every curve and every stopping here too (on axis 16-47 % too
-  shallow): for arsenic at 1e13 it is too strong on both data sets. That part of Phase 5aj stands.
-- Between "weak rule" and "no damage" the two data sets disagree. Posselt (1.2e13, 5 A assumed): no
-  damage is 7-33 % too deep, the weak rule fits. Cai (1e13, 16 A stated for the simulations): no
-  damage fits at 50 keV, the weak rule is 12-19 % too shallow.
-- ADDITION after the result was seen (addition.py): Cai's on-axis curves run with the 5 A oxide of
-  the Posselt comparison: 50 keV, a_keV_H: off +30, +36, +17 %; weak rule +25, +13, +2 %; srim: off +50,
-  +38, +6 %, weak +32, +11, -4 %. So with one and the same assumption the simulation is far too deep
-  for Cai's samples where it fits Posselt's: the two measured profiles themselves differ (at 1e17
-  Cai's 50 keV curve lies near 224 nm, Posselt's 1.2e13 curve near 265 nm), by about what 10 A of
-  oxide does in the simulation. Oxide and damage act in the same direction, neither paper measured
-  its oxide, and beam alignment / divergence is stated only by Posselt (RBS alignment).
-- The stopping readings hardly matter on Cai's curves at these levels (all within a few points of
-  srim); what distinguished them in Phase 5al was the tail below a tenth of the maximum, which
-  Cai's curves at 1e13 do not reach with the same clarity.
-- At 15 keV on axis every candidate is 7-29 % too shallow with 16 A and 14-33 % too deep at the top
-  level with 5 A (the paper mentions 3 A for its low-energy arsenic wafers): the same oxide question.
-Conclusion: a_keV_H is NOT supported by independent data and stays an unverified reading. For
-arsenic on axis near 1e13 the strength of the de-channeling rule cannot be separated from the
-oxide with the data held: "weaker than the default" is common to both data sets; "five times
-weaker" is not established. Nothing is adopted.
+- The default de-channeling rule fails every on-axis curve of Cai at every oxide tried (5, 10, 16 A)
+  and with both stoppings, 5-47 % too shallow, as on Posselt's samples: for arsenic at 1e13 it is too
+  strong on both data sets.
+- Cai's 180 keV curve agrees with Posselt about the weak rule: it brackets the SIMS between 5 and
+  16 A (+11 / +8 % and -10 / -8 %) and fits at 10 A; no damage is 14-64 % too deep at every oxide.
+- Cai's 50 keV curve does not: with the weak rule no oxide tried brings all three levels within
+  10 % (16 A: +4 to +8 at the top, -12 to -19 below; 10 A: +17 to +18, 0, -9 to -11; 5 A: +25 to +32,
+  +11 to +13, 0); the simulated profile is too steep there. Without damage the three table readings
+  fit it at 16 A (srim: top level +13 %), and are 19-50 % too deep at the upper levels at 5-10 A.
+- So "the two data sets disagree" is true for the 50 keV curve only, and there the measured
+  profiles themselves differ in shape (Posselt 24 % deeper near the top, 7 % in the tail), which an
+  oxide change in the simulation (21-27 points at every level per 10 A) does not reproduce.
+- The stopping readings matter on Cai's curves too: up to 17 points at 180 keV without damage, and
+  they turn srim's near-miss at 50 keV (no damage, 16 A) into a fit.
+- At 15 keV on axis every candidate is 7-29 % too shallow with 16 A, and at 5 A the top level is
+  14-33 % too deep (the paper mentions 3 A for its low-energy arsenic wafers).
+Conclusion: a_keV_H with the weak rule is NOT confirmed by the pre-set check (16 A) and stays an
+unverified reading. For arsenic on axis near 1e13: "weaker than the default" holds on both data
+sets at every oxide tried; the five times weaker rule is compatible with Posselt's five curves
+(5 A) and with Cai's 180 keV curve (10 A), and not with Cai's 50 keV curve at any oxide tried (5, 10,
+16 A only). Nothing is adopted.

@@ -35,3 +35,8 @@ data sets differ in the oxide assumed (16 against 5 A), and oxide and damage act
 direction. Phase 5x (damage off, relative levels): a_keV_H fitted none of the five curves.
 Expected: a_keV_H with W probably too shallow on the 50 keV curve, as srim is; not known for the f
 readings. No run of this phase exists.
+
+## Additions after the result was seen (2026-11-16; addition.py)
+Cai's on-axis curves with 5 and 10 A oxide (srim and a_keV_H; damage off, weak rule, default rule),
+and the two measured 50 keV profiles compared at equal C / fluence. See VALIDATION.md. The pre-set
+verdict (NOT CONFIRMED) is that of compare_cai_damage.log.
