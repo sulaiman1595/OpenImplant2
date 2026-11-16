@@ -655,3 +655,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   deep, model A 3-10 %. Too strong at 5e13 through 10 nm oxide (Bohmayr: 12-15 % too shallow, boron
   alone fits); whether model B would change that is untested. Tian's 1e13 curve fits with nothing (unknown oxide).
 - Not done: model B (fluorine followed), amorphous layers for BF2 (Tian Figs. 7b, 8), a preset.
+
+### Phase 5as - BF2 amorphous-layer thickness (branch phase5as-bf2-thickness)
+- Model A against Tian's eleven measured points: fitted 2 of 5 RBS points and 0 of 6 reflectometry
+  points with the code's criterion. Layers too thin: 25-49 % at 5e14, 10-28 % at 15 and 35 keV; right
+  only at 65 keV, 2e15-8e15, against RBS.
+- Boron alone gives no layer anywhere: the layers come from the fluorine.
+- Opposite sign to arsenic (too thick), so not a matter of the amorphisation criterion.

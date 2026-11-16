@@ -746,3 +746,5 @@ Total files listed below: 589
 | `validation/phase5aq/METRIC.md`, `tilt_range.py` (+ log) | Phase 5aq: range against tilt angle, SIMS tables of Claudio's thesis (Surrey 2004) against the amorphous engine |
 | `validation/phase5ar/METRIC.md`, `digitise_tian7a.py` (+ overlays/fig7a.png), `digitise_bohmayr_bf2.py` (+ log), `compare_bf2.py` (+ log, json), `regress.sh` (+ logs) | Phase 5ar: BF2 as boron with the damage numbers of the molecule, against Bohmayr Fig. 6.8 and Tian Fig. 7(a) |
 | `data/tian1998/fig7a_*.csv`, `fig7a.json`; `data/bohmayr1995/BF2_40_sims.csv` | digitised BF2 SIMS curves (boron concentration) |
+| `validation/phase5as/METRIC.md`, `thickness_bf2.py` (+ thickness_bf2.log, check_points.log, json) | Phase 5as: BF2 amorphous-layer thickness (model A) against Tian's measured points |
+| `data/tian1998/fig8_bf2_thickness_points.csv` | the eleven measured BF2 layer thicknesses of Tian's Fig. 8 |

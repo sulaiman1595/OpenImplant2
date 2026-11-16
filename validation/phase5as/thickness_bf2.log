@@ -1,0 +1,22 @@
+BF2, model A (bf2_damage bohmayr), preset boron_imsil, 7/30, no oxide; thickness (nm) at C >= f N_Si, 3 seeds of 25600 ions; FITTED = within 10 % or the reading uncertainty
+E keV  dose   tech  measured |                f = 0.2 |                f = 0.3 |                f = 0.4 | boron alone, f = 0.2
+65     5e14   RBS      80 nm |  52.5 +- 0.7 ( -34 %)   |               no layer |               no layer | no layer
+65     5e14   DR       80 nm |  52.5 +- 0.7 ( -34 %)   |               no layer |               no layer | no layer
+65     2e15   RBS      90 nm |  86.2 +- 0.1 (  -4 %) * |  78.4 +- 0.3 ( -13 %)   |  71.1 +- 0.1 ( -21 %)   | no layer
+65     2e15   DR      103 nm |  86.2 +- 0.1 ( -16 %)   |  78.4 +- 0.3 ( -24 %)   |  71.1 +- 0.1 ( -31 %)   | no layer
+65     8e15   RBS     100 nm | 102.4 +- 0.4 (  +2 %) * |  97.5 +- 0.3 (  -3 %) * |  93.6 +- 0.4 (  -6 %) * | no layer
+65     8e15   DR      120 nm | 102.4 +- 0.4 ( -15 %)   |  97.5 +- 0.3 ( -19 %)   |  93.6 +- 0.4 ( -22 %)   | no layer
+35     5e14   RBS      40 nm |  30.2 +- 0.5 ( -25 %)   |               no layer |               no layer | no layer
+35     8e15   RBS      70 nm |  63.0 +- 0.1 ( -10 %)   |  59.4 +- 0.2 ( -15 %)   |  56.4 +- 0.1 ( -19 %)   | no layer
+35     8e15   DR       70 nm |  63.0 +- 0.1 ( -10 %)   |  59.4 +- 0.2 ( -15 %)   |  56.4 +- 0.1 ( -19 %)   | no layer
+15     5e14   DR       27 nm |  13.7 +- 0.1 ( -49 %)   |               no layer |               no layer | no layer
+15     8e15   DR       45 nm |  32.6 +- 0.3 ( -28 %)   |  30.4 +- 0.0 ( -33 %)   |  28.7 +- 0.1 ( -36 %)   | no layer
+
+f = 0.2: fitted 2 of 5 RBS points, 0 of 6 reflectometry points
+f = 0.3: fitted 1 of 5 RBS points, 0 of 6 reflectometry points
+f = 0.4: fitted 1 of 5 RBS points, 0 of 6 reflectometry points
+
+SENSITIVITY: 5e14 at tilt / rotation 1 / 0 (panel (a) gives both geometries for 5e14), f = 0.2
+   65 keV 5e14 at 1/0: 53.2 +- 1.1 nm (7/30: 52.5)
+   35 keV 5e14 at 1/0: 30.5 +- 0.9 nm (7/30: 30.2)
+   15 keV 5e14 at 1/0: 13.3 +- 0.1 nm (7/30: 13.7)

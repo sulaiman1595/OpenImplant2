@@ -500,3 +500,11 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 - Tian Fig. 7(a): oxide not stated; the SIMS tails beyond 0.13 um and most of the 8e15 curve cannot be
   separated from the simulated histograms; y calibration residual factor 1.065.
 - Not compared: amorphous-layer thickness for BF2 (Tian Figs. 7(b), 8).
+
+## Phase 5as (2026-11-16)
+- BF2 amorphous layers with model A are too thin (10-49 %), most at low dose and low energy. Model A
+  has no fluorine trajectories, so it cannot place the fluorine damage; model B is not coded.
+- Tian Fig. 8: tilt / rotation of the 2e15 points and the oxide are not stated; the two techniques
+  differ by 13-20 nm at 65 keV.
+- Not used: Fig. 7(b) (RBS damage profiles of BF2 65 keV), which has the normalisation problem noted in
+  Phase 5y.

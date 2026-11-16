@@ -2778,3 +2778,36 @@ What the numbers show:
 - Limits of the data: Tian's digitised curves are sparse (8, 11 and 4 points; none beyond 0.13 um)
   and their y calibration is flagged (factor 1.065); the comparison uses two levels per curve.
 Nothing becomes a default; no preset is added.
+
+## Phase 5as - BF2 amorphous-layer thickness against Tian's measured points (2026-11-16)
+Branch phase5as-bf2-thickness; METRIC.md, the data file and the script committed before the runs. Eleven
+measured points of Tian et al. 1998, Fig. 8 (5 RBS, 6 differential reflectometry). Model A of Phase 5ar with
+the preset 'boron_imsil', 7/30, no oxide, 3 seeds of 25,600 ions (seed-to-seed spread 0.1-0.7 nm).
+| energy, dose | measured (RBS / reflectometry) | model A, criterion 0.2 N_Si | 0.3 | 0.4 | boron alone |
+|---|---|---|---|---|---|
+| 65 keV, 5e14 | 80 / 80 nm | 52.5 nm (-34 %) | no layer | no layer | no layer |
+| 65 keV, 2e15 | 90 / 103 | 86.2 (-4 / -16 %) | 78.4 | 71.1 | no layer |
+| 65 keV, 8e15 | 100 / 120 | 102.4 (+2 / -15 %) | 97.5 | 93.6 | no layer |
+| 35 keV, 5e14 | 40 / - | 30.2 (-25 %) | no layer | no layer | no layer |
+| 35 keV, 8e15 | 70 / 70 | 63.0 (-10 %) | 59.4 | 56.4 | no layer |
+| 15 keV, 5e14 | - / 27 | 13.7 (-49 %) | no layer | no layer | no layer |
+| 15 keV, 8e15 | - / 45 | 32.6 (-28 %) | 30.4 | 28.7 | no layer |
+FITTED by the rule fixed beforehand (within 10 % or the reading uncertainty): criterion 0.2: 2 of 5 RBS
+points, 0 of 6 reflectometry points; 0.3 and 0.4: 1 of 5 and 0 of 6. (35 keV, 8e15 misses by a hair: 63.0
+against 70 with a tolerance of 7.) Sensitivity: 5e14 at 1/0 instead of 7/30 changes the thickness by
+less than 1 nm.
+What the numbers show:
+- Model A makes the BF2 layers TOO THIN almost everywhere: 25-49 % at 5e14, 10-28 % at 35 and 15 keV at
+  8e15; only the 65 keV points at 2e15 and 8e15 agree with RBS (-4, +2 %). Against reflectometry it is
+  10-49 % too thin at every point.
+- The deficit grows towards low dose and low energy, i.e. where the layer has just formed. A stricter
+  criterion (0.3, 0.4) makes it worse: at 5e14 no layer forms at all.
+- Without the fluorine damage (boron alone) no layer forms at any of the seven conditions: the layers
+  are made by the fluorine, and model A represents it only as a multiplier on the boron cascade.
+- This is the opposite sign to arsenic (Phase 5z: 11-17 % too thick with the same criterion), so the
+  amorphisation criterion cannot be the common cause.
+- Where the damage of the two fluorine atoms is deposited (each carries 39 % of the energy, the boron
+  atom 22 %) is exactly what model A leaves out. That makes layer thickness, unlike the boron
+  profile of Phase 5ar, a quantity on which following the fluorine (model B) should matter; this is
+  an expectation, not shown.
+Nothing is changed. The command line's BF2 note now says that the printed layers are too thin.

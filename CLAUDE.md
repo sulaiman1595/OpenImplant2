@@ -172,6 +172,7 @@ bash validation/phase5ao/regress.sh; python validation/phase5ao/read_figs.py; py
 python validation/phase5ap/digitise.py; python validation/phase5ap/compare_bohmayr.py   # Phase 5ap (Bohmayr's SIMS profiles, 10 nm oxide), about 15 min; digitise.py needs the GIF figures in validation/phase5ap/runs/img
 python validation/phase5ap/as30.py; python validation/phase5ap/their_sim.py; python validation/phase5aq/tilt_range.py   # Phase 5ap investigation and Phase 5aq (range against tilt angle), about 5 min
 bash validation/phase5ar/regress.sh; python validation/phase5ar/digitise_tian7a.py; python validation/phase5ar/digitise_bohmayr_bf2.py; python validation/phase5ar/compare_bf2.py   # Phase 5ar (BF2, model A), about 20 min
+python validation/phase5as/thickness_bf2.py check; python validation/phase5as/thickness_bf2.py   # Phase 5as (BF2 amorphous-layer thickness), about 3 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ar (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5as (2026-11-16).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -42,8 +42,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ar, pushed with its phase
-  branches (latest: `phase5ar-bf2`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5as, pushed with its phase
+  branches (latest: `phase5as-bf2-thickness`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -138,8 +138,9 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
    not read in full; BF2 40 keV (needs molecular ions in the crystal engine).
 0d. BF2 (Phase 5ar, the user's choice: model A only, option not preset): DONE. implant_si('BF2', ..., bf2_damage=
    'bohmayr'). Fits Tian's 5e14 and 2e15 curves (needed there), too strong on Bohmayr's 5e13 curve, Tian 1e13
-   fits with nothing (oxide). Open for the user: build model B (fluorine followed)? Left: BF2 amorphous
-   layers (Tian Figs. 7b, 8).
+   fits with nothing (oxide). Open for the user: build model B (fluorine followed)?
+   Phase 5as: BF2 amorphous layers with model A are too thin (25-49 % at 5e14; 2 of 11 points fitted); boron alone
+   makes no layer: the layer thickness is the quantity on which model B should matter (expectation).
 1. (FZR-448 done: Phase 5aj.) Next: 1b or 4; or, new, see 3.
 1b. Park et al. 1991: Fig. 1 is left (15-80 keV at 7/30, bare against 22.5 nm oxide: crowded, noisy).
    Open from Phase 5ag: the bare 7/30 profile at 35 keV is 11-18 % too shallow with the preset two
