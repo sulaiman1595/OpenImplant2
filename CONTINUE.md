@@ -80,6 +80,10 @@ FIRST THING in a new session (left undone at the context limit, 2026-11-16): ope
 overlay_fig4.png (re-create with python validation/phase5aw/addition.py) and check the 36 crossings by eye, above all Fig. 4(b),
 tilt 4, 1e16 (376 or 401 nm). Then ask the user about the fourteen uploaded papers (above).
 
+Two more files supplied by the user at the very end of the session of 2026-11-16, filed in refs/uploaded_2026-11-16 and NOT
+OPENED (context limit): Yang_Chen_Dissertation__806068a8.pdf (0.5 MB) and content__bafbaa28.pdf (2.1 MB; title unknown).
+Identify them first (title page), ask the user what he wants from them, then read.
+
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
 "read CONTINUE.md and continue". Do not resume the old conversation (it is very long).
