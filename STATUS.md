@@ -697,3 +697,9 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   code matches within 6 %) and Claudio's at 15-30 deg (177, 157 nm) disagree with each other by the size of
   the gap, against what tilt and dose should do. Not shown to be a general low-energy weakness of the
   code; Claudio's 15-30 deg junction depths are not reproduced and no option closes the gap.
+
+### Phase 5aw - boron at tilt 0, 4, 9 deg with stated rotation (branch phase5aw-klein-tilt)
+- Klein, Park, Tasch (IEDM 1990), Figs. 3, 4: boron 15 and 35 keV, 1e13; 36 crossing depths read from the figure.
+- Preset, bare, off axis: 4 of 8 curves fitted; misses of 10.6-14 %. With a 15 A oxide (sensitivity): 8 of 8
+  within 8 %. On axis: 15 keV within 7 %, 35 keV 3-10 % too deep; default 11-21 % too shallow.
+- No 20-30 % shortfall as against the Surrey wafers: those remain the odd data set (Phase 5av).

@@ -160,6 +160,9 @@ What each was checked against (run with exactly these options unless a note says
 - **amorphous layers, optional energy criterion** (Phase 5au): `r.amorphous_layers(criterion='energy')` uses the published
   deposited-energy threshold (boron, silicon, phosphorus, arsenic; depends on wafer temperature). NOT recommended:
   against measured thicknesses it is 10-54 % too thin for arsenic and 24-29 % for phosphorus, worse than the default.
+- **boron off axis at low dose** (Phase 5aw; Klein, Park, Tasch 1990: 15 and 35 keV, tilt 4 and 9 deg, rotation 0 and 30 deg):
+  boron_imsil is within 8 % on all eight curves with a 15 A native oxide, and within 14 % on a bare surface (too shallow
+  at rotation 30). Give the native oxide.
 - **arsenic, optional channel stopping** (Phase 5ao; not part of any preset): `stopping='hobler', hobler_table='imsil'`
   (IMSIL's 1995 arsenic set, from Bohmayr's dissertation). Together with the weak rule (`rho_dechannel=2 * N_SI`)
   it repairs the deep tail (1-3 % instead of 11-17 % short on Posselt's curves) but puts the top of the

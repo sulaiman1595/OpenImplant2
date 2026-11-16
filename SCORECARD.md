@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5av; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
+default unless it says so. Last updated 2026-11-16 (after Phase 5aw; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
 
 ## How to read the settings
 - srim = the default stopping (SRIM-2013), right for amorphous targets and off axis.
@@ -93,6 +93,13 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5av; presets: bo
 |---|---|---|---|
 | As 15-180 keV, 1e14-8e15 (Tian Fig. 3, 13 points) | criterion='energy', 300 K | 10-54 % too thin, no layer at 1e14; 0 of 13 fitted (default criterion: 2 of 13, within 17 % at most points from 5e14 up) | Phase 5au |
 | P 140 keV, about 5e15 (Posselt 2003: 280 nm) | criterion='energy' | 200-213 nm, 24-29 % too thin (default: 287-305 nm, fits) | Phase 5au |
+
+## Boron 15 / 35 keV, 1e13, tilt 0 / 4 / 9 deg, rotation 0 / 30 deg (Klein, Park, Tasch 1990; Phase 5aw)
+| Data | Setting | Result | Where |
+|---|---|---|---|
+| off axis (tilt 4, 9), eight curves | boron_imsil, bare | 4 of 8 within 10 %; the others 10.6-14 % off (too shallow at rotation 30) | Phase 5aw |
+| the same | boron_imsil, 15 A oxide (oxide not stated) | 8 of 8 within 8 % | Phase 5aw |
+| on axis, 15 and 35 keV | boron_imsil | 15 keV within 7 %; 35 keV +3 to +10 %; default 11-21 % too shallow | Phase 5aw |
 
 ## Tilt angle 0-60 deg, junction depth at 1e18 (Claudio 2004; Phase 5at)
 | Data | Setting | Result | Where |

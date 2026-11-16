@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5av (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5aw (2026-11-16).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -69,6 +69,13 @@ own figures of the quantity being coded BEFORE fixing the metric. Decision 3 (de
    doi 10.1557/PROC-235-203.
 No measurement of boron at exactly 10 keV and 10-15 deg tilt with stated geometry was found.
 
+## Phase 5aw and the papers supplied on 2026-11-16
+Klein, Park, Tasch (IEDM 1990) Figs. 3, 4 compared (the user asked): preset fits 4 of 8 off-axis boron curves bare, 8 of 8 with
+a 15 A oxide; no shortfall like the Surrey thesis's. Fourteen more papers of the same laboratory are in
+refs/uploaded_2026-11-16 (not in git), NOT READ until the user says how they were obtained (file names carry a
+download-site tag; project rule). If cleared, the first to use: Yang et al. (arsenic against tilt and rotation: the
+tilted-arsenic question of Phase 5ap) and Gupta et al. (BF2 against tilt and rotation: tests the BF2 option of Phase 5ar).
+
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
 "read CONTINUE.md and continue". Do not resume the old conversation (it is very long).
@@ -76,8 +83,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5av, pushed with its phase
-  branches (latest: `phase5av-tilt-diagnosis`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5aw, pushed with its phase
+  branches (latest: `phase5aw-klein-tilt`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources

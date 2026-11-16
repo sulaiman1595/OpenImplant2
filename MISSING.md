@@ -550,3 +550,11 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   concentration per dose, maximum as on amorphised wafers. This code matches the second and not the
   first, with no option closing the gap. Would be settled by the implant geometry of Claudio's wafers
   (twist, oxide, scan mode) or by a third measurement of boron at 10-15 deg tilt and about 10 keV.
+
+## Phase 5aw (2026-11-16)
+- Klein, Park, Tasch 1990: surface oxide and beam divergence not stated ("appropriate values have been
+  determined"); with a 15 A oxide the preset fits all eight off-axis curves, bare only four.
+- Fourteen further papers of the same laboratory were supplied by the user on 2026-11-16 (refs/uploaded_2026-11-16,
+  not in git, NOT READ: the file names carry a download-site tag; the user is asked how they were obtained,
+  as the project rule requires). Among them, by title: Yang et al. (arsenic against tilt and rotation), Gupta
+  et al. (BF2 against tilt and rotation), Klein et al. (boron Monte Carlo; cumulative damage; stopping model).

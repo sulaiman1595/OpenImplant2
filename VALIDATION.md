@@ -3001,3 +3001,43 @@ ADDITION after the result: the measured data sets compared with each other at C 
   with another measurement. Unknown for Claudio's wafers: twist, oxide, beam divergence and scan mode
   of the implanter; unknown for both: who is right.
 No code change; nothing adopted.
+
+## Phase 5aw - boron at tilt 0, 4, 9 deg with stated rotation (Klein, Park, Tasch 1990) (2026-11-16)
+Branch phase5aw-klein-tilt; METRIC.md, the data and the scripts committed before the runs; asked for by the
+user. Data: Figs. 3 and 4 of the IEDM 1990 paper held in refs/IEEE: boron 15 and 35 keV, 1e13, (100) Si; the depth
+at which each SIMS curve falls through 1e17, 10^16.5 and 1e16, read from the figure (band centre +- half width
+1.6-13.6 nm; the 0 deg curve, drawn in both panels, repeats within 1.2 nm). 102,400 ions; jackknife errors
+0.2-2 nm in most cells (5-12 nm in five). Deviation in depth at the three levels (~ = the 4 and 9 deg SIMS
+curves are one band there):
+| energy, rotation, tilt | default | preset 'boron_imsil', bare | preset, 15 A oxide (sensitivity) |
+|---|---|---|---|
+| 15 keV, on axis | -12, -18, -21 % | +7, 0, -3 %: fitted | - |
+| 15 keV, 0 deg, tilt 4 | +2~, -10, -14 % | +8~, -3, -5 %: fitted | +4~, -4, -5 % |
+| 15 keV, 0 deg, tilt 9 | 0~, -7, -14 % | +8~, +2, -4 %: fitted | -1~, -2, -7 % |
+| 15 keV, 30 deg, tilt 4 | -14, -17, -20 % | -14, -13, -14 % | -7, -6, -8 % |
+| 15 keV, 30 deg, tilt 9 | -4, -11, -16 % | -6, -11, -14 % | -2, -3, -4 % |
+| 35 keV, on axis | -11, -16, -19 % | +10.4, +6, +3 % | - |
+| 35 keV, 0 deg, tilt 4 | -2~, -3~, -9~ %: fitted | +8~, +7~, +2~ %: fitted | +4~, +4~, +2~ % |
+| 35 keV, 0 deg, tilt 9 | 0~, -6~, -13~ % | +10.6~, +7~, +1~ % | +5~, +4~, -2~ % |
+| 35 keV, 30 deg, tilt 4 | -6, -12, -15 % | -8, -10, -11 % | -4, -4, -5 % |
+| 35 keV, 30 deg, tilt 9 | +4, -1, -10 %: fitted | +2, -4, -5 %: fitted | +3, -1, -4 % |
+With a beam divergence of 0.5 deg instead (preset, bare) the picture is that of the bare row within 1-4 points.
+VERDICT fixed beforehand (preset, bare, the eight off-axis curves): 4 of 8 fitted; the four misses are by
+10.6-14 % at their worst level. PHASE 5av QUESTION (the four 15 keV off-axis curves): UNDECIDED by the rule
+(2 fitted; 2 miss with every level negative, by 6-14 %).
+What the numbers show:
+- Off axis at 15 keV the preset is within 8 % at rotation 0 and 6-14 % too shallow at rotation 30 on a bare
+  surface. Nothing like the 20-30 % shortfall against the Surrey (Claudio) wafers appears on this third data set.
+- SENSITIVITY (not a verdict; the oxide is not stated): with a 15 A native oxide every one of the eight
+  off-axis curves is within 8 %. The oxide makes the rotation-30 profiles deeper (it scatters ions into
+  channels) and the rotation-0 ones slightly shallower. So these data are compatible with the preset
+  if the wafers carried a native oxide, which implanted wafers normally do; this is a plausible reading,
+  not an established one.
+- On axis the preset is within 7 % at 15 keV and 3-10 % too deep at 35 keV (one level at +10.4 %); the default
+  is 11-21 % too shallow, as in every on-axis boron comparison before.
+- Off axis the default and the preset differ little at rotation 30 and by 5-12 points at rotation 0 (where
+  planar channeling in the plane of [100] and [011] is present): the preset matters for channeled ions only.
+- Bearing on Phase 5av: of the three measurements of low-energy boron off axis, two (Bohmayr 10 keV at 7 deg;
+  Klein 15 keV at 4 and 9 deg) are met within 6-14 % or better, and one (Claudio 10 keV at 15 and 30 deg) is
+  not. That leaves the Surrey crystalline wafers as the odd ones, without explaining them.
+No code change; nothing adopted.

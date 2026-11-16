@@ -1,0 +1,64 @@
+Phase 5aw: boron 1e13, (100) Si, 102400 ions; depth (nm) at 1e17, 10^16.5, 1e16 and deviation from SIMS; ~ = the 4 and 9 deg SIMS curves are one band there
+
+=== 15 keV, rotation 0 deg
+   tilt 0: SIMS 253.3 +- 2.9 | 280.3 +- 2.1 | 296.0 +- 1.6 nm
+      default       222.2 (-12.3 %)  |  228.8 (-18.4 %)  |  232.7 (-21.4 %)    (errors 0.2 0.4 0.4)
+      boron_imsil   269.8 ( +6.5 %)  |  280.9 ( +0.2 %)  |  288.4 ( -2.6 %)    (errors 0.6 0.5 2.1)   FITTED
+   tilt 4: SIMS 172.2 +- 6.7 | 218.9 +- 2.9 | 246.8 +- 5.5 nm
+      default       174.8 ( +1.5 %)~ |  197.5 ( -9.8 %)  |  211.1 (-14.4 %)    (errors 0.5 0.8 0.8)
+      boron_imsil   185.3 ( +7.6 %)~ |  212.7 ( -2.8 %)  |  233.4 ( -5.4 %)    (errors 0.7 0.8 1.4)   FITTED
+      SENSITIVITY 15 A oxide  179.2 ( +4.1 %)~ |  210.1 ( -4.0 %)  |  235.2 ( -4.7 %)    FITTED
+      SENSITIVITY div. 0.5    180.6 ( +4.9 %)~ |  211.5 ( -3.4 %)  |  238.9 ( -3.2 %)    FITTED
+   tilt 9: SIMS 172.2 +- 6.7 | 198.7 +- 2.4 | 227.6 +- 1.6 nm
+      default       171.4 ( -0.5 %)~ |  185.5 ( -6.6 %)  |  195.2 (-14.3 %)    (errors 0.6 0.4 0.8)
+      boron_imsil   186.5 ( +8.3 %)~ |  203.2 ( +2.2 %)  |  218.4 ( -4.1 %)    (errors 4.7 0.6 1.0)   FITTED
+      SENSITIVITY 15 A oxide  170.5 ( -1.0 %)~ |  195.5 ( -1.6 %)  |  212.4 ( -6.7 %)    FITTED
+      SENSITIVITY div. 0.5    184.5 ( +7.2 %)~ |  202.7 ( +2.0 %)  |  218.9 ( -3.8 %)    FITTED
+
+=== 15 keV, rotation 30 deg
+   tilt 0: SIMS 254.6 +- 3.1 | 280.5 +- 2.5 | 296.5 +- 1.8 nm
+      default       222.2 (-12.7 %)  |  228.8 (-18.5 %)  |  232.7 (-21.5 %)    (errors 0.2 0.4 0.4)
+      boron_imsil   269.8 ( +6.0 %)  |  280.9 ( +0.1 %)  |  288.4 ( -2.7 %)    (errors 0.6 0.5 2.1)   FITTED
+   tilt 4: SIMS 178.0 +- 3.3 | 223.4 +- 2.9 | 259.7 +- 2.1 nm
+      default       154.1 (-13.5 %)  |  184.9 (-17.2 %)  |  209.0 (-19.5 %)    (errors 1.5 0.9 12.1)
+      boron_imsil   153.3 (-13.9 %)  |  193.8 (-13.3 %)  |  223.8 (-13.8 %)    (errors 1.1 2.2 8.1)
+      SENSITIVITY 15 A oxide  165.0 ( -7.3 %)  |  209.4 ( -6.3 %)  |  239.9 ( -7.6 %)    FITTED
+      SENSITIVITY div. 0.5    159.0 (-10.7 %)  |  196.3 (-12.1 %)  |  224.4 (-13.6 %) 
+   tilt 9: SIMS 132.2 +- 2.1 | 165.1 +- 2.9 | 202.8 +- 5.5 nm
+      default       126.8 ( -4.1 %)  |  147.2 (-10.8 %)  |  170.5 (-15.9 %)    (errors 0.6 1.4 1.8)
+      boron_imsil   124.0 ( -6.2 %)  |  146.9 (-11.0 %)  |  174.7 (-13.8 %)    (errors 1.5 0.7 5.1)
+      SENSITIVITY 15 A oxide  129.4 ( -2.1 %)  |  160.1 ( -3.0 %)  |  193.9 ( -4.4 %)    FITTED
+      SENSITIVITY div. 0.5    122.5 ( -7.3 %)  |  148.0 (-10.4 %)  |  182.2 (-10.1 %) 
+
+=== 35 keV, rotation 0 deg
+   tilt 0: SIMS 402.8 +- 4.0 | 432.9 +- 3.4 | 456.6 +- 3.1 nm
+      default       359.3 (-10.8 %)  |  365.4 (-15.6 %)  |  370.5 (-18.9 %)    (errors 0.2 0.4 0.5)
+      boron_imsil   444.6 (+10.4 %)  |  459.4 ( +6.1 %)  |  469.1 ( +2.7 %)    (errors 0.4 0.4 0.6)
+   tilt 4: SIMS 297.1 +- 9.2 | 334.6 +- 13.6 | 375.5 +- 5.2 nm
+      default       292.5 ( -1.5 %)~ |  323.2 ( -3.4 %)~ |  343.2 ( -8.6 %)~   (errors 1.2 3.1 0.6)   FITTED
+      boron_imsil   322.0 ( +8.4 %)~ |  357.2 ( +6.7 %)~ |  382.5 ( +1.9 %)~   (errors 1.9 1.3 1.6)   FITTED
+      SENSITIVITY 15 A oxide  308.7 ( +3.9 %)~ |  348.4 ( +4.1 %)~ |  381.9 ( +1.7 %)~   FITTED
+      SENSITIVITY div. 0.5    312.4 ( +5.2 %)~ |  350.1 ( +4.6 %)~ |  378.2 ( +0.7 %)~   FITTED
+   tilt 9: SIMS 297.1 +- 9.2 | 334.6 +- 13.6 | 375.5 +- 5.2 nm
+      default       296.8 ( -0.1 %)~ |  314.9 ( -5.9 %)~ |  325.8 (-13.2 %)~   (errors 0.8 0.4 0.9)
+      boron_imsil   328.5 (+10.6 %)~ |  358.1 ( +7.0 %)~ |  377.7 ( +0.6 %)~   (errors 1.0 0.7 1.2)
+      SENSITIVITY 15 A oxide  311.4 ( +4.8 %)~ |  347.5 ( +3.9 %)~ |  368.1 ( -2.0 %)~   FITTED
+      SENSITIVITY div. 0.5    315.0 ( +6.0 %)~ |  352.4 ( +5.3 %)~ |  370.4 ( -1.4 %)~   FITTED
+
+=== 35 keV, rotation 30 deg
+   tilt 0: SIMS 402.8 +- 4.3 | 433.2 +- 4.0 | 456.9 +- 3.1 nm
+      default       359.3 (-10.8 %)  |  365.4 (-15.7 %)  |  370.5 (-18.9 %)    (errors 0.2 0.4 0.5)
+      boron_imsil   444.6 (+10.4 %)  |  459.4 ( +6.1 %)  |  469.1 ( +2.7 %)    (errors 0.4 0.4 0.6)
+   tilt 4: SIMS 253.4 +- 4.9 | 315.6 +- 4.3 | 376.3 +- 7.1 nm
+      default       239.4 ( -5.5 %)  |  278.7 (-11.7 %)  |  318.3 (-15.4 %)    (errors 0.6 0.6 2.3)
+      boron_imsil   234.2 ( -7.6 %)  |  284.4 ( -9.9 %)  |  335.1 (-11.0 %)    (errors 1.1 2.0 1.4)
+      SENSITIVITY 15 A oxide  244.1 ( -3.6 %)  |  304.5 ( -3.5 %)  |  356.9 ( -5.2 %)    FITTED
+      SENSITIVITY div. 0.5    238.0 ( -6.1 %)  |  291.0 ( -7.8 %)  |  339.6 ( -9.8 %)    FITTED
+   tilt 9: SIMS 216.0 +- 4.0 | 261.6 +- 4.0 | 313.1 +- 6.2 nm
+      default       223.6 ( +3.5 %)  |  257.8 ( -1.4 %)  |  282.9 ( -9.6 %)    (errors 1.0 4.5 1.5)   FITTED
+      boron_imsil   220.5 ( +2.1 %)  |  250.6 ( -4.2 %)  |  296.6 ( -5.3 %)    (errors 1.0 6.2 3.8)   FITTED
+      SENSITIVITY 15 A oxide  222.2 ( +2.8 %)  |  259.1 ( -1.0 %)  |  299.5 ( -4.3 %)    FITTED
+      SENSITIVITY div. 0.5    219.2 ( +1.5 %)  |  252.3 ( -3.6 %)  |  294.1 ( -6.0 %)    FITTED
+
+VERDICT (preset, off axis, bare): fitted 4 of 8 curves: 15 keV 0/4 Y, 15 keV 0/9 Y, 15 keV 30/4 n, 15 keV 30/9 n, 35 keV 0/4 Y, 35 keV 0/9 n, 35 keV 30/4 n, 35 keV 30/9 Y
+PHASE 5av QUESTION (15 keV off axis, preset): undecided (2 of 4 fitted; 2 of 4 miss with every level negative)
