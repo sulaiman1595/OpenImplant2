@@ -2855,23 +2855,34 @@ VERDICT fixed beforehand (boron_imsil, tilt 15-60): 1 of 4 tilts fits, at either
 ON TWIST (fits at 0 and 22.5; at 45 the beam runs along a <110> axis and the profile is 2.3 times too deep);
 15 and 30 deg do not fit: 11-31 % too shallow at every twist. With the default stopping the picture is
 the same (15 and 30 deg: 13-32 % too shallow; tilt 0: -19 %).
-ADDITION after the result (addition.py): tilt 15 and 30 deg WITHOUT the dose model: X_j 154 / 120 / 120 nm
-and 137 / 113 / 114 nm (-13 to -32 %). So the damage model is not the cause.
+ADDITIONS after the result:
+- addition.py, tilt 15 and 30 deg WITHOUT the dose model: X_j 154 / 120 / 120 nm and 137 / 113 / 114 nm (-13 to
+  -32 %). The damage accounts for about a third of the shortfall at twist 0 (15 deg: -21 % to -13 %) and
+  for none at the other twists; it does not close it.
+- The thesis's own figures, by eye (Figs. 6-63, 6-69 to 6-72): the measured crystalline profiles at 15 and
+  30 deg do carry a long tail (down to 1e17 near 220 nm), smaller than the on-axis shoulder but far
+  beyond the amorphised profile; and the thesis's OWN Monte Carlo simulation (SSUPREM4, 100,000 ions,
+  sect. 6.4.3) follows those tails closely at 15, 30, 45 and 60 deg. A second simulator at the same
+  nominal conditions reproduces what this code does not.
+- Several cells have jackknife errors of 7-17 nm (marked +- in the table): there the simulated profile
+  crosses 1e18 more than once within the noise, so the deepest crossing jumps; those cells are
+  uncertain by about the tolerance.
 What the numbers show:
-- Amorphised silicon: the junction depth at 1e18 is reproduced within 7 % for boron and 3 % for
-  antimony from 0 to 60 deg, and the loss of boron dose at large tilt as well. This supports the
-  amorphous engine's tilt handling and ranges on a quantity with a stated definition (the "does not
-  agree" of Phase 5aq for boron at 30-45 deg concerned R_p, whose extraction is not stated).
-- Crystalline silicon, on axis: the preset gives X_j within 2 % on a bare surface (default -19 %).
+- Amorphised silicon: X_j is within 7 % for boron and 3 % for antimony from 0 to 60 deg, and the loss
+  of boron dose at large tilt is reproduced. X_j changes little with tilt (95 to 76 nm), so this is
+  a weak test of the tilt handling; the simulated excess grows with tilt (+3 to +6.5 % for boron), the
+  same direction as the range ratios of Phase 5aq. For boron the level 1e18 is itself taken from a
+  figure (METRIC), so the boron rows are not a clean validation.
+- Crystalline silicon, on axis (no verdict): X_j -2 % on a bare surface, -10 % with a 15 A oxide, with
+  the preset (default -19 / -23 %).
 - Crystalline silicon at 45 and 60 deg: within 7 %, except along the <110> axis (twist 45 at 45 deg).
-- Crystalline silicon at 15 and 30 deg: the measured junction is 16-31 % deeper than simulated
-  (11-25 % with the most favourable twist and oxide), and the measured maximum is only 5.4e19 and 6.8e19
-  where the simulation has 8-9e19 (the amorphised wafers: 1.04e20). The measured wafers show about as
-  much channeling at 15 deg as on axis (0 deg: 5.1e19, 216 nm). A single beam direction 15 deg off
-  <100> does not give that here at any twist tried, with or without damage.
-- Open between: the implant geometry of those wafers (twist, beam divergence and scan mode are not
-  stated; a 200 mm implanter with mechanical scan can have its own angle conventions), and this
-  code giving too little channeling at intermediate tilts for 10 keV boron. Bearing on the second:
-  Phase 5ah found planar and minor-axis channeling of 25 keV phosphorus right in shape with shoulder
-  heights within about 50 %. Not resolved.
+- Crystalline silicon at 15 and 30 deg: the measured junction is 11-31 % deeper than simulated, and
+  the measured maximum is 5.4e19 and 6.8e19 where the simulation has 8-9e19.
+- Because the thesis's own simulator matches these profiles, "the wafer geometry was different" loses
+  support, as it did for Bohmayr's arsenic figure in Phase 5ap. The evidence now leans towards THIS
+  CODE giving too little channeling for 10 keV boron at intermediate tilts (15-30 deg), by an amount
+  the dose model does not explain. What in the transport would do that is not known; against a
+  general lack of channeling stand the on-axis result here (-2 %) and Phase 5ah (planar and minor-axis
+  channeling of phosphorus right in shape). Twist, divergence and oxide of the wafers remain unstated,
+  and what SSUPREM4 assumed for them is not said either. OPEN; a candidate for a later diagnosis.
 No code change.

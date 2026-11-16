@@ -135,7 +135,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
    J. Vac. Sci. Technol. A 13, 1321 (1995) (arsenic against tilt, SIMS against TRIM; cited in the thesis as
    finding TRIM too shallow). Phase 5at used the thesis's junction depths (depth at 1e18): amorphised wafers within 7 % at 0-60 deg; boron in
    (100) Si: on axis -2 %, 45 / 60 deg within 7 % (not along <110>), 15 / 30 deg 11-31 % too shallow even without
-   damage (open: wafer geometry not stated, or too little channeling here at intermediate tilts). Left in the
+   damage; the thesis's own simulator (SSUPREM4) matches the measurement there, so it leans towards too little
+   channeling in THIS code at intermediate tilts for 10 keV boron: a candidate for a diagnosis phase. Left in the
    thesis: the profile figures (not digitised), antimony in crystalline Si (no damage numbers). Left from that
    dissertation: the amorphisation chapter (energy-density criterion, Maszara's data; decision 3),
    not read in full; BF2 40 keV (needs molecular ions in the crystal engine).

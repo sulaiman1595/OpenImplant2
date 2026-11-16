@@ -145,8 +145,8 @@ What each was checked against (run with exactly these options unless a note says
   investigation). Separately, for AMORPHISED silicon and the amorphous engine (Phase 5aq: Sb 70 keV, B 10 keV,
   measured ranges against tilt): the change of range with tilt agrees within 2-8 % at 15-45 deg and is 12-28 % off at
   60 deg. For CRYSTALLINE silicon at large tilt: the arsenic profile above (10-14 % off), and boron 10 keV junction depths
-  (Phase 5at): on axis within 2 %, at 45 and 60 deg within 7 % unless the beam meets a <110> axis, at 15 and 30 deg
-  11-31 % too shallow (cause open; the twist of those wafers is not stated). In amorphised silicon junction depths
+  (Phase 5at): on axis -2 % bare and -10 % with 15 A oxide, at 45 and 60 deg within 7 % unless the beam meets a <110> axis, at
+  15 and 30 deg 11-31 % too shallow (another simulator matches there, so this is probably a weakness of this code). In amorphised silicon junction depths
   agree within 7 % from 0 to 60 deg.
 - **BF2** (Phase 5ar; an option, not a preset): `C.implant_si('BF2', 65, 2e15, tilt=1, twist=0, depth=4000, n_ions=102400,
   preset='boron_imsil', bf2_damage='bohmayr')` runs the boron atom of the molecule at 22.5 % of the energy with damage

@@ -513,6 +513,9 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 ## Phase 5at (2026-11-16)
 - Claudio's crystalline boron wafers at 15 and 30 deg tilt are as channeled as on axis (maximum 5.4e19
   against 1.04e20 on amorphised wafers); twist, beam divergence and scan mode of the implanter are
-  not stated in the pages read. The crystal engine gives 11-31 % less junction depth there.
+  not stated in the pages read. The crystal engine gives 11-31 % less junction depth there, while the
+  thesis's own Monte Carlo simulation (SSUPREM4) follows the measurement: what this code lacks at
+  intermediate tilts is not known (to diagnose: re-channeling after large-angle scattering, the
+  maximum impact parameter, beam divergence).
 - Not run: antimony in crystalline silicon (no damage numbers for antimony in the dose model).
 - The profile figures of the thesis (6-52 to 6-72) are not digitised; only the table values are used.

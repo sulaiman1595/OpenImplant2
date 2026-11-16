@@ -46,3 +46,12 @@ tilt 0, boron's absolute range at tilt 0 is +1.8 %, antimony's +6.5 %; the simul
 boron is 0.95, 0.90, 0.81 at 30, 45, 60 deg. Phase 5ap: boron 5 and 10 keV at 7 / 22 on a bare surface was
 13-30 % too deep against one of two SIMS curves. So X_j for boron is expected somewhat too deep; by how
 much in the crystal at large tilt is not known. No run of this phase exists.
+
+## Corrections and additions after the result was seen (2026-11-16)
+- The sentence defining X_j (depth at 1e18) is printed with the antimony table only. The garbled second
+  mention is also in the antimony section, so the boron section gives NO level in the text. Checked by
+  eye on Fig. 6-64 (boron, amorphised, 0 deg, as implanted): the curve crosses 1e18 near 0.095 um, the
+  table has 95 nm. So 1e18 is supported for boron by the figure, not by a statement; the boron rows of
+  Part 1 are therefore partly a check of the level and not a clean validation.
+- addition.py: tilt 15 and 30 deg without the dose model.
+- The thesis's own figures were looked at (Figs. 6-63, 6-69 to 6-72, by eye): see VALIDATION.md.

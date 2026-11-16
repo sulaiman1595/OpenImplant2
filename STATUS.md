@@ -672,5 +672,7 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Crystal engine, B 10 keV, boron_imsil: on axis -2 % (bare); 45 and 60 deg within 7 % (except along <110>);
   15 and 30 deg 11-31 % too shallow at every twist and oxide, also without the dose model. Pre-set
   verdict: 1 of 4 tilts fits.
-- Open: geometry of those wafers (twist, divergence not stated) against too little channeling here at
-  intermediate tilts.
+- The thesis's own simulator (SSUPREM4 Monte Carlo) follows the measured tails at 15-60 deg (its figures,
+  by eye). So the 15-30 deg miss leans towards this code (too little channeling at intermediate tilts
+  for 10 keV boron), not towards the data. Cause unknown: OPEN, a candidate for a diagnosis phase.
+- The level 1e18 for boron's X_j is supported by a figure, not by a statement.

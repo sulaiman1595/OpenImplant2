@@ -92,9 +92,9 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5at; presets: bo
 | Data | Setting | Result | Where |
 |---|---|---|---|
 | B 10 keV and Sb 70 keV, 5e14, amorphised Si, tilt 0-60 | amorphous engine | within 7 % (B) and 3 % (Sb) at all tilts; boron dose loss reproduced | Phase 5at |
-| B 10 keV, 5e14, (100) Si, on axis | boron_imsil, bare | -2 % (default -19 %) | Phase 5at |
+| B 10 keV, 5e14, (100) Si, on axis | boron_imsil | -2 % bare, -10 % with 15 A oxide (default -19 / -23 %) | Phase 5at |
 | the same, tilt 45 and 60 | boron_imsil | within 7 %, except along <110> (twist 45 at tilt 45: 2.3 times too deep; twist not stated) | Phase 5at |
-| the same, tilt 15 and 30 | boron_imsil | 11-31 % too shallow at every twist and oxide, also without damage: the measured wafers are as channeled as on axis | Phase 5at |
+| the same, tilt 15 and 30 | boron_imsil | 11-31 % too shallow at every twist and oxide (13-32 % without damage); the thesis's own simulator matches the measurement, so this leans towards too little channeling in this code at intermediate tilts | Phase 5at |
 
 ## Arsenic in (100) silicon (channel stopping: opt-in since Phase 5ao, hobler_table='imsil'; rows say which stopping)
 | Data | Setting | Result | Where |
