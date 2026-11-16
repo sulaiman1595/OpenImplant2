@@ -2071,12 +2071,14 @@ Pre-set result (difference of the depth from SIMS at the three levels of each pa
 | f | 10 A | +3, -20, -16 % | +18, +19, -2 % | +20, +32, +1 % | +71, +6, -32 % |
 Statistical errors 0.2-2 % except where a level runs along a plateau of the simulated profile (errors
 of 12-27 % in the log: e W 1e17 at 10 A, f no-damage 3e17 at 0 A, f srim 3e17 at 10 A: ill-defined
-crossings, not to be read as percentages).
+crossings, not to be read as percentages; the same holds for srim's +111 % (e) and +136 % (f), which
+are crossings behind a second hump of its profile).
 RESULT by the rule fixed beforehand: no candidate fits all three panels in any row. Without oxide
 nothing fits any panel; with 10 A, P1 W, P1 without damage and srim fit panel b; nothing fits e or f.
 Alternative reading of the directions (oxide 0, P1 REF / no damage): b +9, -3, -15 % / +10, 0, -12 %;
-e +21, +1, -24 % / +27, +23, -11 %; f -16, -51, -60 % / -3, -43, -58 %: f cannot be the alternative
-(tilt towards [001]); the paper's "[211]" stands. For b the two readings cannot be told apart.
+e +21, +1, -24 % / +27, +23, -11 %; f -16, -51, -60 % / -3, -43, -58 %: with the alternative direction
+(tilt towards [001]) f is 43-60 % too shallow at the two lower levels with P1, which supports the
+paper's "[211]". For b the two readings cannot be told apart.
 
 ADDITIONS after the result was seen (supplement.py):
 1. Error found in the emulation: the damage profile of implant_si is per unit area of the (100)
@@ -2089,30 +2091,61 @@ ADDITIONS after the result was seen (supplement.py):
    | f | 0 / 10 A | +35, +24, +1 % / +5, -18, -13 % | +52, +60, +7 % / +18, +21, -2 % |
    No verdict changes. (Remaining approximation: the damage is still a function of the (100) depth
    only; exact on the beam axis, not for sideways spread.)
-2. Overlays (overlays/sim_panel_b/e/f.png): in e and f the measured profile is a peak followed by a
-   long, slowly falling shoulder that ends near 0.35-0.40 um. The simulations with P1 have the same
-   shape and the same end of the shoulder (f at 3e16: +1 % REF without oxide, -2 % W with 10 A); what
-   differs is the height of the shoulder, by a factor of about 1.5 to 2 either way, and because the
-   shoulder is flat, a factor of 1.5 in height reads as 20-60 % in depth. In f with 10 A the SIMS runs
-   between REF (below) and W / no damage (above); in e without oxide it follows REF. srim: the shoulder
-   ends abruptly near 0.25 um in f (30 % too shallow at 3e16) and is too high: its channel stopping
-   for phosphorus is wrong along [211] as it is along [100] and [110] (Phase 5n).
-3. Dose convention (is the stated dose per wafer area or per beam area at 38 and 30 deg?): the
-   integrals of the digitised curves are 0.58 (a), 0.68 (b), 0.68 (e), 0.63 (f) of the stated dose (the
-   first 0.01-0.03 um are not digitised). b is not lower than a by cos 38 = 0.79, so nothing points to
-   a beam-area dose, but the missing surface part makes this weak. Per wafer area is used.
+2. Overlays (overlays/sim_panel_b/e/f.png, all three inspected; the digitised trace of panel f
+   checked on overlays/panel_f_traced.png): in e and f the measured profile is a peak followed by a
+   long, slowly falling shoulder. The simulations with P1 have this shape. srim: the shoulder ends
+   abruptly near 0.25 um (f: 30 % too shallow at 3e16) and is too high.
+   The SIMS level depths themselves are well defined (first and deepest crossing differ by at most
+   76 A: supplement2.log, section 1).
+   Simulated / measured concentration at fixed depths on the shoulder (supplement2.log, section 2;
+   +-100 A windows, jackknife errors 0.01-0.08), P1, dose-corrected:
+   | panel, oxide | model | 1000 A | 1500 A | 2000 A | 2500 A | 3000 A | 3500 A |
+   |---|---|---|---|---|---|---|---|
+   | e, 0 | REF | 1.09 | 1.04 | 1.12 | 1.04 | 0.87 | - |
+   | e, 0 | W | 1.22 | 1.81 | 2.33 | 2.40 | 2.05 | - |
+   | e, 10 A | REF | 0.92 | 0.72 | 0.79 | 0.60 | 0.48 | - |
+   | e, 10 A | W | 1.06 | 1.25 | 1.33 | 1.31 | 1.08 | - |
+   | f, 0 | REF | 1.68 | 1.37 | 1.34 | 1.41 | 1.52 | 1.02 |
+   | f, 0 | W | 1.45 | 1.65 | 2.05 | 2.64 | 3.51 | 2.62 |
+   | f, 10 A | REF | 1.15 | 0.79 | 0.64 | 0.60 | 0.63 | 0.34 |
+   | f, 10 A | W | 1.27 | 1.18 | 1.20 | 1.33 | 1.33 | 0.82 |
+   (no damage: e 1.1-3.1 / 1.1-1.7, f 1.3-4.4 / 1.2-1.7 without / with 10 A.) So: e without oxide with the
+   default rule is within 13 % in concentration over the whole shoulder; with 10 A the default rule
+   is 8-52 % low and the weak rule 6-33 % high. f: without oxide everything is high (REF 1.0-1.7);
+   with 10 A REF is 0.34-1.15 and W 0.82-1.33. The deepest level of f (3e16) lies between -16 and +9 %
+   across the rows; e has no usable level below 1e17, so the end of its shoulder is not tested.
+3. Dose and SIMS scale (supplement2.log, section 3). Over the depth window of each digitised curve
+   the simulation holds MORE phosphorus than the SIMS curve, whatever the model: b 1.32-1.34 times,
+   e 1.31 times, f 1.23-1.39 times (jackknife +-0.002). The SIMS curves integrate to 0.68, 0.68 and
+   0.63 of the stated dose over their windows, the simulation to about 0.9. cos(wafer tilt) = 0.79,
+   0.98, 0.87 does not explain it (e). So the concentration scale of the SIMS curves and the stated
+   doses disagree by 0.09-0.14 decade in these panels (SIMS calibration, retained dose, or the
+   digitised peak: the peak regions were digitised with 60 and more points, largest gap 190 A in e, f).
+   For panel a the peak was not digitised (window from 618 A: simulation / SIMS 1.07 at twist 0, 0.43
+   at twist 45), and neither for c and d: the same check is not possible there with the data held.
+   Sensitivity, NOT a result (section 4): with the simulated concentrations multiplied by 0.75 the
+   weak rule with 10 A oxide is within 10 % at every level of e (-5, -6, -5 %) and f (-5, -2, -5 %) and
+   -7, -9, -15 % on b; the default rule with 10 A is then 21-31 % too shallow in the tails of e and f.
+   A scale error of this size changes which de-channeling rule looks right.
 4. Side check of Phase 5n (pre-set in METRIC.md): panel a (tilt 7 on (100)), P1 REF, no oxide: this
-   code's twist 0 (tilt towards [011], beam inside a {110} plane; what Phase 5n ran for "rotate 0"):
-   +5, 0, -6 %; twist 45 (towards [010], inside a {100} plane): -22, -31, -33 %. THE FIT OF PANEL a IN
-   PHASE 5n HOLDS ONLY FOR TWIST 0; the paper does not say from which direction the rotation is
-   counted. Pair b / a (data: depth ratio 0.70 / 0.69 at 3e17 / 1e17): simulation 0.63 / 0.58 with a at
-   twist 0, 0.84 / 0.85 with a at twist 45: neither reproduces the pair; a real twist between the two,
-   or beam divergence, would. The paper's sentence that b has "the same incidence direction with
-   respect to the crystallographic axis" as a fixes the angle to [100] only, not the plane.
+   code's twist 0 (tilt towards [011], beam inside a {110} plane; what Phases 5n, 5r, 5u ran for
+   "rotate 0"): +5, 0, -6 %; twist 45 (towards [010], inside a {100} plane): -22, -31, -33 %; other
+   twists not run. The paper does not say from which direction the rotation is counted, so the fit
+   of panel a in Phase 5n rests on an assumed twist. Pair b / a: data depth ratio 0.75 / 0.70 / 0.69 at
+   1e18 / 3e17 / 1e17 (METRIC.md compares it with cos 38 / cos 7 = 0.794, which ignores that the
+   concentration scale changes too and assumes that a and b lie in the same plane); simulation at
+   3e17 / 1e17: 0.63 / 0.58 with a at twist 0, 0.84 / 0.85 with a at twist 45: neither reproduces the
+   pair. Whether an intermediate twist or beam divergence would was not run. The paper's sentence
+   that b has "the same incidence direction with respect to the crystallographic axis" as a fixes
+   the angle to [100] only, not the plane.
 What the numbers show:
 - Off the [100] axis on a (110) wafer (b): within 10 % at 1e18 and 3e17, 8-17 % too shallow at 1e17,
   for every model including srim: little channeling, little to discriminate.
-- Planar ({111}) and minor-axis ([211]) channeling of phosphorus is reproduced in shape and in
-  maximum range by the IMSIL set; the level of the channeled shoulder is not determined better than
-  a factor 1.5-2 because it depends on the unstated oxide, on the de-channeling rule and (not run) on
-  the beam divergence. No setting is singled out; nothing is adopted or changed.
+- Planar ({111}) and minor-axis ([211]) channeling of phosphorus: the IMSIL set gives the measured
+  shape (peak plus long shoulder), srim does not. The height of the shoulder is reproduced within
+  about +-50 % by the default rule (10 A oxide: low; none: on e right, on f high) and by the weak
+  rule with 10 A (high by 6-33 %); which is right cannot be said, because the oxide is not stated,
+  the divergence was not run, and the SIMS scale and the dose disagree by about 30 % (item 3).
+- That 30 % applies to the data, not to a model: until it is understood, comparisons of absolute
+  levels with Herzog's curves (Phases 5n, 5r, 5u too) carry an unknown of this size, worth about
+  5-15 % in depth on a tail. Nothing is adopted or changed.

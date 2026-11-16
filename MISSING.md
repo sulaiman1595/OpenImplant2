@@ -354,4 +354,6 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   For panel a (tilt 7, rotate 0) the simulated tail moves by 25-30 % between twist 0 and twist 45.
   The three verbal descriptions of b, e, f cannot follow from one rotation reference (METRIC.md).
 - Herzog et al. 1995: beam divergence not given; oxide not given (as Phase 5n); whether the dose at
-  38 / 30 deg tilt is per wafer area is not said (integrals of the SIMS curves do not suggest otherwise).
+  38 / 30 deg tilt is per wafer area is not said.
+- Herzog et al. 1995: the digitised SIMS curves of b, e, f integrate to 0.63-0.68 of the stated dose
+  (the simulation over the same window: about 0.9). Not explained; SIMS calibration is not described.

@@ -506,11 +506,16 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   wafer emulated on the (100) crystal (depth = projection on [110]).
 - Pre-set rule (every level within 10 %): nothing fits all three panels. b fits with 10 A oxide (weak
   rule, no damage, srim); e and f fit with nothing.
-- e and f: shape and end of the channeled shoulder right with the IMSIL P set (end within 2 %); the
-  height of the shoulder off by up to 1.5-2 (oxide, de-channeling rule, divergence: not separable).
-  srim: shoulder 30 % too short along [211].
+- e and f: the IMSIL P set gives the measured shape (peak plus long shoulder); concentration on the
+  shoulder, simulation / SIMS: default rule 0.9-1.1 (e, no oxide), 1.0-1.7 (f, no oxide), 0.3-1.15 (10 A);
+  weak rule with 10 A 0.8-1.3. srim: shoulder 30 % too short along [211].
+- FOUND IN THE DATA: over the digitised window the SIMS curves of b, e, f hold 1.23-1.39 times less
+  phosphorus than the simulation with the stated dose (SIMS integrates to 0.63-0.68 of the dose).
+  Scaling by 0.75 would make the weak rule with 10 A fit e and f: a sensitivity, not a result. The
+  same check is not possible for panels a, c, d (peak not digitised): open for Phases 5n, 5r, 5u.
 - Emulation error found and corrected after the first result (damage dose must be scaled like the
   oxide); verdicts unchanged.
-- CAVEAT ADDED TO PHASE 5n: the fit of panel a (tilt 7) holds for twist 0 only (beam in a {110}
-  plane); at twist 45 it is 22-33 % too shallow; the paper does not give the rotation reference.
+- CAVEAT ADDED TO PHASES 5n, 5r, 5u: panel a (tilt 7) was run at twist 0 (beam in a {110} plane) and
+  fits there; at twist 45 it is 22-33 % too shallow; other twists not run; the paper does not give
+  the rotation reference. Panel c (on axis) does not depend on twist.
 - Not done: mid and high dose of b, e, f; beam divergence rows.

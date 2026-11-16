@@ -28,6 +28,11 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
    thickness; only the second would also weaken arsenic de-channeling, which Phase 5x asks for).
    Reflectometry disagrees with RBS. Nothing fitted; his call whether to pursue either.
 
+NOTE on decisions 1 and 2 (added in Phase 5ah, 2026-11-16): part of their phosphorus evidence is
+Herzog's panel a (tilt 7), which was run at one assumed wafer rotation, and Herzog's absolute levels,
+whose scale disagrees with the stated dose by about 30 % in the panels where it could be checked.
+Posselt 2003 (Phase 5w) and the on-axis panel c do not depend on the rotation. Next step 0 checks it.
+
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
 "read CONTINUE.md and continue". Do not resume the old conversation (it is very long).
@@ -100,15 +105,21 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
 ## Next steps (start at the top)
-1. FZR-448 (see 3 below): do this first.
+0. Herzog follow-up from Phase 5ah (cheap, do first): (i) re-run the key panel-a rows of Phase 5r
+   (dose dependence) at twist 45 and one intermediate twist: panel a was always run at twist 0 and
+   the low-dose tail moves 25-30 % with twist; panel c (on axis) is unaffected. (ii) digitise the peak
+   regions of panels a, c, d and compare the SIMS integral with the stated dose: in b, e, f the SIMS
+   holds about 30 % less than the dose, which is enough to change which de-channeling rule looks
+   right (validation/phase5ah/supplement2.log).
+1. FZR-448 (see 3 below).
 1b. Park et al. 1991: Fig. 1 is left (15-80 keV at 7/30, bare against 22.5 nm oxide: crowded, noisy).
    Open from Phase 5ag: the bare 7/30 profile at 35 keV is 11-18 % too shallow with the preset two
    decades below its maximum; the range comes from Figs. 6 and 8 of the paper labelling the same two
    curves in opposite ways (MISSING.md; J. Electrochem. Soc. 138, 2107 (1991) would settle it).
 2. Herzog et al. 1995 panels b, e, f: lowest dose DONE (Phase 5ah: b fits with 10 A oxide; {111} plane
-   and [211]: shape and maximum range right, shoulder height off by up to 1.5-2; no fit by the 10 %
-   rule). Left: the mid and high doses of b, e, f; rows with beam divergence. Phase 5ah also showed
-   that the Phase 5n fit of panel a (tilt 7) needs twist 0; the paper gives no rotation reference.
+   and [211]: shape right, shoulder concentration within about +-50 %; no fit by the 10 % rule). Left: the mid and high doses of b, e, f; rows with beam divergence. Phase 5ah also showed
+   that the Phase 5n fit of panel a (tilt 7) is for twist 0 (twist 45: 22-33 % too shallow); the paper
+   gives no rotation reference.
    For a (110) or (111) wafer emulated on the (100) crystal: oxide AND dose passed to implant_si are
    multiplied by cos(tilt in this code) / cos(wafer tilt); depth = projection on the wafer normal
    (validation/phase5ah/supplement.py).

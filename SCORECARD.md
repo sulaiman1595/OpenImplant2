@@ -44,8 +44,8 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5ah).
 ## Phosphorus in (100) silicon
 | Data | Setting | Result | Where |
 |---|---|---|---|
-| 25 keV, 1e13, [100] / 7 deg / [110] (Herzog 1995) | IMSIL P set | channelled range right; fit depends on the unstated oxide (0 or 10 A); the 7 deg fit holds only if the wafer rotation is as assumed (not stated; otherwise 22-33 % too shallow) | Phases 5n, 5ah |
-| 25 keV, 1e13, (110) wafer: 7 deg from [100]; along a {111} plane; along [211] (Herzog 1995 b, e, f) | IMSIL P set | 7 deg: within 10 % with 10 A oxide and weak rule; plane and [211]: shape and maximum range right (2 %), shoulder height off by up to 1.5-2: no fit by the 10 % rule | Phase 5ah |
+| 25 keV, 1e13, [100] / 7 deg / [110] (Herzog 1995) | IMSIL P set | channelled range right; fit depends on the unstated oxide (0 or 10 A); the 7 deg fit is for the assumed wafer rotation (not stated; 22-33 % too shallow at the other rotation tried) | Phases 5n, 5ah |
+| 25 keV, 1e13, (110) wafer: 7 deg from [100]; along a {111} plane; along [211] (Herzog 1995 b, e, f) | IMSIL P set | 7 deg: within 10 % with 10 A oxide and weak rule; plane and [211]: shape right, concentration on the channeled shoulder within about +-50 %: no fit by the 10 % rule. The measured curves hold about 30 % less phosphorus than the stated dose (unexplained) | Phase 5ah |
 | 25 keV, 1e14 and 1e15 (Herzog) | default rule | tail 15-27 % too shallow | Phase 5r |
 | the same | weak rule, 10 A oxide | 15 of 18 depth ratios fit; three misses of 10-13 % | Phases 5r, 5u |
 | 140 keV, 5e13 and 5e15 at 300-350 C, no damage (Posselt 2003; oxide 15 A assumed by the authors) | IMSIL P set | all four curves fit | Phase 5w |
