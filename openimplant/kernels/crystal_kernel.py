@@ -509,9 +509,12 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e
                             li = l_used * rnd(rs)
                             pr = pmax * np.sqrt(rnd(rs))
                             pha = 6.283185307179586 * rnd(rs)
+                            xi = ox + li * dx + pr * (np.cos(pha) * b1x + np.sin(pha) * b2x)
+                            if xi < 0.0:
+                                continue                  # above the surface: no atom there
                             if nc < MAXC and na < MAXC:
                                 cl[nc] = li
-                                cs[nc, 0] = ox + li * dx + pr * (np.cos(pha) * b1x + np.sin(pha) * b2x)
+                                cs[nc, 0] = xi
                                 cs[nc, 1] = oy + li * dy + pr * (np.cos(pha) * b1y + np.sin(pha) * b2y)
                                 cs[nc, 2] = oz + li * dz + pr * (np.cos(pha) * b1z + np.sin(pha) * b2z)
                                 cid[nc, 0] = 0

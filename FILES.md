@@ -696,4 +696,4 @@ Total files listed below: 589
 | `validation/phase5u/METRIC.md` | Phase 5u: the added-interstitial mode, its choices, and the comparison (= Phase 5r), fixed before the runs |
 | `validation/phase5u/limits.py` (+ log) | limit checks of kernel dmode 1 without data (no damage; fully damaged; encounter rate) |
 | `validation/phase5u/compare_inter.py` (+ steps.log, compare_inter.log, json) | dose-step precondition and the Herzog comparison for I1 / I2 (runs cached in validation/phase5r/runs) |
-| `validation/phase5u/regress.sh`, `pytest.log`, `regress_*.log` | tests and default-path regression after the kernel change |
+| `validation/phase5u/regress.sh`, `pytest.log`, `regress_*.log`, `stopping_regress.log` | tests and default-path regression after the kernel change |

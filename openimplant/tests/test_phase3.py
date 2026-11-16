@@ -270,3 +270,10 @@ def test_dechanneling_interstitial():
     Fa = st.run(D, E, s, 0, PD=np.ones(100))[0]
     Fb = st.run(D, E, s, 0, PD=np.full(100, n_si * 1e-24), PV=np.ones(100))[0]
     assert abs(Fb[Fb[:, 4] == 0, 0].mean() / Fa[Fa[:, 4] == 0, 0].mean() - 1) < 0.03
+
+
+def test_dechanneling_interstitial_threads():
+    kw = dict(tilt=0, twist=0, n_ions=800, depth=4000, n_batches=10, dechanneling='interstitial', vacancy_sites='remove')
+    a = C.implant_si('P', 25, 1.5e15, threads=1, **kw)
+    b = C.implant_si('P', 25, 1.5e15, threads=4, chunk=8, **kw)
+    assert np.array_equal(a.FIN, b.FIN)

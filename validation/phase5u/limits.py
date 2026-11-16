@@ -3,7 +3,8 @@
     rule with every lattice partner placed at random (PD = 1; gate4 check 3 shows that this equals the amorphous
     TRIM engine within 1.5 %);
  2. no damage: N_I = 0 and PV = 0 in the new mode = the perfect crystal of the default path, ion for ion;
- 3. the number of added interstitials met per unit path against N_I pi pmax^2.
+ 3. the number of added interstitials met per unit path against N_I pi pmax^2;
+ 4. the same with the IMSIL channel stopping (P set, boron preset), where a collision also carries local electronic loss.
 usage: python validation/phase5u/limits.py
 """
 import os, sys
@@ -18,8 +19,11 @@ PMAX = 2.35                     # Setup default
 n = 12800; n_si = 8.0 / C.A_SI ** 3
 def me(x):
     return x.mean(), x.std(ddof=1) / np.sqrt(len(x))
-for ion, kev, depth in (('As', 50, 4000), ('P', 25, 4000), ('B', 15, 6000)):
-    st = C.Setup(ion, kev, depth); s = rng.default_seeds(0, 0)
+for ion, kev, depth, kw in (('As', 50, 4000, {}), ('P', 25, 4000, {}), ('B', 15, 6000, {}),
+                           ('P', 25, 4000, dict(stopping='hobler', hobler_table='imsil')), ('B', 15, 6000, dict(preset='boron_imsil'))):
+    st = C.Setup(ion, kev, depth, **kw); s = rng.default_seeds(0, 0)
+    if kw:
+        log('with %s:' % kw)
     D = beam_directions(n, 7, 30)[:, :3]; E = np.full(n, st.e0)
     Fa, Ta, Sa = st.run(D, E, s, 0, PD=np.ones(100))
     Fb, Tb, Sb = st.run(D, E, s, 0, PD=np.full(100, n_si), PV=np.ones(100))

@@ -361,9 +361,9 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 
 ### Phase 5u - defects as added random interstitials (branch phase5u-interstitials)
 - Kernel option implant_si(dechanneling='interstitial', vacancy_sites=...), OFF by default; all
-  earlier gates identical with it off; pytest 76. Limits check (no damage; fully damaged) within 1 %.
+  earlier gates identical with it off; pytest 77. Limits check (no damage; fully damaged) within 2 %.
 - Herzog phosphorus dose series: no candidate passes the pre-set rule; with vacant sites removed and
-  10 A oxide 15 of 18 ratios fit and the three misses are 10.0-12.8 %, inside the uncertainties: as
-  good as Phase 5r's best row but without the unstated density rho_a. Keeping the lattice complete
-  is clearly worse at 1e15. Nothing adopted (the user's decision).
+  10 A oxide 15 of 18 ratios fit and the three misses are 10.0-12.8 %, inside the uncertainties: about
+  as good as Phase 5r's best row (2 misses) but without the unstated density rho_a. Keeping the lattice complete
+  is clearly worse at 1e15 (P 25 keV, IMSIL stopping, one data set). Nothing adopted (the user's decision).
 - Not yet run with this mode: boron, arsenic, the Tian curves.
