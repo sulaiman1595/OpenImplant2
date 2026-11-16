@@ -162,7 +162,7 @@ def test_hobler_murthy_partition():
     with pytest.raises(ValueError):
         C.simulate_si('B', 15, n_ions=8, thickness=2000, stopping='hobler_srim')            # table must be chosen
     with pytest.raises(KeyError):
-        C.simulate_si('As', 15, n_ions=8, thickness=2000, stopping='hobler', hobler_table='imsil')   # boron only
+        C.simulate_si('Sb', 15, n_ions=8, thickness=2000, stopping='hobler', hobler_table='imsil')   # boron, phosphorus, arsenic only
     with pytest.raises(ValueError):
         C.simulate_si('B', 15, n_ions=8, thickness=2000, stopping='hobler', hobler_table='imsil', hobler_energy_unit='keV')
     with pytest.raises(ValueError):                                # Bethe-Bloch interpolation not coded: refuse
