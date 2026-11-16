@@ -1,0 +1,11 @@
+fig1a (page index 30): frame x 119.58-234.18 pt = 0-500 nm, y 661.82-753.74 pt = 1e16-1e21; decade ticks equidistant within 0.06 pt
+   B35 5.6e15 cm^-2 SIMS: 122 points, 3.4-501.3 nm, maximum 10^20.57 at 167 nm, last point 10^16.37; integral 5.6e+15 cm^-2 = 1.00 x fluence
+   B35 2.3e13 cm^-2 SIMS: 118 points, 27.7-502.9 nm, maximum 10^17.91 at 279 nm, last point 10^15.57; integral 2.26e+13 cm^-2 = 0.98 x fluence
+fig1c (page index 30): frame x 119.52-234.12 pt = 0-500 nm, y 446.72-538.52 pt = 1e14-1e19; decade ticks equidistant within 0.00 pt
+   As50 1.2e13 cm^-2 SIMS: 160 points, 2.6-501.3 nm, maximum 10^17.96 at 39 nm, last point 10^16.06; integral 1.16e+13 cm^-2 = 0.96 x fluence
+   As50 1.2e12 cm^-2 SIMS: 109 points, 7.3-501.8 nm, maximum 10^16.94 at 30 nm, last point 10^15.33; integral 1.24e+12 cm^-2 = 1.03 x fluence
+   As50 8.1e10 cm^-2 SIMS: 122 points, 10.7-501.8 nm, maximum 10^15.72 at 35 nm, last point 10^14.47; integral 8.14e+10 cm^-2 = 1.00 x fluence
+fig2a (page index 31): frame x 139.02-245.58 pt = 0-500 nm, y 516.14-600.92 pt = 1e16-1e20; decade ticks equidistant within 0.06 pt
+   As50 1.3e14 cm^-2 SIMS: 144 points, 1.7-502.3 nm, maximum 10^19.40 at 40 nm, last point 10^16.10; integral 1.34e+14 cm^-2 = 1.03 x fluence
+   As50 7.6e13 cm^-2 SIMS: 142 points, 1.7-502.3 nm, maximum 10^19.07 at 43 nm, last point 10^16.10; integral 7.55e+13 cm^-2 = 0.99 x fluence
+   As50 1.1e13 cm^-2 SIMS: 157 points, 2.5-501.1 nm, maximum 10^17.96 at 39 nm, last point 10^16.06; integral 1.16e+13 cm^-2 = 1.05 x fluence
