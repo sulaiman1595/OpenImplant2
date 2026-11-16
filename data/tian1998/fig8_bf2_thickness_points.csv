@@ -1,0 +1,18 @@
+# Tian et al. 1998, Fig. 8(b) (BF2 amorphous-layer thickness against dose), MEASURED points only (open circle = RBS, triangle = differential reflectometry)
+# read by eye on the 300 dpi page image validation/phase5a/pages/page10.png; symbol centres in page px
+# axes: thickness 0 nm at y 1433 (frame line), 140 nm at y 984 (frame line): 3.207 px / nm; dose 1e14 at x 1537 (frame line), 315.6 px per decade
+# reading uncertainty about 3 px = 1 nm, taken as 2 nm (3 nm where a circle and a triangle overlap)
+# cross-check with panel (a) of the same figure (thickness against energy): the same eleven points appear there at the same heights
+# tilt / rotation: panel (a) labels 8e15 as 7/30 and 5e14 as "1/0 and 7/30"; for 2e15 it is not stated
+energy_keV,dose_cm2,technique,thickness_nm,reading_err_nm,px_x,px_y,note
+65,5e14,RBS,80,3,1758,1176,circle and triangle overlap
+65,5e14,DR,80,3,1758,1176,circle and triangle overlap
+65,2e15,RBS,90,2,1948,1145,
+65,2e15,DR,103,2,1948,1104,
+65,8e15,RBS,100,2,2138,1112,
+65,8e15,DR,120,2,2138,1049,
+35,5e14,RBS,40,2,1758,1305,
+35,8e15,RBS,70,3,2138,1209,circle and triangle overlap
+35,8e15,DR,70,3,2138,1209,circle and triangle overlap
+15,5e14,DR,27,2,1758,1348,
+15,8e15,DR,45,2,2138,1290,
