@@ -53,6 +53,22 @@ code now reproduces the dissertation's damage-energy figure for silicon. The pub
 the layer growing with dose. Conjecture only: recoil energy left at the collision site. LESSON: open a source's
 own figures of the quantity being coded BEFORE fixing the metric. Decision 3 (default criterion) is unchanged.
 
+## Papers to get, with full references (looked up through Crossref on 2026-11-16; none of them is held)
+1. J. M. Anthony and J. A. Keenan, "The effect of tilt angle on As implants in Si", J. Vac. Sci. Technol. A 13, 1321-1324 (1995),
+   doi 10.1116/1.579558 (Claudio's thesis spells the first author "Antony"). For the tilted-arsenic question (Phases 5ap, 5aq).
+2. A. Simionescu, S. Herzog, G. Hobler, R. Schork, J. Lorenz, C. Tian, G. Stingeder, "Modeling of electronic stopping and damage
+   accumulation during arsenic implantation in silicon", Nucl. Instr. Meth. B 100, 483-489 (1995), doi 10.1016/0168-583X(95)00345-2.
+3. For boron at stated tilt and rotation (the disagreement of Phase 5av; 15-80 keV, tilt 0-10 deg, so not exactly 10 keV):
+   K. M. Klein, C. Park, A. F. Tasch, R. B. Simonton, S. Novak, "Analysis of the Tilt and Rotation Angle Dependence of Boron
+   Distributions Implanted into <100> Silicon", J. Electrochem. Soc. 138, 2102-2107 (1991), doi 10.1149/1.2085933; and
+   C. Park, K. M. Klein, A. F. Tasch, J. F. Ziegler, "Critical Angles for Channeling of Boron Ions Implanted into Single-Crystal
+   Silicon", J. Electrochem. Soc. 138, 2107-2115 (1991), doi 10.1149/1.2085934.
+4. Same group, arsenic and BF2 against tilt and rotation: S. Yang et al., "Dependence of Profiles of Arsenic Implanted into Silicon
+   on Tilt and Rotation Angles", MRS Proc. 235, 197 (1991), doi 10.1557/PROC-235-197; P. Gupta et al., "The Detailed Variation of
+   Boron and Fluorine Profiles with Tilt and Rotation Angles for BF2+ Ion Implantation in (100) Silicon", MRS Proc. 235, 203 (1991),
+   doi 10.1557/PROC-235-203.
+No measurement of boron at exactly 10 keV and 10-15 deg tilt with stated geometry was found.
+
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
 "read CONTINUE.md and continue". Do not resume the old conversation (it is very long).
