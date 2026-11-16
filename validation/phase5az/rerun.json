@@ -1,0 +1,40 @@
+{
+ "5k|15": "FITTED",
+ "5k|35": "FITTED",
+ "5ar": "FITTED",
+ "5aw|15|0|9": "FITTED",
+ "5aw|35|0|9": "MISSED",
+ "5aw|35|30|4": "MISSED",
+ "5ay|8e15|0|0|V model A": "UNDECIDED",
+ "5ay|8e15|0|0|B boron alone": "MISSED",
+ "5ay|8e15|0|0|W model A, weak rule": "MISSED",
+ "5ay|8e15|8|30|V model A": "UNDECIDED",
+ "5ay|8e15|8|30|B boron alone": "MISSED",
+ "5ay|8e15|8|30|W model A, weak rule": "UNDECIDED",
+ "5ay|1e14|0|0|V model A": "MISSED",
+ "5ay|1e14|0|0|B boron alone": "MISSED",
+ "5ay|1e14|0|0|W model A, weak rule": "MISSED",
+ "5ay|1e14|8|30|V model A": "FITTED",
+ "5ay|1e14|8|30|B boron alone": "FITTED",
+ "5ay|1e14|8|30|W model A, weak rule": "FITTED",
+ "5ay|1e13|0|0|V model A": "MISSED",
+ "5ay|1e13|0|0|B boron alone": "MISSED",
+ "5ay|1e13|0|0|W model A, weak rule": "MISSED",
+ "5ay|1e13|8|30|V model A": "FITTED",
+ "5ay|1e13|8|30|B boron alone": "FITTED",
+ "5ay|1e13|8|30|W model A, weak rule": "FITTED",
+ "estimator_ratio": [
+  0.6236529032190344,
+  0.8633996771969003,
+  0.9898100230776344,
+  0.6348276333945413,
+  0.7384675615614237,
+  0.7706119828308206,
+  0.765136714059498,
+  1.4491984283639814
+ ],
+ "jackknife_under_half": [
+  20,
+  64
+ ]
+}

@@ -1,0 +1,40 @@
+Phase 5az step 4, part 1: exposed levels re-run with 16 times the ions; deviation from SIMS +- honest error (% of the depth)
+
+=== Phase 5k (basis of the boron preset): Cai, 7 / 30, set K1_imsil, 16 A oxide, no damage; 819,200 ions
+   7 / 30, 15 keV                 then: -0.5  +0.9 % | -1.0  -1.6 % | -1.5  -1.7 % | -2.0  -8.7 % (FITS)
+                                  now:  -0.5  +0.9 +- 0.1 % | -1.0  -1.7 +- 0.1 % | -1.5  -1.7 +- 0.3 % | -2.0  -7.8 +- 0.5 %   FITTED
+   7 / 30, 35 keV                 then: -0.5  -4.6 % | -1.0  -6.8 % | -1.5  -8.9 % (FITS)
+                                  now:  -0.5  -4.2 +- 0.1 % | -1.0  -6.2 +- 0.1 % | -1.5  -8.6 +- 0.3 %   FITTED
+
+=== Phase 5ar: Tian, BF2 65 keV, 5e14, 1 / 0, model A + preset, bare; 1,638,400 ions
+   5e14, model A                  then: 3e19  +9.6 % | 2e19  +3.0 % (FITS)
+                                  now:  3e19  +9.2 +- 0.1 % | 2e19  +3.1 +- 0.1 %   FITTED
+
+=== Phase 5aw: Klein, boron 1e13, preset, bare surface; 1,638,400 ions
+   15 keV, rotation 0 / tilt 9    then: 1e17  +8.3 % | 10^16.5  +2.2 % | 1e16  -4.1 % (FITTED)
+                                  now:  1e17  +8.4 +- 0.1 % | 10^16.5  +3.3 +- 0.2 % | 1e16  -4.1 +- 0.2 %   FITTED
+   35 keV, rotation 0 / tilt 9    then: 1e17 +10.6 % | 10^16.5  +7.0 % | 1e16  +0.6 % (missed)
+                                  now:  1e17 +11.0 +- 0.0 % | 10^16.5  +6.9 +- 0.1 % | 1e16  -0.5 +- 0.1 %   MISSED
+   35 keV, rotation 30 / tilt 4   then: 1e17  -7.6 % | 10^16.5  -9.9 % | 1e16 -11.0 % (missed)
+                                  now:  1e17  -8.0 +- 0.1 % | 10^16.5 -10.0 +- 0.3 % | 1e16 -11.0 +- 0.2 %   MISSED
+
+Part 2: Phase 5ay, the 1,638,400-ion runs re-judged with honest errors (sd of the 16 subsets of subsets.py / 4;
+        a level that not every subset reaches has no honest error and counts as borderline)
+   8e15, 0 / 0   V: UNDECIDED ; B: MISSED ; W: MISSED
+   8e15, 8 / 30  V: UNDECIDED ; B: MISSED ; W: UNDECIDED
+   1e14, 0 / 0   V: MISSED ; B: MISSED ; W: MISSED
+   1e14, 8 / 30  V: FITTED ; B: FITTED ; W: FITTED
+   1e13, 0 / 0   V: MISSED ; B: MISSED ; W: MISSED
+   1e13, 8 / 30  V: FITTED ; B: FITTED ; W: FITTED
+
+Part 3: on the 24 seed runs of seeds.py (102,400 ions): honest-error estimate of each single run against the true scatter of the eight seeds
+   A 10^17.5: true scatter  17.7 A | honest estimate, single runs:  7.7 ... 13.9 (rms 11.0, 8 of 8 available) | jackknife:  2.5 ...  63.4; under half the true scatter in 3 of 8 runs
+   B 10^18.5: true scatter   4.5 A | honest estimate, single runs:  2.8 ...  4.4 (rms  3.9, 8 of 8 available) | jackknife:  2.0 ...   5.5; under half the true scatter in 2 of 8 runs
+   B 10^18.0: true scatter  10.0 A | honest estimate, single runs:  5.5 ... 11.9 (rms  9.9, 8 of 8 available) | jackknife:  5.5 ...  20.2; under half the true scatter in 0 of 8 runs
+   B 10^17.5: true scatter  25.2 A | honest estimate, single runs: 11.4 ... 20.9 (rms 16.0, 8 of 8 available) | jackknife:  3.7 ... 101.4; under half the true scatter in 3 of 8 runs
+   B 10^17.0: true scatter  32.3 A | honest estimate, single runs: 18.4 ... 30.7 (rms 23.9, 8 of 8 available) | jackknife:  4.4 ... 159.3; under half the true scatter in 4 of 8 runs
+   C 10^17.0: true scatter  22.0 A | honest estimate, single runs: 13.8 ... 20.2 (rms 16.9, 8 of 8 available) | jackknife:  6.2 ...  27.9; under half the true scatter in 4 of 8 runs
+   C 10^16.5: true scatter  31.5 A | honest estimate, single runs: 15.8 ... 36.7 (rms 24.1, 8 of 8 available) | jackknife:  7.0 ... 127.4; under half the true scatter in 3 of 8 runs
+   C 10^16.0: true scatter  19.2 A | honest estimate, single runs: 21.2 ... 35.0 (rms 27.9, 8 of 8 available) | jackknife:  3.4 ...  71.5; under half the true scatter in 1 of 8 runs
+   honest estimate (rms) / true scatter: 0.62 ... 1.45 over the eight levels (1 = right; it assumes 1 / sqrt(ions))
+   single-run jackknife under half the true scatter: 20 of 64

@@ -4,7 +4,7 @@ One page for the reader who wants the result, not the method. Every line points 
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
 default unless it says so. Last updated 2026-11-16 (after Phase 5az; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
-Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of the depth; a result within about 4 % of the 10 % line is not decided. The simulation itself does not depend on the ion number.
+Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of the depth; a result within about 4 % of the 10 % line is not decided. No dependence on the ion number was found (bounded at about 2 %); six borderline results re-run with 16 times the ions kept their state.
 
 ## How to read the settings
 - srim = the default stopping (SRIM-2013), right for amorphous targets and off axis.
@@ -84,6 +84,7 @@ Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of
 | BF2 amorphous-layer thickness, 15-65 keV, 5e14-8e15 (Tian Fig. 8, 11 points) | model A + boron_imsil, default criterion | too thin: 25-49 % at 5e14, 10-28 % at 15 and 35 keV; within 4 % of RBS only at 65 keV, 2e15-8e15; 2 of 5 RBS and 0 of 6 reflectometry points fitted (one more of each but for 0.2 nm of rounding). With the criterion 0.1 N_Si instead (addition): 9 of 11 | Phase 5as |
 | BF2 35 keV, 1e14 and 8e15, 0 / 0 and 8 / 30 (Gupta 1992 Fig. 3a; oxide 1 nm, divergence, -20 C stated; depth scale good to 10 %) | model A + boron_imsil | by the rule as fixed (102,400 ions): 0 of 4 fitted, two of them for lack of ions. Addition with 1.6 million ions: 8e15 on axis fitted (six levels within 6 %); both 8 / 30 curves inside 10 % but borderline (3-10 % shallow); 1e14 on axis 9-15 % too deep | Phase 5ay |
 | the same | boron alone (no fluorine damage) | 1e14 at 8 / 30 fits (addition); the other three 14-59 % too deep | Phase 5ay |
+| the same, errors redone (Phase 5az) | model A + boron_imsil | 1e14 at 8 / 30 and 8e15 on axis fitted; 8e15 at 8 / 30 on the line (-9.6 %); 1e14 on axis 9-15 % too deep; harm on no curve | Phase 5az |
 | BF2 35 keV, 1e13 (boron at 7.9 keV, low dose), 0 / 0 and 8 / 30 (Gupta) | model A + boron_imsil | 8 / 30 fitted (5-7 % shallow); 0 / 0 12-15 % too deep | Phase 5ay |
 
 ## Tilt angle, amorphous silicon (Claudio 2004; Phase 5aq)

@@ -95,14 +95,18 @@ and divergence are STATED for those very wafers. Use the conversion of Phase 5ax
    6 %), both 8 / 30 curves inside 10 % but borderline, 1e14 on axis 9-15 % too deep; boron alone 14-59 % too deep except at
    1e14, 8 / 30 (fits). 1e13: 8 / 30 fitted, on axis 12-15 % too deep. The simulation separates the orientations 5-17 % more
    than measured, but that is within the depth error of two SIMS craters (10 % each): no conclusion.
-   R7 FINDING, explained in Phase 5az (the user asked for the re-check): the simulation does not depend on the ion number
-   and the reading is not biased; the delete-one-group jackknife error of a level depth is right on average but ERRATIC
+   R7 FINDING, explained in Phase 5az (the user asked for the re-check): no dependence of the simulation on the ion number
+   was found (bounded at about 2 % of depth) and the reading is not biased; the delete-one-group jackknife error of a level depth is right on average but ERRATIC
    for a single run (2.5 to 63 A for a true 18 A). True scatter at 102,400 ions: 0.6-2.3 % of the depth.
    FOR EVERY LATER PHASE: error of a level depth from 8 disjoint subsets (sd / sqrt 8) or from seeds, as in
    validation/phase5az/screen.py; ion number chosen from the lowest level BEFORE the METRIC.
    Screened from cached runs (5k, 5aw, 5ax, 5ar): no verdict changes; exposed only what was already marginal, plus the two
-   7 / 30 curves of Phase 5k (fit by about one honest error). NOT screened: 5af, 5ag, 5p / 5s, 5n, 5r, 5w, 5aj, 5am (rule of
-   thumb: a level within about 4 % of its tolerance line is not decided at 102,400 ions).
+   7 / 30 curves of Phase 5k. Those exposed levels were RE-RUN with 16 times the ions (rerun.py): every state unchanged; the
+   basis of the boron preset holds. Phase 5ay with honest errors: model A also fits 1e14 at 8 / 30 (harm on no curve).
+   Generic screen of 5af, 5ag, 5p, 5s, 5n, 5r, 5w, 5aj, 5am (screen_generic.py): errors 0.3-1.3 % typically, under 3 % for nine
+   levels in ten; the phosphorus and arsenic phases (5n, 5r, 5am) have about 40 % of their logged deviations within that
+   distance of a 10 % line: individual levels NOT re-run (their verdicts were already mixed). The subset estimate itself
+   tends to come out low (0.62-1.45 of the true scatter): use two honest errors, or seeds, for anything close.
 3. Gupta Fig. 1 (boron at 3.4-14.6 keV from BF2, 1e13, tilt 0-10 deg): low-energy boron off axis (the question of Phase 5av).
 4. Yang Figs. 1, 3, 4: arsenic against tilt and rotation with the preset `arsenic_weak` and the optional channel stopping.
 Notes for 2 and 3: the Gupta wafers were at -20 C: implant_si passes `temperature=` to the crystal setup (checked with a

@@ -3181,8 +3181,11 @@ Step 2, new runs (seeds.py): eight independent seeds at 102,400 ions:
 | | 10^16 | 2331 | 19.2 (0.8 %) | 3.4 ... 72 | 2322 |
 The means of the small runs agree with the large runs (all within 2.2 standard errors; under 1.7 % of the depth).
 D, convergence: BF2 model A, 1e14, 0 / 0 with 6,553,600 ions against 1,638,400: +0.26, +0.14, -0.11 % -> converged (1 % rule).
-ANSWER: neither (b) nor (c). The simulation does not depend on the ion number, the reading is not biased, and the large
-runs are converged. The cause is (a) in a particular form: the delete-one-group jackknife of the "deepest crossing" depth
+ANSWER: neither (b) nor (c) was found. No dependence of the simulation on the ion number was found; it is bounded at about
+2 % of the depth (limits of that statement: 256 ions per step was tested on two damage cases only; all five of their mean
+differences from the large run are positive, +2 to +19 A; step 1 had 3 outliers of 51; run D compares 4,096 with 16,384
+ions per step). The reading is not biased. The cause is (a) in a particular form, NOT one of the three readings fixed
+beforehand (found afterwards): the delete-one-group jackknife of the "deepest crossing" depth
 is right ON AVERAGE but ERRATIC for a single run: for a true scatter of 18 A it returned anything from 2.5 to 63 A (the
 depth of a crossing of a noisy histogram is a step-like statistic; the control without damage shows the same, so it is
 not the dose model). The "8 errors" of Phase 5ay were a real difference of 2-5 % divided by an error that happened to
@@ -3199,7 +3202,41 @@ Step 3, screening without new runs (screen.py): honest error = scatter of 8 disj
 | 5ar BF2 model A (2 of 4) | 18 | 2 | Tian 5e14 at 3e19 (+9.6 +- 0.5 %: the marginal fit already noted); Bohmayr at 1e17 (a miss either way: other levels out) |
 Honest errors are 0.1-2.2 % of the depth throughout. No verdict changes; the exposed levels are the ones already recorded
 as marginal, plus the two 7 / 30 curves of Phase 5k (the basis of the boron preset): they fit by about one honest error.
-NOT screened (no time-free route found; their logs use other quantities): Phases 5af, 5ag, 5p / 5s, 5n, 5r, 5w, 5aj, 5am.
-Rule of thumb from this phase for reading them: a level within about 4 % of its tolerance line is not decided at 102,400 ions.
+Step 4 (METRIC addendum; rerun.py): the exposed levels re-run with 16 times the ions, every setting as then:
+| result | then | now (deviation +- honest error, %) | state |
+|---|---|---|---|
+| 5k, Cai 7 / 30, 15 keV, preset set | +0.9, -1.6, -1.7, -8.7: fits | +0.9 +- 0.1, -1.7 +- 0.1, -1.7 +- 0.3, -7.8 +- 0.5 | FITTED, unchanged |
+| 5k, Cai 7 / 30, 35 keV | -4.6, -6.8, -8.9: fits | -4.2 +- 0.1, -6.2 +- 0.1, -8.6 +- 0.3 | FITTED, unchanged |
+| 5ar, Tian BF2 5e14, model A | +9.6, +3.0: fits | +9.2 +- 0.1, +3.1 +- 0.1 | FITTED, unchanged |
+| 5aw, Klein bare, 15 keV 0 / 9 | +8.3, +2.2, -4.1: fitted | +8.4 +- 0.1, +3.3 +- 0.2, -4.1 +- 0.2 | FITTED, unchanged |
+| 5aw, 35 keV 0 / 9 | +10.6, +7.0, +0.6: missed | +11.0 +- 0.0, +6.9 +- 0.1, -0.5 +- 0.1 | MISSED, unchanged |
+| 5aw, 35 keV 30 / 4 | -7.6, -9.9, -11.0: missed | -8.0 +- 0.1, -10.0 +- 0.3, -11.0 +- 0.2 | MISSED, unchanged |
+Every re-run state is the state logged then; the depths moved by at most 1.1 % of the depth. The boron preset's basis
+(Phase 5k) holds: both 7 / 30 curves fit by three or more honest errors.
+Phase 5ay re-judged with honest errors (1,638,400-ion runs; model A): 1e14 at 8 / 30 FITTED (was "undecided": so model A
+does harm on NO curve); 8e15 on axis fitted at the five levels with an honest error, and the sixth (1e18, +5.9 %, second
+seed +7.5 %) is inside by more than the seed difference; 8e15 at 8 / 30 stays borderline (-9.6 %; no honest error at 1e18);
+1e14 on axis and 1e13 on axis missed; 1e13 at 8 / 30 fitted. Boron alone fits only the two 8 / 30 curves at 1e13 and 1e14.
+The estimator: on the 24 seed runs the honest estimate of a single run is 0.62-1.45 of the true scatter (it tends to
+come out low, about three quarters in the middle); the single-run jackknife is under HALF the true scatter in 20 of 64 cases.
+Step 4b, generic screen of the other phases from their cached runs (screen_generic.py; approximate: it does not redo
+their comparisons): honest error of level depths in % of the depth (median / 90th percentile) and the share of logged
+deviations lying within twice that 90th percentile of a 10 % line:
+| phase | honest error, median / 90th pct | logged deviations near a 10 % line |
+|---|---|---|
+| 5af Park screen oxides (boron) | 0.4 / 0.9 | 7 of 72 |
+| 5ag Park 35 keV (boron) | 0.5 / 1.0 | 5 of 42 |
+| 5p Tian re-runs (boron, high dose) | 0.5 / 1.7 | 20 of 79 |
+| 5s dose steps | 0.5 / 1.7 | (no such values stored) |
+| 5n Herzog phosphorus | 1.3 / 2.8 | 46 of 105 |
+| 5r phosphorus dose dependence | 0.7 / 2.1 | 59 of 144 |
+| 5w Posselt phosphorus 140 keV | 0.3 / 1.4 | 51 of 272 |
+| 5aj Posselt boron / arsenic | 0.3 / 1.8 | 35 of 331 |
+| 5am Cai arsenic with damage | 1.1 / 2.4 | 65 of 168 |
+Reading: the statistical error of a level depth is 0.3-1.3 % typically and under 3 % for nine levels in ten in every
+phase; so a logged deviation is statistically safe unless it lies within about 2-6 % of its line. The phosphorus and
+arsenic phases have many deviations in that band (their verdicts were already recorded as mixed or dependent on the
+oxide); those individual levels were NOT re-run. The counts include every setting and sensitivity row of those phases,
+not only the verdict rows.
 For later phases: take the error of a level depth from disjoint subsets (or independent seeds), not from the
 delete-one-group jackknife of a single run; choose the ion number from the lowest level.
