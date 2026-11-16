@@ -165,6 +165,7 @@ python validation/phase5ai/calib.py; python validation/phase5ai/twist_scale.py; 
 cd validation/phase5aj; python extract.py; cd ../..; python validation/phase5aj/compare_fzr.py; python validation/phase5aj/plot_fzr.py   # Phase 5aj (Posselt 2005: B 35 keV, As 50 keV on axis), about 1 h
 bash validation/phase5ak/regress.sh; python validation/phase5ak/extract_seq.py; python validation/phase5ak/compare_seq.py   # Phase 5ak (implant sequences, prior_damage), about 45 min
 python validation/phase5al/compare_as_tables.py   # Phase 5al (arsenic table readings against Posselt 2005), about 15 min
+python validation/phase5am/compare_cai_damage.py; python validation/phase5am/addition.py   # Phase 5am (arsenic candidates with damage against Cai), about 10 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

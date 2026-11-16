@@ -2437,3 +2437,43 @@ What this is and is not:
 - All of this uses the samples of Phase 5aj and their assumed oxide; arsenic on axis moves by tens
   of percent between 0 and 15 A.
 Nothing is adopted; no default, no preset.
+
+## Phase 5am - arsenic stopping candidates WITH the dose model against Cai's arsenic curves, absolute levels (2026-11-16)
+Branch phase5am-arsenic-cai-damage. METRIC.md and the script committed before the runs (634ec56). Logs:
+validation/phase5am/compare_cai_damage.log, addition.log. As 1e13 (Cai et al., Figs. 5, 6), oxide 16 A
+as the paper states for its simulations, 102,400 ions, depth at 3e17 / 1e17 / 3e16 cm^-3.
+Curves fitted (15 keV 0/0, 50 keV 0/0, 180 keV 0/0, 15 keV 8/30, 100 keV 8/30) and largest deviation:
+| stopping | damage off | weak rule | default rule |
+|---|---|---|---|
+| srim | n n n Y n (26 %) | n n n Y n (29 %) | none (47 %) |
+| a_keV_H | n Y n Y n (23 %) | none (27 %) | none (45 %) |
+| f_eV_W | n Y n Y n (30 %) | n n n Y n (25 %) | none (46 %) |
+| f_keV_W | n Y n Y n (28 %) | n n n Y n (23 %) | none (46 %) |
+As 50 keV 0/0 in detail (3e17, 1e17, 3e16): a_keV_H off +8, +2, -4 % (fits); weak rule +4, -14, -19 %;
+default rule -18, -44, -43 %; srim: off +13, +6, -5 %; weak rule +8, -12, -17 %. Errors 0.2-2 % (a few of
+5-9 % on flat parts).
+RESULT by the statements fixed beforehand: no pair passes. THE CHECK of Phase 5al (a_keV_H with the
+weak rule): NOT CONFIRMED (0 of 5 curves; on the 50 keV on-axis curve it is 14-19 % too shallow, and
+the same reading WITHOUT damage fits that curve).
+What the numbers show:
+- The default de-channeling rule fails every curve and every stopping here too (on axis 16-47 % too
+  shallow): for arsenic at 1e13 it is too strong on both data sets. That part of Phase 5aj stands.
+- Between "weak rule" and "no damage" the two data sets disagree. Posselt (1.2e13, 5 A assumed): no
+  damage is 7-33 % too deep, the weak rule fits. Cai (1e13, 16 A stated for the simulations): no
+  damage fits at 50 keV, the weak rule is 12-19 % too shallow.
+- ADDITION after the result was seen (addition.py): Cai's on-axis curves run with the 5 A oxide of
+  the Posselt comparison: 50 keV, a_keV_H: off +30, +36, +17 %; weak rule +25, +13, +2 %; srim: off +50,
+  +38, +6 %, weak +32, +11, -4 %. So with one and the same assumption the simulation is far too deep
+  for Cai's samples where it fits Posselt's: the two measured profiles themselves differ (at 1e17
+  Cai's 50 keV curve lies near 224 nm, Posselt's 1.2e13 curve near 265 nm), by about what 10 A of
+  oxide does in the simulation. Oxide and damage act in the same direction, neither paper measured
+  its oxide, and beam alignment / divergence is stated only by Posselt (RBS alignment).
+- The stopping readings hardly matter on Cai's curves at these levels (all within a few points of
+  srim); what distinguished them in Phase 5al was the tail below a tenth of the maximum, which
+  Cai's curves at 1e13 do not reach with the same clarity.
+- At 15 keV on axis every candidate is 7-29 % too shallow with 16 A and 14-33 % too deep at the top
+  level with 5 A (the paper mentions 3 A for its low-energy arsenic wafers): the same oxide question.
+Conclusion: a_keV_H is NOT supported by independent data and stays an unverified reading. For
+arsenic on axis near 1e13 the strength of the de-channeling rule cannot be separated from the
+oxide with the data held: "weaker than the default" is common to both data sets; "five times
+weaker" is not established. Nothing is adopted.

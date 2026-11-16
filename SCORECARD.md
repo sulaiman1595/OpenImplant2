@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5al).
+default unless it says so. Last updated 2026-11-16 (after Phase 5am).
 
 ## How to read the settings
 - srim = the default stopping (SRIM-2013), right for amorphous targets and off axis.
@@ -74,7 +74,9 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5al).
 | 50 keV on axis, 8e10-1.2e12, HF-cleaned (Posselt 2005) | default (srim), 5 A oxide assumed | right down to a tenth of the maximum; deep tail 15-22 % short (maximum range too short); very sensitive to the oxide | Phase 5aj |
 | 50 keV on axis, 1.2e13-1.3e14 (Posselt 2005) | default dose model | 18-45 % too shallow: de-channeling far too strong | Phase 5aj |
 | the same | weak rule (rho_dechannel = 2 N_Si) | with the assumed 5 A oxide: fits 7.6e13 and 1.3e14, 1.2e13 within 12 %; without oxide up to 22 % too deep, with 15 A 10-23 % too shallow | Phase 5aj |
-| 50 keV on axis, all five fluences 8e10-1.3e14 (Posselt 2005) | one unverified table reading (a_keV_H) + weak rule, 5 A oxide | four of five curves within 10 %, the fifth -10.4 % at one level (default stopping: three of five); the same reading failed Cai's arsenic curves when run without damage (Phase 5x); not adopted | Phase 5al |
+| 50 keV on axis, all five fluences 8e10-1.3e14 (Posselt 2005) | one unverified table reading (a_keV_H) + weak rule, 5 A oxide | four of five curves within 10 %, the fifth -10.4 % at one level (default stopping: three of five); not confirmed by Cai's arsenic curves (Phase 5am: 0 of 5 with the weak rule); not adopted | Phases 5al, 5am |
+| 15-180 keV, 1e13, on axis and 8/30 (Cai 1999), 16 A oxide | default rule | fails every curve (on axis 16-47 % too shallow), any stopping | Phase 5am |
+| the same | no damage / weak rule | 50 keV on axis: no damage fits, weak rule 12-19 % too shallow: opposite to Posselt's samples; oxide and rule strength not separable | Phase 5am |
 
 ## Amorphous layers (dose model)
 | Data | Setting | Result | Where |

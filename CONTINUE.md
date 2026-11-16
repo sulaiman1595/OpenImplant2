@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5al (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5am (2026-11-16).
 
 ## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
 1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
@@ -19,6 +19,7 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
    | P 25 keV, 7 deg and on axis, 1e14-1e15 (Herzog; 5r, 5u, 5ai) | 6-35 % too shallow | closer; near-fit with 10 A | oxide assumed |
    | P 140 keV, on axis and 7 deg (Posselt 2003; 5w) | too shallow | within 10-13 % with 15 A | oxide assumed |
    | As 50 keV on axis, 1.2e13-1.3e14 (Posselt 2005; 5aj) | 17-51 % too shallow, any oxide | fits 2 of 3 at 5 A; too weak at 0 A, too strong at 15 A | factor tied to the oxide |
+   | As 15-180 keV, 1e13 (Cai 1999; 5am) | 16-47 % too shallow on axis | 12-19 % too shallow at 50 keV on axis; no damage fits there | 16 A stated for the simulations; with 5 A everything too deep |
    | B 35 keV on axis, 5.6e15 (Posselt 2005; 5aj) | 13-21 % too shallow, any oxide | 12-21 % too deep at 0-5 A; within 8 % at 15 A | between the two |
    | B then As, As then B (Posselt 2005; 5ak): change of depth | 0 of 6 curves | 5 of 6 curves | same samples as 5aj: not independent |
    | B 80 keV on axis, 2e15 / 5e15 (Tian; 5ae) | within 7 % | within 10 %, deep side | 16 A oxide assumed; short lever |
@@ -39,8 +40,9 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
    within 10 % on four of the five single arsenic curves of Posselt 2005 at the assumed 5 A oxide and
    -10.4 % at one level of the fifth (default stopping: three of five). It was one of nine candidates
    and passed its pre-set rule by 0.1 point. It failed all five arsenic curves of Cai in Phase 5x,
-   but that was run with damage off, which Phase 5aj shows is not safe on axis at 1e13. It is a fit
-   to one data set, not a sourced parameter set. What would settle it: the IMSIL / MCIMPL arsenic
+   but that was run with damage off. CHECKED in Phase 5am with the dose model: NOT CONFIRMED (weak
+   rule: 0 of Cai's 5 curves; without damage it fits Cai's 50 keV on-axis curve). It is a fit to
+   one data set, not a sourced parameter set. Drop it unless a paper supports it. What would settle it: the IMSIL / MCIMPL arsenic
    parameters from a paper (Simionescu et al., NIM B 100, 483 (1995); Hobler and Poetzl, MRS Proc.
    279, 165 (1993)), both paywalled.
 NOTE on decisions 1 and 2 (Phases 5ah / 5ai, 2026-11-16): Herzog's 7 deg panel was always run at one
@@ -58,8 +60,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5al, pushed with its phase
-  branches (latest: `phase5al-arsenic-tables`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5am, pushed with its phase
+  branches (latest: `phase5am-arsenic-cai-damage`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -126,10 +128,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
 ## Next steps (start at the top)
-0. Arsenic, two things, in this order:
-   (a) the arsenic table readings (at least a_keV_H, f_eV_W, f_keV_W, srim) WITH the weak rule and the
-   default rule against Cai's five arsenic curves at absolute levels (data/cai1999, 16 A oxide stated):
-   the independent check of note 4 above; Phase 5x ran them with damage off only.
+0. Arsenic: (a) DONE in Phase 5am (the Phase 5al reading is not confirmed by Cai's curves; default
+   rule too strong on both data sets; weak rule against no damage not separable from the oxide).
    (b) Hobler and Murthy 2000 (held, refs/) show the IMSIL values for Z1 = 33 as points in Figs. 1-3
    (k / k_L about 1.0, (k / k_L) x_nl about 0.3, c and x_nl at the maximum; f from the fit of eq. 6,
    1.37 / Z1^(1/3)); the figures are scans. Read pages 210-212 closely: if the reference energy and

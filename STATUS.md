@@ -582,3 +582,13 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   as far as known.
 - Web search also found Hoessinger sect. 4.5.1: MCIMPL uses stored damage as the initial damage of
   the next implant step (= prior_rule='continue'); recorded in SOURCES.md.
+
+### Phase 5am - arsenic candidates with the dose model against Cai's curves (branch phase5am-arsenic-cai-damage)
+- Independent check of Phase 5al: NOT CONFIRMED. a_keV_H with the weak rule fits none of Cai's five
+  arsenic curves (16 A oxide); without damage it fits the 50 keV on-axis one.
+- Default de-channeling rule: fails every curve with every stopping (on axis 16-47 % too shallow), as
+  on Posselt's samples: too strong for arsenic at 1e13 on both data sets.
+- Weak rule against no damage: the data sets disagree (Posselt wants the weak rule at 5 A, Cai wants
+  no damage at 16 A); with 5 A on Cai's curves everything is 11-50 % too deep at the upper levels. The
+  measured profiles differ by about what 10 A of oxide does. Rule strength and oxide are not
+  separable with the data held.
