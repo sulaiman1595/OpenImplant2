@@ -519,3 +519,12 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   maximum impact parameter, beam divergence).
 - Not run: antimony in crystalline silicon (no damage numbers for antimony in the dose model).
 - The profile figures of the thesis (6-52 to 6-72) are not digitised; only the table values are used.
+
+## Carter and Grant 1976 (read in part, 2026-11-16)
+- For decision 3 (amorphisation criterion): the book states the threshold as an ENERGY density (about 20 eV per atom
+  deposited in elastic collisions at low temperature, +-20 % between light and heavy ions) and gives 0.04-0.4 as the
+  range of defect fraction at which the crystal gives way. The code uses a defect fraction of 0.2; the values that
+  arsenic (about 0.4) and BF2 (about 0.1) wanted in Phases 5z and 5as both lie inside that range. Together with
+  Bohmayr chapter 5 (Maszara: 12 eV per atom at 82 K, 45-85 at 296 K) this points to an energy-density criterion
+  as the published form; it would be a new opt-in model. Not read: chapters 2-5 and 7 (ranges, channelling, defect
+  production, devices); Figs. 3.18, 3.19 (phosphorus range against misalignment; maximum channelled range) noted.

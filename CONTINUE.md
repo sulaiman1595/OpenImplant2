@@ -35,6 +35,11 @@ The evidence table behind decision 2, kept for reference:
 'arsenic_weak' stays as it is (default stopping + weak rule). The arsenic channel stopping of Phase 5ao
 (hobler_table='imsil') stays a documented option (README.md), in no preset. Do not ask again.
 
+## New source held (2026-11-16)
+refs/Ion_implantation_of_semiconductors_Carter_Grant.pdf (Carter and Grant 1976; the user supplied it and states he
+holds the book). Read so far: the amorphisation passage (chapter 6): threshold as energy density, about 20 eV per atom at
+low temperature; defect fraction 0.04-0.4. Bears on decision 3 (MISSING.md). The rest is searched, not read.
+
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
 "read CONTINUE.md and continue". Do not resume the old conversation (it is very long).
