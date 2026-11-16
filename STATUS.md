@@ -665,3 +665,12 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - One pre-set count turns on 0.2 nm of rounding (35 keV, 8e15: 69.8 read, 70 listed).
 - "Boron alone gives no layer" is forced (its N_sat 4e21 is below every threshold); it shows nothing.
 - Arsenic wanted about 0.4, BF2 about 0.1: a single criterion cannot serve both (the user's decision 3).
+
+### Phase 5at - junction depth against tilt angle, 0-60 deg (branch phase5at-tilt-junction)
+- Amorphous engine against Claudio's pre-amorphised wafers: X_j (depth at 1e18) within 7 % for B 10 keV and
+  3 % for Sb 70 keV at all five tilts; boron dose loss at tilt reproduced.
+- Crystal engine, B 10 keV, boron_imsil: on axis -2 % (bare); 45 and 60 deg within 7 % (except along <110>);
+  15 and 30 deg 11-31 % too shallow at every twist and oxide, also without the dose model. Pre-set
+  verdict: 1 of 4 tilts fits.
+- Open: geometry of those wafers (twist, divergence not stated) against too little channeling here at
+  intermediate tilts.

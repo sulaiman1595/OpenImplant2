@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5as; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
+default unless it says so. Last updated 2026-11-16 (after Phase 5at; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
 
 ## How to read the settings
 - srim = the default stopping (SRIM-2013), right for amorphous targets and off axis.
@@ -87,6 +87,14 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5as; presets: bo
 |---|---|---|---|
 | Sb 70 keV, R_p at tilt 15 / 30 / 45 deg relative to tilt 0 | amorphous engine | within 2-5 % (measured slightly shallower): the measurement follows cos(tilt); at 60 deg 12 % off | Phase 5aq |
 | B 10 keV, the same | amorphous engine | 15 deg within 1 %; 30 and 45 deg 5-8 % off, does not agree by the pre-set rule (measured falls faster than cos(tilt)); at 60 deg 28 % off | Phase 5aq |
+
+## Tilt angle 0-60 deg, junction depth at 1e18 (Claudio 2004; Phase 5at)
+| Data | Setting | Result | Where |
+|---|---|---|---|
+| B 10 keV and Sb 70 keV, 5e14, amorphised Si, tilt 0-60 | amorphous engine | within 7 % (B) and 3 % (Sb) at all tilts; boron dose loss reproduced | Phase 5at |
+| B 10 keV, 5e14, (100) Si, on axis | boron_imsil, bare | -2 % (default -19 %) | Phase 5at |
+| the same, tilt 45 and 60 | boron_imsil | within 7 %, except along <110> (twist 45 at tilt 45: 2.3 times too deep; twist not stated) | Phase 5at |
+| the same, tilt 15 and 30 | boron_imsil | 11-31 % too shallow at every twist and oxide, also without damage: the measured wafers are as channeled as on axis | Phase 5at |
 
 ## Arsenic in (100) silicon (channel stopping: opt-in since Phase 5ao, hobler_table='imsil'; rows say which stopping)
 | Data | Setting | Result | Where |

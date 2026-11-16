@@ -509,3 +509,10 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   differ by 13-20 nm at 65 keV.
 - Not used: Fig. 7(b) (RBS damage profiles of BF2 65 keV), which has the normalisation problem noted in
   Phase 5y.
+
+## Phase 5at (2026-11-16)
+- Claudio's crystalline boron wafers at 15 and 30 deg tilt are as channeled as on axis (maximum 5.4e19
+  against 1.04e20 on amorphised wafers); twist, beam divergence and scan mode of the implanter are
+  not stated in the pages read. The crystal engine gives 11-31 % less junction depth there.
+- Not run: antimony in crystalline silicon (no damage numbers for antimony in the dose model).
+- The profile figures of the thesis (6-52 to 6-72) are not digitised; only the table values are used.

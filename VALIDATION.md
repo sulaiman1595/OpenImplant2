@@ -2830,3 +2830,48 @@ What the numbers show:
 - Whether following the fluorine atoms (model B) would change the thickness is not shown; after the
   addition the thickness is weaker evidence for it than it first looked (only the 15 keV points).
 Nothing is changed. The command line's BF2 note now says that the printed layers are too thin.
+
+## Phase 5at - junction depth against tilt angle, 0-60 deg (Claudio 2004) (2026-11-16)
+Branch phase5at-tilt-junction; METRIC.md committed before the runs. X_j = depth at 1e18 cm^-3 (the thesis's
+definition, read on the page image), nominal dose 5e14, 102,400 ions; jackknife errors 0.2-2.7 nm unless given.
+Part 1, amorphous engine against the pre-amorphised wafers: X_j AGREES (within 10 %) at all ten points:
+| tilt | B 10 keV: simulated / measured X_j | Sb 70 keV | retained dose B (sim / meas) |
+|---|---|---|---|
+| 0 | 98.0 / 95 nm (+3 %) | 88.5 / 90 (-2 %) | 0.97 / 1.00 |
+| 15 | 97.0 / 94 (+3 %) | 86.3 / 86 (0 %) | 0.97 / 1.00 |
+| 30 | 93.6 / 90 (+4 %) | 81.5 / 79 (+3 %) | 0.95 / 0.94 |
+| 45 | 89.4 / 84 (+7 %) | 71.8 / 70 (+3 %) | 0.90 / 0.90 |
+| 60 | 80.8 / 76 (+6 %) | 60.2 / 59 (+2 %) | 0.81 / 0.74 |
+The simulated maxima are 6-14 % below the measured ones for both ions at every tilt.
+Part 2, crystal engine, B 10 keV into (100) Si, preset 'boron_imsil' (twist not stated: 0 / 22.5 / 45 run):
+| tilt | measured X_j | bare surface: twist 0 / 22.5 / 45 | 15 A oxide: twist 0 / 22.5 / 45 |
+|---|---|---|---|
+| 0 (no verdict) | 216 nm | 211.8 (-2 %) | 193.6 (-10 %) |
+| 15 | 177 | 140 / 127 / 123 (-21 / -28 / -31 %) | 140 / 125 / 125 (-21 / -30 / -30 %) |
+| 30 | 157 | 132 +- 10 / 121 / 126 +- 7 (-16 / -23 / -20 %) | 140 / 129 +- 16 / 118 (-11 / -18 / -25 %) |
+| 45 | 122 | 116 +- 7 / 116 / 281 (-5 / -5 / +130 %) | 114 +- 17 / 122 / 255 (-7 / 0 / +109 %) |
+| 60 | 109 | 102 / 116 / 102 (-6 / +6 / -6 %): FITS | 107 / 111 / 112 (-2 / +2 / +3 %): FITS |
+VERDICT fixed beforehand (boron_imsil, tilt 15-60): 1 of 4 tilts fits, at either oxide (60 deg); 45 deg DEPENDS
+ON TWIST (fits at 0 and 22.5; at 45 the beam runs along a <110> axis and the profile is 2.3 times too deep);
+15 and 30 deg do not fit: 11-31 % too shallow at every twist. With the default stopping the picture is
+the same (15 and 30 deg: 13-32 % too shallow; tilt 0: -19 %).
+ADDITION after the result (addition.py): tilt 15 and 30 deg WITHOUT the dose model: X_j 154 / 120 / 120 nm
+and 137 / 113 / 114 nm (-13 to -32 %). So the damage model is not the cause.
+What the numbers show:
+- Amorphised silicon: the junction depth at 1e18 is reproduced within 7 % for boron and 3 % for
+  antimony from 0 to 60 deg, and the loss of boron dose at large tilt as well. This supports the
+  amorphous engine's tilt handling and ranges on a quantity with a stated definition (the "does not
+  agree" of Phase 5aq for boron at 30-45 deg concerned R_p, whose extraction is not stated).
+- Crystalline silicon, on axis: the preset gives X_j within 2 % on a bare surface (default -19 %).
+- Crystalline silicon at 45 and 60 deg: within 7 %, except along the <110> axis (twist 45 at 45 deg).
+- Crystalline silicon at 15 and 30 deg: the measured junction is 16-31 % deeper than simulated
+  (11-25 % with the most favourable twist and oxide), and the measured maximum is only 5.4e19 and 6.8e19
+  where the simulation has 8-9e19 (the amorphised wafers: 1.04e20). The measured wafers show about as
+  much channeling at 15 deg as on axis (0 deg: 5.1e19, 216 nm). A single beam direction 15 deg off
+  <100> does not give that here at any twist tried, with or without damage.
+- Open between: the implant geometry of those wafers (twist, beam divergence and scan mode are not
+  stated; a 200 mm implanter with mechanical scan can have its own angle conventions), and this
+  code giving too little channeling at intermediate tilts for 10 keV boron. Bearing on the second:
+  Phase 5ah found planar and minor-axis channeling of 25 keV phosphorus right in shape with shoulder
+  heights within about 50 %. Not resolved.
+No code change.

@@ -749,3 +749,4 @@ Total files listed below: 589
 | `validation/phase5as/METRIC.md`, `thickness_bf2.py` (+ thickness_bf2.log, check_points.log, json) | Phase 5as: BF2 amorphous-layer thickness (model A) against Tian's measured points |
 | `data/tian1998/fig8_bf2_thickness_points.csv` | the eleven measured BF2 layer thicknesses of Tian's Fig. 8 |
 | `validation/phase5as/addition.py` (+ log) | Phase 5as addition: amount of damage and the criterion 0.1 N_Si |
+| `validation/phase5at/METRIC.md`, `junction.py` (+ log, json), `addition.py` (+ log) | Phase 5at: junction depth against tilt angle (0-60 deg), Claudio's tables against the amorphous and the crystal engine |

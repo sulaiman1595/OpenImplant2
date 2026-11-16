@@ -1,0 +1,7 @@
+B 10 keV, 5e14, boron_imsil, bare, damage OFF: junction depth (nm at 1e18) and maximum; measured X_j 177 (15 deg), 157 (30 deg), maxima 5.4e19, 6.8e19
+   tilt 15 twist  0.0: X_j 154.4 nm (-12.8 %), maximum 6.8e+19
+   tilt 15 twist 22.5: X_j 119.8 nm (-32.3 %), maximum 9.2e+19
+   tilt 15 twist 45.0: X_j 120.4 nm (-32.0 %), maximum 9.1e+19
+   tilt 30 twist  0.0: X_j 136.8 nm (-12.9 %), maximum 8.7e+19
+   tilt 30 twist 22.5: X_j 112.6 nm (-28.3 %), maximum 9.6e+19
+   tilt 30 twist 45.0: X_j 113.6 nm (-27.6 %), maximum 9.5e+19

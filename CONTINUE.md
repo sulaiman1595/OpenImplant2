@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5as (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5at (2026-11-16).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -42,8 +42,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5as, pushed with its phase
-  branches (latest: `phase5as-bf2-thickness`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5at, pushed with its phase
+  branches (latest: `phase5at-tilt-junction`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -133,7 +133,10 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
    measured profiles shallower). Antimony shows the measured range follows cos(tilt). The As 30 keV
    question stays OPEN (no arsenic, no thick oxide in that data). NEXT SOURCE TO GET: Antony and Keenan,
    J. Vac. Sci. Technol. A 13, 1321 (1995) (arsenic against tilt, SIMS against TRIM; cited in the thesis as
-   finding TRIM too shallow). Left in the thesis: crystalline rows and profile figures (B, Sb at 0-60 deg). Left from that
+   finding TRIM too shallow). Phase 5at used the thesis's junction depths (depth at 1e18): amorphised wafers within 7 % at 0-60 deg; boron in
+   (100) Si: on axis -2 %, 45 / 60 deg within 7 % (not along <110>), 15 / 30 deg 11-31 % too shallow even without
+   damage (open: wafer geometry not stated, or too little channeling here at intermediate tilts). Left in the
+   thesis: the profile figures (not digitised), antimony in crystalline Si (no damage numbers). Left from that
    dissertation: the amorphisation chapter (energy-density criterion, Maszara's data; decision 3),
    not read in full; BF2 40 keV (needs molecular ions in the crystal engine).
 0d. BF2 (Phase 5ar, the user's choice: model A only, option not preset): DONE. implant_si('BF2', ..., bf2_damage=
