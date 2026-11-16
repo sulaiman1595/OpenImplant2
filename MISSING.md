@@ -296,3 +296,12 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   Phase 5r are this code's readings, not published values.
 - Number of dose steps: no source gives one (a numerical parameter of this code). 50 (the default until 2026-11-15, now 400) is too
   few for P 25 keV at 1.5e15 on axis.
+
+## Phase 5u (2026-11-15)
+- IMSIL's treatment of the vacated lattice sites and its way of selecting an interstitial as a
+  collision partner (Herzog et al. 1995 give one sentence): vacancy_sites is a required input; the
+  Poisson number in the cylinder of radius pmax is this code's construction. Source that should have
+  it: Hobler, J. Appl. Phys. 77, 3697 (1995), not held.
+- IMSIL damage numbers for boron and arsenic at keV energies with this mechanism: only f_rec 0.3 (B)
+  and 2 (As) from the MeV papers (IIT 2018 / IWJT 2019) and "boron damage saturation at 4e21 cm^-3"
+  (Simionescu et al.); N_sat for arsenic not held.

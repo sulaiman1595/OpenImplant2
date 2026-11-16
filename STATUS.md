@@ -358,3 +358,12 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 ### Phase 5t - 'tian1997' damage model with 400 dose steps (branch phase5t-tian1997-steps)
 - The Phase 5e verdict stands: worse than the default dose model (median |z| 5.8-7.5 against 2.9);
   near-axis profiles 37 % too deep with 50 or 400 steps; As amorphous layer too thin. Not adopted.
+
+### Phase 5u - defects as added random interstitials (branch phase5u-interstitials)
+- Kernel option implant_si(dechanneling='interstitial', vacancy_sites=...), OFF by default; all
+  earlier gates identical with it off; pytest 76. Limits check (no damage; fully damaged) within 1 %.
+- Herzog phosphorus dose series: no candidate passes the pre-set rule; with vacant sites removed and
+  10 A oxide 15 of 18 ratios fit and the three misses are 10.0-12.8 %, inside the uncertainties: as
+  good as Phase 5r's best row but without the unstated density rho_a. Keeping the lattice complete
+  is clearly worse at 1e15. Nothing adopted (the user's decision).
+- Not yet run with this mode: boron, arsenic, the Tian curves.

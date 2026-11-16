@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15, Phases 5r, 5s, 5t done; default dose steps raised to 400 (merged and pushed). Next: item (b).
+Last updated: 2026-11-15, Phases 5r-5u done; default dose steps raised to 400 (merged and pushed). Next: item (b2).
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -13,8 +13,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root.
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5t, pushed with its phase branches
-  (latest: `phase5t-tian1997-steps`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5u, pushed with its phase branches
+  (latest: `phase5u-interstitials`). Start the next phase on a new branch from master.
 - Standing instruction from the user (2026-11-15): keep moving phase to phase without waiting for
   "go"; at the end of each phase fast-forward master, push master and the phase branch, then go on.
   Stop only for decisions that are the user's (sources he must supply, changing defaults).
@@ -78,10 +78,14 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    'Git' above):
    (a) DONE (Phase 5t): 'tian1997' with 400 dose steps is still worse than the default (near axis
        37 % too deep); the Phase 5e verdict stands.
-   (b) the de-channeling mechanism: Herzog's numbers need rho_a of N_Si to 2 N_Si (Phase 5r); an added
-       random interstitial in the kernel (the Phase 5e idea) would remove the need for rho_a. A kernel
-       change: OFF by default, all earlier gates bit for bit, its own METRIC; test on Herzog a / c at
-       three doses (data and scripts of Phase 5r are ready), then the Tian curves.
+   (b) DONE (Phase 5u): kernel option implant_si(dechanneling='interstitial', vacancy_sites='keep' |
+       'remove'), OFF by default, all gates identical with it off. Herzog P dose series: no candidate
+       passes; 'remove' with 10 A oxide fits 15 of 18 ratios, misses 10.0-12.8 % (inside the
+       uncertainties), without the unstated rho_a; 'keep' is worse at 1e15.
+   (b2) NEXT: the same mode on the Tian 1998 curves (Phase 5a quantities, 400 steps): P 80 keV and
+       As 50 keV with which f_rec / N_sat? Only Herzog's P set (0.8, N_Si) is a keV calibration; for B
+       and As the IMSIL numbers held are from MeV papers (f_rec 0.3 / 2; B N_sat 4e21): state them as
+       such in the metric, vacancy_sites='remove', own metric; also against the default model.
    (c) low-energy shallowness of boron at 15-17 keV (-6 to -14 %);
    (d) digitise Tian's RBS panel 9(b) and Fig. 11 (boron amorphous thickness), see Phase 5q.
    For new metrics: count ions per candidate; the default is now 400 dose steps (n_ions must be a

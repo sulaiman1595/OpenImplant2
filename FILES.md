@@ -693,3 +693,7 @@ Total files listed below: 589
 | `validation/phase5s/spot.py` (+ log) | spot checks of the low-dose callers, 50 against 400 steps |
 | `validation/phase5s/gate4_default400.log`, `pin_check.log`, `regress_gate3.log` | gate4 with the new default of 400 dose steps: the reference from 2026-11-15 on |
 | `validation/phase5t/METRIC.md`, `tian1997_steps.py` (+ log, json) | Phase 5t: the Phase 5e comparison of damage_model='tian1997' with 50 / 400 (/ 800) dose steps (runs cached, not in git) |
+| `validation/phase5u/METRIC.md` | Phase 5u: the added-interstitial mode, its choices, and the comparison (= Phase 5r), fixed before the runs |
+| `validation/phase5u/limits.py` (+ log) | limit checks of kernel dmode 1 without data (no damage; fully damaged; encounter rate) |
+| `validation/phase5u/compare_inter.py` (+ steps.log, compare_inter.log, json) | dose-step precondition and the Herzog comparison for I1 / I2 (runs cached in validation/phase5r/runs) |
+| `validation/phase5u/regress.sh`, `pytest.log`, `regress_*.log` | tests and default-path regression after the kernel change |

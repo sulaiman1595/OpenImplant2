@@ -77,7 +77,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (75 tests)
+  tests/                pytest suite (76 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -110,7 +110,7 @@ Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
 
 ## Tests and gates
 ```
-python -m pytest openimplant/tests -q                    # 75 tests, about 1.5-2 min on 2 cores
+python -m pytest openimplant/tests -q                    # 76 tests, about 1.5-2 min on 2 cores
 python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
 python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
 python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
@@ -145,6 +145,7 @@ python validation/phase5q/onset_flux.py; python validation/phase5q/retention.py;
 cd validation/phase5r; python digitise_herzog_doses.py; python predisclosure.py; python compare_doses.py 400 204800   # Phase 5r (phosphorus dose dependence), about 30 min
 python validation/phase5s/steps.py; python validation/phase5s/spot.py   # Phase 5s (dose-step convergence), about 30 min
 python validation/phase5t/tian1997_steps.py     # Phase 5t ('tian1997' with 400 dose steps), about 15 min
+bash validation/phase5u/regress.sh; python validation/phase5u/limits.py; python validation/phase5u/compare_inter.py steps; python validation/phase5u/compare_inter.py compare 400   # Phase 5u (added interstitials), about 40 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

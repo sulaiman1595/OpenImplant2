@@ -1277,3 +1277,53 @@ the default dose model. The Phase 5e verdict stands; the number of dose steps wa
   466-481 +- 9 A at 5e14 (RBS 562 +- 12): too thin, unchanged from 50 steps.
 The suspect named in Phase 5e remains: this code randomises the collision partner where the paper
 adds an interstitial (a kernel change, next step (b) in CONTINUE.md).
+
+# VALIDATION - Phase 5u (defects as added random interstitials; phosphorus dose dependence), 2026-11-15
+
+Code change (kernel): implant_si(dechanneling='interstitial', vacancy_sites='keep' | 'remove'), OFF by
+default. The stable interstitials of the dose model are added collision partners at random positions
+(Herzog et al. 1995: "Interstitials are located at random positions in the lattice"); no density
+rho_a is needed. vacancy_sites is a required input (not stated in the paper). METRIC.md committed
+(023223a) with the code before any comparison with data.
+
+Default path (new mode off; validation/phase5u/regress.sh): pytest 76 passed; determinism, gate3,
+gate_cascades, gate_kadm identical to the Phase 5k regression logs and gate4 identical to
+validation/phase5s/gate4_default400.log (only timings differ).
+Checks without data (limits.py, 12,800 ions): no damage in the new mode = default path, ion for ion;
+fully damaged (N_I = N_Si at random, no lattice) against the existing "every partner at random" limit:
+mean depth -0.2 +- 0.5 % (As 50 keV), -0.3 +- 0.6 % (P 25 keV), -0.9 +- 0.5 % (B 15 keV); interstitials
+met per path length = N_I pi pmax^2 within 1 %.
+Precondition (steps.log): 400 against 800 dose steps agree for I1 and I2 (levels within 2.4 %; the
+3e17 level within its error).
+
+Comparison = Phase 5r unchanged (Herzog Fig. 1 a, c; ratio of each level depth to the own lowest-dose
+1e17 depth; 10 %; 204,800 ions; 400 steps; IMSIL phosphorus stopping; f_rec 0.8, N_sat = N_Si).
+I1 = lattice kept, I2 = vacant sites removed. D3 (Phase 5r: old rule with rho_a = 2 N_Si) for
+comparison. Error of the ratio against the SIMS ratio, range over the levels (compare_inter.log has
+every level with its error and the absolute depth errors):
+| row | candidate | c [100] 1.5e14 | c [100] 1.5e15 | a 7 deg 1.2e14 | a 7 deg 1.2e15 |
+|---|---|---|---|---|---|
+| oxide 0 | I1 | +5 to +23 % | -19 to +15 % | -4 to +10 % (fits) | -31 to -9 % |
+| | I2 | +4 to +19 % | -12 to +14 % | -5 to +6 % (fits) | -17 to -7 % |
+| | D3 | +6 to +21 % | -11 to +19 % | -6 to +5 % (fits) | -19 to -9 % |
+| oxide 10 A | I1 | +7 to +12 % | -14 to +14 % | 0 to +11 % | -26 to -3 % |
+| | I2 | +6 to +9 % (fits) | -3 to +13 % | +2 to +9 % (fits) | -10.0 to -2 % |
+| | D3 | +6 to +10 % (fits) | -4 to +12 % | +1 to +10 % (fits) | -9 to -3 % (fits) |
+
+RESULT by the rule fixed beforehand: NO candidate passes. Nothing is adopted.
+What the numbers show:
+- I2 with 10 A oxide comes as close as D3 did, WITHOUT the free density rho_a: 15 of its 18 ratios
+  are within 10 %; the three misses are +11.4 +- 1.3 % and +12.8 +- 8 % at the two common-tail levels
+  of panel c at 1.5e15 (the same two levels D3 misses; the digitised common tail may be up to 6 % too
+  shallow for that dose, Phase 5r) and -10.0 % at two levels of panel a at 1.2e15 (just outside).
+  Its absolute depths are within 9 % of the SIMS on panel c and within 14 % on panel a.
+- I1 (lattice kept) is too shallow near the surface at the highest dose (3e19 level: -14 to -31 %):
+  with N_I approaching N_Si on top of a complete lattice the target is up to twice as dense. Removing
+  the vacated sites (I2) repairs exactly that. So the reading that conserves the atom density is the
+  one the data favour; 'keep' is not a sensible choice at doses near amorphisation.
+- Phase 5r's finding is confirmed with a mechanism instead of a fitted density: the default rule
+  (rho_a = 2e22) de-channels about five times too strongly for phosphorus; random interstitials at
+  the density the damage model itself gives are about right.
+Not tested here: boron and arsenic with this mode (their IMSIL damage numbers: f_rec 0.3 / 2, held
+only from the MeV papers; boron N_sat 4e21), the Tian curves, and the amorphous-layer thickness
+(the mode has no amorphisation criterion).
