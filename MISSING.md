@@ -589,3 +589,9 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 - Not digitised: Yang Figs. 3 and 4 (tilt series at rotation 0; rotation series at tilt 8, 180 keV); Fig. 3 was read at one
   level only, to identify curves.
 - Not modelled: SIMS beam mixing.
+
+## Phase 5bb (2026-11-16)
+- Gupta Fig. 4 is an interpolated contour map, not profiles; Figs. 1 and 2 (the profiles behind it) remain not digitised.
+- Still missing for the question "does low-energy boron channeling fade too fast with tilt in this code": a data set with
+  a depth scale better than 10 % at 5-10 keV boron and tilts of 4-10 deg (Bohmayr's 7 deg profiles fit, Phase 5ap; the
+  Surrey wafers do not, Phase 5av; Gupta's map leans the same way as Surrey within its depth error).

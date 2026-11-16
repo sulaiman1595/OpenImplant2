@@ -1,0 +1,61 @@
+
+=== BF2 35 keV (boron at 7.86 keV), 1e13, concentration at 1500 A; 409600 ions
+   V model A     rotation 0 : 0.0:1.69e+17 1.0:1.42e+17 2.0:8.69e+16 3.0:4.78e+16 4.0:2.87e+16 5.0:1.72e+16 6.0:1.16e+16 7.0:9.01e+15 8.0:7.40e+15 9.0:4.91e+15 10.0:4.49e+15
+   V model A     rotation 45: 0.0:1.69e+17 1.0:1.39e+17 2.0:8.49e+16 3.0:4.70e+16 4.0:2.41e+16 5.0:1.48e+16 6.0:9.45e+15 7.0:6.57e+15 8.0:4.83e+15 9.0:4.22e+15 10.0:3.76e+15
+   B boron alone rotation 0 : 0.0:2.15e+17 1.0:1.77e+17 2.0:1.07e+17 3.0:5.73e+16 4.0:3.30e+16 5.0:1.95e+16 6.0:1.17e+16 7.0:8.94e+15 8.0:7.50e+15 9.0:5.18e+15 10.0:4.39e+15
+   B boron alone rotation 45: 0.0:2.15e+17 1.0:1.75e+17 2.0:1.05e+17 3.0:5.39e+16 4.0:2.96e+16 5.0:1.63e+16 6.0:1.11e+16 7.0:6.96e+15 8.0:4.42e+15 9.0:3.96e+15 10.0:2.83e+15
+   point: rotation, contour (1e15), read tilt | R = sim / contour (range over the tilt uncertainty) +- error | class | simulated tilt for that concentration
+   V rot  0  140  at 0.00 | R = 1.21 (1.21 ... 1.21) +- 1 % | CONSISTENT | 1.0
+   V rot  0  100  at 2.33 | R = 0.72 (0.64 ... 0.81) +- 2 % | CONSISTENT | 1.8
+   V rot  0   50  at 4.35 | R = 0.50 (0.45 ... 0.54) +- 4 % | WITHIN THE DEPTH SCALE | 2.9
+   V rot  0   20  at 7.53 | R = 0.37 (0.37 ... 0.40) +- 8 % | WITHIN THE DEPTH SCALE | 4.8
+   V rot  0   10  at 9.80 | R = 0.47 (0.45 ... 0.49) +- 7 % | WITHIN THE DEPTH SCALE (not judged) | 6.3
+   V rot 45  100  at 1.85 | R = 0.93 (0.82 ... 1.04) +- 2 % | CONSISTENT | 1.7
+   V rot 45   50  at 3.82 | R = 0.55 (0.48 ... 0.64) +- 4 % | WITHIN THE DEPTH SCALE | 2.9
+   V rot 45   20  at 5.90 | R = 0.49 (0.43 ... 0.55) +- 5 % | WITHIN THE DEPTH SCALE | 4.5
+   V rot 45   10  at 7.84 | R = 0.52 (0.48 ... 0.59) +- 7 % | WITHIN THE DEPTH SCALE (not judged) | 5.8
+   V rot 45    5  at 8.81 | R = 0.88 (0.84 ... 0.92) +- 7 % | CONSISTENT (not judged) | 7.9
+   V: judged points: 3 consistent, 4 within the depth scale, 0 outside of 7; T = +0.34 +- 0.02 (factor 2.18; 3 points at low tilt, 2 at high tilt)
+   B rot  0  140  at 0.00 | R = 1.53 (1.53 ... 1.53) +- 2 % | WITHIN THE DEPTH SCALE | 1.5
+   B rot  0  100  at 2.33 | R = 0.87 (0.77 ... 0.99) +- 2 % | CONSISTENT | 2.1
+   B rot  0   50  at 4.35 | R = 0.56 (0.51 ... 0.61) +- 2 % | WITHIN THE DEPTH SCALE | 3.3
+   B rot  0   20  at 7.53 | R = 0.42 (0.40 ... 0.43) +- 4 % | WITHIN THE DEPTH SCALE | 5.0
+   B rot  0   10  at 9.80 | R = 0.48 (0.44 ... 0.52) +- 7 % | WITHIN THE DEPTH SCALE (not judged) | 6.7
+   B rot 45  100  at 1.85 | R = 1.15 (1.02 ... 1.29) +- 1 % | CONSISTENT | 2.1
+   B rot 45   50  at 3.82 | R = 0.66 (0.59 ... 0.75) +- 3 % | WITHIN THE DEPTH SCALE | 3.1
+   B rot 45   20  at 5.90 | R = 0.58 (0.49 ... 0.66) +- 5 % | WITHIN THE DEPTH SCALE | 4.7
+   B rot 45   10  at 7.84 | R = 0.48 (0.44 ... 0.56) +- 5 % | WITHIN THE DEPTH SCALE (not judged) | 6.2
+   B rot 45    5  at 8.81 | R = 0.83 (0.79 ... 0.87) +- 6 % | CONSISTENT (not judged) | 7.8
+   B: judged points: 2 consistent, 5 within the depth scale, 0 outside of 7; T = +0.37 +- 0.01 (factor 2.35; 3 points at low tilt, 2 at high tilt)
+   sensitivity (V): at tilt 0.5 instead of 0, R on axis = 1.17
+
+=== BF2 65 keV (boron at 14.60 keV), 1e13, concentration at 2000 A; 409600 ions
+   V model A     rotation 0 : 0.0:2.91e+17 1.0:2.39e+17 2.0:1.35e+17 3.0:7.44e+16 4.0:4.80e+16 5.0:3.75e+16 6.0:3.11e+16 7.0:2.88e+16 8.0:2.80e+16 9.0:2.81e+16 10.0:2.63e+16
+   V model A     rotation 45: 0.0:2.91e+17 1.0:2.35e+17 2.0:1.30e+17 3.0:6.21e+16 4.0:3.33e+16 5.0:1.94e+16 6.0:1.22e+16 7.0:8.23e+15 8.0:6.67e+15 9.0:6.01e+15 10.0:6.13e+15
+   B boron alone rotation 0 : 0.0:3.50e+17 1.0:2.88e+17 2.0:1.67e+17 3.0:8.69e+16 4.0:5.65e+16 5.0:4.37e+16 6.0:3.80e+16 7.0:3.61e+16 8.0:3.70e+16 9.0:3.48e+16 10.0:3.35e+16
+   B boron alone rotation 45: 0.0:3.50e+17 1.0:2.89e+17 2.0:1.61e+17 3.0:7.66e+16 4.0:3.86e+16 5.0:2.08e+16 6.0:1.25e+16 7.0:8.84e+15 8.0:6.45e+15 9.0:4.98e+15 10.0:4.25e+15
+   point: rotation, contour (1e15), read tilt | R = sim / contour (range over the tilt uncertainty) +- error | class | simulated tilt for that concentration
+   V rot  0  200  at 0.00 | R = 1.45 (1.45 ... 1.45) +- 1 % | CONSISTENT | 1.3
+   V rot  0  100  at 2.26 | R = 1.14 (1.00 ... 1.30) +- 1 % | CONSISTENT | 2.5
+   V rot  0   60  at 4.30 | R = 0.74 (0.70 ... 0.78) +- 2 % | CONSISTENT | 3.4
+   V rot  0   25  at 7.85 | R = 1.13 (1.13 ... 1.14) +- 4 % | CONSISTENT | > 10
+   V rot 45  100  at 2.00 | R = 1.30 (1.04 ... 1.59) +- 1 % | CONSISTENT | 2.4
+   V rot 45   60  at 4.00 | R = 0.56 (0.48 ... 0.66) +- 3 % | OUTSIDE | 3.1
+   V rot 45   25  at 5.25 | R = 0.71 (0.63 ... 0.80) +- 4 % | CONSISTENT | 4.6
+   V rot 45   15  at 5.95 | R = 0.84 (0.74 ... 0.99) +- 5 % | CONSISTENT (not judged) | 5.6
+   V rot 45   10  at 8.30 | R = 0.68 (0.67 ... 0.68) +- 4 % | CONSISTENT (not judged) | 6.5
+   V: judged points: 6 consistent, 0 within the depth scale, 1 outside of 7; T = +0.16 +- 0.01 (factor 1.45; 3 points at low tilt, 2 at high tilt)
+   B rot  0  200  at 0.00 | R = 1.75 (1.75 ... 1.75) +- 1 % | OUTSIDE | 1.7
+   B rot  0  100  at 2.26 | R = 1.41 (1.24 ... 1.61) +- 1 % | CONSISTENT | 2.8
+   B rot  0   60  at 4.30 | R = 0.85 (0.80 ... 0.91) +- 2 % | CONSISTENT | 3.8
+   B rot  0   25  at 7.85 | R = 1.47 (1.45 ... 1.48) +- 2 % | CONSISTENT | > 10
+   B rot 45  100  at 2.00 | R = 1.61 (1.30 ... 1.98) +- 1 % | OUTSIDE | 2.7
+   B rot 45   60  at 4.00 | R = 0.64 (0.51 ... 0.78) +- 2 % | WITHIN THE DEPTH SCALE | 3.3
+   B rot 45   25  at 5.25 | R = 0.74 (0.64 ... 0.85) +- 5 % | CONSISTENT | 4.6
+   B rot 45   15  at 5.95 | R = 0.86 (0.76 ... 1.01) +- 3 % | CONSISTENT (not judged) | 5.7
+   B rot 45   10  at 8.30 | R = 0.64 (0.63 ... 0.64) +- 6 % | WITHIN THE DEPTH SCALE (not judged) | 6.6
+   B: judged points: 4 consistent, 1 within the depth scale, 2 outside of 7; T = +0.18 +- 0.01 (factor 1.52; 3 points at low tilt, 2 at high tilt)
+   sensitivity (V): at tilt 0.5 instead of 0, R on axis = 1.39
+
+THE VERDICT, model A: T = +0.34 (35 keV), +0.16 (65 keV) -> mixed
+row, boron alone: T = +0.37 (35 keV), +0.18 (65 keV) -> the simulation exaggerates the fall of the concentration with tilt

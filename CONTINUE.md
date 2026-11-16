@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ba (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5bb (2026-11-16).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -107,7 +107,12 @@ and divergence are STATED for those very wafers. Use the conversion of Phase 5ax
    levels in ten; the phosphorus and arsenic phases (5n, 5r, 5am) have about 40 % of their logged deviations within that
    distance of a 10 % line: individual levels NOT re-run (their verdicts were already mixed). The subset estimate itself
    tends to come out low (0.62-1.45 of the true scatter): use two honest errors, or seeds, for anything close.
-3. Gupta Fig. 1 (boron at 3.4-14.6 keV from BF2, 1e13, tilt 0-10 deg): low-energy boron off axis (the question of Phase 5av).
+3. DONE through Fig. 4 (Phase 5bb): boron concentration at 1500 A (35 keV) / 2000 A (65 keV) against tilt 0-10 deg at rotations
+   0 and 45, 1e13. 35 keV: on axis 1.2 times the map, beyond 4 deg 0.37-0.55 times (the simulation falls faster with tilt,
+   factor 2.2 end to end; every miss within the paper's 10 % depth scale). 65 keV: six of seven points within a factor 1.5,
+   planar plateau at rotation 0 reproduced. Verdict by the fixed rule: mixed. Leans the same way as the Surrey wafers
+   (Phase 5av) for boron below 10 keV, within the depth error: the low-energy off-axis question stays OPEN.
+   ALL FOUR planned comparisons are done: NEXT = close the validation phase (README settings page; see DECISIONS).
 4. DONE for Fig. 1 (Phase 5ba): arsenic 15 / 50 / 180 keV, 1e14, tilt 0 / 2 / 10 at rotations 0 / 22 / 45. Verdict as fixed, preset
    arsenic_weak: 5 of 12 fitted, 1 undecided, 3 missed within 20 %, 3 missed. Read by energy: off axis at 50 and 180 keV it
    holds and reproduces the rotation effect; on axis there 9-20 % too shallow below 1e17, repaired by the optional channel
@@ -135,8 +140,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ba, pushed with its phase
-  branches (latest: `phase5ba-yang-arsenic-tilt`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5bb, pushed with its phase
+  branches (latest: `phase5bb-gupta-contours`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources

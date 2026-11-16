@@ -181,6 +181,7 @@ python validation/phase5ax/compare_conditions.py; python validation/phase5ax/plo
 python validation/phase5ay/digitise_gupta.py; python validation/phase5ay/compare_gupta.py; python validation/phase5ay/addition.py; python validation/phase5ay/plot_gupta.py   # Phase 5ay (BF2 35 keV dose series, Gupta 1992), a few minutes; the digitiser needs the PDF in refs/uploaded_2026-11-16
 python validation/phase5az/subsets.py; python validation/phase5az/seeds.py; python validation/phase5az/screen.py; python validation/phase5az/rerun.py; python validation/phase5az/screen_generic.py   # Phase 5az (errors of level depths, screening, re-runs), about 40 min; needs the cached runs of Phases 5k, 5ar, 5aw, 5ax, 5ay
 python validation/phase5ba/digitise_yang.py; python validation/phase5ba/compare_yang.py; python validation/phase5ba/plot_yang.py   # Phase 5ba (arsenic against tilt and rotation, Yang 1992), 43 min of runs; the digitiser needs the PDF in refs/uploaded_2026-11-16
+python validation/phase5bb/read_fig4.py; python validation/phase5bb/compare_contours.py   # Phase 5bb (Gupta Fig. 4: concentration at fixed depth against tilt), 56 min of runs
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

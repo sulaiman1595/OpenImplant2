@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5ba; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
+default unless it says so. Last updated 2026-11-16 (after Phase 5bb; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
 Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of the depth; a result within about 4 % of the 10 % line is not decided. No dependence on the ion number was found (bounded at about 2 %); six borderline results re-run with 16 times the ions kept their state.
 
 ## How to read the settings
@@ -86,6 +86,7 @@ Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of
 | the same | boron alone (no fluorine damage) | 1e14 at 8 / 30 fits (addition); the other three 14-59 % too deep | Phase 5ay |
 | the same, errors redone (Phase 5az) | model A + boron_imsil | 1e14 at 8 / 30 and 8e15 on axis fitted; 8e15 at 8 / 30 on the line (-9.6 %); 1e14 on axis 9-15 % too deep; harm on no curve | Phase 5az |
 | BF2 35 keV, 1e13 (boron at 7.9 keV, low dose), 0 / 0 and 8 / 30 (Gupta) | model A + boron_imsil | 8 / 30 fitted (5-7 % shallow); 0 / 0 12-15 % too deep | Phase 5ay |
+| BF2 35 and 65 keV, 1e13: boron concentration at 1500 / 2000 A against tilt 0-10 deg at rotations 0 and 45 (Gupta Fig. 4, contour map; concentration good to 50 %, depth to 10 %) | model A + boron_imsil | 35 keV: on axis 1.2 times the map, beyond 4 deg 0.4-0.55 times (all within the depth-scale error); 65 keV: six of seven points within a factor 1.5, the plateau at rotation 0 reproduced. Trend verdict: mixed | Phase 5bb |
 
 ## Tilt angle, amorphous silicon (Claudio 2004; Phase 5aq)
 | Data | Setting | Result | Where |

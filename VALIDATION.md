@@ -3301,3 +3301,38 @@ dose, the oxide is only "estimated", and no oxide row was run: open between the 
 the data's scale. The data reproduce themselves to about 10 % at 50 keV (Fig. 3 against Fig. 1). The identity of the two
 tilt-10 branches at 180 keV rests on the figure's arrows.
 Picture inspected: runs/profiles.png (plot_yang.py). Nothing adopted or changed; no code change.
+
+## Phase 5bb - boron from BF2 at 1e13: concentration at a fixed depth against tilt and rotation (Gupta et al. 1992, Fig. 4) (2026-11-16)
+Branch phase5bb-gupta-contours; METRIC.md, the contour readings (19, overlays inspected; one mis-assignment in panel (b)
+corrected before any run) and the scripts committed before the runs (commit 501fa74). Conditions as in Phase 5ay (oxide
+10 A, divergence 0.25 deg, 253 K, preset 'boron_imsil'); 409,600 ions; tilt 0-10 deg in half degrees at rotations 0 and 45;
+concentration in a +-50 A window; errors from 8 disjoint subsets (1-8 %). The contours are the authors' interpolation.
+R = simulated / contour concentration at the read tilt (range over the +-0.2-0.3 deg of the reading), setting V = model A:
+| point | 35 keV, 1500 A | 65 keV, 2000 A |
+|---|---|---|
+| on axis (label 140 / 200) | 1.21: consistent | 1.45: consistent |
+| contour 100, rotation 0 (2.3 deg) | 0.72 (0.64-0.81): consistent | 1.14 (1.00-1.30): consistent |
+| contour 100, rotation 45 (1.9 / 2.0 deg) | 0.93 (0.82-1.04): consistent | 1.30 (1.04-1.59): consistent |
+| contour 50 / 60, rotation 0 (4.3 deg) | 0.50: within the depth scale | 0.74: consistent |
+| contour 50 / 60, rotation 45 (3.8 / 4.0 deg) | 0.55: within the depth scale | 0.56 (0.48-0.66): OUTSIDE |
+| contour 20 / 25, rotation 0 (7.5 / 7.9 deg) | 0.37: within the depth scale | 1.13: consistent |
+| contour 20 / 25, rotation 45 (5.9 / 5.3 deg) | 0.49: within the depth scale | 0.71: consistent |
+| not judged: 10 at rot 0; 10 and 5 (35 keV), 15 and 10 (65 keV) at rot 45 | 0.47; 0.52, 0.88 | 0.84, 0.68 |
+Judged points: 35 keV 3 consistent, 4 within the depth scale, 0 outside; 65 keV 6 consistent, 0, 1 outside.
+THE VERDICT (trend, model A): T = +0.34 +- 0.02 at 35 keV (the simulation is higher on axis and lower beyond 5 deg by a
+factor 2.2 between the two ends), T = +0.16 +- 0.01 at 65 keV (factor 1.45, under the threshold of 1.5): MIXED by the
+rule. Boron alone: +0.37 and +0.18: "exaggerates the fall with tilt" at both (it is higher on axis: R = 1.53 and 1.75).
+Seen as tilt: the simulation reaches each contour value at a smaller tilt than read, by 0.5-2.7 deg at 35 keV (100 at 1.8
+instead of 2.3; 50 at 2.9 instead of 4.35; 20 at 4.8 instead of 7.5 deg at rotation 0) and by 0.1-0.9 deg at 65 keV.
+Rotation: at 65 keV and rotation 0 the simulated concentration stops falling beyond 6 deg (2.6-2.9e16 from 7 to 10 deg, the
+{110} planes), which is what the map shows: its contour 25 meets rotation 0 at 7.9 deg and the contours 15 and 10 never
+reach it; at rotation 45 the simulation falls to 6e15 at 9-10 deg (map: 10 at 8.3 deg). At 35 keV the map's difference between
+the rotations (20 at 7.5 against 5.9 deg) is larger than the simulated one (4.8 against 4.5 deg).
+Sensitivity (fixed beforehand): tilt 0.5 instead of 0: R on axis 1.17 and 1.39.
+What this shows: in sign and size it agrees with Phase 5ay (35 keV: on axis a little high, off axis low): at 7.9 keV the
+simulated channeling fades faster with tilt than the map; at 14.6 keV much less so, and the planar plateau at rotation 0
+is reproduced. What it does not show: at 35 keV every miss is "within the depth scale": a 10 % error of the paper's depth
+scale changes the off-axis concentration by a factor of about 2.4 and the on-axis one by about 1.5 (Phase 5ay runs), i.e.
+T by about 0.2, so the 35 keV trend alone is not conclusive; the map is not independent of Phase 5ay (same implants) and
+is the authors' interpolation; SIMS beam mixing (not modelled) raises measured tails on steep off-axis profiles.
+Nothing adopted or changed; no code change; no other value tried.
