@@ -13,7 +13,8 @@ the engine's channelled fraction depends on a small angle, i.e. the critical ang
 ## Data
 read_fig4.py: the SIMS line of each panel read at two depths, 0.50 um (shoulder) and 0.85 um (just
 before the channeling peak; the edge is at 0.95 um), on the scan; frame lines give the axes; positions
-picked by eye and refined on the pixels (log; overlay fig4_overlay.png inspected). Quantity
+picked by eye and refined on the pixels (log; overlay fig4_overlay.png; inspected enlarged AFTER the
+run, all eight positions on the SIMS line: VALIDATION.md). Quantity
 R = log10[C(0.85 um) / C(0.50 um)]: +0.58 (0 deg), +0.42 (0.4), +0.06 (0.8), -0.29 (1.2). Reading
 uncertainty about 0.03 decades per value, 0.05 on R. The azimuth of the tilt is not stated.
 

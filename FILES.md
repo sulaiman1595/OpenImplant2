@@ -723,4 +723,5 @@ Total files listed below: 589
 | `SCORECARD.md` | one page: every measured data set compared so far, the setting used and how well it fits, with the phase to look up |
 | `validation/phase5ab/METRIC.md`, `compare_h91.py` (+ log, json), `regress.sh`, `pytest.log`, `regress_*.log` | Phase 5ab: the two Hobler-Poetzl 1991 boron sets against the Cai boron curves and the Hobler 1990 edges; regression after the kernel change |
 | `validation/phase5ac/METRIC.md`, `digitise_fig5.py` (+ log, overlays), `compare_111.py` (+ log, json) | Phase 5ac: boron <111> edges of Hobler 1990 Fig. 5 (data/hobler1990/fig5_*, digitise_fig5.json) against the emulated (111) wafer |
+| `validation/phase5ad/additions.py` (+ log) | additions: windows scaled by the range deficit, a generic tilt azimuth, 10 A oxide |
 | `validation/phase5ad/METRIC.md`, `read_fig4.py` (+ log, fig4_overlay.png), `compare_tilt.py` (+ log, json) | Phase 5ad: tilt series of Hobler 1990 Fig. 4 (data/hobler1990/fig4_tilt_points.csv): peak-to-shoulder ratio against the tilt |

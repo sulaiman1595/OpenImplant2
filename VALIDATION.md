@@ -1858,21 +1858,32 @@ against the shoulder.
 RESULT by the statements fixed beforehand: R agrees (within 0.15) at 0, 0.4 and 0.8 deg for both
 parameter sets in both azimuths (differences -0.02 to -0.09), and not at 1.2 deg (-0.16 to -0.25): no
 candidate passes. R falls monotonically in every case.
+The overlay (fig4_overlay.png) was inspected after the run, enlarged: all eight read positions lie on
+the SIMS line, including the 0.8 deg / 0.50 um one at the knee.
+Additions made after the result was seen (additions.py, log; preset only):
+| check | 0 deg | 0.4 deg | 0.8 deg | 1.2 deg |
+|---|---|---|---|---|
+| difference from the SIMS as fixed (rows A / B) | -0.06 | -0.04 / -0.02 | -0.08 / -0.06 | -0.19 / -0.25 |
+| both windows scaled by 0.97 (the simulated edge is 2-4 % short, Phase 5ac) | -0.11 | -0.04 / -0.03 | -0.02 / -0.01 | -0.08 / -0.15 |
+| row C: tilt azimuth 15 deg off the {110} plane (rows A, B lie in {110}, {112} planes) | - | -0.02 | -0.07 | -0.23 |
+| oxide 10 A instead of 20 A (row A) | +0.07 | - | - | -0.17 |
 What the numbers show:
-- The engine reproduces how the channeling peak fades with a small tilt: within 0.1 decade (25 %) of
-  the measured peak-to-shoulder ratio up to 0.8 deg, and it passes through "peak = shoulder" at
-  0.78-0.80 deg where the SIMS does at 0.87 deg. Its channeling fades a little too fast: at 1.2 deg
-  the peak-to-shoulder ratio is 0.16-0.25 decades (a factor 1.4-1.8) too low. (The authors' MARLOWE
-  runs err the other way: "a little too much channeling for the larger incidence angles".)
-- The simulated R is below the SIMS at every tilt (by 0.02-0.09 up to 0.8 deg): a uniform small
-  deficit of channelled ions, of the size a beam divergence of 0.2 deg would produce (-0.05 at 0 and
-  0.4 deg, sensitivity row). The angles of this experiment are stated to about 0.1 deg.
-- The azimuth of the tilt matters little (0.02 up to 0.8 deg, 0.06 at 1.2 deg); so does the choice
-  between the two parameter sets (0.03).
-Limits: one energy, one axis, two depths read from a scan; the 0.85 um window sits 2-4 % nearer to the
-simulated edge than to the measured one (Phase 5ac), which lowers the simulated R somewhat when the
-peak narrows; same source as Phases 5o / 5ac (R5: a test of the engine, not of the parameters).
-Consequence for the other on-axis comparisons: a misalignment or divergence of a few tenths of a
-degree changes the channelled fraction by tens of per cent at 150 keV, and the engine follows the
-measured dependence closely up to 0.8 deg, so on-axis results with unstated beam conditions carry
-that uncertainty in the DATA as well as in the simulation.
+- The engine reproduces how the channeling peak fades with a small tilt along <111> at 150 keV: the
+  peak-to-shoulder ratio is within 0.1 decade (25 %) of the measured one up to 0.8 deg, and passes
+  through "peak = shoulder" at 0.78-0.80 deg where the SIMS does at 0.87 deg; that gap of 0.08 deg is
+  inside the reading uncertainty plus the stated accuracy of the angle (0.1 deg).
+- The miss at 1.2 deg (0.16-0.25 decades too little channeling at fixed depths) is largely a
+  depth-scale effect: with the windows moved by the 3 % by which the simulated edge is short, the
+  differences become -0.08 (row A) and -0.15 (row B), and all four tilts are then within 0.15. So
+  "fades too fast" is not established; what is established is the small range deficit of Phase 5ac.
+- Azimuth of the tilt: rows A and B are both planar directions; a generic azimuth (row C) gives the
+  same as row B within 0.02. So the azimuth changes R by up to 0.06 at 1.2 deg and less below.
+- A real beam divergence would LOWER the measured R, and the simulation, which has none, is already
+  slightly below the SIMS, so divergence is not the explanation (0.2 deg would lower the simulated R
+  by another 0.05). A thinner oxide raises R at 0 deg (+0.13 from 20 to 10 A) and not at 1.2 deg.
+- The two parameter sets differ by 0.03.
+Limits: one energy, one axis, two depths read from a scan; same source as Phases 5o / 5ac (R5: a test
+of the engine, not of the parameters). What it says about other on-axis comparisons is limited to
+this: at 150 keV along <111> a misalignment of a few tenths of a degree changes the peak-to-shoulder
+ratio by a factor of two, and the engine follows that. Critical angles are larger at 15-35 keV, so
+the same angle matters less there; that was not tested.

@@ -471,5 +471,6 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 
 ### Phase 5ad - tilt series near <111> (Hobler et al. ESSDERC 90, Fig. 4) (branch phase5ad-tilt-series)
 - B 150 keV at 0 / 0.4 / 0.8 / 1.2 deg from <111>: the peak-to-shoulder ratio agrees within 0.1 decade up
-  to 0.8 deg and passes through 1 at 0.78-0.80 deg (SIMS 0.87 deg); at 1.2 deg the simulation has 0.16-0.25
-  decades too little channeling: no candidate passes the four-tilt rule. Divergence 0.2 deg: -0.05.
+  to 0.8 deg and passes through 1 at 0.78-0.80 deg (SIMS 0.87 deg; inside reading + angle accuracy). At
+  1.2 deg it is 0.16-0.25 decades low at fixed depths (no candidate passes the four-tilt rule), but
+  only 0.08-0.15 once the windows follow the 3 % range deficit of Phase 5ac: a depth-scale effect.

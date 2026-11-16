@@ -57,8 +57,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   about 10 %; the caption says zero tilt, i.e. (110) wafers: a coincidence or a geometry not as
   captioned (MISSING.md, Phase 5ac; Klein-Park-Tasch 1990 may say). The 17 keV shortfall does not
   appear along <111>. Tilt series near <111> at 150 keV (Phase 5ad): the channeling peak fades with
-  the tilt as measured up to 0.8 deg (within 0.1 decade), slightly too fast beyond (1.2 deg: 0.16-0.25
-  decades too little channeling). KADM is
+  the tilt as measured (within 0.1 decade up to 0.8 deg; the miss at 1.2 deg is mostly the 3 % range
+  deficit). KADM is
   7-13 % too shallow for boron (blocked on Tian's thesis; the user could not find it: do not ask again).
 - Phosphorus: the IMSIL stopping set (in hobler_table='imsil', OFF by default) gets channelled ranges
   right at 25 keV (Herzog) and passes the four no-damage curves of Posselt 2003 at 140 keV with a
