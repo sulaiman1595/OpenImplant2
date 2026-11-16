@@ -1,0 +1,25 @@
+# Gupta et al., MRS Symp. Proc. 235, 203 (1992), Fig. 3(a): BF2 35 keV, SIMS boron; depth (A, from the surface) at which each curve falls through the level; half width of the reading; kind: line / dots / hidden (dotted curve under a solid one: bracket). validation/phase5ay/digitise_gupta.py
+dose,tilt_deg,rotation_deg,log10_conc,depth_A,half_width_A,kind
+8e15,0,0,20.5,652.4,9.7,line
+8e15,0,0,20.0,748.5,9.7,line
+8e15,0,0,19.5,836.1,9.7,line
+8e15,0,0,19.0,928.6,9.7,line
+8e15,0,0,18.5,1051.4,9.7,line
+8e15,0,0,18.0,1301.5,9.7,line
+8e15,8,30,18.5,1024.7,10.9,dots
+8e15,8,30,18.0,1163.3,23.0,dots
+1e14,0,0,18.5,780.9,12.1,line
+1e14,0,0,18.0,1061.4,15.8,line
+1e14,0,0,17.5,1423.1,35.2,line
+1e14,8,30,18.5,709.3,10.9,dots
+1e14,8,30,18.0,863.6,14.6,dots
+1e14,8,30,17.5,1056.8,59.4,hidden
+1e14,8,30,17.0,1384.6,9.7,dots
+1e13,0,0,17.5,1124.7,42.5,line
+1e13,8,30,17.5,754.8,9.7,dots
+1e13,8,30,17.0,969.8,10.9,dots
+1e13,8,30,16.5,1233.3,43.7,dots
+# maxima of the 0 / 0 curves: dose, log10 concentration, depth A
+#peak,8e15,21.33,263
+#peak,1e14,19.21,298
+#peak,1e13,18.07,306
