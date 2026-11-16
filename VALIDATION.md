@@ -1337,3 +1337,54 @@ set on which f_rec and N_sat were calibrated by its authors):
 Not tested here: boron and arsenic with this mode (their IMSIL damage numbers: f_rec 0.3 / 2, held
 only from the MeV papers; boron N_sat 4e21), the Tian curves, and the amorphous-layer thickness
 (the mode has no amorphisation criterion).
+
+# VALIDATION - Phase 5v (the added-interstitial mode on the Tian 1998 SIMS curves), 2026-11-15
+
+No code change. validation/phase5v/METRIC.md committed before the runs; tian_inter.py (log, json);
+13 curves, Phase 5a quantities, 64,000 ions, 400 dose steps. REF = default de-channeling rule; J1 =
+interstitial mode (vacant sites removed) with this code's default f_rec / N_sat; J2 = the same with
+the IMSIL numbers held (P 0.8, N_Si: 25 keV calibration; B 0.3 and As 2: from MeV papers; As N_sat
+not held). Stopping per species the same for all models: boron preset, phosphorus IMSIL set,
+arsenic srim. Nothing is adopted.
+
+RMS depth error against the SIMS and the verdict fixed beforehand (1 point):
+| curve | REF | J1 | J2 |
+|---|---|---|---|
+| B 80 keV 1e13, 0/0 | 2.9 % | 3.0 % EQUAL | 3.0 % EQUAL |
+| B 15 keV 5e14 / 2e15, 7/30 | 2.7, 1.6 % | 2.8, 1.0 % EQUAL | 2.7, 1.7 % EQUAL |
+| B 15 keV 8e15, 7/30 | 5.0 % | 0.5 % BETTER | 0.9 % BETTER |
+| As 50 keV 1e14, 7/30 (fig1a, fig2a) | 25.4, 18.4 % | 4.2, 3.5 % BETTER | 4.4, 3.7 % BETTER |
+| As 50 keV 5e14, 7/30 | 9.7 % | 8.5 % BETTER | 9.1 % EQUAL |
+| P 80 keV 5e14, 7/30 | 9.7 % | 1.9 % BETTER | 2.4 % BETTER |
+| As 50 keV 1e14, 1/0 | 32.4 % (mean -32 %) | 20.9 % BETTER (mean +19 %) | 22.2 % BETTER (mean +21 %) |
+| P 80 keV 5e14, 0/0 | 12.0 % (-11 %) | 35.0 % WORSE (+32 %) | 39.8 % WORSE (+37 %) |
+| B 15 keV 8e15, 1/0 | 3.3 % (-3 %) | 27.2 % WORSE (+25 %) | 16.6 % WORSE (+15 %) |
+| B 35 keV 8e15, 1/0 | 3.2 % (0 %) | 24.4 % WORSE (+24 %) | 16.7 % WORSE (+17 %) |
+| B 80 keV 8e15, 1/0 | 4.2 % (-4 %) | 14.8 % WORSE (+14 %) | 9.9 % WORSE (+9 %) |
+Counts (BETTER / EQUAL / WORSE): boron J1 1 / 3 / 3, J2 1 / 3 / 3; phosphorus 1 / 0 / 1 both; arsenic J1
+4 / 0 / 0, J2 3 / 1 / 0.
+Convergence (J2, near-axis curves, 400 against 800 steps): three curves agree; on the 35 and 80 keV
+boron curves the deepest level is 4.9 % shallower at 800 steps (outside the criterion); the means
+above would move by about 1 point, the verdicts not.
+
+What the numbers show:
+- Off axis (7/30) the interstitial mode is as good as or better than the default rule on every
+  curve, and much better for arsenic at 1e14 (25 / 18 % -> 4 %), phosphorus at 5e14 (10 % -> 2 %)
+  and boron at 8e15 (5 % -> 0.5 %). With arsenic this is with the plain srim stopping: the default
+  rule's large off-axis deficit there was a de-channeling effect, not (only) a stopping deficit.
+- Near a channel at high dose (1/0, 0/0) it is 9-37 % too deep on a bare surface: it de-channels
+  too little there, where the default rule is within 0-11 % for B and P.
+- Those near-axis numbers depend on a surface oxide the paper does not state. Sensitivity row added
+  after the result was seen (oxide_row.py, NOT part of the metric): with the 16 A oxide that Cai et
+  al. state for the UT Austin boron samples, mean depth error REF / J2: As 1/0 -41 / -8 %; P 0/0
+  -19 / +13 %; B 15 / 35 / 80 keV -12 / +7 %, -4 / +11 %, -4 / +7 %. So with a thin oxide the two rules
+  bracket the near-axis data (boron: about equally far off, opposite signs; arsenic: J2 close, REF
+  far too shallow).
+- Parameters: J1 against J2 differ little except for near-axis boron, where the larger f_rec of J2
+  (0.3 against 0.139) helps; none of these numbers was calibrated for this mechanism at these
+  energies except phosphorus at 25 keV.
+Conclusion: the interstitial mode is not a drop-in replacement. It repairs the off-axis profiles
+(scattering INTO channels and the shoulder) for all three species, and it under-de-channels ions that
+start in a channel; the default rule does the opposite. The missing piece is the same as before:
+how IMSIL / UT-MARLOWE let defects act on a well-channelled ion, and the surface oxide of these
+samples (MISSING.md). No explanation is offered here for the near-axis excess.

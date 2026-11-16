@@ -367,3 +367,9 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   as good as Phase 5r's best row (2 misses) but without the unstated density rho_a. Keeping the lattice complete
   is clearly worse at 1e15 (P 25 keV, IMSIL stopping, one data set). Nothing adopted (the user's decision).
 - Not yet run with this mode: boron, arsenic, the Tian curves.
+
+### Phase 5v - the interstitial mode on the Tian 1998 curves (branch phase5v-interstitial-tian)
+- Off axis (7/30) the mode is as good as or better than the default rule on every curve (As 1e14:
+  25 / 18 % -> 4 %; P 5e14: 10 -> 2 %; B 8e15: 5 -> 0.5 %). Near axis at high dose it is 9-37 % too
+  deep on a bare surface (7-13 % with a 16 A oxide, which the paper does not state), where the default
+  rule is within 0-11 % (bare) or 4-41 % too shallow (with oxide). Not a drop-in replacement; not adopted.

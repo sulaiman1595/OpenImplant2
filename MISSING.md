@@ -305,3 +305,10 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - IMSIL damage numbers for boron and arsenic at keV energies with this mechanism: only f_rec 0.3 (B)
   and 2 (As) from the MeV papers (IIT 2018 / IWJT 2019) and "boron damage saturation at 4e21 cm^-3"
   (Simionescu et al.); N_sat for arsenic not held.
+
+## Phase 5v (2026-11-15)
+- Surface oxide of the Tian et al. 1998 samples: not stated; it decides the sign of the near-axis
+  high-dose comparison between the two de-channeling rules.
+- Damage numbers (f_rec, N_sat) calibrated FOR the interstitial mechanism at keV energies for boron
+  and arsenic: not held (Hobler, J. Appl. Phys. 77, 3697 (1995); Simionescu et al., NIM B 100, 483 and
+  B 106, 47 (1995)).
