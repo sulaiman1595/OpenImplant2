@@ -781,3 +781,9 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - All planned comparisons done; SCORECARD.md and the README settings page carry the state at the close.
 - pytest: 86 passed at the close. No package code changed since Phase 5au.
 - NEXT MILESTONE: not set. It is the user's choice (CONTINUE.md lists the candidates).
+
+### Phase 5bd - boron 15 keV on axis, dose series (Klein 1991, Fig. 3a; branch phase5bd-klein91-boron-dose; after the close)
+- 11 depths from four SIMS chains (1e13, 5e14, 2e15, 8e15; normalised profiles). New: 5e14 and 2e15 on axis.
+- Preset + default rule, 10 A oxide (inferred): 3 of 4 fitted (both new curves); 8e15 9-13 % too shallow; bare: all four fit.
+- The weak rule is 8-27 % too deep at 2e15 and 8e15: the default rule is the right one for boron on axis.
+- No code change; nothing adopted.

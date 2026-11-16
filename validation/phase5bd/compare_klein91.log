@@ -1,0 +1,34 @@
+Phase 5bd: boron 15 keV, tilt 0 / rotation 0, preset boron_imsil, 300 K, 819200 ions; depth where the profile normalised to 5e14 falls
+   through 10^18.5, 1e18, 10^17.5: deviation from SIMS in %% +- honest error; ? = borderline
+
+=== VERDICT: oxide 10 A, divergence 0.25
+   1e13: SIMS 2674 2884 A | 10^18.5:  2623 A ( -1.9 +- 0.1 %)  | 10^18.0:  2767 A ( -4.1 +- 0.1 %)    FITTED
+   5e14: SIMS 2369 2646 2795 A | 10^18.5:  2249 A ( -5.1 +- 0.4 %)  | 10^18.0:  2567 A ( -3.0 +- 0.3 %)  | 10^17.5:  2710 A ( -3.1 +- 0.2 %)    FITTED
+   2e15: SIMS 1836 2326 2544 A | 10^18.5:  1686 A ( -8.2 +- 0.3 %)  | 10^18.0:  2174 A ( -6.5 +- 0.4 %)  | 10^17.5:  2525 A ( -0.7 +- 0.2 %)    FITTED
+   8e15: SIMS 1522 1867 2313 A | 10^18.5:  1363 A (-10.4 +- 0.3 %)? | 10^18.0:  1625 A (-13.0 +- 0.6 %)  | 10^17.5:  2114 A ( -8.6 +- 0.6 %)    MISSED
+   -> fitted 3, undecided 0, missed 1 of 4; the two new curves: 5e14 FITTED, 2e15 FITTED
+   dose effect, depth(dose) / depth(1e13) at 10^18.5 and 1e18, simulated against measured: 5e14: 0.857 against 0.886, 0.928 against 0.917 ; 2e15: 0.643 against 0.687, 0.786 against 0.807 ; 8e15: 0.520 against 0.569, 0.587 against 0.647
+
+=== row: bare surface
+   1e13: SIMS 2674 2884 A | 10^18.5:  2732 A ( +2.2 +- 0.1 %)  | 10^18.0:  2840 A ( -1.5 +- 0.1 %)    FITTED
+   5e14: SIMS 2369 2646 2795 A | 10^18.5:  2479 A ( +4.6 +- 0.3 %)  | 10^18.0:  2686 A ( +1.5 +- 0.2 %)  | 10^17.5:  2821 A ( +0.9 +- 0.2 %)    FITTED
+   2e15: SIMS 1836 2326 2544 A | 10^18.5:  1970 A ( +7.3 +- 0.6 %)  | 10^18.0:  2414 A ( +3.8 +- 0.6 %)  | 10^17.5:  2661 A ( +4.6 +- 0.3 %)    FITTED
+   8e15: SIMS 1522 1867 2313 A | 10^18.5:  1460 A ( -4.0 +- 0.2 %)  | 10^18.0:  1868 A ( +0.0 +- 1.1 %)  | 10^17.5:  2354 A ( +1.8 +- 0.7 %)    FITTED
+   -> fitted 4, undecided 0, missed 0 of 4; the two new curves: 5e14 FITTED, 2e15 FITTED
+   dose effect, depth(dose) / depth(1e13) at 10^18.5 and 1e18, simulated against measured: 5e14: 0.907 against 0.886, 0.946 against 0.917 ; 2e15: 0.721 against 0.687, 0.850 against 0.807 ; 8e15: 0.535 against 0.569, 0.658 against 0.647
+
+=== row: tilt 1 instead of 0
+   1e13: SIMS 2674 2884 A | 10^18.5:  2513 A ( -6.0 +- 0.1 %)  | 10^18.0:  2694 A ( -6.6 +- 0.1 %)    FITTED
+   5e14: SIMS 2369 2646 2795 A | 10^18.5:  2131 A (-10.1 +- 0.4 %)? | 10^18.0:  2462 A ( -7.0 +- 0.3 %)  | 10^17.5:  2643 A ( -5.4 +- 0.3 %)    UNDECIDED
+   2e15: SIMS 1836 2326 2544 A | 10^18.5:  1636 A (-10.9 +- 0.5 %)? | 10^18.0:  2070 A (-11.0 +- 0.5 %)? | 10^17.5:  2423 A ( -4.8 +- 0.7 %)    UNDECIDED
+   8e15: SIMS 1522 1867 2313 A | 10^18.5:  1345 A (-11.6 +- 0.2 %)  | 10^18.0:  1594 A (-14.6 +- 0.9 %)  | 10^17.5:  2000 A (-13.5 +- 0.8 %)    MISSED
+   -> fitted 1, undecided 2, missed 1 of 4; the two new curves: 5e14 UNDECIDED, 2e15 UNDECIDED
+   dose effect, depth(dose) / depth(1e13) at 10^18.5 and 1e18, simulated against measured: 5e14: 0.848 against 0.886, 0.914 against 0.917 ; 2e15: 0.651 against 0.687, 0.769 against 0.807 ; 8e15: 0.535 against 0.569, 0.592 against 0.647
+
+=== row: weak rule (rho_dechannel = 2 N_Si)
+   1e13: SIMS 2674 2884 A | 10^18.5:  2624 A ( -1.9 +- 0.1 %)  | 10^18.0:  2764 A ( -4.2 +- 0.1 %)    FITTED
+   5e14: SIMS 2369 2646 2795 A | 10^18.5:  2549 A ( +7.6 +- 0.2 %)  | 10^18.0:  2713 A ( +2.5 +- 0.2 %)  | 10^17.5:  2819 A ( +0.9 +- 0.1 %)    FITTED
+   2e15: SIMS 1836 2326 2544 A | 10^18.5:  2330 A (+26.9 +- 0.3 %)  | 10^18.0:  2614 A (+12.4 +- 0.2 %)  | 10^17.5:  2750 A ( +8.1 +- 0.2 %)    MISSED
+   8e15: SIMS 1522 1867 2313 A | 10^18.5:  1898 A (+24.7 +- 0.8 %)  | 10^18.0:  2324 A (+24.5 +- 0.7 %)  | 10^17.5:  2568 A (+11.0 +- 0.7 %)?   MISSED
+   -> fitted 2, undecided 0, missed 2 of 4; the two new curves: 5e14 FITTED, 2e15 MISSED
+   dose effect, depth(dose) / depth(1e13) at 10^18.5 and 1e18, simulated against measured: 5e14: 0.972 against 0.886, 0.982 against 0.917 ; 2e15: 0.888 against 0.687, 0.946 against 0.807 NOT reproduced ; 8e15: 0.723 against 0.569, 0.841 against 0.647 NOT reproduced

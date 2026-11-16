@@ -3364,3 +3364,29 @@ Figs. 2, 3 (boron dose series at 15 keV on axis and 35 keV at 7 / 30, 1e13 to 8e
 Figs. 9, 10 of the same laboratory: not checked); Klein, Park, Tasch, APL 57, 2701 (1990), Figs. 1-3 (boron 15 / 35 / 80 keV,
 1e13, on axis and 7 / 30; possibly the data of Cai's Figs. 1, 3: not checked); Di Li's dissertation ch. 3 (boron 3 keV, BF2 5 keV). Held unread: four papers on two-dimensional
 and dual-Pearson models. The user's decisions still open: the amorphisation criterion (decision 3), BF2 model B.
+
+## Phase 5bd - boron 15 keV on axis, dose series 1e13 to 8e15 (Klein, Park, Tasch 1991, Fig. 3a) (2026-11-16; after the close)
+Branch phase5bd-klein91-boron-dose; METRIC.md, the digitised data (11 readings, 2 of them by eye; overlay inspected) and
+the scripts committed before any run (commit 240dc6e). The user left the choice of the next step to this session.
+Stated: room temperature, SIMS depth within 5 %. Divergence 0.5 deg stated for the implanter elsewhere; oxide NOT stated
+(10 A inferred, as in Phase 5ax). New against earlier phases: the on-axis curves at 5e14 and 2e15. 819,200 ions per run;
+errors from 8 disjoint subsets (0.1-1.1 %). Depth where the profile normalised to 5e14 falls through 10^18.5, 1e18, 10^17.5:
+deviation from SIMS in %:
+| dose | VERDICT: 10 A oxide, divergence 0.25, default rule | row: bare | row: tilt 1 | row: weak rule |
+|---|---|---|---|---|
+| 1e13 (two levels) | -1.9, -4.1: FITTED | +2.2, -1.5: fitted | -6.0, -6.6: fitted | -1.9, -4.2: fitted |
+| 5e14 (new) | -5.1, -3.0, -3.1: FITTED | +4.6, +1.5, +0.9: fitted | -10.1, -7.0, -5.4: undecided | +7.6, +2.5, +0.9: fitted |
+| 2e15 (new) | -8.2, -6.5, -0.7: FITTED | +7.3, +3.8, +4.6: fitted | -10.9, -11.0, -4.8: undecided | +26.9, +12.4, +8.1: missed |
+| 8e15 | -10.4, -13.0, -8.6: MISSED | -4.0, 0.0, +1.8: fitted | -11.6, -14.6, -13.5: missed | +24.7, +24.5, +11.0: missed |
+THE VERDICT (preset, default rule, 10 A oxide): 3 of 4 curves fitted, both new ones among them; 8e15 missed, 9-13 % too
+shallow. Dose effect (depth relative to the 1e13 curve; measured 0.886 / 0.917, 0.687 / 0.807, 0.569 / 0.647): simulated
+0.857 / 0.928, 0.643 / 0.786, 0.520 / 0.587: reproduced at all three doses by the 10 % rule (8e15: 9 % low at both levels).
+Rows: on a bare surface all four curves fit (within 7 %); with tilt 1 instead of 0 everything is 2-6 points shallower;
+with the weak rule the 2e15 and 8e15 curves are 8-27 % too DEEP and the dose effect is not reproduced (0.888 against 0.687).
+What this shows: for boron on axis the DEFAULT de-channeling rule gives the measured compaction of the profile with dose
+from 1e13 to 8e15; the weak rule (right for phosphorus and arsenic) does not: it confirms the user's choice to leave the
+boron preset on the default rule (decision 2), now on the most damage-sensitive geometry. At 8e15 the result depends on
+the surface: 10 A of oxide (inferred, not stated for these wafers) makes it 9-13 % too shallow, a bare surface fits.
+What it does not show: the oxide; one figure, four chains told apart by their order; Posselt's 35 keV on-axis curve at
+5.6e15 was 13-21 % too shallow with the default rule (Phase 5aj): the same sign as the 8e15 curve here with oxide.
+Nothing adopted or changed; no code change; no other value tried.

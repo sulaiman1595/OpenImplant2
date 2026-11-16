@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5bb; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
+default unless it says so. Last updated 2026-11-16 (after Phase 5bd; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
 Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of the depth; a result within about 4 % of the 10 % line is not decided. No dependence on the ion number was found (bounded at about 2 %); six borderline results re-run with 16 times the ions kept their state.
 
 ## How to read the settings
@@ -43,6 +43,8 @@ Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of
 | 35 keV, 1e14: bare at 7/30, two decades below the maximum (Park 1991 Fig. 6) | preset | 11-18 % too shallow (range: two figures of the paper label the curves in opposite ways) | Phase 5ag |
 | 35 keV on axis, 2.3e13, HF-cleaned (Posselt 2005) | preset | level depths within 4 %, plateau within 8 % in concentration (srim: 16-23 % too shallow) | Phase 5aj |
 | 35 keV on axis, 5.6e15 (Posselt 2005) | preset | default rule 13-21 % too shallow near the top whatever the oxide; weak rule 12-21 % too deep on a 0-5 A surface, within 8 % with 15 A | Phase 5aj |
+| 15 keV on axis, 1e13 / 5e14 / 2e15 / 8e15 (Klein 1991 Fig. 3a; oxide not stated, 10 A inferred) | preset + default rule | 1e13, 5e14, 2e15 fit (within 8 %); 8e15 9-13 % too shallow (fits on a bare surface); the change of depth with dose is reproduced | Phase 5bd |
+| the same | preset + weak rule | 2e15 and 8e15 8-27 % too deep: the weak rule is wrong for boron on axis at high dose | Phase 5bd |
 
 ## Phosphorus in (100) silicon
 | Data | Setting | Result | Where |

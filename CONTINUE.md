@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after the CLOSE OF THE VALIDATION PHASE (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5bd (2026-11-16; the validation phase was closed before it).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -142,15 +142,19 @@ After these: close the validation phase (README settings page), as planned in DE
 ## VALIDATION PHASE CLOSED (2026-11-16)
 Everything planned is done (Phases 5aw-5bb in the block above). README.md ("Recommended settings": state at the close),
 SCORECARD.md ("What this adds up to") and VALIDATION.md ("Close of the validation phase") hold the result. pytest 86 passed.
-THE NEXT MILESTONE IS THE USER'S CHOICE (put to him in the closing report of 2026-11-16; if no answer is recorded below, ask once):
+THE USER'S ANSWER (2026-11-16): "pick what makes more sense". Chosen and DONE: the boron dose series (Phase 5bd): boron
+15 keV on axis at 1e13 / 5e14 / 2e15 / 8e15 (Klein 1991 Fig. 3a): preset + default rule with 10 A oxide (inferred) fits three of
+four (both new curves, 5e14 and 2e15); 8e15 is 9-13 % too shallow (fits bare); the weak rule is 8-27 % too deep at 2e15 / 8e15:
+the default rule is right for boron on axis (supports his decision 2). With the same freedom, the order that makes
+sense next: d (the unexamined error estimates: small), then the rest of c; a (new features) needs his word on which.
+The candidates as put to him:
  a. speed / usability: speeds are measured for both engines (BENCHMARKS.md); packaging, a (111) / (110) wafer option,
     a cone model for the beam divergence, command-line access to sequences are not built;
  b. the open physics items, each blocked on data or papers: arsenic on axis and at 15 keV; boron below 15 keV off axis;
     boron along <110> (Hobler, J. Appl. Phys. 77, 3697 (1995) or the NASECODE VII paper); KADM for boron (Tian's thesis:
     the user could not find it, do not ask again);
- c. data held and not compared: Klein, Park, Tasch, NIM B 59/60, 60 (1991), Figs. 2, 3: BORON DOSE SERIES at 15 keV on axis and
-    35 keV at 7 / 30, 1e13 to 8e15, bare wafers (bears on the boron preset at high dose; first check whether it is the data
-    of Tian's Figs. 9, 10); Klein, Park, Tasch, APL 57, 2701 (1990), Figs. 1-3 (check against Cai's Figs. 1, 3); Di Li ch. 3
+ c. data held and not compared: (Klein 1991 Fig. 3(a): DONE, Phase 5bd; its Fig. 3(b), 35 keV at 7 / 30, has four chains on
+    top of each other); Klein, Park, Tasch, APL 57, 2701 (1990), Figs. 1-3 (check against Cai's Figs. 1, 3); Di Li ch. 3
     (boron 3 keV, BF2 5 keV); Gupta Figs. 1, 2; Yang Figs. 3, 4; four unread papers (two-dimensional and dual-Pearson models:
     outside what the code does); the rest of the two dissertations;
  d. the error estimates of the package that were not examined in Phase 5az: the KADM amorphous-layer depth and the
@@ -164,8 +168,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through the close of the validation phase, pushed with its phase
-  branches (latest: `phase5bc-close-validation`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5bd, pushed with its phase
+  branches (latest: `phase5bd-klein91-boron-dose`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
