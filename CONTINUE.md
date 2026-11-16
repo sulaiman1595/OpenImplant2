@@ -36,9 +36,11 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
 4. (new, Phase 5al) Arsenic: nothing to decide yet, but know this before deciding 2: one of the
    eight unverified readings of the TU Wien arsenic stopping table (stopping='hobler',
    hobler_column='a', hobler_energy_unit='keV', hobler_table='hoessinger') with the weak rule is
-   within 10 % on all five single arsenic curves of Posselt 2005 at the assumed 5 A oxide (one level
-   at -9.9 +- 0.6 %), and it failed all five arsenic curves of Cai (Phase 5x). It is a fit to one
-   data set, not a sourced parameter set. What would settle it: the IMSIL / MCIMPL arsenic
+   within 10 % on four of the five single arsenic curves of Posselt 2005 at the assumed 5 A oxide and
+   -10.4 % at one level of the fifth (default stopping: three of five). It was one of nine candidates
+   and passed its pre-set rule by 0.1 point. It failed all five arsenic curves of Cai in Phase 5x,
+   but that was run with damage off, which Phase 5aj shows is not safe on axis at 1e13. It is a fit
+   to one data set, not a sourced parameter set. What would settle it: the IMSIL / MCIMPL arsenic
    parameters from a paper (Simionescu et al., NIM B 100, 483 (1995); Hobler and Poetzl, MRS Proc.
    279, 165 (1993)), both paywalled.
 NOTE on decisions 1 and 2 (Phases 5ah / 5ai, 2026-11-16): Herzog's 7 deg panel was always run at one
@@ -124,6 +126,15 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
 ## Next steps (start at the top)
+0. Arsenic, two things, in this order:
+   (a) the arsenic table readings (at least a_keV_H, f_eV_W, f_keV_W, srim) WITH the weak rule and the
+   default rule against Cai's five arsenic curves at absolute levels (data/cai1999, 16 A oxide stated):
+   the independent check of note 4 above; Phase 5x ran them with damage off only.
+   (b) Hobler and Murthy 2000 (held, refs/) show the IMSIL values for Z1 = 33 as points in Figs. 1-3
+   (k / k_L about 1.0, (k / k_L) x_nl about 0.3, c and x_nl at the maximum; f from the fit of eq. 6,
+   1.37 / Z1^(1/3)); the figures are scans. Read pages 210-212 closely: if the reference energy and
+   the exponent q for arsenic are stated, a SOURCED arsenic set (values read off the figure, with
+   reading errors, labelled as such) can be tried; if q is not given, it is a required input.
 1. (FZR-448 done: Phase 5aj.) Next: 1b or 4; or, new, see 3.
 1b. Park et al. 1991: Fig. 1 is left (15-80 keV at 7/30, bare against 22.5 nm oxide: crowded, noisy).
    Open from Phase 5ag: the bare 7/30 profile at 35 keV is 11-18 % too shallow with the preset two

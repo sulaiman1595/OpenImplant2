@@ -373,6 +373,7 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   Figs. 1(b), 2(b) would test it.
 
 ## Phase 5ak (2026-11-16)
+(Partly settled on the same day, see "Web search of 2026-11-16" below: Hoessinger sect. 4.5.1 gives the initial-damage rule; only the case above N_sat is still missing.)
 - How damage of one species enters the accumulation of the next in the MCIMPL-type model (N_sat per
   species): not found in any source read. implant_si therefore requires prior_rule ('continue' or
   'sum'); both are this code's choices. Would be settled by the MCIMPL documentation of multiple

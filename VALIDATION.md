@@ -2308,6 +2308,9 @@ What the numbers show:
 Nothing is adopted or changed.
 
 ## Phase 5ak - implant sequences in the crystal: B 35 keV then As 50 keV, As then B, along [001] (Posselt et al., FZR-448) (2026-11-16)
+(Note added 2026-11-16, Phase 5al: Hoessinger's dissertation, sect. 4.5.1, read after this phase, says MCIMPL
+stores the damage of a step and uses it "to set an initial damage distribution" of the next: 'continue'
+is this code's reading of that. Only the case of earlier damage above the new ion's N_sat stays unsourced.)
 Branch phase5ak-implant-sequence. New option implant_si(prior_damage=earlier result, prior_rule=
 'continue' | 'sum'), OFF by default (commit eff214b): the damage profile of an earlier implant is the
 starting damage of the next (Tian et al. 1997, sect. III). With damage_model='tian1997' the rule is
@@ -2395,24 +2398,37 @@ eV / keV, table Wittmann / Hoessinger). Depth at fixed C / fluence against SIMS;
 | a_eV_H | +11, +2, -13 % | +13, +7, -10, -16, -22 % | 0.19, 0.01 | n n |
 | a_keV_W | +8, +1, -10 % | +10, +6, -6, -10, -17 % | 0.48, 0.18 | Y n |
 | a_keV_H | -4, -2, -9 % | -2, +3, -5, -6, -9.9 % | 0.76, 0.56 | Y Y |
-Statistical errors 0.4-3.6 % (two entries of 8 % on f_keV_H). With oxide 0 or 15 A no candidate fits
-either curve (0 A: upper levels 6-45 % too deep; 15 A: everything 11-31 % too shallow).
+Statistical errors 0.4-4.9 % (two entries of 8 % on f_keV_H). With oxide 0 or 15 A no candidate fits
+either curve (0 A: the a readings and srim 6-45 % too deep at the upper levels, the f readings 18-41 %
+too shallow at the top level and up to 27 % too deep below it; 15 A: everything 11-31 % too shallow).
 RESULT by the rule fixed beforehand: one candidate PASSES, a_keV_H (column a, keV, Hoessinger's
 table). The pass is MARGINAL: its deepest level at 1.2e12 is -9.9 +- 0.6 %, so it is within one
-standard error of failing, and it holds only for the assumed 5 A oxide.
+standard error of failing, and it holds only for the assumed 5 A oxide. Nine candidates were tried
+and one passed by 0.1 point: that is what selection alone can produce.
 Part 2 (pre-set for a passing candidate; oxide 5 A): a_keV_H with the dose effect:
 | fluence | default rule | weak rule (rho_dechannel = 2 N_Si) |
 |---|---|---|
 | 1.2e13 | -28 ... -42 % | -2, -1, -5, -6, -7 % (within 10 %) |
 | 7.6e13 | -26 ... -45 % | -6, -5, -2, 0, +2 % (within 10 %) |
 | 1.3e14 | -20 ... -42 % | -8, -7, -5, -5, 0 % (within 10 %) |
-So a_keV_H with the weak rule is within 10 % at every level of all five single-implant arsenic curves
-of the report at 5 A (srim with the weak rule: 3 of 5, Phase 5aj). The deep tail is still low:
-concentration 0.5-0.8 of the SIMS at 400-450 nm (srim: 0.04-0.4).
+ADDITION after the result was seen (addition.py; Part 1 ran the two lowest fluences with damage off
+only): the same two curves WITH the dose model, oxide 5 A:
+| curve | a_keV_H, weak rule | a_keV_H, default rule | srim, weak rule | srim, default rule |
+|---|---|---|---|---|
+| 8.1e10 | -5, -5, -10 % (within 10 %) | -5, -6, -10.5 % | +3, +2, -8 % (within 10 %) | +3, +1, -8 % (within 10 %) |
+| 1.2e12 | -3, -1, -9, -8, -10.4 +- 0.7 % | -3, -9, -17, -16, -18 % | +8, +6, -7, -11, -17 % | +7, -5, -15, -16, -22 % |
+So with the weak rule applied at every fluence a_keV_H is within 10 % on FOUR of the five single
+arsenic curves at 5 A and misses the fifth (1.2e12) at one level by 0.4 point; srim with the weak
+rule: three of five (8.1e10, 7.6e13, 1.3e14). The deep tail of a_keV_H is still low: concentration
+0.5-0.8 of the SIMS at 400-450 nm (srim: 0.04-0.4).
 What this is and is not:
 - It is NOT a verified arsenic stopping. The same reading failed all five arsenic curves of Cai et
-  al. in Phase 5x (15-180 keV, 1e13, 16 A oxide, levels relative to the maximum; at 50 keV on axis its
-  two upper levels were 11-20 % too deep). Which column, unit and table of the TU Wien parameter
+  al. in Phase 5x, which was run WITH DAMAGE OFF (15-180 keV, 1e13, 16 A oxide, levels relative to the
+  maximum; at 50 keV on axis its two upper levels were 11-20 % too deep). Posselt's data now show
+  that on-axis arsenic at 1.2e13 is already 23 % shallower than at 1.2e12, so "damage is small at
+  1e13" (the premise of Phase 5x Part 1) does not hold on axis, and upper levels too deep is what
+  missing damage produces. The discriminating test has not been run: the readings with the weak
+  rule against Cai's curves at absolute levels (other samples, stated 16 A oxide): next phase. Which column, unit and table of the TU Wien parameter
   list is right is still unknown (MISSING.md), and a reading picked because it fits one data set at
   one assumed oxide is a fit, not a source (R2, R5).
 - The readings with the best deep tail (f_eV_W, f_keV_W: 0.74-1.03 of the SIMS at 400-450 nm, levels

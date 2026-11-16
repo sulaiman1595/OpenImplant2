@@ -17,7 +17,9 @@ into the same target is the starting damage of the next.
   earlier steps to the partial probability of the current step, each partial one "determined in the
   same manner as in the case of single" implants; capped at 1.
 - The default model (MCIMPL form, Wittmann Table 3.4) has N_sat per species (4e21 B, 2e22 P, 5e22 As)
-  and neither thesis text read says what happens when another species follows: MISSING. Therefore
+  and neither thesis text read says what happens when another species follows: MISSING. (Read after
+  this phase, 2026-11-16: Hoessinger sect. 4.5.1, MCIMPL sets the stored damage as the initial damage
+  distribution of the next step, i.e. 'continue'; the case above N_sat is still not stated.) Therefore
   prior_rule is a REQUIRED input there: 'continue' (the new ion's law acts on the total; nothing is
   added where the total exceeds its N_sat, nothing removed: this code's choice, in the spirit of
   Tian 1997) or 'sum' (Posselt's rule transferred from a damage probability to this model's defect

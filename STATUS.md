@@ -570,8 +570,15 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 ### Phase 5al - arsenic table readings against Posselt's low-dose arsenic (branch phase5al-arsenic-tables)
 - After a web search (2026-11-16) found no open arsenic channel stopping (MISSING.md), the eight
   readings of the TU Wien table already in the code were tested on the exact Posselt curves.
-- One reading passes the pre-set rule, marginally (a_keV_H; deepest level -9.9 +- 0.6 %), at the
-  assumed 5 A oxide only; with the weak de-channeling rule it is within 10 % on all five single
-  arsenic curves of the report. It failed Cai's curves in Phase 5x. Not verified, not adopted.
+- One reading of nine candidates passes the pre-set rule (damage off at 8.1e10 and 1.2e12),
+  marginally (a_keV_H; deepest level -9.9 +- 0.6 %), at the assumed 5 A oxide only. With the weak
+  de-channeling rule at every fluence it is within 10 % on four of the five single arsenic curves
+  and -10.4 % at one level of the fifth (srim: three of five). It failed Cai's curves in Phase 5x,
+  but that phase ran with damage off, which on axis at 1e13 is not a safe premise (Phase 5aj): the
+  readings with the weak rule against Cai is the open check. Not verified, not adopted.
+- CAVEAT ADDED TO PHASE 5x (2026-11-16): its Part 1 (arsenic stopping judged with damage off at 1e13)
+  assumed damage is small there; Posselt's data show a 23 % dose effect on axis between 1.2e12 and
+  1.2e13. Its on-axis verdicts ('no reading fits') are open again; the off-axis ones are not affected
+  as far as known.
 - Web search also found Hoessinger sect. 4.5.1: MCIMPL uses stored damage as the initial damage of
   the next implant step (= prior_rule='continue'); recorded in SOURCES.md.

@@ -38,3 +38,10 @@ axis against Cai (levels relative to the maximum, 16 A): every candidate 11-25 %
 upper levels; at the deepest level f_eV_W +2 %, f_keV_W +5 %, f_keV_H +19 %, the others -6 to -20 %
 (srim -12 %). So the f readings are expected to reach deeper than srim; whether any fits is not
 known. No run of this phase exists.
+
+## Addition after the result was seen (2026-11-16; addition.py)
+Part 1 ran 8.1e10 and 1.2e12 with damage off only. Added: the passing reading and srim with the
+default and the weak rule at those two fluences (VALIDATION.md). Also checked on the primary source:
+the open PDF of Wittmann's dissertation (reposiTUm) has the same Table 3.3 (column heads k_corr, a_U,
+y_nl, q; arsenic 1.1316, 0.3056, 0.2991, 0.0243) and eq. 3.21 (a = f a_U / 0.3) as the HTML version:
+the column / unit ambiguity is in the source, not in the extraction.
