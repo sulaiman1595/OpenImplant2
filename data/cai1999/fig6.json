@@ -1,0 +1,42 @@
+{
+ "figure": "fig6",
+ "condition": "As 1e13 cm^-2, <100>, tilt 8, rotation 30",
+ "source": "arXiv physics/9901056 page 10",
+ "pdf_sha256": "a19334aace98fdc340dac7d8f3c5fc903f3c7d46ef36ef5e0cd63d7370c7a563",
+ "frame_pt": [
+  220.99499841026955,
+  413.9319885899422,
+  213.51799634572853,
+  360.51799853619923
+ ],
+ "axis": [
+  0.0,
+  3.0,
+  15.0,
+  19.0
+ ],
+ "log_tick_check_decades": 0.0017100130080578424,
+ "n_log_ticks": 35,
+ "point_error": {
+  "depth_um": 0.0004081643499265251,
+  "log10": 0.007142857142857143
+ },
+ "curves": {
+  "sims_15keV": {
+   "points": 86,
+   "max_log10": 18.71665338010204,
+   "depth_range_um": [
+    0.0,
+    0.1561908912385503
+   ]
+  },
+  "sims_100keV": {
+   "points": 129,
+   "max_log10": 18.111891475340137,
+   "depth_range_um": [
+    0.0,
+    0.29863945216691157
+   ]
+  }
+ }
+}

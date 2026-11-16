@@ -1,0 +1,3 @@
+fig4: log-axis tick check 0.0017 decades over 35 ticks | half line width = 0.0005 um, 0.0071 decades | sims_7_7: 14 points, peak 10^18.46 at 0.0000 um, to 0.118 um, sims_0_0: 13 points, peak 10^18.36 at 0.0000 um, to 0.142 um
+fig5: log-axis tick check 0.0017 decades over 35 ticks | half line width = 0.0020 um, 0.0071 decades | sims_15keV: 145 points, peak 10^18.53 at 0.0000 um, to 0.269 um, sims_50keV: 49 points, peak 10^18.14 at 0.0000 um, to 0.587 um, sims_180keV: 18 points, peak 10^17.43 at 0.0000 um, to 1.500 um
+fig6: log-axis tick check 0.0017 decades over 35 ticks | half line width = 0.0004 um, 0.0071 decades | sims_15keV: 86 points, peak 10^18.72 at 0.0000 um, to 0.156 um, sims_100keV: 129 points, peak 10^18.11 at 0.0000 um, to 0.299 um
