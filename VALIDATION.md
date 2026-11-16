@@ -1472,3 +1472,57 @@ treatment passed a pre-set rule completely, the misses of the best combination b
 points outside 10 %. For boron and arsenic the Tian curves (oxide unstated) do not decide
 (Phase 5v). Whether to offer "IMSIL stopping + interstitial mode" as a named phosphorus setting is
 the user's decision; it is NOT made here.
+
+# VALIDATION - Phase 5x (arsenic and 5 keV boron against Cai et al., Figs. 4-6), 2026-11-15
+
+No code change. Data: Cai et al., arXiv physics/9901056, page 10, vector paths (extract_cai_p10.py; tick
+check 0.0017 decades; every curve integrates to 0.99-1.04e13 cm^-2): As <100> 0/0 at 15, 50, 180 keV;
+As 8/30 at 15, 100 keV; B 5 keV at 0/0 and 7/7. METRIC.md committed (fa8a894) before the comparison.
+compare_cai_as.py (log, json); 102,400 ions; oxide 16 A (stated); Phase 5f quantities (depth at
+C_max x 10^(-k/2), 50 A bins, 10 %).
+
+Part 1 - arsenic, damage off (as Cai et al. simulate), srim and the eight unverified "Hobler table"
+readings: NO candidate passes (none fits all five curves; none fits any on-axis curve).
+| curve (levels k) | srim | best and worst of the eight readings |
+|---|---|---|
+| As 15 keV 0/0 (k = 1-5) | -19, -16, -20, -30, -34 % | f_keV_H: -20, -15, -16, -21, -15 %; a_eV_H: -20 to -36 % |
+| As 50 keV 0/0 (k = 1-4) | +25, +23, -1, -12 % | f_eV_W: +13, +17, +4, +2 %; a_eV_H: +19, +20, -7, -20 % |
+| As 180 keV 0/0 (k = 1, 2) | +29, +15 % | a_eV_H: +21, 0 %; f_keV_W: +5, +34 % |
+| As 15 keV 8/30 (k = 1-5) | -8 to 0, -9 % (fits) | f readings fit (three of four); a readings -11 % at k = 1 |
+| As 100 keV 8/30 (k = 1-3) | -8, -10, -9 % (fits) | all eight -11 to -17 % |
+- Off axis the default srim stopping fits both arsenic curves; on axis nothing does. At 15 keV on
+  axis every candidate is 15-36 % too shallow at every level; at 50 and 180 keV the SHAPE is wrong:
+  the levels just below the maximum come out 12-29 % too deep and the deep ones too shallow (srim) or
+  the reverse. The levels are relative to each curve's own maximum, so part of this is the height of
+  the simulated maximum (a channelled profile has a low, broad maximum).
+- None of the eight readings is singled out; the arsenic question of MISSING.md stays open.
+
+Part 2 - what the dose model does at 1e13 (srim stopping; damage off / REF = default / W = old rule
+with rho_a = 2 N_Si):
+| curve | damage off | REF (default) | W |
+|---|---|---|---|
+| As 15 keV 0/0 | -19 to -34 % | -21 to -49 % | -18 to -37 % |
+| As 50 keV 0/0 | +25 to -12 % | -10 to -52 % | +15 to -21 % |
+| As 180 keV 0/0 | +29, +15 % | -48, -58 % | -18, -16 % |
+| As 15 keV 8/30 | -9 to 0 % (fits) | -6 to -22 % | -5 to -12 % |
+| As 100 keV 8/30 | -8 to -10 % (fits) | -3 to -16 % | -6 to -9 % (fits) |
+- With the default dose model arsenic at 1e13 cm^-2 on axis is 40-58 % too shallow at the deeper
+  levels (15 keV: -40 to -49 %; 50 keV: -42 to -52 %; 180 keV: -48, -58 %): the default rule
+  de-channels far too strongly already at this dose (arsenic: f_rec 2.1, so its damage is the
+  heaviest of the three species). Cai et al. neglect damage at 1e13 and reproduce these SIMS curves
+  with their own stopping. The weak rule W lies between.
+- So for arsenic too, as for phosphorus (Phases 5r, 5u, 5w), the default de-channeling strength is
+  too high; here it shows without any oxide question (the oxide is stated) and at a dose where the
+  reference simulation of the paper has no damage at all.
+
+Part 3 - boron 5 keV, damage off:
+| curve | srim | preset 'boron_imsil' |
+|---|---|---|
+| 0/0, oxide 16 A | -2, -9, -16, -19 % | -7, -7, -7, -5 % (FITS) |
+| 7/7, oxide 16 A | +6, -4, -9, -11 % | +3, -3, -7, -5 % (FITS) |
+| 0/0, oxide 3 A (sensitivity) | +62, +14, -5, -12 % | +74, +33, +13, +7 % |
+| 7/7, oxide 3 A (sensitivity) | +16, +2, -9, -14 % | +14, +4, -4, -8 % |
+- With the 16 A oxide the boron preset fits both 5 keV curves (all eight levels within 7 %); the
+  default srim stopping is 16-19 % too shallow in the on-axis tail. The preset's checked range now
+  runs from 5 to 150 keV (5, 15, 35, 45, 80, 100, 150 keV; slightly shallow, 4-14 %, at 5-17 keV).
+  With a 3 A oxide both are far too deep near the maximum: this data set wants a real native oxide.

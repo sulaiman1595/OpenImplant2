@@ -148,6 +148,7 @@ python validation/phase5t/tian1997_steps.py     # Phase 5t ('tian1997' with 400 
 bash validation/phase5u/regress.sh; python validation/phase5u/limits.py; python validation/phase5u/compare_inter.py steps; python validation/phase5u/compare_inter.py compare 400   # Phase 5u (added interstitials), about 40 min
 python validation/phase5v/tian_inter.py; python validation/phase5v/oxide_row.py   # Phase 5v (interstitial mode on the Tian curves), about 25 min
 python validation/phase5w/digitise_posselt.py; python validation/phase5w/compare_posselt.py steps; python validation/phase5w/compare_posselt.py compare   # Phase 5w (Posselt 2003, P 140 keV), about 40 min
+python validation/phase5x/extract_cai_p10.py; python validation/phase5x/compare_cai_as.py   # Phase 5x (Cai arsenic, boron 5 keV), about 15 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

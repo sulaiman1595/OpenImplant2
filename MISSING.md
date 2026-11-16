@@ -317,3 +317,11 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - Posselt et al. 2003: the native oxide (1.5 nm) is their simulation setting, not a measurement; the
   beam divergence is not stated (alignment by RBS/C). Their Crystal-TRIM formulas (C_el, damage model
   with C_a, p_t) are in their refs. 13, 14, 20, not held; not needed for this comparison.
+
+## Phase 5x (2026-11-15)
+- Arsenic channel stopping: still no usable parameter set. None of the eight readings of the TU Wien
+  table fits Cai's on-axis arsenic curves; IMSIL's arsenic numbers are in Simionescu et al., NIM B 100,
+  483 (1995) and Hobler and Murthy 2000 (figures only), not held as numbers. Cai's own model needs the
+  ZBL silicon charge distribution (Phase 5g-5j).
+- Oxide of the Gaertner et al. 1993 boron 5 keV samples (Cai Fig. 4): not stated in Cai's text; 16 A
+  (their general statement) is used.

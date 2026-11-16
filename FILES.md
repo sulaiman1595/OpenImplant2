@@ -706,3 +706,6 @@ Total files listed below: 589
 | `validation/phase5w/weak_rule.py` (+ log) | addition: old rule with rho_a = 2 N_Si on the two on-axis RT curves |
 | `validation/phase5w/compare_posselt_v1.log`, `_v1.json` | the comparison as first run, before the digitising gap of one curve was closed |
 | `validation/phase5w/compare_posselt.py` (+ steps.log, compare_posselt.log, json) | step check and comparison (runs cached, not in git) |
+| `validation/phase5x/METRIC.md` | Phase 5x: arsenic (stopping candidates, damage at 1e13) and boron 5 keV against Cai Figs. 4-6, fixed before the runs |
+| `validation/phase5x/extract_cai_p10.py` (+ log) | vector-path extraction of Cai Figs. 4-6 (data/cai1999/fig4_*, fig5_*, fig6_*) |
+| `validation/phase5x/compare_cai_as.py` (+ log, json) | the comparison (runs cached, not in git) |

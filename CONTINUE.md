@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15, Phases 5r-5w done; default dose steps raised to 400 (merged and pushed). Next: (b4).
+Last updated: 2026-11-15, Phases 5r-5x done; default dose steps raised to 400 (merged and pushed). Next: (b5).
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -13,8 +13,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root.
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5w, pushed with its phase branches
-  (latest: `phase5w-posselt2003`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5x, pushed with its phase branches
+  (latest: `phase5x-cai-arsenic`). Start the next phase on a new branch from master.
 - Standing instruction from the user (2026-11-15): keep moving phase to phase without waiting for
   "go"; at the end of each phase fast-forward master, push master and the phase branch, then go on.
   Stop only for decisions that are the user's (sources he must supply, changing defaults).
@@ -95,12 +95,20 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
        oxide and is up to 29 % too deep without it.
        PENDING USER DECISION (do not decide for him): name a phosphorus setting = IMSIL stopping +
        dechanneling='interstitial', vacancy_sites='remove', f_rec 0.8, N_sat = N_Si?
-   (b4) NEXT candidates: (1) arsenic: the weak rule fixed As off axis (Phase 5v); Cai's As curves
-       (Figs. 5-8, data/cai1999 has boron only) are not digitised: digitise them (vector paths) and
-       test srim stopping + both rules at 1e13 (damage small) to separate stopping from damage;
-       (2) boron with the weak rule on data with a stated oxide: Park 1991 screen-oxide cases
-       (Phase 5i, 1e14) are the only ones held; (3) items (c), (d) below.
-   (c) low-energy shallowness of boron at 15-17 keV (-6 to -14 %);
+   (b4) DONE (Phase 5x): Cai Figs. 4-6 extracted. Arsenic 1e13: srim fits off axis, nothing fits on
+       axis (no arsenic channel stopping; the eight table readings do not single one out); the DEFAULT
+       dose model makes arsenic 40-58 % too shallow on axis already at 1e13. Boron 5 keV: preset fits
+       (16 A oxide), so its checked range is 5-150 keV.
+       PENDING USER DECISION (do not decide for him): the default de-channeling strength (rho_a =
+       2e22) is too high for P and As by about five (Phases 5r-5x); change the default to
+       rho_a = 2 N_Si / the interstitial mode? It changes default results (R6).
+   (b5) NEXT candidates: (1) the same question for boron on data with a stated oxide: Park 1991
+       screen-oxide cases at 1e14 (Phase 5i tests T1-T5) with the weak rule and the preset: do the
+       tests still pass? (2) item (d): Tian's RBS amorphous-layer data against the weak rule (the
+       interstitial mode has no amorphisation criterion; W = rho_dechannel 2 N_Si keeps one);
+       (3) Cai Fig. 8 (As 5 keV, oxide 3 A stated) and Fig. 7 (As 180 keV into amorphous Si: a check
+       of the amorphous engine against SIMS) are on page 11, not extracted.
+   (c) low-energy shallowness of boron at 5-17 keV (-4 to -14 %; Phase 5x added 5 keV: -5 to -7 %);
    (d) digitise Tian's RBS panel 9(b) and Fig. 11 (boron amorphous thickness), see Phase 5q.
    For new metrics: count ions per candidate; the default is now 400 dose steps (n_ions must be a
    multiple of 400); compare gate4 with validation/phase5s/gate4_default400.log, not with pc_run.
