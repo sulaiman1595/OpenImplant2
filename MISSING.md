@@ -312,3 +312,8 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - Damage numbers (f_rec, N_sat) calibrated FOR the interstitial mechanism at keV energies for boron
   and arsenic: not held (Hobler, J. Appl. Phys. 77, 3697 (1995); Simionescu et al., NIM B 100, 483 and
   B 106, 47 (1995)).
+
+## Phase 5w (2026-11-15)
+- Posselt et al. 2003: the native oxide (1.5 nm) is their simulation setting, not a measurement; the
+  beam divergence is not stated (alignment by RBS/C). Their Crystal-TRIM formulas (C_el, damage model
+  with C_a, p_t) are in their refs. 13, 14, 20, not held; not needed for this comparison.

@@ -1,0 +1,136 @@
+Phase 5w: P 140 keV, Posselt et al. 2003; 409600 ions, 400 dose steps, 200 A bins; depth error per level; FITS = every used level within 10 %
+
+=== Part A: 300 / 350 C, no damage | row ox15 (oxide 15 A)
+fig1b_0deg_350C (P 140 keV, [001], 5.77e13 cm^-2, 350 C) | levels 3e+17 1e+17 | SIMS depth (A) 6060 7157
+   run fig1b_0deg_350C srim none ox15 b400: 72 s
+   srim  none   5808 +- 6   ( -4.2 %) |   6250 +- 6   (-12.7 %)
+   run fig1b_0deg_350C imsil none ox15 b400: 78 s
+   imsil none   6483 +- 24  ( +7.0 %) |   7690 +- 28  ( +7.4 %)   FITS
+fig1b_7deg_350C (P 140 keV, 7 deg / 22.5 deg, 5.42e13 cm^-2, 350 C) | levels 3e+17 1e+17 | SIMS depth (A) 3481 3948
+   run fig1b_7deg_350C srim none ox15 b400: 50 s
+   srim  none   3323 +- 6   ( -4.6 %) |   3784 +- 7   ( -4.2 %)   FITS
+   run fig1b_7deg_350C imsil none ox15 b400: 48 s
+   imsil none   3152 +- 5   ( -9.5 %) |   3712 +- 11  ( -6.0 %)   FITS
+fig2b_0deg_300C (P 140 keV, [001], 5.16e15 cm^-2, 300 C) | levels 3e+19 1e+19 3e+18 | SIMS depth (A) 5775 7161 8455
+   run fig2b_0deg_300C srim none ox15 b400: 73 s
+   srim  none   5902 +- 8   ( +2.2 %) |   6348 +- 7   (-11.4 %) |   6609 +- 5   (-21.8 %)
+   run fig2b_0deg_300C imsil none ox15 b400: 80 s
+   imsil none   6594 +- 14  (+14.2 %) |   7847 +- 13  ( +9.6 %) |   8634 +- 12  ( +2.1 %)
+fig2b_7deg_350C (P 140 keV, 7 deg / 22.5 deg, 5.98e15 cm^-2, 350 C) | levels 3e+19 1e+19 3e+18 1e+18 | SIMS depth (A) 3272 3736 4341 5082
+   run fig2b_7deg_350C srim none ox15 b400: 50 s
+   srim  none   3366 +- 5   ( +2.9 %) |   3829 +- 9   ( +2.5 %) |   4423 +- 21  ( +1.9 %) |   4832 +- 25  ( -4.9 %)   FITS
+   run fig2b_7deg_350C imsil none ox15 b400: 48 s
+   imsil none   3195 +- 5   ( -2.4 %) |   3764 +- 10  ( +0.7 %) |   4536 +- 22  ( +4.5 %) |   5174 +- 31  ( +1.8 %)   FITS
+
+=== Part A: 300 / 350 C, no damage | row ox0 (oxide 0 A)
+fig1b_0deg_350C (P 140 keV, [001], 5.77e13 cm^-2, 350 C) | levels 3e+17 1e+17 | SIMS depth (A) 6060 7157
+   run fig1b_0deg_350C srim none ox0 b400: 79 s
+   srim  none   6095 +- 6   ( +0.6 %) |   6409 +- 5   (-10.5 %)
+   run fig1b_0deg_350C imsil none ox0 b400: 89 s
+   imsil none   7347 +- 13  (+21.2 %) |   8234 +- 15  (+15.0 %)
+fig1b_7deg_350C (P 140 keV, 7 deg / 22.5 deg, 5.42e13 cm^-2, 350 C) | levels 3e+17 1e+17 | SIMS depth (A) 3481 3948
+   run fig1b_7deg_350C srim none ox0 b400: 50 s
+   srim  none   3288 +- 6   ( -5.6 %) |   3727 +- 12  ( -5.6 %)   FITS
+   run fig1b_7deg_350C imsil none ox0 b400: 47 s
+   imsil none   3120 +- 5   (-10.4 %) |   3598 +- 8   ( -8.9 %)
+fig2b_0deg_300C (P 140 keV, [001], 5.16e15 cm^-2, 300 C) | levels 3e+19 1e+19 3e+18 | SIMS depth (A) 5775 7161 8455
+   run fig2b_0deg_300C srim none ox0 b400: 83 s
+   srim  none   6186 +- 4   ( +7.1 %) |   6514 +- 4   ( -9.0 %) |   6710 +- 4   (-20.6 %)
+   run fig2b_0deg_300C imsil none ox0 b400: 94 s
+   imsil none   7532 +- 12  (+30.4 %) |   8405 +- 10  (+17.4 %) |   9015 +- 11  ( +6.6 %)
+fig2b_7deg_350C (P 140 keV, 7 deg / 22.5 deg, 5.98e15 cm^-2, 350 C) | levels 3e+19 1e+19 3e+18 1e+18 | SIMS depth (A) 3272 3736 4341 5082
+   run fig2b_7deg_350C srim none ox0 b400: 51 s
+   srim  none   3325 +- 5   ( +1.6 %) |   3776 +- 11  ( +1.1 %) |   4298 +- 20  ( -1.0 %) |   4802 +- 56  ( -5.5 %)   FITS
+   run fig2b_7deg_350C imsil none ox0 b400: 47 s
+   imsil none   3158 +- 4   ( -3.5 %) |   3650 +- 11  ( -2.3 %) |   4375 +- 10  ( +0.8 %) |   4984 +- 32  ( -1.9 %)   FITS
+
+=== Part B: room temperature, with damage | row ox15 (oxide 15 A)
+fig1a_0deg_RT (P 140 keV, [001], 5.94e13 cm^-2, RT) | levels 3e+17 1e+17 3e+16 | SIMS depth (A) 6283 8506 10023
+   run fig1a_0deg_RT srim REF ox15 b400: 61 s
+   srim  REF    4172 +- 9   (-33.6 %) |   5755 +- 20  (-32.3 %) |   6695 +- 17  (-33.2 %)
+   run fig1a_0deg_RT srim I2 ox15 b400: 76 s
+   srim  I2     6355 +- 10  ( +1.1 %) |   6797 +- 5   (-20.1 %) |   7000 +- 5   (-30.2 %)
+   run fig1a_0deg_RT imsil REF ox15 b400: 63 s
+   imsil REF    4265 +- 14  (-32.1 %) |   5773 +- 22  (-32.1 %) |   8083 +- 55  (-19.4 %)
+   run fig1a_0deg_RT imsil I2 ox15 b400: 84 s
+   imsil I2     6831 +- 23  ( +8.7 %) |   8615 +- 21  ( +1.3 %) |   9521 +- 16  ( -5.0 %)   FITS
+fig1a_7deg_RT (P 140 keV, 7 deg / 22.5 deg, 6.61e13 cm^-2, RT) | levels 3e+17 1e+17 3e+16 | SIMS depth (A) 3005 3743 4874
+   run fig1a_7deg_RT srim REF ox15 b400: 51 s
+   srim  REF    3308 +- 5   (+10.1 %) |   3667 +- 10  ( -2.0 %) |   4172 +- 29  (-14.4 %)
+   run fig1a_7deg_RT srim I2 ox15 b400: 52 s
+   srim  I2     3432 +- 4   (+14.2 %) |   4003 +- 11  ( +7.0 %) |   4833 +- 16  ( -0.8 %)
+   run fig1a_7deg_RT imsil REF ox15 b400: 49 s
+   imsil REF    3139 +- 5   ( +4.5 %) |   3524 +- 9   ( -5.8 %) |   4115 +- 42  (-15.6 %)
+   run fig1a_7deg_RT imsil I2 ox15 b400: 49 s
+   imsil I2     3261 +- 6   ( +8.5 %) |   3898 +- 19  ( +4.2 %) |   5038 +- 57  ( +3.4 %)   FITS
+fig2a_0deg_RT (P 140 keV, [001], 4.8e15 cm^-2, RT) | levels 1e+19 3e+18 1e+18 3e+17 1e+17 | SIMS depth (A) 3744 4397 5334 7196 9360
+   srim  REF    3367 +- 3   (-10.1 %) |   3583 +- 6   (-18.5 %) |   3823 +- 17  (-28.3 %) |   5719 +- 1133 (-20.5 %) | (tail missing: 13 ions)
+   srim  I2     3507 +- 6   ( -6.3 %) |   3945 +- 22  (-10.3 %) |   5255 +- 365 ( -1.5 %) |   6553 +- 55  ( -8.9 %) | (tail missing: 8 ions)
+   imsil REF    3210 +- 3   (-14.3 %) |   3440 +- 8   (-21.8 %) |   3701 +- 28  (-30.6 %) |   4971 +- 126 (-30.9 %) |   8259 +- 147 (-11.8 %)
+   imsil I2     3412 +- 4   ( -8.9 %) |   3944 +- 25  (-10.3 %) |   5185 +- 56  ( -2.8 %) |   7706 +- 85  ( +7.1 %) |   8853 +- 75  ( -5.4 %)
+fig2a_7deg_RT (P 140 keV, 7 deg / 22.5 deg, 6.71e15 cm^-2, RT) | levels 1e+19 | SIMS depth (A) 3366
+   run fig2a_7deg_RT srim REF ox15 b400: 51 s
+   srim  REF    3386 +- 3   ( +0.6 %)   FITS
+   run fig2a_7deg_RT srim I2 ox15 b400: 54 s
+   srim  I2     3413 +- 3   ( +1.4 %)   FITS
+   run fig2a_7deg_RT imsil REF ox15 b400: 48 s
+   imsil REF    3219 +- 5   ( -4.4 %)   FITS
+   run fig2a_7deg_RT imsil I2 ox15 b400: 51 s
+   imsil I2     3259 +- 4   ( -3.2 %)   FITS
+
+=== Part B: room temperature, with damage | row ox0 (oxide 0 A)
+fig1a_0deg_RT (P 140 keV, [001], 5.94e13 cm^-2, RT) | levels 3e+17 1e+17 3e+16 | SIMS depth (A) 6283 8506 10023
+   run fig1a_0deg_RT srim REF ox0 b400: 66 s
+   srim  REF    4761 +- 19  (-24.2 %) |   6432 +- 20  (-24.4 %) |   6853 +- 11  (-31.6 %)
+   run fig1a_0deg_RT srim I2 ox0 b400: 86 s
+   srim  I2     6689 +- 5   ( +6.5 %) |   6932 +- 2   (-18.5 %) |   7086 +- 7   (-29.3 %)
+   run fig1a_0deg_RT imsil REF ox0 b400: 71 s
+   imsil REF    4895 +- 21  (-22.1 %) |   6982 +- 44  (-17.9 %) |   8969 +- 25  (-10.5 %)
+   run fig1a_0deg_RT imsil I2 ox0 b400: 99 s
+   imsil I2     8108 +- 16  (+29.1 %) |   9306 +- 17  ( +9.4 %) |   9915 +- 13  ( -1.1 %)
+fig1a_7deg_RT (P 140 keV, 7 deg / 22.5 deg, 6.61e13 cm^-2, RT) | levels 3e+17 1e+17 3e+16 | SIMS depth (A) 3005 3743 4874
+   run fig1a_7deg_RT srim REF ox0 b400: 51 s
+   srim  REF    3293 +- 5   ( +9.6 %) |   3632 +- 8   ( -3.0 %) |   4191 +- 16  (-14.0 %)
+   run fig1a_7deg_RT srim I2 ox0 b400: 52 s
+   srim  I2     3406 +- 6   (+13.3 %) |   3953 +- 18  ( +5.6 %) |   4725 +- 34  ( -3.1 %)
+   run fig1a_7deg_RT imsil REF ox0 b400: 49 s
+   imsil REF    3131 +- 5   ( +4.2 %) |   3472 +- 8   ( -7.2 %) |   4179 +- 45  (-14.2 %)
+   run fig1a_7deg_RT imsil I2 ox0 b400: 49 s
+   imsil I2     3230 +- 5   ( +7.5 %) |   3825 +- 12  ( +2.2 %) |   4824 +- 44  ( -1.0 %)   FITS
+fig2a_0deg_RT (P 140 keV, [001], 4.8e15 cm^-2, RT) | levels 1e+19 3e+18 1e+18 3e+17 1e+17 | SIMS depth (A) 3744 4397 5334 7196 9360
+   run fig2a_0deg_RT srim REF ox0 b400: 51 s
+   srim  REF    3381 +- 4   ( -9.7 %) |   3629 +- 6   (-17.5 %) |   3961 +- 17  (-25.7 %) |   6544 +- 47  ( -9.1 %) | (tail missing: 9 ions)
+   run fig2a_0deg_RT srim I2 ox0 b400: 56 s
+   srim  I2     3612 +- 5   ( -3.5 %) |   4224 +- 27  ( -3.9 %) |   6045 +- 48  (+13.3 %) |   6775 +- 19  ( -5.8 %) | (tail missing: 9 ions)
+   run fig2a_0deg_RT imsil REF ox0 b400: 49 s
+   imsil REF    3235 +- 3   (-13.6 %) |   3476 +- 6   (-21.0 %) |   3912 +- 53  (-26.6 %) |   6205 +- 68  (-13.8 %) |   8898 +- 645 ( -4.9 %)
+   run fig2a_0deg_RT imsil I2 ox0 b400: 54 s
+   imsil I2     3546 +- 8   ( -5.3 %) |   4368 +- 37  ( -0.7 %) |   6152 +- 128 (+15.4 %) |   8753 +- 22  (+21.6 %) |   9533 +- 109 ( +1.9 %)
+fig2a_7deg_RT (P 140 keV, 7 deg / 22.5 deg, 6.71e15 cm^-2, RT) | levels 1e+19 | SIMS depth (A) 3366
+   run fig2a_7deg_RT srim REF ox0 b400: 51 s
+   srim  REF    3379 +- 3   ( +0.4 %)   FITS
+   run fig2a_7deg_RT srim I2 ox0 b400: 54 s
+   srim  I2     3414 +- 4   ( +1.4 %)   FITS
+   run fig2a_7deg_RT imsil REF ox0 b400: 49 s
+   imsil REF    3213 +- 4   ( -4.5 %)   FITS
+   run fig2a_7deg_RT imsil I2 ox0 b400: 51 s
+   imsil I2     3253 +- 4   ( -3.4 %)   FITS
+
+fits (Y / n) per curve: Part A hot curves fig1b_0deg_350C fig1b_7deg_350C fig2b_0deg_300C fig2b_7deg_350C | Part B RT curves fig1a_0deg_RT fig1a_7deg_RT fig2a_0deg_RT fig2a_7deg_RT
+ox15 Part A srim         n Y n Y
+ox15 Part B srim  REF    n n n Y
+ox15 Part B srim  I2     n n n Y
+ox15 Part A imsil        Y Y n Y
+ox15 Part B imsil REF    n n n Y
+ox15 Part B imsil I2     Y Y n Y
+ox0  Part A srim         n Y n Y
+ox0  Part B srim  REF    n n n Y
+ox0  Part B srim  I2     n n n Y
+ox0  Part A imsil        n n n Y
+ox0  Part B imsil REF    n n n Y
+ox0  Part B imsil I2     n Y n Y
+RESULT: nothing passes
+
+diagnostic, temperature effect on axis: depth(RT) - depth(hot) in A (SIMS, then each model, row ox15)
+   low dose, 1e17   SIMS +1349 | srim REF -495 +- 21 | srim I2 +547 +- 8 | imsil REF -1917 +- 36 | imsil I2 +925 +- 35
+   high dose, 3e18  SIMS -4058 | srim REF -3026 +- 8 | srim I2 -2664 +- 23 | imsil REF -5194 +- 14 | imsil I2 -4690 +- 28

@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15, Phases 5r-5v done; default dose steps raised to 400 (merged and pushed). Next: (b3), Posselt 2003.
+Last updated: 2026-11-15, Phases 5r-5w done; default dose steps raised to 400 (merged and pushed). Next: (b4).
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -13,8 +13,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root.
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5v, pushed with its phase branches
-  (latest: `phase5v-interstitial-tian`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5w, pushed with its phase branches
+  (latest: `phase5w-posselt2003`). Start the next phase on a new branch from master.
 - Standing instruction from the user (2026-11-15): keep moving phase to phase without waiting for
   "go"; at the end of each phase fast-forward master, push master and the phase branch, then go on.
   Stop only for decisions that are the user's (sources he must supply, changing defaults).
@@ -87,12 +87,18 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
        +13 % with 16 A oxide, unstated in the paper); the default rule does the opposite. The old rule
        with rho_dechannel = 2 N_Si gives the same numbers: the mode is the old rule five times
        weaker (density from atom conservation), nothing more. Not adopted.
-   (b3) NEXT, FIRST: the near-axis question needs high-dose channeling data with a STATED surface
-       condition. Posselt et al., APL 83, 545 (2003) (held; notes in refs/CAI1999_POSSELT2003_NOTES.md):
-       P 140 keV on axis, two doses, two temperatures, native oxide 1.5 nm stated, SIMS accuracy 5-10 %.
-       Digitise its figures (data/posselt2003), fix a metric, run REF (default rule), W / the
-       interstitial mode, with the IMSIL P stopping (140 keV is outside its 25 keV calibration: say
-       so) and srim. Also tests the vibration model (two temperatures).
+   (b3) DONE (Phase 5w): Posselt 2003 digitised (data/posselt2003), P 140 keV. Nothing passes
+       completely. With 15 A oxide: IMSIL P stopping fits 3 of 4 hot (no-damage) curves, srim is
+       11-22 % too shallow on axis; at RT the default de-channeling rule is 20-33 % too shallow on
+       axis at 6e13 AND 5e15 and has the wrong sign of the temperature effect, the weak rule
+       (interstitial mode) fits 3 of 4 curves (one level -10.3 %).
+       PENDING USER DECISION (do not decide for him): name a phosphorus setting = IMSIL stopping +
+       dechanneling='interstitial', vacancy_sites='remove', f_rec 0.8, N_sat = N_Si?
+   (b4) NEXT candidates: (1) arsenic: the weak rule fixed As off axis (Phase 5v); Cai's As curves
+       (Figs. 5-8, data/cai1999 has boron only) are not digitised: digitise them (vector paths) and
+       test srim stopping + both rules at 1e13 (damage small) to separate stopping from damage;
+       (2) boron with the weak rule on data with a stated oxide: Park 1991 screen-oxide cases
+       (Phase 5i, 1e14) are the only ones held; (3) items (c), (d) below.
    (c) low-energy shallowness of boron at 15-17 keV (-6 to -14 %);
    (d) digitise Tian's RBS panel 9(b) and Fig. 11 (boron amorphous thickness), see Phase 5q.
    For new metrics: count ions per candidate; the default is now 400 dose steps (n_ions must be a

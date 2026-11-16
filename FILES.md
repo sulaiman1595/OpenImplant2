@@ -700,3 +700,7 @@ Total files listed below: 589
 | `validation/phase5v/METRIC.md`, `tian_inter.py` (+ log, json) | Phase 5v: interstitial mode (J1, J2) against the default rule on the 13 Tian curves (runs cached, not in git) |
 | `validation/phase5v/weak_rule.py` (+ log) | addition: old rule with rho_a = 2 N_Si against the mode (same behaviour); 1600-step check |
 | `validation/phase5v/oxide_row.py` (+ log) | addition: near-axis high-dose curves with a 16 A oxide (sensitivity row) |
+| `validation/phase5w/METRIC.md` | Phase 5w: Posselt 2003 comparison (hot curves without damage; RT curves with damage), fixed before the runs |
+| `validation/phase5w/digitise_posselt.py`, `curves.json` (+ log, overlays) | digitiser of the eight SIMS curves (line following in columns or rows, segments) |
+| `data/posselt2003/` | the eight curves (depth nm, log10 concentration) and digitise.json |
+| `validation/phase5w/compare_posselt.py` (+ steps.log, compare_posselt.log, json) | step check and comparison (runs cached, not in git) |

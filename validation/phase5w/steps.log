@@ -1,0 +1,13 @@
+dose steps 400 against 800, fig2a_0deg_RT (P 140 keV, 4.8e15, [001], RT), oxide 15 A, 409600 ions: depth (A) per level
+   run fig2a_0deg_RT srim REF ox15 b400: 52 s
+   run fig2a_0deg_RT srim REF ox15 b800: 52 s
+   srim  REF AGREE: 1e+19: 3367 +- 3 / 3366 +- 3 (-0.0 %)  3e+18: 3583 +- 6 / 3590 +- 7 (+0.2 %)  1e+18: 3823 +- 17 / 3838 +- 11 (+0.4 %)  3e+17: 5719 +- 1133 / 4593 +- 33 (-19.7 %)
+   run fig2a_0deg_RT srim I2 ox15 b400: 55 s
+   run fig2a_0deg_RT srim I2 ox15 b800: 58 s
+   srim  I2  AGREE: 1e+19: 3507 +- 6 / 3511 +- 9 (+0.1 %)  3e+18: 3945 +- 22 / 3926 +- 22 (-0.5 %)  1e+18: 5255 +- 365 / 5027 +- 54 (-4.3 %)  3e+17: 6553 +- 55 / 6526 +- 47 (-0.4 %)
+   run fig2a_0deg_RT imsil REF ox15 b400: 49 s
+   run fig2a_0deg_RT imsil REF ox15 b800: 50 s
+   imsil REF DIFFER: 1e+19: 3210 +- 3 / 3208 +- 3 (-0.1 %)  3e+18: 3440 +- 8 / 3437 +- 7 (-0.1 %)  1e+18: 3701 +- 28 / 3714 +- 33 (+0.4 %)  3e+17: 4971 +- 126 / 4637 +- 105 (-6.7 %)  1e+17: 8259 +- 147 / 7574 +- 53 (-8.3 %)
+   run fig2a_0deg_RT imsil I2 ox15 b400: 53 s
+   run fig2a_0deg_RT imsil I2 ox15 b800: 54 s
+   imsil I2  AGREE: 1e+19: 3412 +- 4 / 3409 +- 6 (-0.1 %)  3e+18: 3944 +- 25 / 3951 +- 20 (+0.2 %)  1e+18: 5185 +- 56 / 5125 +- 58 (-1.2 %)  3e+17: 7706 +- 85 / 7510 +- 617 (-2.5 %)  1e+17: 8853 +- 75 / 8623 +- 133 (-2.6 %)

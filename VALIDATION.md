@@ -1399,3 +1399,61 @@ weaker rule repairs the off-axis profiles of all three species and overshoots fo
 a channel on a bare surface; the default strength does the opposite. What decides between them near
 axis is the surface oxide of these samples, which is not stated (MISSING.md), and possibly the
 stopping; this phase cannot separate them.
+
+# VALIDATION - Phase 5w (phosphorus 140 keV against Posselt et al. 2003), 2026-11-15
+
+No code change. Data: Posselt, Maeder, Groetzschel, Behar, APL 83, 545 (2003), Figs. 1 and 2: eight SIMS
+curves digitised (digitise_posselt.py; tick residuals <= 0.002 decades; overlays inspected;
+data/posselt2003): [001] and 7 deg / 22.5 deg, about 5e13 and 5e15 cm^-2, room temperature and
+300 / 350 C. METRIC.md committed (a218705) before any comparison. compare_posselt.py (log, json);
+409,600 ions, 400 dose steps, 200 A bins; nominal row: 15 A oxide (the authors' simulation setting),
+sensitivity row: no oxide. FITS = every used level within 10 % in depth (SIMS depth accuracy stated
+by the authors: 5-10 %).
+
+Part A - the four curves at 300 / 350 C, no damage model (the paper: no damage buildup there): tests
+stopping and lattice vibrations only. Depth error per level:
+| row | stopping | [001] 5.77e13 (3e17, 1e17) | 7 deg 5.42e13 | [001] 5.16e15 (3e19, 1e19, 3e18) | 7 deg 5.98e15 (4 levels) |
+|---|---|---|---|---|---|
+| oxide 15 A | srim | -4, -13 % | -5, -4 % (fits) | +2, -11, -22 % | +3 to -5 % (fits) |
+| | IMSIL P set | +7, +7 % (fits) | -10, -6 % (fits) | +14, +10, +2 % | -2 to +5 % (fits) |
+| no oxide | srim | +1, -11 % | -6, -6 % (fits) | +7, -9, -21 % | +2 to -6 % (fits) |
+| | IMSIL P set | +21, +15 % | -10, -9 % | +30, +17, +7 % | -4 to +1 % (fits) |
+Part B - the four room-temperature curves, with damage: REF = default dose model; I2 = interstitial
+mode, vacant sites removed, f_rec 0.8, N_sat = N_Si (equivalent to the old rule five times weaker,
+Phase 5v):
+| row | model | [001] 5.94e13 (3e17, 1e17, 3e16) | 7 deg 6.61e13 | [001] 4.8e15 (1e19 ... 1e17) | 7 deg 6.71e15 (1e19) |
+|---|---|---|---|---|---|
+| oxide 15 A | srim, REF | -34, -32, -33 % | +10, -2, -14 % | -10, -19, -28, -21 %, tail missing | +1 % (fits) |
+| | srim, I2 | +1, -20, -30 % | +14, +7, -1 % | -6, -10, -2, -9 %, tail missing | +1 % (fits) |
+| | IMSIL, REF | -32, -32, -19 % | +5, -6, -16 % | -14, -22, -31, -31, -12 % | -4 % (fits) |
+| | IMSIL, I2 | +9, +1, -5 % (fits) | +9, +4, +3 % (fits) | -9, -10.3, -3, +7, -5 % | -3 % (fits) |
+| no oxide | IMSIL, REF | -22, -18, -11 % | +4, -7, -14 % | -14, -21, -27, -14, -5 % | -5 % (fits) |
+| | IMSIL, I2 | +29, +9, -1 % | +8, +2, -1 % (fits) | -5, -1, +15, +22, +2 % | -3 % (fits) |
+
+RESULT by the rule fixed beforehand: NOTHING passes (no stopping fits all four hot curves in one
+row; no pair fits all four RT curves). Nothing is adopted.
+What the numbers show:
+- Stopping (Part A): with the 15 A oxide the IMSIL phosphorus set fits three of the four hot curves
+  and misses one level of the fourth (3e19 on axis at 5.16e15: +14 %, the shallowest level, where
+  the profile is flat); the default srim stopping is 11-22 % too shallow at the deep on-axis levels,
+  as at 25 keV. The IMSIL set, whose published values come from 25 keV and "higher-energy data",
+  holds at 140 keV. Off axis both are within 10 %. Without oxide the IMSIL set is 15-30 % too deep on
+  axis: this data set wants the oxide.
+- Damage (Part B), same oxide: the default de-channeling rule is 20-33 % too shallow on axis at BOTH
+  doses, already at 5.94e13 cm^-2, with either stopping. The weak rule (I2) with the IMSIL stopping
+  fits three of the four RT curves and misses one level of the fourth by 0.3 point (3e18 on axis at
+  4.8e15: -10.3 +- 0.6 %); all its 12 levels are within 10.3 %.
+- The paper's main finding, the sign of the temperature effect on axis: at low dose the profile is
+  deeper at RT than at 350 C (SIMS: +1349 A at the 1e17 level). REF gets the wrong sign (-495 +- 21 A
+  with srim, -1917 +- 36 A with IMSIL: its damage at 6e13 outweighs the vibrations); I2 gets the right
+  sign (+547 +- 8, +925 +- 35 A). At high dose (3e18 level) the SIMS is 4058 A shallower at RT; all
+  models have that sign (-2664 to -5194 A; IMSIL with I2: -4690 +- 28 A).
+- Dose steps (steps.log, fig2a on axis, 400 against 800): srim REF, srim I2 and IMSIL I2 agree; IMSIL
+  REF is 7-8 % shallower still at its two deepest levels with 800 steps (so REF is no better than
+  shown).
+Taken together with Phases 5r / 5u (25 keV): for phosphorus, on two independent data sets with thin
+oxide, the default de-channeling rule is too strong by a wide margin and the rule five times weaker
+is about right; nothing passed a pre-set rule completely, the misses of the best combination being
+0.3 to 4 points outside 10 %. For boron and arsenic the Tian curves (oxide unstated) do not decide
+(Phase 5v). Whether to offer "IMSIL stopping + interstitial mode" as a named phosphorus setting is
+the user's decision; it is NOT made here.
