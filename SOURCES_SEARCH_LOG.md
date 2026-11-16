@@ -89,3 +89,4 @@ papers. Full citations are in MISSING.md.
 | Phase 5ao (2026-11-16): IMSIL manual 2021-09 | tuwien.at/index.php?eID=dumpFile&f=125854 (open) | found; stopping and damage sections read; no arsenic stopping numbers |
 | Phase 5ao: Bohmayr dissertation, Tables 2.5, 2.6 | iue.tuwien.ac.at/phd/bohmayr/node37.html, node43.html (tables are images img195.gif, img227.gif) | found; arsenic stopping set and damage parameters read |
 | Phase 5ao: Simionescu et al. 1995; Hobler and Poetzl 1993 | sciencedirect.com, cambridge.org, core.ac.uk | abstract pages or access refused; nothing taken |
+| survey 2026-11-16: TU Wien dissertations index | iue.tuwien.ac.at/phd/ | Stippel 1993 (sect. 2.4.2 read: no numbers); Bohmayr (sect. 2.8, parts of chapters 5 and 6 read: SIMS figures with stated oxide found, not digitised); Hobler 1988 and Lorenz 2000 listed without link |

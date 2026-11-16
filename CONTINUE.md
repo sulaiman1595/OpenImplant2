@@ -119,6 +119,12 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
    Left: the question to the user above; then close the validation phase (README settings page).
    Lesson: the TU Wien dissertations (iue.tuwien.ac.at/phd/...) print tables as IMAGES; text search
    misses them. Open the img*.gif of a table in the browser. Other theses there may hold more.
+0c. NEW (survey of 2026-11-16, MISSING.md): Bohmayr's dissertation, chapter 6, has eight SIMS profiles
+   with STATED oxide, tilt and twist (B 5 / 10 / 40 / 280 keV, BF2 40 keV, P 50 keV, As 30 and 50 keV),
+   as GIF images. Next phase if the user allows saving the images: digitise, METRIC first, compare
+   with the three presets (and arsenic with the 'imsil' stopping). First read Fig. 2.7 (twist
+   reference) and the full-size titles (doses). Also there: an energy-density amorphisation
+   criterion (chapter 5, Maszara's data), relevant to decision 3, not read in full.
 1. (FZR-448 done: Phase 5aj.) Next: 1b or 4; or, new, see 3.
 1b. Park et al. 1991: Fig. 1 is left (15-80 keV at 7/30, bare against 22.5 nm oxide: crowded, noisy).
    Open from Phase 5ag: the bare 7/30 profile at 35 keV is 11-18 % too shallow with the preset two

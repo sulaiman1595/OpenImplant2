@@ -411,3 +411,40 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   measured (0 A would move it deeper).
 - Noted, not acted on: IMSIL's f_rec for arsenic is 2.0 in both sources read (the code has 2.1 from
   Hoessinger), for boron 0.125 (1995) / 0.3 (2021 manual) against 0.139 here.
+
+## Survey of the open TU Wien dissertations (2026-11-16, after Phase 5ao; nothing changed in the code)
+Index https://www.iue.tuwien.ac.at/phd/: on implantation there are Stippel (1993), Bohmayr (1995 / 96),
+Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed without a link; Wittmann
+(already used). Read in the browser (text; tables and figures are images):
+- Stippel, sect. 2.4.2: the same local / non-local model, "default values for boron, phosphorus and
+  arsenic are in the program [Hob93]": NO numbers.
+- Bohmayr, sect. 2.8 (node38, node42, node43): later ions meet an interstitial or vacancy "with a
+  probability proportional to the defect concentration" (the constant is not printed); displaced
+  atoms are placed at random within a circle of radius p_max perpendicular to the ion direction
+  ("random interstitials", after Hobler / Simionescu), said to agree better with SIMS than
+  tetrahedral ones; Table 2.6 (Phase 5ao). The equations of node41 (modified Kinchin-Pease) were not
+  opened.
+- Bohmayr, chapter 5 (node98, node101, node106 read; node99, 100, 102-105, 107-110 NOT read): an
+  amorphisation model based on a critical damage ENERGY density, from the X-TEM data of Maszara et
+  al. for 300 keV Si into Si: Fig. 5.4 shows about 45-85 eV/atom at 296 K (depth dependent, minimum
+  near 0.3 um), 33-43 at 274 K, 16 at 197 K, 12 at 82 K (read by eye from the figure). Relevant to
+  decision 3 (amorphisation criterion): it is a different kind of criterion (deposited energy, not
+  defect concentration) and would need a new opt-in model; the chapter says its parameters are
+  for silicon ions and are simply re-used for dopants.
+- Bohmayr, chapter 6: EIGHT measured SIMS profiles with the oxide, tilt and twist stated in the
+  figure titles (titles read on the images; the dose exponents are small print, to be re-read at
+  full size before use):
+  | figure (image) | implant |
+  |---|---|
+  | 6.1 (img468) | B 35 keV, 1e13, 0 / 0, 5 nm and 40 nm oxide; SIMS "from [Mor95]" (UT Austin; probably data we hold from Park / Morris) |
+  | img469 | B 40 keV, 5e13, 7 deg tilt, 180 deg twist, 10 nm oxide |
+  | img472 | B 280 keV, 5e13, 7 / 63, 10 nm oxide |
+  | img475 | BF2 40 keV, 5e13, 7 / 63, 10 nm oxide |
+  | img479 | P 50 keV, 3e14, 7 / 180, 10 nm oxide |
+  | img482 | As 50 keV, 1e14, 7 / 180, 10 nm oxide |
+  | img486, img489 | B 5 keV and 10 keV, 5e13, 7 / 22, no oxide (two SIMS curves each, labelled 0 and 40 deg) |
+  | img507 | As 30 keV, 1e14, 30 deg tilt, 180 deg twist, 10 nm oxide |
+  NOT digitised: that needs the image files saved to disk, which needs the user's permission
+  (asked 2026-11-16). Open before use: the twist reference (Fig. 2.7, node21, an image not yet
+  opened); the origin of the SIMS data (not stated on the pages read); whether "10 nm oxide" was
+  measured or nominal.
