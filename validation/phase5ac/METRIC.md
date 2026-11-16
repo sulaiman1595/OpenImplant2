@@ -26,8 +26,9 @@ used). Edge depth where concentration / dose = 1e4 and 1e3 cm^-1:
 The (111) wafer is emulated on the (100) crystal as <110> was (Phase 5f): the beam enters along [111]
 (tilt 54.7356 deg, twist 90 deg in this code's convention, checked: direction (1, 1, 1) / sqrt 3), the
 oxide thickness is multiplied by cos(tilt) so that the path through it is the stated one, and depth
-is taken along the beam (x / cos(tilt)). The emulation differs from a real (111) wafer only in how
-the surface cuts the lattice. implant_si, 1e13, damage off, 300 K, 102,400 ions, 100 A bins along the
+is taken along the beam (x / cos(tilt)). The emulation differs from a real (111) wafer in how
+the surface cuts the lattice and in taking x / cos(tilt) for the depth, which is exact only for an ion on
+the beam axis (checked afterwards, VALIDATION.md: the exact projection changes the edges by 6-19 A). implant_si, 1e13, damage off, 300 K, 102,400 ions, 100 A bins along the
 beam; concentration / dose = counts / (ions x bin width).
 Rows: oxide 20 A (nominal: the paper's own assumption in MARLOWE) and 10 A.
 Candidates: srim; K1 = preset 'boron_imsil'; H91 = hobler_table 'hobler1991'.

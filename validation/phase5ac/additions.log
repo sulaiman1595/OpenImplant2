@@ -1,0 +1,18 @@
+1. B 150 keV along [111], preset, oxide 20 A, 102,400 ions: edge depth (A) at concentration / dose = 1e4, 1e3 cm^-1
+   depth = x / cos(tilt) (as used)                    9359, 9635 A (SIMS 9530, 10010: -1.8, -3.7 %)
+   depth = projection on the beam direction (exact)   9353, 9616 A (SIMS 9530, 10010: -1.9, -3.9 %)
+   mean of (exact - as used) over the stopped ions: -4.3 A; over the ions beyond the 1e4 edge: -137.6 A
+
+2. Cai Fig. 2 (<110>), cached Phase 5ab runs: depth error per level k with depth along the beam (x / cos 45, as used) and with depth = x
+B 15 keV | levels k = [1, 2, 3] | SIMS depth (A): 2920 3312 3488
+   K1    along beam: +58% +44% +38% | depth = x: +12% +2% -2%
+   H91c  along beam: +52% +37% +31% | depth = x: +8% -3% -7%
+   H91   along beam: +65% +54% +48% | depth = x: +17% +9% +5%
+B 35 keV | levels k = [1, 2, 3] | SIMS depth (A): 4566 4786 5096
+   K1    along beam: +56% +50% n/a | depth = x: +10% +6% n/a
+   H91c  along beam: +55% +49% n/a | depth = x: +10% +6% n/a
+   H91   along beam: +66% +60% n/a | depth = x: +17% +13% n/a
+B 80 keV | levels k = [1, 2] | SIMS depth (A): 7459 7957
+   K1    along beam: +40% +32% | depth = x: -1% -7%
+   H91c  along beam: +46% +38% | depth = x: +4% -2%
+   H91   along beam: +46% +38% | depth = x: +3% -3%

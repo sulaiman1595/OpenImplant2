@@ -331,3 +331,12 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   et al., NASECODE VII Proc., p. 85 (1991); 17 and 150 keV): not held. With their own parameters this engine is 31-66 % deeper than Cai's <110> SIMS;
   an independent <110> boron profile is the one thing that would tell whether the engine, the
   emulation or Cai's data is off.
+
+## Phase 5ac (2026-11-16)
+- Geometry of the <110> boron samples of Cai et al., Fig. 2: the caption says "Zero tilt and rotation
+  angles" (a (110) wafer); the text states no wafer orientation. This engine is deeper than those
+  curves by a factor close to sqrt 2 = 1 / cos 45 deg with three parameter sets, and within about 10 %
+  if the depth is taken normal to a (100) surface (a (100) wafer tilted 45 deg). Which geometry the
+  SIMS samples had cannot be read from the papers held (the data are from UT Austin; the original
+  description may be in Klein, Park, Tasch, IEDM 1990 / Appl. Phys. Lett. 57, 2701 (1990), of which
+  only page 1 is held).

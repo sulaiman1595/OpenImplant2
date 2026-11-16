@@ -461,6 +461,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 ### Phase 5ac - boron along <111> (Hobler et al. ESSDERC 90, Fig. 5) (branch phase5ac-hobler90-111)
 - (111) wafer emulated on the (100) crystal. The preset (and the 1991 set) fit the SIMS edges within
   5 % at 17, 45, 100 and 150 keV with 10 or 20 A oxide; srim is 15-22 % too shallow.
-- So the engine and the emulation are sound for boron on a non-normal axis; the <110> excess against
-  Cai's SIMS is specific to <110> or to those curves. The 17 keV shortfall seen along <100> does not
-  appear along <111>.
+- So the engine and the emulation work for boron along <111> (two edge levels; same source as the
+  <100> edges, so a test of the engine, not of the parameters). The 17 keV shortfall seen along <100>
+  does not appear along <111>.
+- The <110> excess against Cai's Fig. 2 is one factor sqrt 2 (ratios 1.31-1.66): with depth normal
+  to a (100) surface instead of along the beam the same runs are within about 10 % (K1: -7 to +12 %).
+  Cai's caption says zero tilt (a (110) wafer), so either a coincidence or the sample geometry is
+  not as captioned. Open (MISSING.md).

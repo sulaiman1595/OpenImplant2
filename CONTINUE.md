@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ac.
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ac (2026-11-16).
 
 ## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
 1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
@@ -51,9 +51,12 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   Hobler-Poetzl 1991 sets, which were calibrated on <110> data; Phase 5ab), so it is not the
   choice among these sets (blocked on independent <110> boron data: Hobler et al., NASECODE VII
   Proc., 85 (1991), or Hobler, J. Appl. Phys. 77, 3697 (1995)); the 17 keV shortfall is also the same for all three. Along <111> (Hobler 1990 Fig. 5,
-  emulated (111) wafer, Phase 5ac) the preset fits within 5 % at 17-150 keV, so the engine and the
-  emulation are sound off the normal axis and the <110> excess is specific to <110> or to Cai's
-  curves; the 17 keV shortfall does not appear along <111>. KADM is
+  emulated (111) wafer, Phase 5ac) the preset fits within 5 % at 17-150 keV (two edge levels; same
+  source as the <100> edges). The <110> excess against Cai's Fig. 2 is ONE FACTOR sqrt 2: with depth
+  normal to a (100) surface (as if (100) wafers had been tilted 45 deg) the same runs are within
+  about 10 %; the caption says zero tilt, i.e. (110) wafers: a coincidence or a geometry not as
+  captioned (MISSING.md, Phase 5ac; Klein-Park-Tasch 1990 may say). The 17 keV shortfall does not
+  appear along <111>. KADM is
   7-13 % too shallow for boron (blocked on Tian's thesis; the user could not find it: do not ask again).
 - Phosphorus: the IMSIL stopping set (in hobler_table='imsil', OFF by default) gets channelled ranges
   right at 25 keV (Herzog) and passes the four no-damage curves of Posselt 2003 at 140 keV with a
@@ -102,7 +105,9 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 - Simionescu et al., NIM B 100, 483 and B 106, 47 (1995): IMSIL arsenic and boron numbers.
 - * S. Tian's Ph.D. thesis (UT Austin 1997), Tian et al. IEDM 1996, Klein et al. TED 39, 1614 (1992):
   the KADM quench step. The user looked and could not find them.
-- Klein 1990 (if it arrives complete: read it, plan a channel-stopping phase; metric of Phase 5f).
+- Klein, Park, Tasch, IEDM 1990, 745 / Appl. Phys. Lett. 57, 2701 (1990) (page 1 only held): would
+  say how the UT Austin <110> boron samples were oriented (the sqrt 2 question of Phase 5ac); if it
+  arrives complete, read it for that first.
 
 ## Working rules that matter here (full list in CLAUDE.md)
 - Nothing made up: unstated values become required inputs or stay missing. New physics OFF by default;

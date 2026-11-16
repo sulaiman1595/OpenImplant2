@@ -1806,16 +1806,36 @@ Depth error where concentration / dose = 1e4, 1e3 cm^-1 (jackknife errors of the
 | | H91 | 0, -3 % | +5, +3 % | -1, -3 % | 0, -2 % |
 RESULT by the rule fixed beforehand: K1 and H91 FIT at all four energies, in both oxide rows (every
 level within 5 %); the default srim stopping does not (15-22 % too shallow).
-By the reading fixed beforehand: this engine, with a wafer of another orientation emulated on the
-(100) crystal, handles boron channeling along a non-normal axis; the <110> excess (31-66 % against
-Cai's SIMS, Phases 5l / 5ab) is therefore specific to <110>, the widest channel, or to Cai's <110>
-curves. It is not a general fault of the engine off the normal axis or of the emulation.
+By the reading fixed beforehand: this engine, with a (111) wafer emulated on the (100) crystal,
+reproduces boron channeling along <111> at the two edge levels; the <110> excess against Cai's SIMS
+(Phases 5l / 5ab) is therefore not a general fault of the engine off the normal axis.
+Scope and disclosure (R5): Fig. 5 is a second ORIENTATION from the same paper, laboratory and SIMS as
+Fig. 6 (Phase 5o), not an independent data set; K1 and H91 come from the same group and may have been
+calibrated on these or sister measurements. This tests the engine and the emulation, not the
+parameters. Edges only (two levels behind the peak, not the profile shape); the concentration axis
+rests on the frame lines.
 Also:
-- A third independent boron data set on which the preset is within 5 %, from 17 to 150 keV; the
-  default stopping is 15-22 % too shallow along <111>, as it is along <100> (21-27 %, Phase 5o).
-- At 17 keV the preset fits along <111> (-4, -5 % with 20 A oxide) where along <100> the same paper's
-  edge is 12-14 % deeper than the simulation: the low-energy shortfall of Phases 5k / 5o is specific
-  to the <100> data, not a general property of the stopping at 17 keV.
-- Little dependence on the oxide here (1-3 points between 10 and 20 A), unlike <100> at 17 keV.
-Limits: edges only (two levels behind the peak, not the profile shape); the concentration axis rests
-on the frame lines; <111> is a narrower channel than <110>, so the <110> question itself stays open.
+- The default srim stopping is 15-22 % too shallow along <111>, as along <100> (21-27 %, Phase 5o).
+- The 17 keV shortfall of the preset appears on the <100> data (Cai 15 keV: -6 to -8 %; Hobler 17 keV:
+  -12 to -14 % with 20 A oxide) and not on <111> (-4, -5 %).
+- Little dependence on the oxide here (1-3 points between 10 and 20 A).
+
+Two additions made on 2026-11-16, after the result was seen (additions.py, log):
+1. Depth of the emulated wafer. The scripts use depth = x / cos(tilt), exact only for an ion on the
+   beam axis; the exact depth below a surface perpendicular to the beam is the projection of the
+   ion's position on the beam direction. One case re-run with lateral positions (B 150 keV, [111],
+   preset, 20 A): edges 9359 / 9635 A as used, 9353 / 9616 A exact (-1.8 / -3.7 % against -1.9 / -3.9 %).
+   No difference that matters; the same holds for the earlier emulations (Phases 5f, 5k, 5l, 5n, 5ab),
+   whose wording "differs only at the surface" should read "and in the lateral-displacement term,
+   which is negligible for channelled ions".
+2. Cai Fig. 2 (<110>) and the factor 1 / cos 45. The simulation / SIMS ratios of Phase 5ab on that
+   figure are 1.31-1.66, close to sqrt 2. Cai's caption says "<110> direction ... Zero tilt and
+   rotation angles", i.e. a (110) wafer at normal incidence, for which depth along the beam is the
+   right axis (and with that axis this engine reproduces Herzog's phosphorus panel, which is
+   labelled (110), within 3 %, Phase 5n). Evaluated instead with depth = x, i.e. as if the samples
+   had been (100) wafers tilted by 45 deg onto <110> with the SIMS depth normal to the surface, the
+   same runs give, per level: K1 +12, +2, -2 % (15 keV); +10, +6 % (35 keV); -1, -7 % (80 keV); H91c
+   +8, -3, -7 %; +10, +6 %; +4, -2 %; H91 +17, +9, +5 %; +17, +13 %; +3, -3 %. So the whole <110>
+   "excess" is one factor sqrt 2. Either it is a coincidence, or the geometry of those samples is
+   not what the caption says. The paper cannot decide it (no wafer orientation is stated beyond the
+   caption; the SIMS came from UT Austin's earlier work). Recorded in MISSING.md; nothing is changed.
