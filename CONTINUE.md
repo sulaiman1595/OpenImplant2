@@ -31,13 +31,9 @@ The evidence table behind decision 2, kept for reference:
    | B 80 keV on axis, 2e15 / 5e15 (Tian; 5ae) | within 7 % | within 10 %, deep side | 16 A oxide assumed; short lever |
    | B, P, As off axis and near axis, bare (Tian curves; 5v) | about right for boron | better off axis, too deep near axis | - |
 
-## NEW QUESTION FOR THE USER (Phase 5ao, 2026-11-16; not urgent)
-Should preset 'arsenic_weak' also use the arsenic channel stopping now available (hobler_table='imsil',
-Bohmayr's Table 2.5)? Evidence (VALIDATION.md, Phase 5ao): deep tail repaired (1-3 % instead of 11-17 %
-short); top of the low-dose on-axis profiles 12-13 % too shallow; Posselt's five fluences 3 of 5
-within 10 % either way; Cai mixed. Recommendation given: leave the preset as it is and keep the
-stopping as a documented option, or add a second preset; a preset that was announced should not
-change its meaning. Until he answers: nothing changed.
+## Arsenic preset (answered by the user on 2026-11-16)
+'arsenic_weak' stays as it is (default stopping + weak rule). The arsenic channel stopping of Phase 5ao
+(hobler_table='imsil') stays a documented option (README.md), in no preset. Do not ask again.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
