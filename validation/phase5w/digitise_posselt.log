@@ -1,0 +1,12 @@
+fig1a axes: 0 / 500 / 1000 nm at px 205.5 / 433.0 / 661.0 (500 nm tick maps to 499.5 nm); decades 1e15 at 475.5 1e16 at 347.5 1e18 at 90.5; residual of the decade ticks 0.002 decades
+   fig1a_0deg_RT          P 140 keV, [001], 5.94e13 cm^-2, RT: 364 points, 273-1070 nm, 10^18.20 ... 10^16.11; maximum 10^18.20 at 273 nm
+   fig1a_7deg_RT          P 140 keV, 7 deg / 22.5 deg, 6.61e13 cm^-2, RT: 226 points, 257-569 nm, 10^17.93 ... 10^16.13; maximum 10^17.93 at 257 nm
+fig1b axes: 0 / 500 / 1000 nm at px 199.3 / 427.5 / 655.7 (500 nm tick maps to 500.0 nm); decades 1e15 at 1042.5 1e16 at 914.5 1e18 at 657.5; residual of the decade ticks 0.002 decades
+   fig1b_0deg_350C        P 140 keV, [001], 5.77e13 cm^-2, 350 C: 153 points, 484-817 nm, 10^17.84 ... 10^16.49; maximum 10^17.84 at 484 nm
+   fig1b_7deg_350C        P 140 keV, 7 deg / 22.5 deg, 5.42e13 cm^-2, 350 C: 213 points, 275-450 nm, 10^18.10 ... 10^16.48; maximum 10^18.10 at 275 nm
+fig2a axes: 0 / 500 / 1000 nm at px 195.5 / 427.0 / 659.0 (500 nm tick maps to 499.5 nm); decades 1e17 at 482.5 1e18 at 352.0 1e20 at 92.0; residual of the decade ticks 0.002 decades
+   fig2a_0deg_RT          P 140 keV, [001], 4.8e15 cm^-2, RT: 286 points, 318-959 nm, 10^19.67 ... 10^16.91; maximum 10^19.67 at 318 nm
+   fig2a_7deg_RT          P 140 keV, 7 deg / 22.5 deg, 6.71e15 cm^-2, RT: 139 points, 309-376 nm, 10^19.47 ... 10^18.48; maximum 10^19.54 at 329 nm
+fig2b axes: 0 / 500 / 1000 nm at px 190.0 / 421.5 / 653.0 (500 nm tick maps to 500.0 nm); decades 1e17 at 1057.0 1e18 at 927.0 1e19 at 796.5 1e20 at 666.5; residual of the decade ticks 0.001 decades
+   fig2b_0deg_300C        P 140 keV, [001], 5.16e15 cm^-2, 300 C: 167 points, 302-933 nm, 10^20.13 ... 10^18.33; maximum 10^20.13 at 317 nm
+   fig2b_7deg_350C        P 140 keV, 7 deg / 22.5 deg, 5.98e15 cm^-2, 350 C: 273 points, 276-529 nm, 10^20.01 ... 10^17.92; maximum 10^20.16 at 295 nm

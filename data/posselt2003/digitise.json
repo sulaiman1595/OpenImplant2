@@ -1,0 +1,174 @@
+{
+ "source": "Posselt et al., Appl. Phys. Lett. 83, 545 (2003), Figs. 1, 2",
+ "pdf_sha256": "60483b19d50ef4bea61d2403d20e8ce45894ed763d1f6550aa17f75a881bedcd",
+ "curves": {
+  "fig1a_0deg_RT": {
+   "what": "P 140 keV, [001], 5.94e13 cm^-2, RT",
+   "dose": 59400000000000.0,
+   "tilt": 0,
+   "twist": 0,
+   "temperature_K": 300,
+   "seeds": [
+    [
+     560,
+     180
+    ]
+   ],
+   "first": 330,
+   "last": 700,
+   "figure": "fig1a",
+   "points": 364
+  },
+  "fig1a_7deg_RT": {
+   "what": "P 140 keV, 7 deg / 22.5 deg, 6.61e13 cm^-2, RT",
+   "dose": 66100000000000.0,
+   "tilt": 7,
+   "twist": 22.5,
+   "temperature_K": 300,
+   "seeds": [
+    [
+     350,
+     200
+    ]
+   ],
+   "first": 100,
+   "last": 330,
+   "mode": "rows",
+   "figure": "fig1a",
+   "points": 226
+  },
+  "fig1b_0deg_350C": {
+   "what": "P 140 keV, [001], 5.77e13 cm^-2, 350 C",
+   "dose": 57700000000000.0,
+   "tilt": 0,
+   "twist": 0,
+   "temperature_K": 623,
+   "seeds": [
+    [
+     480,
+     730
+    ]
+   ],
+   "first": 420,
+   "last": 600,
+   "figure": "fig1b",
+   "points": 153
+  },
+  "fig1b_7deg_350C": {
+   "what": "P 140 keV, 7 deg / 22.5 deg, 5.42e13 cm^-2, 350 C",
+   "dose": 54200000000000.0,
+   "tilt": 7,
+   "twist": 22.5,
+   "temperature_K": 623,
+   "seeds": [
+    [
+     362,
+     760
+    ]
+   ],
+   "first": 645,
+   "last": 890,
+   "mode": "rows",
+   "figure": "fig1b",
+   "points": 213
+  },
+  "fig2a_0deg_RT": {
+   "what": "P 140 keV, [001], 4.8e15 cm^-2, RT",
+   "dose": 4800000000000000.0,
+   "tilt": 0,
+   "twist": 0,
+   "temperature_K": 300,
+   "seeds": [
+    [
+     400,
+     280
+    ]
+   ],
+   "first": 330,
+   "last": 640,
+   "figure": "fig2a",
+   "points": 286
+  },
+  "fig2a_7deg_RT": {
+   "what": "P 140 keV, 7 deg / 22.5 deg, 6.71e15 cm^-2, RT",
+   "dose": 6710000000000000.0,
+   "tilt": 7,
+   "twist": 22.5,
+   "temperature_K": 300,
+   "seeds": [
+    [
+     378,
+     360
+    ]
+   ],
+   "first": 150,
+   "last": 470,
+   "mode": "rows",
+   "segments": [
+    {
+     "seed": [
+      352,
+      220
+     ],
+     "first": 150,
+     "last": 290
+    }
+   ],
+   "figure": "fig2a",
+   "points": 139
+  },
+  "fig2b_0deg_300C": {
+   "what": "P 140 keV, [001], 5.16e15 cm^-2, 300 C",
+   "dose": 5160000000000000.0,
+   "tilt": 0,
+   "twist": 0,
+   "temperature_K": 573,
+   "seeds": [
+    [
+     560,
+     800
+    ]
+   ],
+   "first": 330,
+   "last": 670,
+   "segments": [
+    {
+     "seed": [
+      400,
+      655
+     ],
+     "first": 330,
+     "last": 520
+    },
+    {
+     "seed": [
+      620,
+      860
+     ],
+     "first": 540,
+     "last": 690
+    }
+   ],
+   "figure": "fig2b",
+   "points": 167
+  },
+  "fig2b_7deg_350C": {
+   "what": "P 140 keV, 7 deg / 22.5 deg, 5.98e15 cm^-2, 350 C",
+   "dose": 5980000000000000.0,
+   "tilt": 7,
+   "twist": 22.5,
+   "temperature_K": 623,
+   "seeds": [
+    [
+     400,
+     890
+    ]
+   ],
+   "first": 640,
+   "last": 1040,
+   "mode": "rows",
+   "figure": "fig2b",
+   "points": 273
+  }
+ }
+}
