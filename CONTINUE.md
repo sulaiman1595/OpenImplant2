@@ -31,7 +31,10 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
 NOTE on decisions 1 and 2 (Phases 5ah / 5ai, 2026-11-16): Herzog's 7 deg panel was always run at one
 assumed wafer rotation (the paper gives none). Checked in Phase 5ai: the conclusion "the default rule
 is too shallow for phosphorus at 1e14-1e15, the weak rule closer" holds at all three rotations tried,
-so it does not hang on that assumption. Herzog's curves hold the stated doses within about 10 %.
+so it does not hang on that assumption. Herzog's curves hold 0.87-1.04 of the stated doses. Of the 12
+combinations run for the 7 deg panel (3 rotations, oxide 0 / 10 A, default / weak rule) none fits all
+three doses; the nearest is rotation 0, weak rule, 10 A oxide: 11 of 13 levels within 10 % (two
+misses at +13 %, middle dose). A fact for decision 1, not a recommendation.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -117,7 +120,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
    DATA WARNING: data/herzog1995/*_sims_lowdose.csv lack the maxima and hold a few stray points near
    the surface (tick marks): good for level depths behind the maximum only. A wrong "30 % dose
    deficit" came from integrating them (Phase 5ah, withdrawn in 5ai). Before integrating or using
-   the top of any digitised curve, look at the overlay near the maximum.
+   the top of any digitised curve, look at the overlay near the maximum. Panel d and the higher
+   doses of b, e, f were not checked for this.
    For a (110) or (111) wafer emulated on the (100) crystal: oxide AND dose passed to implant_si are
    multiplied by cos(tilt in this code) / cos(wafer tilt); depth = projection on the wafer normal
    (validation/phase5ah/supplement.py).

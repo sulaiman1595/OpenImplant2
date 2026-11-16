@@ -527,7 +527,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   the Phase 5r conclusion does not depend on the unstated rotation.
 - The lowest dose fits only at twist 0 (beam in a {110} plane); 18-32 % too shallow at 22.5 and 45
   with any damage setting.
-- No single twist / oxide / rule fits all three doses of panel a.
+- None of the 12 combinations run fits all three doses of panel a; nearest: twist 0, weak rule, 10 A
+  oxide, 11 of 13 levels within 10 % (misses +12.6, +12.9 % at the middle dose).
+- e and f hold 0.90-0.91 of the simulated content: inside the pre-set rule, about 10 % low.
 - Known weakness of the data files: data/herzog1995/*_sims_lowdose.csv do not contain the maxima and
   (b, e, a) hold a few stray points near the surface; use them for level depths behind the maximum
-  only; peak_points.csv has the maxima as read by eye.
+  only; peak_points.csv has the maxima as read by eye. Panel d and the higher doses of b, e, f were
+  not checked.

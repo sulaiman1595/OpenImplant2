@@ -51,5 +51,6 @@ The damage dose of the emulation was not scaled (it must be, like the oxide): re
 to the pre-set table; SIMS integrals against the dose; overlays of the simulated profiles. See
 VALIDATION.md. The pre-set verdicts are those of compare_bef.log.
 Further additions (supplement2.py, cached runs): how well the SIMS levels are defined, concentration
-ratios on the shoulders, window integrals (the SIMS curves hold about 30 % less than the stated dose)
-and a scale sensitivity.
+ratios on the shoulders, window integrals and a scale sensitivity. (The window integrals suggested
+that the SIMS curves hold about 30 % less than the stated dose: WITHDRAWN in Phase 5ai, a digitising
+artefact; the digitised curves lack their maxima.)

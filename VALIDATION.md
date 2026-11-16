@@ -2170,10 +2170,13 @@ depth window (P1, default dose model; the same for oxide 0 and 10 A to 0.01):
 | ADDITION: e, 1.5e13 | 0.87 +- 0.03 | 0.91 |
 | ADDITION: f, 1.3e13 | 0.89 +- 0.02 | 0.90 |
 RESULT by the rule fixed beforehand (S within 0.85-1.15): all six curves of panels a and c AGREE with
-the stated dose. The same check on b, e, f, added afterwards, also agrees (0.90-1.03).
+the stated dose. The same check on b, e, f, added afterwards, also agrees (0.90-1.03); e and f pass
+the rule but sit about 10 % low (0.91 +- 0.03, 0.90 +- 0.02), more than the reading error: a real,
+small deficit or a part of the curve read too low; not pursued. The read points drawn back on the
+figure lie on the SIMS lines (overlays/check_read_points.png: a, b, f lowest dose).
 CORRECTION OF PHASE 5ah: its statement that the SIMS curves of b, e, f hold 1.23-1.39 times less than
 the simulation is withdrawn. Cause: data/herzog1995/b_, e_, f_sims_lowdose.csv start behind the
-maximum (b from 0.032 um, e from 0.038 um, f from 0.027 um) and b and e contain 4 and 9 stray points at
+maximum (b from 0.032 um, e from 0.038 um, f from 0.027 um) and b and e contain 4 and 8 stray points at
 tick marks near the surface; the integral over such a curve misses the maximum. The level depths used
 in Phase 5ah (deepest crossings, all behind the maximum) and its concentration ratios at 1000 A and
 deeper are not affected; its 0.75-scale sensitivity is void. Lesson recorded in CONTINUE.md.
@@ -2189,21 +2192,27 @@ steps; number of levels within 10 % of SIMS (lowest dose: 3 levels; 1.2e14 and 1
 | 22.5 | 10 A | 0 (-20, -26, -23 %) | 0 (-18, -22, -19 %) | 1 | 9 |
 | 45 | 0 | 0 (-22, -32, -32 %) | 0 (-23, -31, -32 %) | 1 | 3 |
 | 45 | 10 A | 0 (-21, -29, -27 %) | 0 (-20, -25, -25 %) | 1 | 8 |
-Statistical errors 0.2-2.7 % (larger only on four entries where a level runs along a flat part:
-15-25 % in the log). Full numbers: twist_scale.log.
+Statistical errors 0.2-2.7 %, except on five entries where a level runs along a flat part (errors of
+15-25 % in the log: ill-defined crossings). Three of them are counted as "within 10 %" for D3 with
+10 A (one at twist 0, two at twist 22.5) and one as outside for D0; without them D3 has 7 against
+D0 2 (twist 0) and 7 against 1 (twist 22.5): the verdict below does not depend on them.
+Full numbers: twist_scale.log.
 RESULT by the rules fixed beforehand:
 - "The weak rule is closer than the default rule at the two higher doses" HOLDS at each of the three
   twists and both oxides: ROBUST. The default rule is 6-35 % too shallow at 1.2e14 and 1.2e15 at
   every twist (1-2 of 10 levels within 10 %). So the Phase 5r / 5u conclusion for panel a does not
   depend on the unstated wafer rotation.
-- Only twist 0 is COMPATIBLE with the lowest-dose curve; at 22.5 and 45 every model is 18-32 % too
+- Of the three twists run, only 0 is COMPATIBLE with the lowest-dose curve; at 22.5 and 45 every model is 18-32 % too
   shallow there, damage model and oxide making no difference (at 1.3e13 the tail off the {110} plane
   is not a damage effect).
 What the numbers show:
-- With the IMSIL phosphorus stopping the measured 7 deg profile at 1.3e13 needs the beam to lie in
-  (or near) a {110} plane, i.e. the wafer tilted towards its flat without rotation: the conventional
-  meaning of "rotate 0". That is a consistency argument, not a statement of the paper.
+- With the IMSIL phosphorus stopping the measured 7 deg profile at 1.3e13 is reproduced with the
+  beam in a {110} plane (tilt towards [011]) and not at 22.5 or 45 deg from it; nothing between 0
+  and 22.5 was run, so how close to the plane it must be is not known. That is a consistency
+  argument, not a statement of the paper.
 - At the weak rule and twist 22.5 / 45 the two higher doses fit (8-9 of 10 with 10 A oxide) while the
   lowest dose does not, and at twist 0 the highest dose fits (5-6 of 6) while the middle dose is
-  9-24 % too deep without oxide: no single (twist, oxide, rule) fits all three doses of panel a.
+  9-24 % too deep without oxide: none of the 12 combinations run (3 twists, 2 oxides, 2 rules) fits
+  all three doses of panel a. The nearest is twist 0, weak rule, 10 A oxide: 11 of 13 levels within
+  10 %, the two misses at +12.6 and +12.9 % (middle dose).
 Nothing is adopted or changed.
