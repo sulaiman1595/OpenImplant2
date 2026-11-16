@@ -32,6 +32,8 @@ def _crystal(a):
             kw[name] = v
     if a.dechanneling != 'partner':
         kw['dechanneling'] = a.dechanneling
+    if a.bf2_damage:
+        kw['bf2_damage'] = a.bf2_damage
     n = int(a.ions)
     if n % a.steps:
         n += a.steps - n % a.steps                      # n_ions must be a multiple of the dose steps
@@ -102,7 +104,7 @@ def main(argv=None):
     r.add_argument('--sequential', action='store_true',
                    help='one thread, random numbers used exactly as TRIM does')
     c = sub.add_parser('crystal', help='implant into (100) silicon: channeling and dose effects')
-    c.add_argument('ion', help='B, P or As (others: give --f-rec and --n-sat, or --no-damage)')
+    c.add_argument('ion', help='B, P or As (others: give --f-rec and --n-sat, or --no-damage); BF2 with --bf2-damage bohmayr')
     c.add_argument('kev', type=float, help='energy in keV')
     c.add_argument('dose', type=float, help='dose in cm^-2, e.g. 1e13')
     c.add_argument('--depth', type=float, required=True, help='thickness of the simulated crystal in A (deeper than the deepest ion)')
@@ -120,6 +122,7 @@ def main(argv=None):
     c.add_argument('--preset', default=None, help="named calibration: boron_imsil (boron), phosphorus_imsil (phosphorus), arsenic_weak (arsenic); see README.md for what each was checked against")
     c.add_argument('--stopping', default=None, help="srim (default), hobler, hobler_srim")
     c.add_argument('--hobler-table', dest='hobler_table', default=None, help='imsil (boron, phosphorus, arsenic); hobler1991, hobler1991_const (boron)')
+    c.add_argument('--bf2-damage', dest='bf2_damage', default=None, help="for ion BF2: source of the damage numbers ('bohmayr'); only the boron atom is followed")
     c.add_argument('--f-rec', dest='f_rec', type=float, default=None)
     c.add_argument('--n-sat', dest='n_sat', type=float, default=None, help='cm^-3')
     c.add_argument('--rho-dechannel', dest='rho_dechannel', type=float, default=None, help='cm^-3 (default 2e22)')

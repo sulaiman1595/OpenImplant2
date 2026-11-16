@@ -247,6 +247,14 @@ def density_setup(z1, m1, correction, charge, bracket, rs0, table=None):
 #   de-channeling: a partner is placed at random with probability
 #       (rho_V + rho_I) / rho_a, 1 above rho_a = 2e22 cm^-3        Hoessinger eq. 3.174, sect. 4.4.4
 RECOMB_SI = {5: (0.139, 4e21), 15: (1.0, 2e22), 33: (2.1, 5e22)}
+# BF2 (Phase 5ar), model "boron with BF2 damage numbers", OFF unless asked for:
+#   the molecule dissociates at the surface and the boron atom starts with E0 m_B / m_BF2 (Tian et al. 1998, sect.
+#   IV-C; Bohmayr, dissertation TU Wien 1995, sect. "Statistisches Modell mit Rekombination": the same split);
+#   only the boron atom is followed; the damage of the two fluorine atoms is contained in the damage numbers
+#   fitted for the molecule: f_rec = 1.2, N_sat = 5e22 cm^-3 (Bohmayr Table 2.6, after Hobler / Simionescu; the IMSIL
+#   manual 2021 has f_rec 1.2 for BF2 as well).  CALIBRATION of another simulator (R5), valid for BF2 only.
+#   (f_rec, N_sat) by source name; the caller must name the source (bf2_damage=...).
+BF2_DAMAGE = {'bohmayr': (1.2, 5e22)}
 RHO_AMORPH = 2e22
 
 # Statistical damage model of UT-MARLOWE 4.0 (Tian et al., SISPAD 1997, pp. 309-312; notes in
@@ -534,7 +542,7 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
                damage=True, f_rec=None, n_sat=None, n_batches=400, threads=None, chunk=64, seed=(0, 0),
                divergence=0.0, damage_model='mcimpl', amorphous_at=None, rho_dechannel=None,
                dechanneling='partner', vacancy_sites=None, amorphous_density=None, prior_damage=None,
-               prior_rule=None, **kw):
+               prior_rule=None, bf2_damage=None, **kw):
     """Implant `dose` (cm^-2) into (100) silicon, optionally through an amorphous SiO2 layer
     of thickness `oxide` (A), with damage accumulation (see RECOMB_SI above).
 
@@ -594,7 +602,30 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     preset (keyword of Setup, passed on): 'boron_imsil' sets the stopping only; 'phosphorus_imsil' and
     'arsenic_weak' (Phase 5an) also set f_rec / n_sat / rho_dechannel / amorphous_density as listed at
     PRESETS above.  Giving one of those arguments together with such a preset is refused.
+    ion='BF2' (Phase 5ar): the boron atom of the molecule is implanted with E0 m_B / m_BF2; `dose` counts
+    molecules = boron atoms; fluorine is not followed and no fluorine profile is produced.  With damage the
+    source of the damage numbers must be named: bf2_damage='bohmayr' (f_rec 1.2, N_sat 5e22, see BF2_DAMAGE);
+    f_rec / n_sat, damage_model other than 'mcimpl' and prior_damage are refused with it.  The result has
+    molecule='BF2', molecule_kev and atom_kev.
     """
+    molecule = None
+    if isinstance(ion, str) and ion.strip().upper() == 'BF2':
+        from . import tcad
+        e_b = tcad.molecule_energies('BF2', energy_kev)['B'][1]
+        if damage:
+            if bf2_damage not in BF2_DAMAGE:
+                raise ValueError("ion='BF2' with damage: name the source of the damage numbers, bf2_damage='bohmayr' "
+                                 "(f_rec 1.2, N_sat 5e22: fitted for the molecule in another simulator, CALIBRATION); "
+                                 "the fluorine atoms are not followed")
+            if f_rec is not None or n_sat is not None or damage_model != 'mcimpl' or prior_damage is not None:
+                raise ValueError("ion='BF2': f_rec / n_sat, damage_model and prior_damage cannot be combined with bf2_damage")
+            f_rec, n_sat = BF2_DAMAGE[bf2_damage]
+        elif bf2_damage is not None:
+            raise ValueError('bf2_damage belongs to damage=True')
+        molecule = dict(molecule='BF2', molecule_kev=float(energy_kev), atom_kev=float(e_b))
+        ion, energy_kev = 'B', e_b
+    elif bf2_damage is not None:
+        raise ValueError("bf2_damage belongs to ion='BF2'")
     pdose = PRESETS.get(kw.get('preset'), {}).get('dose')
     if pdose:
         given = dict(f_rec=f_rec, n_sat=n_sat, rho_dechannel=rho_dechannel, amorphous_density=amorphous_density)
@@ -740,6 +771,8 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
         own = C - C0 if prior_rule == 'continue' else C
         C = C if prior_rule == 'continue' else C0 + C
         extra = dict(frenkel_own=own, frenkel_prior=C0, prior_rule=prior_rule)
+    if molecule is not None:
+        extra.update(molecule)
     return ImplantSiResult(FIN=FINALL, T=np.concatenate(Ts), S=np.concatenate(Ss), dose=float(dose), n_ions=n,
                            oxide=float(oxide), binw=binw, depth_grid=oxide + binw * (np.arange(100) + 0.5),
                            frenkel=C, generated=gen, history=hist, info=st.info, f_rec=f_rec, n_sat=n_sat,

@@ -1,0 +1,6 @@
+# Tian et al. 1998 fig7a, curve sims_8e15 (BF2 65 keV, tilt/rot 1/0; doses 1e13, 5e14, 2e15, 8e15 cm^-2 (boron)); digitised by validation/phase5a/digitise.py
+depth_um,log10_conc,err_depth_um,err_log10
+0.01435,20.6702,0.00101,0.0395
+0.02102,20.8119,0.00101,0.0395
+0.08477,20.8636,0.00101,0.0395
+0.10591,20.2193,0.00101,0.0395

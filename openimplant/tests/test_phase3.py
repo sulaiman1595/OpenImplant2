@@ -445,3 +445,26 @@ def test_hobler_murthy_fig_refuses_incomplete():
     # the set printed in Bohmayr's dissertation (Table 2.5) is the figure reading with f = 0.40 and q = 0
     s = C.simulate_si('As', 50, 0.0, 0.0, 400, thickness=6000.0, stopping='hobler', hobler_table='imsil')
     assert np.array_equal(s.FIN, c.FIN)
+
+
+def test_bf2_boron_equivalent():
+    """Phase 5ar: ion='BF2' is boron at E0 m_B / m_BF2 with the damage numbers named by bf2_damage; refused without"""
+    kw = dict(tilt=7.0, twist=30.0, depth=3000.0, oxide=10.0, n_ions=1600, n_batches=100)
+    with pytest.raises(ValueError):
+        C.implant_si('BF2', 40, 5e14, **kw)                                           # the source must be named
+    with pytest.raises(ValueError):
+        C.implant_si('BF2', 40, 5e14, bf2_damage='bohmayr', f_rec=1.0, n_sat=1e22, **kw)
+    with pytest.raises(ValueError):
+        C.implant_si('B', 9, 5e14, bf2_damage='bohmayr', **kw)
+    from openimplant import tcad
+    e_b = tcad.molecule_energies('BF2', 40.0)['B'][1]
+    assert abs(e_b / 40.0 - 11.009 / (11.009 + 2 * 18.998)) < 1e-3
+    a = C.implant_si('BF2', 40, 5e14, bf2_damage='bohmayr', **kw)
+    b = C.implant_si('B', e_b, 5e14, f_rec=1.2, n_sat=5e22, **kw)
+    assert np.array_equal(a.FIN, b.FIN) and np.array_equal(a.frenkel, b.frenkel)
+    assert a.molecule == 'BF2' and a.molecule_kev == 40.0 and abs(a.atom_kev - e_b) < 1e-12
+    c = C.implant_si('BF2', 40, 5e14, damage=False, **kw)                             # without damage no source is needed
+    d = C.implant_si('B', e_b, 5e14, damage=False, **kw)
+    assert np.array_equal(c.FIN, d.FIN)
+    e = C.implant_si('B', e_b, 5e14, **kw)                                            # plain boron damage differs
+    assert not np.array_equal(a.frenkel, e.frenkel)
