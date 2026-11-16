@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ap (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5aq (2026-11-16).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -42,8 +42,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ap, pushed with its phase
-  branches (latest: `phase5ap2-as30`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5aq, pushed with its phase
+  branches (latest: `phase5aq-tilt-range`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -127,7 +127,11 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
    depth); not specific to the crystal model. Needs another large-tilt or thick-oxide arsenic profile.
    Search of 2026-11-16: none open for arsenic; the Surrey thesis of G. Claudio (2004, open) has boron and
    antimony SIMS against tilt angle (not read: the user was asked whether to fetch the PDF); the MRS paper
-   on arsenic against tilt and rotation is paywalled. README carries the large-tilt limit. Left from that
+   on arsenic against tilt and rotation is paywalled. README carries the large-tilt limit.
+   Phase 5aq (the user allowed the download): Claudio's tables of R_p against tilt (Sb 70 keV, B 10 keV,
+   amorphised Si): antimony follows the simulated tilt dependence within 2-5 %, boron 5-8 % off at 30-45 deg
+   with the MEASURED profiles shallower. So the As 30 keV figure of Bohmayr is more probably the odd one.
+   Left in that thesis: crystalline rows and profile figures (boron and antimony at 0-60 deg into (100) Si). Left from that
    dissertation: the amorphisation chapter (energy-density criterion, Maszara's data; decision 3),
    not read in full; BF2 40 keV (needs molecular ions in the crystal engine).
 1. (FZR-448 done: Phase 5aj.) Next: 1b or 4; or, new, see 3.

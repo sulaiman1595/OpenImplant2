@@ -142,7 +142,9 @@ What each was checked against (run with exactly these options unless a note says
   is 9-24 % too shallow in the tails.
 - **large tilt** (halo / LATID-type implants): checked on ONE profile only (As 30 keV, 1e14, 30 deg, 10 nm oxide), and there
   every setting, the amorphous engine included, is 10-14 % too shallow; the cause is open (VALIDATION.md, Phase 5ap
-  investigation). Treat depths at tilts above about 10 deg as unverified.
+  investigation). Against that, measured ranges in amorphised silicon at 15-45 deg tilt (Phase 5aq: Sb 70 keV, B 10 keV)
+  follow the simulated tilt dependence within 2-8 %, the measured ones being the shallower. Treat depths at tilts
+  above about 10 deg as good to roughly 10 %, not better.
 - **arsenic, optional channel stopping** (Phase 5ao; not part of any preset): `stopping='hobler', hobler_table='imsil'`
   (IMSIL's 1995 arsenic set, from Bohmayr's dissertation). Together with the weak rule (`rho_dechannel=2 * N_SI`)
   it repairs the deep tail (1-3 % instead of 11-17 % short on Posselt's curves) but puts the top of the

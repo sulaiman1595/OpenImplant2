@@ -634,3 +634,11 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - B 5 / 10 keV, bare: 13-30 % too deep against one SIMS curve; a second SIMS of the same implant lies
   deeper; no verdict.
 - No code change.
+
+### Phase 5aq - range against tilt angle (branch phase5aq-tilt-range)
+- Claudio's thesis (Surrey 2004): SIMS R_p at tilt 0-60 deg, Sb 70 keV and B 10 keV in pre-amorphised Si.
+- Amorphous engine: antimony ratios R_p(tilt) / R_p(0) within 2-5 % at 15, 30, 45 deg; boron within 1 % at
+  15 deg, 5-8 % off at 30 and 45 deg (measured falls faster than cos(tilt)).
+- Measured tilted profiles are as shallow as simulated or shallower: no support for "tilted implants
+  come out too shallow here"; the As 30 keV / 30 deg discrepancy of Phase 5ap more probably lies in
+  that figure. No code change.

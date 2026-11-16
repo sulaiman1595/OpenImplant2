@@ -474,3 +474,12 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 - Not found in open form for arsenic. Candidates: the Surrey thesis of G. Claudio (2004, open; SIMS of boron and antimony
   against tilt angle: would test the tilt geometry with boron, not the arsenic / oxide question) - not yet read;
   the MRS Proceedings paper on arsenic profiles against tilt and rotation angles (paywalled) would be the direct test.
+
+## Phase 5aq (2026-11-16)
+- Claudio's thesis: the definition of its R_p (peak or mean) and the surface oxide are not stated; why
+  the measured boron range falls faster than cos(tilt) at 30-60 deg is not explained.
+- Its crystalline rows (B 10 keV and Sb 70 keV at 0-60 deg into (100) Si, 5e14) and its profile figures
+  (6-17 to 6-31, 6-52 to 6-72) are NOT used yet: a possible further comparison for boron at large tilt
+  with the crystal engine (twist not stated in the pages read).
+- As 30 keV at 30 deg (Phase 5ap): still open, now with an independent measurement that supports the
+  tilt handling for a heavy ion.

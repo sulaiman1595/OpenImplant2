@@ -743,3 +743,4 @@ Total files listed below: 589
 | `validation/phase5ap/METRIC.md`, `digitise.py` (+ log), `compare_bohmayr.py` (+ log, json), `addition.py` (+ log) | Phase 5ap: seven SIMS profiles of Bohmayr's dissertation (stated oxide) against the default and the presets |
 | `data/bohmayr1995/*_sims.csv` | the digitised SIMS points (B 5, 10, 40, 280 keV; P 50 keV; As 30, 50 keV) |
 | `validation/phase5ap/as30.py` (+ log), `their_sim.py` (+ log) | Phase 5ap investigation: As 30 keV at 30 deg tilt on the amorphous and the crystal engine, other oxides and tilts |
+| `validation/phase5aq/METRIC.md`, `tilt_range.py` (+ log) | Phase 5aq: range against tilt angle, SIMS tables of Claudio's thesis (Surrey 2004) against the amorphous engine |

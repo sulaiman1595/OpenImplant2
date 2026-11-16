@@ -1,0 +1,19 @@
+Phase 5aq: range against tilt, amorphous engine, 102400 ions; measured R_p from SIMS (Claudio 2004, pre-amorphised wafers)
+
+=== Sb 70 keV into silicon
+   tilt 0: measured R_p 38.0 nm | simulated mean depth 42.7 +- 0.0 nm (+12.4 %) | simulated maximum 40.5 +- 0.1 nm (+6.5 %)
+   tilt | measured R_p, ratio to tilt 0 | simulated mean, ratio (deviation of the ratio) | simulated maximum, ratio (deviation) | cos(tilt) | ions not stopped
+     15 |  35.8 nm, 0.942 |  41.2 nm, 0.966 ( +2.5 %) |  39.0 nm, 0.965 ( +2.4 %) | 0.966 | 0.0 %   agrees
+     30 |  31.9 nm, 0.839 |  37.0 nm, 0.866 ( +3.2 %) |  34.8 nm, 0.859 ( +2.4 %) | 0.866 | 0.0 %   agrees
+     45 |  25.3 nm, 0.666 |  30.2 nm, 0.708 ( +6.3 %) |  28.2 nm, 0.697 ( +4.7 %) | 0.707 | 0.0 %   agrees
+     60 |  16.6 nm, 0.437 |  21.7 nm, 0.508 (+16.2 %) |  19.8 nm, 0.489 (+12.0 %) | 0.500 | 1.2 %
+
+=== B 10 keV into silicon
+   tilt 0: measured R_p 41.7 nm | simulated mean depth 42.4 +- 0.1 nm (+1.8 %) | simulated maximum 42.4 +- 0.3 nm (+1.8 %)
+   tilt | measured R_p, ratio to tilt 0 | simulated mean, ratio (deviation of the ratio) | simulated maximum, ratio (deviation) | cos(tilt) | ions not stopped
+     15 |  39.8 nm, 0.954 |  41.2 nm, 0.972 ( +1.8 %) |  41.0 nm, 0.966 ( +1.2 %) | 0.966 | 3.3 %   agrees
+     30 |  33.5 nm, 0.803 |  37.8 nm, 0.892 (+11.0 %) |  36.7 nm, 0.865 ( +7.6 %) | 0.866 | 5.1 %   DOES NOT AGREE
+     45 |  28.0 nm, 0.671 |  32.9 nm, 0.775 (+15.4 %) |  30.0 nm, 0.707 ( +5.3 %) | 0.707 | 9.6 %   DOES NOT AGREE
+     60 |  17.5 nm, 0.420 |  27.4 nm, 0.646 (+53.8 %) |  22.8 nm, 0.536 (+27.8 %) | 0.500 | 19.4 %
+
+TILT SCALING (15, 30, 45 deg; within 5 % with either definition): does not agree at: B 10 keV 30 deg, B 10 keV 45 deg

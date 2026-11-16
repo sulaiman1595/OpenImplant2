@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5ap; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
+default unless it says so. Last updated 2026-11-16 (after Phase 5aq; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
 
 ## How to read the settings
 - srim = the default stopping (SRIM-2013), right for amorphous targets and off axis.
@@ -72,6 +72,12 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5ap; presets: bo
 | As 30 keV, 1e14, 30 deg tilt | any | 10-14 % too shallow, the same with every setting and with the amorphous engine; matches if run at 7 deg tilt; the dissertation's own simulation at 30 deg is within 3-6 %: open (geometry of the figure, simulator difference, or SIMS depth) | Phase 5ap |
 | B 280 keV, 5e13 | default (the preset refuses above about 150 keV) | within 8 % | Phase 5ap |
 | B 5 and 10 keV, bare | default / boron_imsil | 13-30 % too deep against one SIMS curve; a second SIMS of the same implant lies deeper: no verdict | Phase 5ap |
+
+## Tilt angle, amorphous silicon (Claudio 2004; Phase 5aq)
+| Data | Setting | Result | Where |
+|---|---|---|---|
+| Sb 70 keV, R_p at tilt 15 / 30 / 45 deg relative to tilt 0 | amorphous engine | within 2-5 % (measured slightly shallower) | Phase 5aq |
+| B 10 keV, the same | amorphous engine | 15 deg within 1 %; 30 and 45 deg 5-8 % off (measured falls faster than cos(tilt)) | Phase 5aq |
 
 ## Arsenic in (100) silicon (channel stopping: opt-in since Phase 5ao, hobler_table='imsil'; rows say which stopping)
 | Data | Setting | Result | Where |

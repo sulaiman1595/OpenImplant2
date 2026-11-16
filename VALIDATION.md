@@ -2685,3 +2685,42 @@ What this shows:
   profile is a possible cause, not shown).
 The by-eye remark in the main Phase 5ap text ("the dissertation's own simulation is also too shallow
 in the tail of this figure") is replaced by the numbers above: it is 4-6 % too shallow there.
+
+## Phase 5aq - range against tilt angle: SIMS tables of Claudio's thesis against the amorphous engine (2026-11-16)
+Branch phase5aq-tilt-range; METRIC.md committed before the runs. Data: G. Claudio, PhD thesis, University
+of Surrey 2004, Tables 6-7 and 6-11 (R_p from SIMS on wafers pre-amorphised with Ge; stated accuracy 5 %).
+Amorphous engine, no oxide, 102,400 ions per tilt; statistical errors of the simulated values 0.1-0.3 nm.
+| ion | tilt | measured R_p, ratio to tilt 0 | simulated maximum, ratio | deviation of the ratio | cos(tilt) |
+|---|---|---|---|---|---|
+| Sb 70 keV | 15 | 35.8 nm, 0.942 | 39.0 nm, 0.965 | +2.4 % | 0.966 |
+| | 30 | 31.9, 0.839 | 34.8, 0.859 | +2.4 % | 0.866 |
+| | 45 | 25.3, 0.666 | 28.2, 0.697 | +4.7 % | 0.707 |
+| | 60 (not judged) | 16.6, 0.437 | 19.8, 0.489 | +12 % | 0.500 |
+| B 10 keV | 15 | 39.8, 0.954 | 41.0, 0.966 | +1.2 % | 0.966 |
+| | 30 | 33.5, 0.803 | 36.7, 0.865 | +7.6 % | 0.866 |
+| | 45 | 28.0, 0.671 | 30.0, 0.707 | +5.3 % | 0.707 |
+| | 60 (not judged) | 17.5, 0.420 | 22.8, 0.536 | +28 % | 0.500 |
+(With the mean depth instead of the maximum the boron deviations are larger: +11, +15 %; antimony +3, +6 %.)
+At tilt 0: antimony simulated maximum 40.5 nm against 38.0 (+6.5 %; mean 42.7, +12 %); boron 42.4 against
+41.7 (+1.8 %).
+VERDICT fixed beforehand (ratios within 5 % at 15, 30, 45 deg): antimony AGREES at all three; boron agrees
+at 15 deg and DOES NOT at 30 and 45 deg (+7.6, +5.3 %).
+What the numbers show:
+- The simulated position of the maximum follows cos(tilt) almost exactly (0.965, 0.859-0.865, 0.697-0.707).
+  The measured ranges fall as fast (antimony) or FASTER (boron: 0.80 at 30 deg where cos is 0.87).
+- So where simulation and measurement differ, the measured tilted profiles are SHALLOWER than the
+  simulated ones, by 2-8 %. Nothing in these two data sets says that a tilted implant is deeper
+  than this code gives it.
+- Observation after the result (not in METRIC): the retained doses of the boron table, 4.7, 4.5, 3.7e14
+  of 5e14 at 30, 45, 60 deg (0.94, 0.90, 0.74), compare with the simulated fraction of ions stopped in
+  the target: 0.95, 0.90, 0.81.
+- A ratio below cos(tilt) cannot come from geometry alone; the thesis does not explain it (surface
+  transient of the SIMS in the first 7 nm, the definition of R_p, and the true implant angle are
+  candidates). By the statement fixed beforehand the tilt handling is "in question" for boron at
+  30-45 deg at the level of 5-8 %, in the direction opposite to Phase 5ap.
+Consequence for Phase 5ap (As 30 keV at 30 deg, Bohmayr Fig. 6.24, measured 13 % DEEPER than simulated):
+the heavy ion nearest to arsenic (antimony) confirms the tilt scaling of this code within 2-5 %, and
+both ions say measured tilted profiles are, if anything, shallower. This does not prove what is wrong
+with that figure, but an independent measurement now speaks against "this code makes tilted implants
+too shallow"; the discrepancy more probably lies in that figure (its geometry or its SIMS depth scale)
+or in the dissertation's simulator. Still one profile each way; nothing is changed.
