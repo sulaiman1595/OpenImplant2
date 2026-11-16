@@ -139,7 +139,10 @@ What each was checked against (run with exactly these options unless a note says
   of oxide. HIGHEST DOSE CHECKED: 5e14 off axis, 1.3e14 on axis: below typical source / drain doses.
 - **thick oxide** (Phase 5ap; Bohmayr 1995, 10 nm oxide stated, 7 deg tilt): boron_imsil fits B 40 keV (twist read as 0), arsenic_weak
   fits As 50 keV at 1e14 (2-5 points better than the default), phosphorus_imsil is within 4 % at five of six levels of P 50 keV at 3e14; the default
-  is 9-24 % too shallow in the tails. As 30 keV at 30 deg tilt is 10-14 % too shallow with every setting.
+  is 9-24 % too shallow in the tails.
+- **large tilt** (halo / LATID-type implants): checked on ONE profile only (As 30 keV, 1e14, 30 deg, 10 nm oxide), and there
+  every setting, the amorphous engine included, is 10-14 % too shallow; the cause is open (VALIDATION.md, Phase 5ap
+  investigation). Treat depths at tilts above about 10 deg as unverified.
 - **arsenic, optional channel stopping** (Phase 5ao; not part of any preset): `stopping='hobler', hobler_table='imsil'`
   (IMSIL's 1995 arsenic set, from Bohmayr's dissertation). Together with the weak rule (`rho_dechannel=2 * N_SI`)
   it repairs the deep tail (1-3 % instead of 11-17 % short on Posselt's curves) but puts the top of the
