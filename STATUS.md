@@ -492,10 +492,11 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   +2 % bare to -3 to -6 % through 40 nm.
 
 ### Phase 5ag - boron 35 keV: bare, 40 nm oxide, preamorphised (Park et al. 1991, Figs. 6, 8) (branch phase5ag-park-35kev)
-- Preset: bare 0/0 and both 40 nm cases within 5 %; bare 7/30 17-18 % too shallow two decades below
-  the maximum (and the sign of the oxide effect at 7/30 is wrong at 35 keV): no pass (3 of 4). srim:
-  0 of 4 (9-24 % too shallow).
+- Preset: bare 0/0 within 5 %; through 40 nm within 3-9 %; bare 7/30 11-18 % too shallow two decades
+  below the maximum: no pass (3 of 4). The two ranges exist because Figs. 6 and 8 of the paper label
+  the same pair of curves in opposite ways (MISSING.md); both assignments are given. srim: 0 of 4
+  (9-24 % too shallow).
 - Amorphous engine against the preamorphised profile: +1.4 % at 1e18, -7.3 % at 1e17. Residual
   channeling behind the randomising oxide: preset 87-93 % of the measured size.
-- KNOWN LIMIT of the preset, now seen on two data sets: off-axis (7/30) tails at 15-35 keV fall off
-  too early (Cai: -5 to -10 %; Park 35 keV, lower in the tail: -17 %); not at 80 keV.
+- Open: the bare 7/30 tail at 35 keV (11-18 % short here; Cai's 7/30 curves at 15-35 keV are -5 to -10 %,
+  inside the tolerance); at 80 keV it fits.

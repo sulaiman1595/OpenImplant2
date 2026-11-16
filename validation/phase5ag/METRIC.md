@@ -18,6 +18,9 @@ level on its falling side.
   0.697 / 0.726 against 0.694 / 0.724, 40 nm 0/0 at 3e17 0.544 against 0.529 um. So a depth read from
   these figures is good to about 1 % for some curves and 3-6 % for others (drafting of the figures).
   A first reading of Fig. 6 had the solid and dotted curves exchanged; it was corrected on the overlay.
+  (Found AFTER the comparison: the 6 % is not drafting scatter. Fig. 8's "40 nm oxide" curve coincides
+  with the curve Fig. 6 labels bare 7/30; the two figures contradict each other. VALIDATION.md gives
+  both assignments; the pre-set result above uses the Fig. 6 labels.)
 
 ## Simulations and quantities
 As Phase 5af: implant_si('B', 35, 1e14, tilt, twist, oxide 0 or 400 A, default damage model), 102,400

@@ -49,8 +49,9 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 - Boron through screen oxides (Park 1991, 80 keV, 1e14, 0-40 nm thermal oxide, 0/0 and 7/30; Phase 5af):
   with the preset all eight curves within 5.6 %: the one complete pass on data with a STATED surface
   layer; srim fits one of eight.
-  At 35 keV (Phase 5ag): bare 0/0 and through 40 nm within 5 %; bare 7/30 17-18 % too shallow low in the
-  tail (no pass). Amorphous engine against preamorphised Si at 35 keV: +1 %, -7 %.
+  At 35 keV (Phase 5ag): bare 0/0 within 5 %, through 40 nm within 3-9 %, bare 7/30 11-18 % too shallow
+  low in the tail (no pass; ranges because two figures of the paper label two curves in opposite
+  ways). Amorphous engine against preamorphised Si at 35 keV: +1 %, -7 %.
 - Boron in crystalline Si: preset='boron_imsil' (the user's choice) fits low-dose profiles within
   about 10 % at 15-150 keV on and off axis (Cai, Hobler 1990, Tian), and at 5 keV if the oxide was
   16 A (Phase 5x); slightly shallow at 15-17 keV (-6 to -14 %). High dose: the statistical dose model
@@ -99,13 +100,11 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
 ## Next steps (start at the top)
-1. Park et al. 1991, Fig. 1 only is left (15-80 keV at 7/30, bare against 22.5 nm oxide: crowded,
-   noisy tails). Would test the new finding of Phase 5ag at 15 and 50 keV: the preset's off-axis
-   (7/30) tail on BARE silicon at 35 keV is 17-18 % too shallow two decades below the maximum.
-1b. That finding itself: off-axis tails at 15-35 keV fall off too early with the preset (Cai 7/30:
-   -5 to -10 %; Park 35 keV: -17 %), not at 80 keV. Ideas, none tried: compare the three boron
-   parameter sets on this case; the effect of pmax / simultaneous collisions on feeding the
-   channels from a 7/30 beam; a twist-angle scan (planar channeling) around 30 deg.
+1. Herzog et al. 1995, the panels not yet digitised (see 2 below): do this first.
+1b. Park et al. 1991: Fig. 1 is left (15-80 keV at 7/30, bare against 22.5 nm oxide: crowded, noisy).
+   Open from Phase 5ag: the bare 7/30 profile at 35 keV is 11-18 % too shallow with the preset two
+   decades below its maximum; the range comes from Figs. 6 and 8 of the paper labelling the same two
+   curves in opposite ways (MISSING.md; J. Electrochem. Soc. 138, 2107 (1991) would settle it).
 2. Herzog et al. 1995, the panels not yet digitised: b ((110) wafer at 38 deg), e ((111) plane), f
    ([211]); phosphorus 25 keV, three doses; tests planar and minor-axis channeling with the IMSIL P set.
 3. FZR-448 (Posselt et al., "Multiple implantations into Si", pp. 29-32 of HZDR-Publications-1013): B
@@ -123,6 +122,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 - Simionescu et al., NIM B 100, 483 and B 106, 47 (1995): IMSIL arsenic and boron numbers.
 - * S. Tian's Ph.D. thesis (UT Austin 1997), Tian et al. IEDM 1996, Klein et al. TED 39, 1614 (1992):
   the KADM quench step. The user looked and could not find them.
+- Park, Klein, Tasch, Ziegler, J. Electrochem. Soc. 138, 2107 (1991): the journal version of the
+  screen-oxide work; would settle the Fig. 6 / Fig. 8 labelling (Phase 5ag).
 - Klein, Park, Tasch, IEDM 1990, 745 / Appl. Phys. Lett. 57, 2701 (1990) (page 1 only held): would
   say how the UT Austin <110> boron samples were oriented (the sqrt 2 question of Phase 5ac); if it
   arrives complete, read it for that first.

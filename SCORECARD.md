@@ -38,8 +38,8 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5ag).
 | the same | preset + weak rule | every level within 10 %, deep side at the upper levels | Phase 5ae |
 | screen-oxide trends, 1e14 (Park 1991) | default | all five stated trends reproduced (signs, not magnitudes) | Phase 5i |
 | 80 keV, 1e14, bare and through 10 / 20 / 40 nm of thermal oxide (stated), 0/0 and 7/30 (Park 1991 Figs. 2, 3) | preset | all eight curves within 6 %; oxide-induced shift 119 % (0/0) and 86 % (7/30) of the measured size (srim: one curve of eight, 30-35 % of the shift) | Phase 5af |
-| 35 keV, 1e14: bare 0/0, through 40 nm oxide at 0/0 and 7/30 (Park 1991 Fig. 6) | preset | within 5 % (srim: 9-24 % too shallow) | Phase 5ag |
-| 35 keV, 1e14: bare at 7/30, two decades below the maximum (Park 1991 Fig. 6) | preset | 17-18 % too shallow: NOT understood | Phase 5ag |
+| 35 keV, 1e14: bare 0/0; through 40 nm oxide at 0/0 and 7/30 (Park 1991 Fig. 6) | preset | bare 0/0 within 5 %; through oxide within 3-9 % (srim: 9-24 % too shallow) | Phase 5ag |
+| 35 keV, 1e14: bare at 7/30, two decades below the maximum (Park 1991 Fig. 6) | preset | 11-18 % too shallow (range: two figures of the paper label the curves in opposite ways) | Phase 5ag |
 
 ## Phosphorus in (100) silicon
 | Data | Setting | Result | Where |

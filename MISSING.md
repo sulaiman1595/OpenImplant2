@@ -340,3 +340,11 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   SIMS samples had cannot be read from the papers held (the data are from UT Austin; the original
   description may be in Klein, Park, Tasch, IEDM 1990 / Appl. Phys. Lett. 57, 2701 (1990), of which
   only page 1 is held).
+
+## Phase 5ag (2026-11-16)
+- Park et al. 1991: Fig. 6 labels the thick solid curve "40 nm oxide" and the inner dotted curve
+  "bare silicon, 7/30"; Fig. 8, said in the text to show the through-oxide profile of Fig. 6, labels
+  as "40 nm oxide" a curve that coincides with that dotted curve (within 0.003 um at four levels) and
+  not with the solid one (0.02 um shallower). One figure has the two labels exchanged; which, cannot
+  be read from the paper. Would be settled by the journal version (Park, Klein, Tasch, Ziegler,
+  J. Electrochem. Soc. 138, 2107 (1991), their ref. [2]), not held.

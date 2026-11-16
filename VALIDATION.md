@@ -2007,12 +2007,29 @@ Depth error at 1e17, 3e16 against the Fig. 6 readings:
 | bare, 7/30 | 3718, 4134 | -23.5, -22.9 % | -18.4 +- 0.5, -17.0 +- 1.3 % |
 | 40 nm oxide, 0/0 | 3411, 3900 | -8.5, -12.6 % | -1.4, -2.9 % (fits) |
 | 40 nm oxide, 7/30 | 3411, 3900 | -10.5, -13.7 % | -3.1, -3.1 % (fits) |
-RESULT by the rule fixed beforehand: no candidate passes. The preset fits three of the four cases
-and is 17-18 % too shallow on the bare 7/30 profile; srim fits none. Sensitivity rows: with a 16 A
-native oxide on the bare wafers the preset's bare 7/30 error is -15.7, -14.4 %; with 0.5 deg divergence
+RESULT by the rule fixed beforehand (curves assigned as Fig. 6 labels them): no candidate passes. The
+preset fits three of the four cases and is 17-18 % too shallow on the curve labelled bare 7/30; srim
+fits none. Sensitivity rows: 16 A native oxide on the bare wafers: -15.7, -14.4 %; 0.5 deg divergence:
 -18.5, -17.3 %; the other three cases still fit.
-Against the Fig. 8 reading of the 40 nm curve (6 % deeper than the Fig. 6 reading) the preset is 7-9 %
-too shallow, srim 6-19 %.
+
+THE TWO FIGURES OF THE PAPER CONTRADICT EACH OTHER (found after the result was seen; no simulation
+involved). The text says Fig. 8 shows "the profile of boron implanted through a completely randomizing
+oxide (in Figure 6)". But the solid "40 nm oxide" curve of Fig. 8 is NOT the solid curve of Fig. 6: it
+starts at the surface, has its maximum near 0.17 um, and reads 0.259 / 0.314 / 0.363 / 0.415 um at 1e18 /
+3e17 / 1e17 / 3e16, which is the DOTTED inner curve of Fig. 6 (labelled bare, 7/30: 0.260 / 0.311 / 0.364-
+0.372 / 0.413 um) to within 0.003 um. The thick solid curve of Fig. 6 (labelled 40 nm oxide; it starts at
+the oxide interface, maximum near 0.14 um) reads 0.241 / 0.296 / 0.341 / 0.385-0.395 um, 0.02 um shallower
+everywhere. So one of the two figures has its labels exchanged for these two curves, and the paper
+does not let one decide which. Both assignments, preset stopping, nominal row:
+| | assignment A (Fig. 6 labels) | assignment B (Fig. 8 label) |
+|---|---|---|
+| through 40 nm oxide, 1e17 / 3e16 | SIMS 3411 / 3900 A: -1 to -3 % (fits) | SIMS 3625 / 4149 A: -7 to -9 % (fits) |
+| bare, 7/30, 1e17 / 3e16 | SIMS 3718 / 4134 A: -18, -17 % | SIMS 3411 / 3900 A: -11, -12 % |
+| oxide shift at 7/30, D(40 nm) - D(bare) at 1e17 | SIMS -307 A, simulation +271 A: opposite sign | SIMS +214 A, simulation +271 A: same sign |
+| bare, 0/0 | -2, -5 % (fits) | the same |
+Under either assignment the preset fits three of the four cases and misses the bare 7/30 profile, by
+17-18 % (A) or 11-12 % (B); srim is 9-24 % too shallow throughout. Nothing is adopted.
+Against the Fig. 8 reading of its solid curve the preset is 7-9 % too shallow, srim 6-19 %.
 Reported:
 - Preamorphised silicon (Fig. 8), amorphous engine: 2183 +- 3 A at 1e18 (SIMS 2153; +1.4 %), 2471 +- 5 A
   at 1e17 (SIMS 2667; -7.3 %). The second check of the amorphous engine against a measured profile
@@ -2022,16 +2039,13 @@ Reported:
 - Through 40 nm the simulated 0/0 and 7/30 profiles differ by 56 +- 56 A (preset) and 66 +- 27 A (srim)
   at 1e17: "almost identical", as the paper says.
 What the numbers show:
-- With the preset, boron at 35 keV through 40 nm of oxide and on axis into bare silicon is within
-  5 %, as at 80 keV (Phase 5af); the default stopping is 9-24 % too shallow.
-- The bare 7/30 profile at 35 keV is the exception: two decades below the maximum the simulated tail
-  is 17-18 % too shallow, and the SIGN of the oxide effect is wrong there: measured, the bare 7/30
-  profile is 0.03 um DEEPER than the profile through 40 nm; simulated (preset), 0.03 um shallower.
-  The reading uncertainty of that curve (an arrow crosses it: 0.008 um, 2 %) does not cover it. The
-  same direction, smaller, is in earlier off-axis results at these energies: Cai 35 keV 7/30 (1e13)
-  -5, -7, -10 % going down the tail, Cai 15 keV 7/30 -8 % at the deepest level (Phase 5k). So the
-  preset's off-axis tails at 15-35 keV fall off too early, more so the further down the tail;
-  at 80 keV (Phase 5af) they do not.
-- Not explained. Candidates that this phase cannot separate: ions scattered into channels from a
-  7/30 beam (the feeding of the tail), the unstated native oxide (16 A makes it 3 points better),
-  planar channeling at 7/30.
+- With the preset, boron at 35 keV on axis into bare silicon is within 5 %, and through 40 nm of
+  oxide within 3 % (assignment A) or 9 % (B); the default stopping is 9-24 % too shallow.
+- The bare 7/30 profile at 35 keV, two decades below its maximum, is 11-18 % too shallow with the
+  preset, depending on which figure's labels are right. Whether the oxide makes the 7/30 profile
+  deeper or shallower at 35 keV cannot be read from the paper, so "the sign of the oxide effect"
+  is not a finding. (Earlier off-axis results at 15-35 keV, Cai 7/30 at 1e13: -5 to -10 % going down
+  the tail, inside the tolerance.)
+- The same kind of inconsistency between figures, smaller, at 80 keV: the 40 nm 0/0 curve reads
+  0.529 um at 3e17 in Fig. 2 and 0.544 um in Fig. 7. It does not change Phase 5af (the preset stays
+  within about 8 % either way).
