@@ -1,0 +1,10 @@
+BF2, model A, boron_imsil, 7/30: maximum of C / N_Si and thickness (nm) at C >= f N_Si; measured RBS / reflectometry
+65 keV  5e14 | measured 80 / 80 nm | maximum C / N_Si 0.24 | f = 0.10: 75.0 nm | f = 0.15: 64.4 nm | f = 0.20: 52.5 nm
+65 keV  2e15 | measured 90 / 103 nm | maximum C / N_Si 0.67 | f = 0.10: 95.7 nm | f = 0.15: 90.5 nm | f = 0.20: 86.2 nm
+65 keV  8e15 | measured 100 / 120 nm | maximum C / N_Si 0.99 | f = 0.10: 108.8 nm | f = 0.15: 105.2 nm | f = 0.20: 102.4 nm
+35 keV  5e14 | measured 40 / - nm | maximum C / N_Si 0.26 | f = 0.10: 43.7 nm | f = 0.15: 37.1 nm | f = 0.20: 30.2 nm
+35 keV  8e15 | measured 70 / 70 nm | maximum C / N_Si 0.99 | f = 0.10: 68.0 nm | f = 0.15: 65.2 nm | f = 0.20: 63.0 nm
+15 keV  5e14 | measured - / 27 nm | maximum C / N_Si 0.26 | f = 0.10: 21.2 nm | f = 0.15: 17.3 nm | f = 0.20: 13.7 nm
+15 keV  8e15 | measured - / 45 nm | maximum C / N_Si 0.99 | f = 0.10: 35.7 nm | f = 0.15: 34.0 nm | f = 0.20: 32.6 nm
+
+points within 10 %% (or 2 nm): f = 0.10: 9 of 11; f = 0.15: 5 of 11; f = 0.20: 2 of 11

@@ -57,8 +57,8 @@ def _crystal(a):
                      "presets: boron_imsil, phosphorus_imsil, arsenic_weak")
     if getattr(r, 'molecule', None) == 'BF2':
         notes.append('BF2: only the boron atom is followed, at %.2f keV (%.1f %% of the energy); the dose counts boron atoms; NO fluorine profile; '
-                     'the damage numbers are a CALIBRATION of another simulator; amorphous layers for BF2 come out too thin, '
-                     '10-49 %% against measurements (VALIDATION.md, Phases 5ar, 5as)' % (r.atom_kev, 100 * r.atom_kev / r.molecule_kev))
+                     'the damage numbers are a CALIBRATION of another simulator; amorphous layers for BF2 come out mostly too thin with the default '
+                     'criterion, by up to 49 %% (VALIDATION.md, Phases 5ar, 5as)' % (r.atom_kev, 100 * r.atom_kev / r.molecule_kev))
     if a.dechanneling != 'partner' or a.rho_dechannel is not None:
         notes.append('de-channeling option in use: not an adopted default (VALIDATION.md, Phases 5r-5x)')
     summ = {'engine': 'openimplant crystal ((100) Si, statistical dose model)',

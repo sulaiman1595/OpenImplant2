@@ -80,7 +80,7 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5as; presets: bo
 | the same, 8e15 (one level, 4 points) | model A + boron_imsil | +5 % | Phase 5ar |
 | BF2 40 keV, 5e13, 7 / 63, 10 nm oxide (Bohmayr) | model A + boron_imsil | 12-15 % too shallow at three levels; boron alone, or model A with the weak rule, fits | Phase 5ar |
 | BF2 65 keV, 1e13, 1 / 0 (Tian) | any | no fit: 26-33 % low at 60 nm bare, 27-37 % high with 16 A oxide | Phase 5ar |
-| BF2 amorphous-layer thickness, 15-65 keV, 5e14-8e15 (Tian Fig. 8, 11 points) | model A + boron_imsil, default criterion | too thin: 25-49 % at 5e14, 10-28 % at 15 and 35 keV; within 4 % of RBS only at 65 keV, 2e15-8e15; 2 of 5 RBS and 0 of 6 reflectometry points fitted | Phase 5as |
+| BF2 amorphous-layer thickness, 15-65 keV, 5e14-8e15 (Tian Fig. 8, 11 points) | model A + boron_imsil, default criterion | too thin: 25-49 % at 5e14, 10-28 % at 15 and 35 keV; within 4 % of RBS only at 65 keV, 2e15-8e15; 2 of 5 RBS and 0 of 6 reflectometry points fitted (one more of each but for 0.2 nm of rounding). With the criterion 0.1 N_Si instead (addition): 9 of 11 | Phase 5as |
 
 ## Tilt angle, amorphous silicon (Claudio 2004; Phase 5aq)
 | Data | Setting | Result | Where |

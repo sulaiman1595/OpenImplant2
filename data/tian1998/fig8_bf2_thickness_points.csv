@@ -2,7 +2,7 @@
 # read by eye on the 300 dpi page image validation/phase5a/pages/page10.png; symbol centres in page px
 # axes: thickness 0 nm at y 1433 (frame line), 140 nm at y 984 (frame line): 3.207 px / nm; dose 1e14 at x 1537 (frame line), 315.6 px per decade
 # reading uncertainty about 3 px = 1 nm, taken as 2 nm (3 nm where a circle and a triangle overlap)
-# cross-check with panel (a) of the same figure (thickness against energy): the same eleven points appear there at the same heights
+# cross-check by eye with panel (a) of the same figure (thickness against energy): nine of the eleven points appear there at the same heights (panel (a) has no 2e15 points)
 # tilt / rotation: panel (a) labels 8e15 as 7/30 and 5e14 as "1/0 and 7/30"; for 2e15 it is not stated
 energy_keV,dose_cm2,technique,thickness_nm,reading_err_nm,px_x,px_y,note
 65,5e14,RBS,80,3,1758,1176,circle and triangle overlap

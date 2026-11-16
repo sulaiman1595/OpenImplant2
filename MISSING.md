@@ -502,8 +502,9 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 - Not compared: amorphous-layer thickness for BF2 (Tian Figs. 7(b), 8).
 
 ## Phase 5as (2026-11-16)
-- BF2 amorphous layers with model A are too thin (10-49 %), most at low dose and low energy. Model A
-  has no fluorine trajectories, so it cannot place the fluorine damage; model B is not coded.
+- BF2 amorphous layers with model A and the code's criterion are too thin (up to 49 %), most at low dose
+  and low energy; with the criterion 0.1 N_Si they fit at 35 and 65 keV and stay 21 % too thin at 15 keV.
+  Which of amount (criterion, f_rec) and placement (fluorine not followed) is right is not settled.
 - Tian Fig. 8: tilt / rotation of the 2e15 points and the oxide are not stated; the two techniques
   differ by 13-20 nm at 65 keV.
 - Not used: Fig. 7(b) (RBS damage profiles of BF2 65 keV), which has the normalisation problem noted in

@@ -660,5 +660,8 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Model A against Tian's eleven measured points: fitted 2 of 5 RBS points and 0 of 6 reflectometry
   points with the code's criterion. Layers too thin: 25-49 % at 5e14, 10-28 % at 15 and 35 keV; right
   only at 65 keV, 2e15-8e15, against RBS.
-- Boron alone gives no layer anywhere: the layers come from the fluorine.
-- Opposite sign to arsenic (too thick), so not a matter of the amorphisation criterion.
+- Addition: at 5e14 the damage reaches only 0.24-0.26 N_Si; with the criterion 0.1 N_Si (Tian's own) nine of
+  eleven points fit (15 keV stays 21 % too thin). So mostly the amount of damage against the threshold.
+- One pre-set count turns on 0.2 nm of rounding (35 keV, 8e15: 69.8 read, 70 listed).
+- "Boron alone gives no layer" is forced (its N_sat 4e21 is below every threshold); it shows nothing.
+- Arsenic wanted about 0.4, BF2 about 0.1: a single criterion cannot serve both (the user's decision 3).

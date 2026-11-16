@@ -150,8 +150,9 @@ What each was checked against (run with exactly these options unless a note says
   numbers fitted for the molecule; the dose counts boron atoms; fluorine is not followed (no fluorine profile).
   Checked on two data sets only: 65 keV at 1 / 0 on a bare surface, 5e14-2e15: 3-10 % too deep (without the fluorine
   damage 28-41 %); 40 keV at 7 / 63 through 10 nm oxide, 5e13: 12-15 % too shallow (there plain boron at the reduced
-  energy fits). Other tilts: not checked. Amorphous layers for BF2 come out TOO THIN (Phase 5as: 25-49 % at 5e14, 10-28 % at 15-35 keV;
-  right only at 65 keV and 2e15-8e15): do not rely on them.
+  energy fits). Other tilts: not checked. Amorphous layers for BF2 come out mostly TOO THIN with the default criterion (Phase 5as: 25-49 % at 5e14,
+  10-28 % at 15-35 keV; right only at 65 keV and 2e15-8e15); with `amorphous_density=1e22` (0.1 of the atom density in
+  pairs, Tian's criterion) nine of eleven measured points are within 10 %. Do not rely on the default there.
 - **arsenic, optional channel stopping** (Phase 5ao; not part of any preset): `stopping='hobler', hobler_table='imsil'`
   (IMSIL's 1995 arsenic set, from Bohmayr's dissertation). Together with the weak rule (`rho_dechannel=2 * N_SI`)
   it repairs the deep tail (1-3 % instead of 11-17 % short on Posselt's curves) but puts the top of the

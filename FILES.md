@@ -748,3 +748,4 @@ Total files listed below: 589
 | `data/tian1998/fig7a_*.csv`, `fig7a.json`; `data/bohmayr1995/BF2_40_sims.csv` | digitised BF2 SIMS curves (boron concentration) |
 | `validation/phase5as/METRIC.md`, `thickness_bf2.py` (+ thickness_bf2.log, check_points.log, json) | Phase 5as: BF2 amorphous-layer thickness (model A) against Tian's measured points |
 | `data/tian1998/fig8_bf2_thickness_points.csv` | the eleven measured BF2 layer thicknesses of Tian's Fig. 8 |
+| `validation/phase5as/addition.py` (+ log) | Phase 5as addition: amount of damage and the criterion 0.1 N_Si |

@@ -2796,18 +2796,37 @@ FITTED by the rule fixed beforehand (within 10 % or the reading uncertainty): cr
 points, 0 of 6 reflectometry points; 0.3 and 0.4: 1 of 5 and 0 of 6. (35 keV, 8e15 misses by a hair: 63.0
 against 70 with a tolerance of 7.) Sensitivity: 5e14 at 1/0 instead of 7/30 changes the thickness by
 less than 1 nm.
+One count turns on rounding: the 35 keV, 8e15 point is listed as 70 nm and reads 69.8 on the image; with
+69.8 it would pass (3 of 5 RBS, 1 of 6 reflectometry). The difference is 0.2 nm against a reading
+uncertainty of 3 nm.
+ADDITION after the result was seen (addition.py): the amount of damage, and the criterion 0.1 N_Si (the
+amorphisation level of Tian's own Table I):
+| energy, dose | measured (RBS / refl.) | maximum C / N_Si | thickness at 0.10 | at 0.15 | at 0.20 |
+|---|---|---|---|---|---|
+| 65 keV, 5e14 | 80 / 80 nm | 0.24 | 75.0 nm | 64.4 | 52.5 |
+| 65 keV, 2e15 | 90 / 103 | 0.67 | 95.7 | 90.5 | 86.2 |
+| 65 keV, 8e15 | 100 / 120 | 0.99 | 108.8 | 105.2 | 102.4 |
+| 35 keV, 5e14 | 40 / - | 0.26 | 43.7 | 37.1 | 30.2 |
+| 35 keV, 8e15 | 70 / 70 | 0.99 | 68.0 | 65.2 | 63.0 |
+| 15 keV, 5e14 | - / 27 | 0.26 | 21.2 | 17.3 | 13.7 |
+| 15 keV, 8e15 | - / 45 | 0.99 | 35.7 | 34.0 | 32.6 |
+With 0.10 nine of the eleven points are within 10 % (the two 15 keV points stay 21 % too thin); with
+0.15 five; with 0.20 two. (Not a pre-set verdict.)
 What the numbers show:
-- Model A makes the BF2 layers TOO THIN almost everywhere: 25-49 % at 5e14, 10-28 % at 35 and 15 keV at
-  8e15; only the 65 keV points at 2e15 and 8e15 agree with RBS (-4, +2 %). Against reflectometry it is
-  10-49 % too thin at every point.
-- The deficit grows towards low dose and low energy, i.e. where the layer has just formed. A stricter
-  criterion (0.3, 0.4) makes it worse: at 5e14 no layer forms at all.
-- Without the fluorine damage (boron alone) no layer forms at any of the seven conditions: the layers
-  are made by the fluorine, and model A represents it only as a multiplier on the boron cascade.
-- This is the opposite sign to arsenic (Phase 5z: 11-17 % too thick with the same criterion), so the
-  amorphisation criterion cannot be the common cause.
-- Where the damage of the two fluorine atoms is deposited (each carries 39 % of the energy, the boron
-  atom 22 %) is exactly what model A leaves out. That makes layer thickness, unlike the boron
-  profile of Phase 5ar, a quantity on which following the fluorine (model B) should matter; this is
-  an expectation, not shown.
+- With the code's criterion (0.2 N_Si) model A makes the BF2 layers too thin: 25-49 % at 5e14, 10-28 % at
+  35 and 15 keV at 8e15; only the 65 keV points at 2e15 and 8e15 agree with RBS (-4, +2 %).
+- The cause is mostly the AMOUNT of damage against the threshold, not its place: at 5e14 the damage
+  reaches only 0.24-0.26 N_Si, just above the criterion, so the layer edge is very sensitive to it;
+  with the criterion 0.1 (Tian's own) the 35 and 65 keV points all fit. Phase 5ar points the same way:
+  at these doses the boron profiles were 3-10 % too deep, i.e. slightly too little damage.
+- The 15 keV points stay 21 % too thin at every criterion tried: there the place of the damage (the
+  fluorine atoms are not followed) or the surface may matter; not shown.
+- "Boron alone" gives no layer anywhere, but that is forced by the model: boron's own N_sat is 4e21,
+  below every threshold tried, so no dose could give one. It shows nothing about the fluorine.
+- Arsenic (Phase 5z) came out 11-17 % too THICK with 0.2 and wanted about 0.4; BF2 wants about 0.1. A
+  change of the criterion moves both the same way, so it cannot fix both: the amorphisation
+  criterion as one number for all species is not supported by these two data sets. (Relevant to
+  the user's open decision; nothing is decided here.)
+- Whether following the fluorine atoms (model B) would change the thickness is not shown; after the
+  addition the thickness is weaker evidence for it than it first looked (only the 15 keV points).
 Nothing is changed. The command line's BF2 note now says that the printed layers are too thin.

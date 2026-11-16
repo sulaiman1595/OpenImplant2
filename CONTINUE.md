@@ -139,8 +139,10 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 0d. BF2 (Phase 5ar, the user's choice: model A only, option not preset): DONE. implant_si('BF2', ..., bf2_damage=
    'bohmayr'). Fits Tian's 5e14 and 2e15 curves (needed there), too strong on Bohmayr's 5e13 curve, Tian 1e13
    fits with nothing (oxide). Open for the user: build model B (fluorine followed)?
-   Phase 5as: BF2 amorphous layers with model A are too thin (25-49 % at 5e14; 2 of 11 points fitted); boron alone
-   makes no layer: the layer thickness is the quantity on which model B should matter (expectation).
+   Phase 5as: BF2 amorphous layers with model A and the default criterion are too thin (25-49 % at 5e14; 2 of 11
+   points fitted, 4 but for 0.2 nm of rounding); with the criterion 0.1 N_Si 9 of 11 fit (addition). So it is
+   mostly the amount of damage against the threshold; only the 15 keV points (21 % thin) may speak for model B.
+   For decision 3: arsenic wanted about 0.4, BF2 about 0.1: no single criterion serves both.
 1. (FZR-448 done: Phase 5aj.) Next: 1b or 4; or, new, see 3.
 1b. Park et al. 1991: Fig. 1 is left (15-80 keV at 7/30, bare against 22.5 nm oxide: crowded, noisy).
    Open from Phase 5ag: the bare 7/30 profile at 35 keV is 11-18 % too shallow with the preset two
