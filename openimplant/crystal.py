@@ -508,6 +508,41 @@ def simulate_si(ion, energy_kev, tilt=0.0, twist=0.0, n_ions=2000, thickness=1.0
     return CrystalResult(FIN, T, S, n, chunk, time.perf_counter() - t0, numba.get_num_threads(), st.thickness, st.info)
 
 
+# Critical damage-energy-density (CED) criterion for amorphisation (Phase 5au), OFF unless asked for
+# (amorphous_layers(criterion='energy')).  W. Bohmayr, dissertation TU Wien 1995, chapter 5 (text, eqs. 5.1-5.5 and
+# Tables 5.1, 5.2 read; https://www.iue.tuwien.ac.at/phd/bohmayr/node94.html ff.), after Maszara and Rozgonyi:
+#   a depth is amorphous when  dose x e_d(z) >= e_c(z, T)                                          (eq. 5.1)
+#   e_d(z): nuclear energy transferred by the ions per atom and unit dose (the kernel's tally T[1])
+#   e_c(z, T) = e_c0 (1 - exp(E_act(z) (T - T_inf(z)) / (2 k T T_inf(z))))^-2,  e_c0 = 12 eV/atom  (eq. 5.2)
+#   T_inf(z) = T_inf,max (e_d(z) / e_d,max)^e_T ;  E_act(z) = E_act,min (e_d,max / e_d(z))^e_E     (eqs. 5.3, 5.4)
+#   at another ion energy T_inf,max scales with (e_d,max / e_d,max at the reference energy)^e_T    (eq. 5.5)
+# Table 5.1: Z1 -> (reference energy keV, E_act,min eV, T_inf,max K);  Table 5.2 (silicon ions only; the
+# dissertation uses it for every ion): e_E = 0.63, e_T = 0.31.  CALIBRATION of another simulator (R5).
+# At T >= T_inf(z) no dose amorphises that depth.
+CED_EC0 = 12.0
+CED_TABLE = {5: (40.0, 0.077, 305.0), 14: (300.0, 0.120, 426.0), 15: (40.0, 0.090, 437.0), 33: (120.0, 0.120, 600.0)}
+CED_EE, CED_ET = 0.63, 0.31
+K_BOLTZMANN_EV = 8.617333e-5
+# e_d,max at the reference energies, eV per A and ion, computed with THIS code (validation/phase5au/reference.py:
+# 7 / 30, bare surface, no damage, default stopping, 25,600 ions): a choice of this code, needed by eq. 5.5
+# because the dissertation's own values are not printed.
+CED_EDMAX_REF = {5: 10.11, 14: 32.22, 15: 86.30, 33: 235.9}       # validation/phase5au/reference.log (+- 0.2, 0.1, 0.7, 1.5)
+
+
+def ced_threshold(ed_rel, e_act_min, t_inf_max, temperature):
+    """e_c in eV per atom (eqs. 5.2-5.4) for e_d / e_d,max = ed_rel (array); inf where no dose amorphises"""
+    ed_rel = np.asarray(ed_rel, dtype=float)
+    out = np.full(ed_rel.shape, np.inf)
+    ok = ed_rel > 0
+    t_inf = t_inf_max * ed_rel[ok] ** CED_ET
+    e_act = e_act_min * ed_rel[ok] ** (-CED_EE)
+    with np.errstate(over='ignore', divide='ignore', invalid='ignore'):
+        x = e_act * (temperature - t_inf) / (2.0 * K_BOLTZMANN_EV * temperature * t_inf)
+        ec = np.where(temperature < t_inf, CED_EC0 * (1.0 - np.exp(x)) ** -2.0, np.inf)
+    out[ok] = ec
+    return out
+
+
 class ImplantSiResult(object):
     """FIN[ion]: depth below the top surface (A), y, z, E, status (0 stopped, 1 backscattered,
     2 left through the back); depth grid of 100 bins over the crystal for the damage."""
@@ -524,9 +559,44 @@ class ImplantSiResult(object):
         spans all dose steps (contiguous blocks would coincide with the damage build-up)."""
         return _concentration(self.FIN, interleaved(len(self.FIN), nb), edges, self.dose)
 
-    def amorphous_layers(self):
-        """[(top, bottom)] in A from the top surface where rho_V + rho_I >= rho_a"""
-        am = self.frenkel >= self.__dict__.get('amorphous_pairs', RHO_AMORPH / 2)
+    def deposited_energy(self):
+        """nuclear energy transferred by the ions, eV per atom, on the 100 depth bins (dose x e_d(z))"""
+        t1 = np.asarray(self.T)[:, 1, :].sum(axis=0)                     # eV per bin, all simulated ions
+        return t1 / self.n_ions / (self.binw * 1e-8) * self.dose / N_SI_CM3
+
+    def ced(self, temperature=None):
+        """(deposited energy, threshold e_c) in eV per atom on the depth bins: the CED criterion (see CED_TABLE)"""
+        z1 = self.__dict__.get('z1')
+        if self.__dict__.get('molecule') is not None or z1 not in CED_TABLE:
+            raise ValueError("criterion='energy': published parameters exist for B, Si, P and As only (Bohmayr Table 5.1); "
+                             'not for molecules')
+        e_ref, e_act, t_inf = CED_TABLE[z1]
+        dep = self.deposited_energy()
+        edmax = dep.max() / self.dose * N_SI_CM3 * 1e-8                  # eV per A and ion
+        if edmax <= 0:
+            return dep, np.full(100, np.inf)
+        if abs(self.energy_kev - e_ref) > 1e-9:
+            if z1 not in CED_EDMAX_REF:
+                raise ValueError('no reference e_d,max for Z1 = %d (eq. 5.5)' % z1)
+            t_inf = t_inf * (edmax / CED_EDMAX_REF[z1]) ** CED_ET
+        T = self.temperature if temperature is None else float(temperature)
+        return dep, ced_threshold(dep / dep.max(), e_act, t_inf, T)
+
+    def amorphous_layers(self, criterion='defects', temperature=None):
+        """[(top, bottom)] in A from the top surface.
+        criterion='defects' (default): where rho_V + rho_I >= rho_a (the dose model's stable pairs);
+        criterion='energy' (Phase 5au, opt-in): where the deposited nuclear energy exceeds the critical
+        damage-energy density of Bohmayr's dissertation (B, Si, P, As; depends on the wafer temperature,
+        by default that of the run)."""
+        if criterion == 'energy':
+            dep, ec = self.ced(temperature)
+            am = dep >= ec
+        elif criterion == 'defects':
+            if temperature is not None:
+                raise ValueError("temperature belongs to criterion='energy'")
+            am = self.frenkel >= self.__dict__.get('amorphous_pairs', RHO_AMORPH / 2)
+        else:
+            raise ValueError("criterion: 'defects' or 'energy'")
         out, start = [], None
         for k in range(100):
             if am[k] and start is None:
@@ -773,6 +843,7 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
         extra = dict(frenkel_own=own, frenkel_prior=C0, prior_rule=prior_rule)
     if molecule is not None:
         extra.update(molecule)
+    extra.update(z1=int(z1), energy_kev=float(energy_kev), temperature=float(st.info['temperature_K']))
     return ImplantSiResult(FIN=FINALL, T=np.concatenate(Ts), S=np.concatenate(Ss), dose=float(dose), n_ions=n,
                            oxide=float(oxide), binw=binw, depth_grid=oxide + binw * (np.arange(100) + 0.5),
                            frenkel=C, generated=gen, history=hist, info=st.info, f_rec=f_rec, n_sat=n_sat,

@@ -468,3 +468,31 @@ def test_bf2_boron_equivalent():
     assert np.array_equal(c.FIN, d.FIN)
     e = C.implant_si('B', e_b, 5e14, **kw)                                            # plain boron damage differs
     assert not np.array_equal(a.frenkel, e.frenkel)
+
+
+def test_ced_energy_criterion():
+    """Phase 5au: the opt-in amorphisation criterion by deposited energy (Bohmayr, chapter 5)"""
+    # eq. 5.2 at the damage maximum with the silicon parameters reproduces the dissertation's Fig. 5.4
+    # (300 keV Si: about 12, 16, 33 and 45 eV per atom at 82, 197, 274 and 296 K)
+    for T, want in ((82, 12.0), (197, 16.0), (274, 33.0), (296, 45.0)):
+        got = float(C.ced_threshold([1.0], 0.120, 426.0, T)[0])
+        assert abs(got - want) < 1.0, (T, got)
+    assert np.isinf(C.ced_threshold([1.0], 0.077, 305.0, 310.0)[0])             # above T_inf nothing amorphises
+    ec = C.ced_threshold([1.0, 0.5, 0.0], 0.120, 426.0, 296.0)                  # silicon ions, as in Fig. 5.4
+    assert ec[0] < ec[1] and np.isinf(ec[2])                                    # the threshold rises away from the maximum
+    kw = dict(tilt=7.0, twist=30.0, depth=3000.0, n_ions=1600, n_batches=100)
+    r = C.implant_si('As', 120, 5e14, **kw)
+    old = r.amorphous_layers()
+    assert old == r.amorphous_layers(criterion='defects')                        # the default is unchanged
+    dep, thr = r.ced()
+    assert abs(dep.sum() * r.binw * 1e-8 * C.N_SI_CM3 / r.dose - np.asarray(r.T)[:, 1, :].sum() / r.n_ions) < 1e-6 * dep.sum() * r.binw
+    lay = r.amorphous_layers(criterion='energy')
+    assert len(lay) == 1 and 800 < lay[0][1] < 1300
+    assert r.amorphous_layers(criterion='energy', temperature=700.0) == []      # hot wafer: no layer
+    assert r.amorphous_layers(criterion='energy', temperature=80.0)[0][1] >= lay[0][1]
+    with pytest.raises(ValueError):
+        r.amorphous_layers(temperature=300.0)
+    with pytest.raises(ValueError):
+        C.implant_si('BF2', 40, 5e14, bf2_damage='bohmayr', **kw).amorphous_layers(criterion='energy')
+    with pytest.raises(ValueError):
+        C.implant_si('Sb', 70, 5e14, f_rec=2.0, n_sat=5e22, **kw).amorphous_layers(criterion='energy')
