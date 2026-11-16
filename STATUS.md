@@ -321,6 +321,7 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   with a 10 A oxide. Preset unchanged.
 
 ### Phase 5p - dose-dependent re-runs with the boron preset (branch phase5p-dose-reruns)
+- (statistical-model numbers CORRECTED in Phase 5s below: 50 dose steps were too few near axis)
 - Tian boron curves: low-dose channel profile 22 % -> 3 %; statistical dose model within 5 % RMS on
   all curves with either stopping (its 80 keV / 8e15 deficit was channel stopping); KADM still 7-13 %
   too shallow at 8e15 near axis (its excess dechanneling is real, only partly channel stopping).
@@ -349,7 +350,7 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - 50 dose steps (implant_si default) were enough off axis and at low dose; for high doses near a
   channel (1/0, 0/0) the deep levels were 5-18 % too deep. 200 and 400 steps agree.
 - Corrected numbers in VALIDATION.md (Phase 5s): statistical model on the 8e15 boron near-axis curves:
-  srim 4-8 % RMS (too shallow), preset 3-4 % RMS. Gate 5a and the KADM results are unaffected.
+  srim 4-8 % RMS (too shallow), preset 2-5 % RMS. Gate 5a and the KADM results are unaffected.
 - KNOWN ISSUE (user's decision): the default n_batches=50 is unchanged (R6). Use n_batches >= 200 for
   doses above about 1e14 implanted within a few degrees of a channel. Phase 5e's verdict on
   'tian1997' is open (run with 50 steps).

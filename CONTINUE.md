@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-17, Phases 5r and 5s done (merged and pushed).
+Last updated: 2026-11-15, Phases 5r and 5s done (merged and pushed).
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -52,7 +52,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    pre-set rule no pass (17 keV 12-14 % shallow with 20 A oxide; plus a rule artefact). Numbers: srim
    21-27 % too shallow at 17-150 keV; preset within 8 % at 45 / 100 / 150 keV. Preset unchanged.
    Phase 5p DONE (VALIDATION.md): Tian boron curves and Park tests re-run with the preset. Low-dose
-   channel profile 22 % -> 3 %; statistical model within 5 % RMS everywhere; KADM still 7-13 % too
+   channel profile 22 % -> 3 %; statistical model within 5 % RMS everywhere (CORRECTED in Phase 5s:
+   true with the preset only; srim 4-8 % on the 8e15 near-axis curves); KADM still 7-13 % too
    shallow at 8e15 near axis (damage model, not stopping); Park T4 fails its one-third threshold
    (this code's choice) though the effect is still significant.
    Phase 5q DONE (diagnosis, VALIDATION.md): KADM's boron shortfall is early amorphisation from too
@@ -68,19 +69,25 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    FOUND: 50 dose steps (implant_si default) are not converged for P at 1.5e15 on axis (400 needed).
    Phase 5s DONE (VALIDATION.md): 50 dose steps were enough off axis and at low dose; high-dose
    near-axis curves were 5-18 % too deep at the deep levels. Corrected: statistical model on the 8e15
-   boron near-axis curves is 4-8 % RMS with srim, 3-4 % with the preset (mean -3 / 0 / -3 %); Gate 5a
+   boron near-axis curves is 4-8 % RMS with srim, 2-5 % with the preset (mean -3 to -5 / 0 to -2 / -3 %); Gate 5a
    and KADM unaffected. RULE FROM NOW ON: n_batches >= 200 (400 for P / As) for doses above 1e14 near
    a channel; check 200 against 400 in every new metric. Default n_batches=50 unchanged: changing it
    is the USER'S decision (ask once; it changes default results, R6).
-   Open from 5r / 5s: (a) Phase 5e ('tian1997') verdict was obtained with 50 steps: re-run with 400;
-   (b) the de-channeling mechanism: Herzog's numbers need rho_a of N_Si to 2 N_Si; an added random
-   interstitial in the kernel (Phase 5e idea) would remove the need for rho_a (kernel change, OFF by
-   default; test on Herzog a / c at three doses, data and metric of Phase 5r are ready).
    NEXT (start here in a new session; the user wants work to continue without being asked, see
-   'Git' above): (i) IMSIL's phosphorus damage settings (f_rec 0.8,
-   N_sat = N_Si) as an option, own metric (Herzog data, Phase 5n); (ii) low-energy shallowness of
-   boron at 15-17 keV (-6 to -14 %); (iii) digitise Tian's RBS panel 9(b) and Fig. 11 (boron
-   amorphous thickness) to quantify (i) of Phase 5q. For new metrics: count ions per candidate.
+   'Git' above):
+   (a) Phase 5e ('tian1997') verdict was obtained with 50 dose steps: re-run its SIMS part with 400
+       (small; same metric).
+   (b) the de-channeling mechanism: Herzog's numbers need rho_a of N_Si to 2 N_Si (Phase 5r); an added
+       random interstitial in the kernel (the Phase 5e idea) would remove the need for rho_a. A kernel
+       change: OFF by default, all earlier gates bit for bit, its own METRIC; test on Herzog a / c at
+       three doses (data and scripts of Phase 5r are ready), then the Tian curves.
+   (c) low-energy shallowness of boron at 15-17 keV (-6 to -14 %);
+   (d) digitise Tian's RBS panel 9(b) and Fig. 11 (boron amorphous thickness), see Phase 5q.
+   For new metrics: count ions per candidate; n_batches >= 200 near a channel above 1e14.
+   PENDING USER DECISION (ask once, do not change without him): raise the default n_batches of
+   implant_si from 50 (changes default results at high dose near a channel; R6).
+   Dates: Phases 5r / 5s were done on 2026-11-15 (git commit dates); the "2026-11-16" stamps of the
+   phases before were written the same local day by the previous session.
    - <110>: Phase 5l DONE as a diagnosis (VALIDATION.md): with K1 the <110> channelled ions are 30-40 %
      too deep against Cai Fig. 2; not the metric, not divergence. Blocked on independent <110> data
      (user asked 2026-11-16 for Hobler et al., J. Appl. Phys. 77, 3697 (1995)). A (110) wafer

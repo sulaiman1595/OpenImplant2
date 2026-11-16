@@ -287,7 +287,7 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   5-20 uA/cm^2. Left unchanged (R6: defaults stay bit for bit; the effect is small in this
   implementation); give flux=5e-6 ... 2e-5 when reproducing that study.
 
-## Phase 5r (2026-11-17)
+## Phase 5r (2026-11-15)
 - How IMSIL lets the stored defects act on the ion: Herzog et al. 1995 say only "interstitials are
   located at random positions in the lattice"; cross-section / partner selection for them, and
   whether vacancies remove lattice atoms, are not stated ("further details" in Hobler, J. Appl. Phys.

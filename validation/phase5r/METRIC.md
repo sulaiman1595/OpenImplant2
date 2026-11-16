@@ -1,6 +1,6 @@
 # Phase 5r - metric for the phosphorus dose dependence against Herzog et al. (fixed BEFORE the comparison)
 
-Written 2026-11-17 on branch phase5r-imsil-damage and committed, with the digitised curves, the
+Written 2026-11-15 on branch phase5r-imsil-damage and committed, with the digitised curves, the
 digitiser and the scripts, before any simulation of this project is compared with the higher-dose
 curves.
 
@@ -76,7 +76,7 @@ overlays have been looked at, including the paper's IMSIL staircases. SIMS refer
 digitiser log: panel c merged tail 1e18 at 1835 A, 3e17 at 2510 A. No simulation of this project has
 been compared with the higher-dose curves. Expected outcome: not known.
 
-## Addendum after the preconditions (2026-11-17, before compare_doses.py was run)
+## Addendum after the preconditions (2026-11-15, before compare_doses.py was run)
 predisclosure.log: with 50 dose steps the high-dose tail is NOT converged (D1, 1.5e15: ratio at 1e18
 0.79 with 50 steps, 0.54 with 200, 0.51 with 400). By the rule as written 200 steps would be used (it
 "agrees" with 400 only through the 2-sigma clause, the jackknife error of one level being large).

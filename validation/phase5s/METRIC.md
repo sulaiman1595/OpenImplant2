@@ -1,6 +1,6 @@
 # Phase 5s - dose-step convergence of the earlier implant_si results (fixed BEFORE the runs)
 
-Written 2026-11-17 on branch phase5s-dose-steps and committed before any of these runs.
+Written 2026-11-15 on branch phase5s-dose-steps and committed before any of these runs.
 
 Why: Phase 5r found that implant_si's default of 50 dose steps is not converged for P 25 keV at
 1.5e15 on axis (the first step sees a perfect crystal; 400 steps were needed). Every earlier

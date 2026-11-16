@@ -1094,7 +1094,7 @@ approximately by recombining the close interstitial-vacancy pairs, as in Klein's
 Jaraiz's model" (sect. II-A); how close, and how it differs from the later reaction radius
 (0.8 a), is not stated. Its reference for the details is S. Tian's Ph.D. thesis (UT Austin, 1997).
 
-# VALIDATION - Phase 5r (phosphorus dose dependence against Herzog et al.; IMSIL damage numbers), 2026-11-17
+# VALIDATION - Phase 5r (phosphorus dose dependence against Herzog et al.; IMSIL damage numbers), 2026-11-15
 
 Code change: one new input, implant_si(rho_dechannel=...), the density rho_a of the de-channeling
 rule (default None = 2e22 as before; pytest 74 passed; gate4 log identical to the Phase 5k regression
@@ -1162,7 +1162,7 @@ Erratum to the METRIC.md addendum: "400 and 800 steps agree within 2 % at every 
 ions" is not true for D3 at 3e18 with 51,200 ions (0.620 +- 0.055 against 0.531 +- 0.180; a plateau
 shoulder where the deepest crossing jumps); with 204,800 ions that level agrees (0.530 against 0.520).
 
-# VALIDATION - Phase 5s (dose-step convergence of the earlier implant_si results), 2026-11-17
+# VALIDATION - Phase 5s (dose-step convergence of the earlier implant_si results), 2026-11-15
 
 A numerical check; no code change apart from a note in the implant_si docstring; nothing chosen, no
 default changed. validation/phase5s/METRIC.md committed (b0ca533) before the runs. steps.py (log,
@@ -1172,7 +1172,17 @@ chunk does not change results (chunk_check.log, bit for bit).
 Result: implant_si's default of 50 dose steps was enough for every off-axis (7/30) curve and for
 every low-dose run, and NOT enough for the high-dose curves implanted near a channel (tilt 1/0 or
 0/0): there the deep levels come out 5-18 % too deep with 50 steps (the first steps see too little
-damage). 200 and 400 steps agree on every curve.
+damage). 200 and 400 steps agree on every curve by the rule (3 % or 2 sigma); on four curves only
+through the 2-sigma clause (As 1/0: 6.9 % at a level with +-141 A; preset fig9a: 3-4 %). For those
+four, 800 steps were added afterwards (steps800.py, an addition beyond METRIC.md): the means and RMS
+values hold (table below); single deep levels move by a few per cent from one step number to the
+next, because the deepest crossing sits on few ions. The means and RMS values are the stable numbers.
+| curve | 200 steps (RMS, mean) | 400 steps | 800 steps |
+|---|---|---|---|
+| As 50 keV 1e14 1/0, srim | 32.0, -31.8 % | 32.4, -32.2 % | 32.5, -32.4 % |
+| fig9a B 15 keV, preset | 4.3, -4.1 % | 3.3, -3.0 % | 4.8, -4.6 % |
+| fig9a B 35 keV, preset | 1.9, +0.2 % | 2.9, +0.1 % | 1.7, -1.5 % |
+| fig9a B 80 keV, preset | 3.5, -3.2 % | 3.8, -3.3 % | 3.6, -3.4 % |
 
 RMS depth error against the Tian 1998 SIMS (Phase 5a / 5p quantities), 50 steps -> 400 steps:
 | curve | default srim | preset 'boron_imsil' | by the pre-set rule |
@@ -1187,8 +1197,10 @@ RMS depth error against the Tian 1998 SIMS (Phase 5a / 5p quantities), 50 steps 
 | P 80 keV 5e14, 7/30 (fig4a) | 4.8 -> 6.2 % | - | converged at 50 |
 | P 80 keV 5e14, 0/0 (fig4a) | 10.2 -> 8.2 % | - | NOT converged (deepest level +14 % -> -7 %) |
 Spot checks, 400 against 50 steps: B 80 keV 1e14 bare 0/0 (Park case): 0.0 / -0.1 %; B 15 keV 1e13 0/0
-with the preset: 0.0 %. The 1e13-1.5e13 comparisons (Phases 5f-5o) and the screen-oxide tests are
-not affected.
+with the preset: 0.0 %. Phosphorus 25 keV, 1.5e13, [100] (Phase 5r predisclosure.log): depth of the
+1e17 level 2740 / 2726 / 2730 A (D1) and 3002 / 2998 / 2996 A (D3) with 50 / 200 / 400 steps. On this
+evidence the 1e13-1.5e13 comparisons (Phases 5f-5o) and the screen-oxide tests are not affected
+(not every one of those runs was repeated).
 
 Earlier statements that change (the earlier sections are left as written; this is the correction):
 - Phase 5p, "the statistical dose model stays within 5 % RMS on every boron curve with either
@@ -1196,14 +1208,17 @@ Earlier statements that change (the earlier sections are left as written; this i
   near-axis curves are 4.2-8.2 % RMS (mean -3.6 to -7.9 %): the channel-stopping deficit shows at all
   three energies, not only at 80 keV.
 - Phase 5p, mean depth error of the statistical model on the 8e15 near-axis curves (15 / 35 / 80
-  keV): srim -1 / -1 / -7 % becomes -6 / -4 / -8 %; preset -1 / +2 / -1 % becomes -3 / 0 / -3 %. Deepest
-  measurable level with the preset: +0.1 / +3.8 / +5.6 % becomes -2.4 / +1.0 / -1.2 %. The "+9 % at one
-  level" of the 35 keV curve with the preset becomes +5 %.
+  keV): srim -1 / -1 / -7 % becomes -6 / -4 / -8 % (400 steps); preset -1 / +2 / -1 % becomes -3 to
+  -5 / 0 to -2 / -3 % (200-800 steps). Single levels are not stable enough to quote one number: the
+  deepest measurable level with the preset, +0.1 / +3.8 / +5.6 % at 50 steps, is -6 to -2 / +1 to +3 /
+  -1 to -3 % over 200-800 steps (15 keV at 400 steps: 2376 +- 219 A); the "+9 % at one level" of the
+  35 keV curve is +1.4 / +5.4 / -1.3 % at 200 / 400 / 800 steps.
 - Phase 5a consistency rows: As 50 keV 1e14 at 1/0 is 32 % too shallow in RMS (not 23 %); P 80 keV
-  5e14 at 0/0 no longer overshoots at its deepest level.
+  5e14 at 0/0 no longer overshoots at its deepest level (+14 % becomes -8 +- 23 % / -6.5 +- 9 % at
+  200 / 400 steps).
 - NOT changed: Gate 5a (decision curve at 1e13 and the 7/30 veto curves are converged); the KADM
   results (no dose steps of this kind); the conclusion of Phases 5p / 5q that the statistical model
   fits the boron curves and KADM is 7-13 % too shallow (with the preset the statistical model is
-  now -3 / 0 / -3 % in the mean, KADM -13 / -7 / -7 %).
+  now -3 to -5 / 0 to -2 / -3 % in the mean, KADM -13 / -7 / -7 %).
 - Phase 5e (damage_model 'tian1997', "near-axis high-dose profiles far too deep") was run with 50
   steps and is NOT re-checked; more steps would make those profiles shallower, so that verdict is open.
