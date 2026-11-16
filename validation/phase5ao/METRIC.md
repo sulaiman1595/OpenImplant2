@@ -58,3 +58,25 @@ TU Wien table readings with f (k 1.13, f 0.306, x_nl near 0.3-0.4) are of the sa
 f_keV_W reached deeper than srim in the tail. Expected: deeper tails than srim on axis, and off-axis
 profiles somewhat different from srim because k/k_L = 1.0 is not the SRIM stopping; sizes not known.
 No run of this phase exists.
+
+## Addition after the web search (2026-11-16, the user asked for one; written BEFORE any result of this phase was read)
+Found, open, on the TU Wien site: the IMSIL manual (G. Hobler, "IMSIL 2021-09", release version, printed
+2021-11-02; sect. 3.5 and 5.9 read in full). It states:
+- FACSCR (the factor f): "Default: 1.37/Z1^(1/3)". So IMSIL's default f for arsenic is eq. 6 (0.427), not
+  the plotted point: hobler_f='eq6' is the sourced choice; 'point' stays as a sensitivity row.
+- XNL defaults: "0.15, 0.32 at 1eV, 1keV for Z1=5, 0.25, 0.50 at 1eV, 1MeV for Z1=15, according to [58]
+  for ions specified there, 0.5 otherwise" ([58] = Hobler and Murthy 2000). These confirm the boron
+  and phosphorus sets in the code (q = 0.110 and 0.050). For arsenic no number is printed.
+- the exponent "q is determined by the program from x_nl values at two energies"; "ENL=0 means the
+  energy at the stopping power maximum"; x_nl ~ E^q (models 1, 2) or ~ S_e(E)^2q (models 3, 4).
+So IMSIL's default for arsenic is: x_nl = 0.30 at E1 (Fig. 1) and the value of the interpolated line of
+Fig. 2 at the stopping maximum (read: 0.95; c line: 1.06), q from the two. E1 is still not printed.
+With E_max = 2.3-2.5e8 eV (eq. 1 with k/k_L = 1, c = 0.8-1.06, this code's Bethe-Bloch of Phase 5k):
+  E1 = 150 keV -> q = 0.15-0.19;  E1 = 873 keV -> q = 0.20-0.27.
+(150 keV: a search-engine summary of the ABSTRACT of Simionescu et al. 1995 says its arsenic profiles
+are at 150 keV. Not verified, not a source (R3): an input of this study only.)
+These exponents are larger than the pre-set grid (0-0.11), so two sets are ADDED (addition.py, same
+curves and analysis): i15 = eq6, q 0.18, E1 150 keV; i87 = eq6, q 0.245, E1 873 keV. They bracket what
+IMSIL's default rule would give if E1 lies between those energies; they are NOT IMSIL's arsenic set
+(E1 unknown; Hobler and Murthy themselves say q found this way "seem too high"). The statements
+above are unchanged: no winner, nothing adopted.
