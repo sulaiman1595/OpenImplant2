@@ -3263,28 +3263,41 @@ compare_yang.log has the honest errors, 0.0-2.3 %):
 | 180 keV, t2 | -5, -7, -8, -5, -11: undecided | -7, -7, -6, 0, -5: FITTED | -13 to -41: missed |
 | 180 keV, t10r0 (three levels) | -5, -8, -4: FITTED | -7, -7, -2: FITTED | -15 to -34: missed |
 | 180 keV, t10r | +1, 0, -2, -4, -7: FITTED | -3, -2, -3, -3, -1: FITTED | -1 to -26: missed |
-THE VERDICT (preset 'arsenic_weak', twelve curves): 5 fitted, 1 undecided, 3 missed within 20 %, 3 missed. By group:
-- off axis at 50 and 180 keV (tilt 2 and 10; six curves): five fitted, one undecided (-11 % at 1e16): the preset holds;
-- on axis (tilt 0) at 50 and 180 keV: right down to 1e17, then 13-20 % too shallow at 10^16.5 and 1e16: the known limit
-  (no arsenic channel stopping; expected from the timing runs disclosed in the METRIC);
-- 15 keV: no curve fits. Off axis the simulation is 15-23 % too DEEP between 1e18 and 10^17.5 and comes back to the
-  measurement lower down; on axis it is 20 % too shallow at 1e16.
-H (channel stopping, in no preset): 6 fitted, 2 undecided, 2 within 20 %, 2 missed; it repairs both on-axis tails at 50
-and 180 keV (every level within 8 %) and is otherwise the same or slightly deeper: "helps" on 3 curves, "harms" on 2 (both
-only from fitted to undecided at 50 keV, +8 to +9 %). At 15 keV it is no better (too deep by 12-23 %).
-D (the default): 0 of 12; 15-46 % too shallow nearly everywhere (it over-de-channels arsenic, as in Phases 5x, 5aj).
+THE VERDICT as fixed (preset 'arsenic_weak', twelve curves, by tilt group): 5 fitted, 1 undecided, 3 missed within 20 %,
+3 missed. Tilt 0: 0 of 3 fitted (one missed, two within 20 %). Tilt 2: 1 fitted, 1 undecided, 1 missed. Tilt 10 at
+rotation 0: 2 fitted, 1 missed within 20 %. Tilt 10 at rotations 22 / 45: 2 fitted, 1 missed.
+H (channel stopping + weak rule, in no preset): 6 fitted, 2 undecided, 2 within 20 %, 2 missed; "helps" on 3 curves, "harms"
+on 2 (both from fitted to undecided at 50 keV, +8 to +9 %). D (the default): 0 of 12, up to 46 % too shallow (a few top
+levels within 3 %); it over-de-channels arsenic, as in Phases 5x, 5aj.
+Reading by energy (chosen AFTER the result was seen):
+- 50 and 180 keV off axis (tilt 2 and 10; six curves): five fitted, one undecided (-11 % at 1e16);
+- 50 and 180 keV on axis: right down to 1e17, then 9-20 % too shallow at 10^16.5 and 1e16: the known limit (no arsenic
+  channel stopping; expected from the timing runs disclosed in the METRIC). H repairs both (every level within 8 %);
+- 15 keV: no curve fits with P or H. Off axis P is 15-23 % too deep between 1e18 and 10^17.5 and comes back to the
+  measurement lower down; on axis it is 20 % too shallow at 1e16. H is WORSE than P off axis there (further from the
+  measurement at 14 of 18 levels at 15 keV).
 Rotation at tilt 10 (rotation 0 deeper than 22 / 45): measured ratios 1.08-1.14 (15 keV), 1.10-1.24 (50 keV), 1.15-1.30
-(180 keV); P gives 0.99-1.09, 1.08-1.20, 1.08-1.30; H 1.06-1.08, 1.09-1.24, 1.09-1.32: reproduced at all three energies
-by the 10 % rule with P and H; the default gives 1.01-1.13 and fails at 50 and 180 keV. Simulated rotations 22 and 45
-coincide within 5 % except at 15 keV at the two lowest levels (45 deg 5-6 % shallower); measured: one curve.
+(180 keV); P gives 0.99-1.09, 1.08-1.20, 1.08-1.30; H 1.06-1.08, 1.09-1.24, 1.09-1.32. By the 10 % rule: reproduced at 50
+and 180 keV by P and H, not by the default (1.01-1.13). At 15 keV the rule cannot tell: the default passes it with
+1.01-1.04, and P gives 0.99 at 1e16 (the wrong sign). Simulated rotations 22 and 45 coincide within 5 % except at 15 keV
+at the two lowest levels (45 deg 5-6 % shallower); measured: one curve.
 Sensitivity rows (preset; fixed beforehand): tilt 0.5 instead of 0 and divergence 0 change the on-axis curves by 0-6
 points and no state for the better; tilt 1.5 / 2.5 instead of 2 moves the tilt-2 curves by 2-7 points (50 keV: 2.0 fits,
 1.5 too deep, 2.5 undecided; 180 keV: 1.5 fits best); at 15 keV nothing in that range removes the +19 to +25 % at the top.
+ADDITION after the result, not judged (addition.py): the absolute scale. Measured maxima of the tilt-2 curves (read on
+the figure): 15 keV about 2.2e19 at 160 A (just under the frame, not cut); 50 keV about 1.9e19; 180 keV about 7.4e18.
+Simulated (preset, tilt 2): 5.3e19 at 125 A; 2.1e19 at 350 A; 8.0e18 at 1300 A. At 50 and 180 keV the heights agree
+within 10 %. At 15 keV the measured maximum is 2.4 times LOWER than the simulated one, and the drawn curve cannot hold
+the stated dose: its envelope integrates to 5.4e13 from 87 A down to 1e17, and to at most 7.5e13 (75 % of 1e14) even if
+the first 87 A are counted at the maximum. So the 15 keV SIMS curves are low or broadened near the top (SIMS transient /
+beam mixing at 6 keV Cs+ / quantification: not known), and the comparison at fixed absolute levels is NOT CLEAN at
+15 keV: measured concentrations that are too low put the measured level depths too shallow, which is the sign of the
++15 to +23 % found there. (The envelope bounds for 50 and 180 keV, 1.6e14, include the higher tilt-10 curves cut by the
+frame and say nothing.) At 15 keV and 1e16 the subset errors rest on about 5 ions per bin in a subset; no state depends on it.
 What this shows: at 50 and 180 keV and 1e14 the preset reproduces the measured dependence on tilt and rotation off
 axis, and with the optional channel stopping also on axis: the first arsenic test with stated oxide and divergence.
-What it does not show / open: 15 keV arsenic at 1e14 is too deep at the upper levels with both settings and too shallow
-with the default: the damage rule lies between the two there (as found for 5 keV and 15 keV in Phases 5x, 5am: the factor
-is not one number for all energies). SIMS beam mixing is not modelled (it would make the measured curves deeper, not
-shallower, so it does not explain the excess). The data reproduce themselves to about 10 % at 50 keV (Fig. 3 against
-Fig. 1). The identity of the two tilt-10 branches at 180 keV rests on the figure's arrows.
+What it does not show / open: arsenic at 15 keV, 1e14: no fit, but that panel's absolute scale does not hold the stated
+dose, the oxide is only "estimated", and no oxide row was run: open between the damage-rule strength, the oxide and
+the data's scale. The data reproduce themselves to about 10 % at 50 keV (Fig. 3 against Fig. 1). The identity of the two
+tilt-10 branches at 180 keV rests on the figure's arrows.
 Picture inspected: runs/profiles.png (plot_yang.py). Nothing adopted or changed; no code change.

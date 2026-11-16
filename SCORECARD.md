@@ -136,11 +136,12 @@ Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of
 ### Arsenic against tilt and rotation, 15 / 50 / 180 keV, 1e14 (Yang 1992; oxide 1 nm and divergence stated; Phase 5ba)
 | Data | Setting | Result | Where |
 |---|---|---|---|
-| 50 and 180 keV, tilt 2 and tilt 10 at rotations 0 / 22 / 45 (six curves) | preset arsenic_weak | five fit (within 8 %), one on the line (-11 % at 1e16); the rotation effect at tilt 10 is reproduced | Phase 5ba |
-| 50 and 180 keV, on axis | preset arsenic_weak | right down to 1e17, then 13-20 % too shallow at the lowest levels (no channel stopping) | Phase 5ba |
-| the same | optional channel stopping + weak rule | both fit, every level within 8 % | Phase 5ba |
-| 15 keV, all four curves | preset, and with channel stopping | no fit: 15-23 % too deep between 1e18 and 10^17.5 off axis; on axis 20 % too shallow at 1e16 | Phase 5ba |
-| all twelve curves | default | none fits: 15-46 % too shallow | Phase 5ba |
+| twelve curves: three energies x tilt 0, tilt 2, tilt 10 at rotation 0, tilt 10 at rotations 22 / 45 | preset arsenic_weak | VERDICT AS FIXED: 5 fitted, 1 undecided, 3 missed within 20 %, 3 missed (tilt 0: none of 3; tilt 2: 1 + 1 undecided; tilt 10: 4 of 6) | Phase 5ba |
+| the same | optional channel stopping + weak rule | 6 fitted, 2 undecided, 2 within 20 %, 2 missed | Phase 5ba |
+| the same | default | none fits: up to 46 % too shallow | Phase 5ba |
+| read by energy (after the result): 50 and 180 keV off axis (six curves) | preset | five fit (within 8 %), one on the line (-11 % at 1e16); the rotation effect at tilt 10 is reproduced | Phase 5ba |
+| 50 and 180 keV on axis | preset / with channel stopping | 9-20 % too shallow below 1e17 / every level within 8 % | Phase 5ba |
+| 15 keV, all four curves | preset, and with channel stopping | no fit (15-23 % too deep at the upper levels off axis; channel stopping worse); NOT CLEAN: that panel holds at most 75 % of the stated dose | Phase 5ba |
 
 ## Amorphous layers (dose model)
 | Data | Setting | Result | Where |

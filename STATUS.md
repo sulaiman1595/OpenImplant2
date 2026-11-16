@@ -757,10 +757,13 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 
 ### Phase 5ba - arsenic against tilt and rotation (Yang et al. 1992, Fig. 1; branch phase5ba-yang-arsenic-tilt)
 - First arsenic data with stated oxide (1 nm) and divergence; 56 depths read from three panels; 819,200 ions per run.
-- Preset 'arsenic_weak': 5 of 12 curves fitted, 1 undecided, 3 missed within 20 %, 3 missed. Off axis at 50 and 180 keV it
-  holds (five of six fitted, rotation effect reproduced); on axis there it is 13-20 % too shallow below 1e17 (no channel
-  stopping); at 15 keV nothing fits (15-23 % too deep at the top off axis).
-- Optional channel stopping + weak rule: repairs both on-axis curves at 50 and 180 keV (within 8 %); no help at 15 keV.
-- Default: none of twelve (15-46 % too shallow).
-- OPEN: arsenic at 15 keV, 1e14: the weak rule is too weak and the default too strong.
+- Verdict as fixed, preset 'arsenic_weak': 5 of 12 curves fitted, 1 undecided, 3 missed within 20 %, 3 missed (tilt 0: 0 of
+  3; tilt 2: 1 fitted, 1 undecided; tilt 10: 4 of 6).
+- Read by energy (after the result): off axis at 50 and 180 keV the preset holds (five of six fitted; rotation effect
+  reproduced); on axis there it is 9-20 % too shallow below 1e17 (no channel stopping); at 15 keV nothing fits.
+- Optional channel stopping + weak rule: repairs both on-axis curves at 50 and 180 keV (within 8 %); WORSE at 15 keV off axis.
+- Default: none of twelve (up to 46 % too shallow).
+- OPEN: arsenic at 15 keV, 1e14 (15-23 % too deep at the upper levels off axis): damage-rule strength, oxide (only
+  "estimated", no oxide row run) or the data: the drawn 15 keV curves hold at most 75 % of the stated dose and their
+  maximum is 2.4 times below the simulated one, so the level comparison there is not clean.
 - No code change; nothing adopted.

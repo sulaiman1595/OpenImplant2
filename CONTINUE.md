@@ -108,13 +108,16 @@ and divergence are STATED for those very wafers. Use the conversion of Phase 5ax
    distance of a 10 % line: individual levels NOT re-run (their verdicts were already mixed). The subset estimate itself
    tends to come out low (0.62-1.45 of the true scatter): use two honest errors, or seeds, for anything close.
 3. Gupta Fig. 1 (boron at 3.4-14.6 keV from BF2, 1e13, tilt 0-10 deg): low-energy boron off axis (the question of Phase 5av).
-4. DONE for Fig. 1 (Phase 5ba): arsenic 15 / 50 / 180 keV, 1e14, tilt 0 / 2 / 10 at rotations 0 / 22 / 45. Preset arsenic_weak: 5 of
-   12 fitted, 1 undecided, 3 missed within 20 %, 3 missed. Off axis at 50 and 180 keV it holds and reproduces the rotation
-   effect; on axis there 13-20 % too shallow below 1e17, repaired by the optional channel stopping (within 8 %); at 15 keV
-   nothing fits (15-23 % too deep at the top off axis; default 15-46 % too shallow everywhere). Figs. 3, 4 not digitised.
-   POSSIBLE QUESTION FOR THE USER (his decision, not asked yet in these words): whether the arsenic preset should include
-   the channel stopping (he decided on 2026-11-16 to keep it out; this is the first data set where it clearly helps on axis
-   and costs nothing off axis beyond two curves moving from fitted to +8-9 %). Do not change it without his word.
+4. DONE for Fig. 1 (Phase 5ba): arsenic 15 / 50 / 180 keV, 1e14, tilt 0 / 2 / 10 at rotations 0 / 22 / 45. Verdict as fixed, preset
+   arsenic_weak: 5 of 12 fitted, 1 undecided, 3 missed within 20 %, 3 missed. Read by energy: off axis at 50 and 180 keV it
+   holds and reproduces the rotation effect; on axis there 9-20 % too shallow below 1e17, repaired by the optional channel
+   stopping (within 8 %); at 15 keV nothing fits (15-23 % too deep at the top off axis; channel stopping worse there), but
+   the 15 keV panel holds at most 75 % of the stated dose (maximum 2.4 times below the simulation): not a clean test.
+   Default: up to 46 % too shallow. Figs. 3, 4 not digitised.
+   The arsenic preset: the user's answer of 2026-11-16 STANDS (channel stopping stays an option, in no preset; do not ask
+   again). New evidence for the record only: it repairs the on-axis tails at 50 and 180 keV, costs two off-axis curves a
+   move from fitted to +8-9 % at 50 keV, and is worse than the preset off axis at 15 keV (and Phase 5ao found a cost at
+   the top of low-dose profiles).
 Notes for 2 and 3: the Gupta wafers were at -20 C: implant_si passes `temperature=` to the crystal setup (checked with a
 small run: info['temperature_K'] = 253, vibration amplitude 0.0778 A), so run at 253 K; nothing else in implant_si depends on
 temperature (search of crystal.py and crystal_kernel.py, Phase 5ay). The depth scale of that

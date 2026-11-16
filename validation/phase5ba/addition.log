@@ -1,0 +1,10 @@
+Phase 5ba ADDITION (not judged): absolute scale of the SIMS curves of Yang 1992 Fig. 1 against the simulation (preset, tilt 2, rotation 0)
+    15 keV: measured maximum 2.4e+19 cm^-3 at 158 A (the frame cuts the figure at 2.4e+19); envelope integral from 87 A down to 1e17: 5.43e+13 cm^-2 (stated dose 1.0e14)
+            upper bound of the whole drawn profile: that integral + (first 87 A) x (maximum) = 7.49e+13 cm^-2 = 75 % of the stated dose
+            simulated maximum 5.3e+19 cm^-3 at 125 A; simulated integral above 1e17: 9.98e+13 cm^-2
+    50 keV: measured maximum 2.5e+19 cm^-3 at 267 A (the frame cuts the figure at 2.5e+19); envelope integral from 150 A down to 1e17: 1.21e+14 cm^-2 (stated dose 1.0e14)
+            upper bound of the whole drawn profile: that integral + (first 150 A) x (maximum) = 1.59e+14 cm^-2 = 159 % of the stated dose
+            simulated maximum 2.1e+19 cm^-3 at 350 A; simulated integral above 1e17: 9.94e+13 cm^-2
+   180 keV: measured maximum 8.5e+18 cm^-3 at 1040 A (the frame cuts the figure at 8.7e+18); envelope integral from 362 A down to 1e17: 1.26e+14 cm^-2 (stated dose 1.0e14)
+            upper bound of the whole drawn profile: that integral + (first 362 A) x (maximum) = 1.56e+14 cm^-2 = 156 % of the stated dose
+            simulated maximum 8.0e+18 cm^-3 at 1300 A; simulated integral above 1e17: 9.87e+13 cm^-2

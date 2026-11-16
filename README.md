@@ -169,9 +169,11 @@ What each was checked against (run with exactly these options unless a note says
   Phase 5ax: with a 10 A oxide (inferred from sister wafers of the same implanter) and the stated beam divergence
   (`oxide=10, divergence=0.25`) 7 of 8 curves fit; the eighth (15 keV, rotation 30, tilt 4) is 9-10 % too shallow, on the 10 % line (a miss by the plain rule of Phase 5aw).
 - **arsenic against tilt and rotation** (Phase 5ba; Yang 1992: 15 / 50 / 180 keV, 1e14, tilt 0 / 2 / 10 deg, stated 1 nm oxide):
-  at 50 and 180 keV arsenic_weak fits off axis (five of six curves within 8 %, one at -11 %) and reproduces the rotation
-  effect; on axis it is 13-20 % too shallow below 1e17 unless the optional channel stopping is added (then within 8 %).
-  At 15 keV neither setting fits (15-23 % too deep at the upper levels off axis); the default is 15-46 % too shallow throughout.
+  read by energy, at 50 and 180 keV arsenic_weak fits off axis (five of six curves within 8 %, one at -11 %) and reproduces
+  the rotation effect; on axis it is 9-20 % too shallow below 1e17 unless the optional channel stopping is added (then within 8 %).
+  By the rule fixed beforehand over all twelve curves: 5 fitted, 1 undecided, 6 missed (three of them within 20 %).
+  At 15 keV neither setting fits (15-23 % too deep at the upper levels off axis; the channel stopping is worse there), but
+  that panel of the paper holds at most 75 % of the stated dose, so it is not a clean test. The default is up to 46 % too shallow.
 - **arsenic, optional channel stopping** (Phase 5ao; not part of any preset): `stopping='hobler', hobler_table='imsil'`
   (IMSIL's 1995 arsenic set, from Bohmayr's dissertation). Together with the weak rule (`rho_dechannel=2 * N_SI`)
   it repairs the deep tail (1-3 % instead of 11-17 % short on Posselt's curves) but puts the top of the
