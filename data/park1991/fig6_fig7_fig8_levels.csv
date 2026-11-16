@@ -1,0 +1,22 @@
+# Park et al., IEDM 1991, Figs. 6, 7, 8: boron, 1e14 cm^-2, (100) Si; depth (um, from the top surface, oxide included) where the SIMS curve crosses
+# the level on its falling side; validation/phase5ag/read_park2.py; pdf sha256 be5711a212c7405585ef390b2700da458991d87138ac64c29203a92445f36a67
+figure,energy_keV,curve,level_cm3,depth_um,half_width_um
+fig6,35,40 nm (both angles, merged line),1e+17,0.3411,0.0042
+fig6,35,40 nm (both angles, merged line),3e+16,0.3853,0.0047
+fig6,35,40 nm (second crossing of the noisy line),3e+16,0.3946,0.0009
+fig6,35,bare 7/30,1e+17,0.3718,0.0023
+fig6,35,bare 7/30,3e+16,0.4134,0.0019
+fig6,35,bare 0/0,1e+17,0.4756,0.0009
+fig6,35,bare 0/0,3e+16,0.4951,0.0037
+fig7,80,bare 7/30,3e+17,0.4296,0.0031
+fig7,80,bare 7/30,1e+17,0.4842,0.0016
+fig7,80,40 nm 7/30,3e+17,0.4889,0.0047
+fig7,80,40 nm 7/30,1e+17,0.5680,0.0047
+fig7,80,40 nm 0/0,3e+17,0.5439,0.0054
+fig7,80,bare 0/0,3e+17,0.6974,0.0023
+fig7,80,bare 0/0,1e+17,0.7261,0.0016
+fig8,35,preamorphised,1e+18,0.2153,0.0023
+fig8,35,preamorphised,1e+17,0.2667,0.0014
+fig8,35,40 nm,1e+18,0.2588,0.0028
+fig8,35,40 nm,1e+17,0.3625,0.0037
+fig8,35,40 nm,3e+16,0.4149,0.0037

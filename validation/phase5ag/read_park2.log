@@ -1,0 +1,22 @@
+fig6 (B 35 keV): depth axis residual 0.0020 um (1074.1 px per um); concentration axis residual 0.000 decades
+   40 nm (both angles, merged line) 1e+17: 0.3411 um (guess 0.341; group of 9 px)
+   40 nm (both angles, merged line) 3e+16: 0.3853 um (guess 0.385; group of 10 px)
+   40 nm (second crossing of the noisy line) 3e+16: 0.3946 um (guess 0.395; group of 2 px)
+   bare 7/30      1e+17: 0.3718 um (guess 0.372; group of 5 px)
+   bare 7/30      3e+16: 0.4134 um (guess 0.413; group of 4 px)
+   bare 0/0       1e+17: 0.4756 um (guess 0.476; group of 2 px)
+   bare 0/0       3e+16: 0.4951 um (guess 0.495; group of 8 px)
+fig7 (B 80 keV): depth axis residual 0.0005 um (645.0 px per um); concentration axis residual 0.005 decades
+   bare 7/30      3e+17: 0.4296 um (guess 0.427; group of 4 px)
+   bare 7/30      1e+17: 0.4842 um (guess 0.487; group of 2 px)
+   40 nm 7/30     3e+17: 0.4889 um (guess 0.491; group of 6 px)
+   40 nm 7/30     1e+17: 0.5680 um (guess 0.567; group of 6 px)
+   40 nm 0/0      3e+17: 0.5439 um (guess 0.544; group of 7 px)
+   bare 0/0       3e+17: 0.6974 um (guess 0.694; group of 3 px)
+   bare 0/0       1e+17: 0.7261 um (guess 0.724; group of 2 px)
+fig8 (B 35 keV): depth axis residual 0.0013 um (1069.6 px per um); concentration axis residual 0.004 decades
+   preamorphised  1e+18: 0.2153 um (guess 0.215; group of 5 px)
+   preamorphised  1e+17: 0.2667 um (guess 0.267; group of 3 px)
+   40 nm          1e+18: 0.2588 um (guess 0.259; group of 6 px)
+   40 nm          1e+17: 0.3625 um (guess 0.363; group of 8 px)
+   40 nm          3e+16: 0.4149 um (guess 0.415; group of 8 px)
