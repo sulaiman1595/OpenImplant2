@@ -469,3 +469,8 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 - data/bohmayr1995 holds four stale files from the digitiser's development (B5_sims_circles.csv,
   B5_sims_squares.csv, B10_sims_circles.csv, B10_sims_squares.csv), not in git and not used; they can
   be deleted by hand.
+
+## Search for a second large-tilt profile (2026-11-16)
+- Not found in open form for arsenic. Candidates: the Surrey thesis of G. Claudio (2004, open; SIMS of boron and antimony
+  against tilt angle: would test the tilt geometry with boron, not the arsenic / oxide question) - not yet read;
+  the MRS Proceedings paper on arsenic profiles against tilt and rotation angles (paywalled) would be the direct test.

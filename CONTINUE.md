@@ -124,7 +124,10 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
    shallow; As 30 keV at 30 deg tilt 10-14 % too shallow with every setting: investigated, the amorphous
    engine shows the same and a 7 deg run matches, but the dissertation's own simulation at 30 deg is within
    3-6 % of the SIMS: OPEN (figure geometry / simulator difference at 30 keV through thick oxide / SIMS
-   depth); not specific to the crystal model. Needs another large-tilt or thick-oxide arsenic profile. Left from that
+   depth); not specific to the crystal model. Needs another large-tilt or thick-oxide arsenic profile.
+   Search of 2026-11-16: none open for arsenic; the Surrey thesis of G. Claudio (2004, open) has boron and
+   antimony SIMS against tilt angle (not read: the user was asked whether to fetch the PDF); the MRS paper
+   on arsenic against tilt and rotation is paywalled. README carries the large-tilt limit. Left from that
    dissertation: the amorphisation chapter (energy-density criterion, Maszara's data; decision 3),
    not read in full; BF2 40 keV (needs molecular ions in the crystal engine).
 1. (FZR-448 done: Phase 5aj.) Next: 1b or 4; or, new, see 3.
