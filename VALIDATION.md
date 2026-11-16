@@ -2706,21 +2706,32 @@ At tilt 0: antimony simulated maximum 40.5 nm against 38.0 (+6.5 %; mean 42.7, +
 VERDICT fixed beforehand (ratios within 5 % at 15, 30, 45 deg): antimony AGREES at all three; boron agrees
 at 15 deg and DOES NOT at 30 and 45 deg (+7.6, +5.3 %).
 What the numbers show:
-- The simulated position of the maximum follows cos(tilt) almost exactly (0.965, 0.859-0.865, 0.697-0.707).
-  The measured ranges fall as fast (antimony) or FASTER (boron: 0.80 at 30 deg where cos is 0.87).
-- So where simulation and measurement differ, the measured tilted profiles are SHALLOWER than the
-  simulated ones, by 2-8 %. Nothing in these two data sets says that a tilted implant is deeper
-  than this code gives it.
-- Observation after the result (not in METRIC): the retained doses of the boron table, 4.7, 4.5, 3.7e14
-  of 5e14 at 30, 45, 60 deg (0.94, 0.90, 0.74), compare with the simulated fraction of ions stopped in
-  the target: 0.95, 0.90, 0.81.
-- A ratio below cos(tilt) cannot come from geometry alone; the thesis does not explain it (surface
-  transient of the SIMS in the first 7 nm, the definition of R_p, and the true implant angle are
-  candidates). By the statement fixed beforehand the tilt handling is "in question" for boron at
-  30-45 deg at the level of 5-8 %, in the direction opposite to Phase 5ap.
-Consequence for Phase 5ap (As 30 keV at 30 deg, Bohmayr Fig. 6.24, measured 13 % DEEPER than simulated):
-the heavy ion nearest to arsenic (antimony) confirms the tilt scaling of this code within 2-5 %, and
-both ions say measured tilted profiles are, if anything, shallower. This does not prove what is wrong
-with that figure, but an independent measurement now speaks against "this code makes tilted implants
-too shallow"; the discrepancy more probably lies in that figure (its geometry or its SIMS depth scale)
-or in the dissertation's simulator. Still one profile each way; nothing is changed.
+- The outcome fixed beforehand is MIXED: four of the six judged ratios agree (antimony at 15, 30, 45 deg,
+  boron at 15 deg), boron at 30 and 45 deg does not (+7.6, +5.3 %). By METRIC the tilt handling is
+  therefore "in question" for boron at 30-45 deg at the level of 5-8 %.
+- In an amorphous target the simulated maximum scales with cos(tilt) by geometry (0.965, 0.859-0.865,
+  0.697-0.707). What the antimony rows show is that the MEASUREMENT follows cos(tilt) within 2-5 %: a
+  real 30 deg implant of a heavy ion has about 0.84 of the untilted depth. For boron the measured
+  range falls faster than cos(tilt) (0.80 at 30 deg), which geometry alone cannot give; the thesis
+  does not explain it (the first 7 nm of its SIMS are unreliable; how R_p was taken from the curves
+  is not said).
+- Absolute, at tilt 0: antimony +6.5 % (maximum) or +12 % (mean), boron +1.8 %.
+ADDITIONS after the result (not in METRIC):
+- Direction: wherever the two differ, the measured tilted profiles are SHALLOWER than the simulated
+  ones. The retained doses of the boron table (0.94, 0.90, 0.74 of the dose at 30, 45, 60 deg) compare
+  with the simulated fraction of ions stopped (0.95, 0.90, 0.81). The width column of the tables is a
+  full width (factor 2.4 in the thesis): simulated 2.355 sigma is within about 7 % of it at every tilt.
+- The thesis (sect. 3.2) reports a published observation we have not read: Antony and Keenan (1995)
+  found for arsenic against tilt angle that TRIM "underestimated the projected range and the peak
+  location". That is the direction of our As 30 keV / 30 deg result, from an independent source.
+Bearing on Phase 5ap (As 30 keV at 30 deg, Bohmayr Fig. 6.24, measured 13 % deeper than simulated):
+- what is now established: the cos(tilt) reduction is real for a heavy ion, so a profile at a true
+  30 deg cannot be explained by "tilt has less effect than cos";
+- what is untouched: Claudio's wafers have no arsenic and no thick oxide, so "the simulators differ
+  for 30 keV arsenic through 10 nm of oxide" is neither supported nor excluded by this phase. What
+  brackets it is in earlier logs: the amorphous engine is within 1 % at the maximum for As 50 keV
+  through the same oxide (as30.log), and Cai's 15 keV curve at 8 / 30 (16 A oxide) is within 4 %;
+- Bohmayr's own simulator matching the SIMS at 30 deg, and the reported finding of Antony and Keenan,
+  both speak for a real effect that SRIM-type ranges miss for tilted low-energy arsenic; the antimony
+  data here speak against a general one. OPEN. The paper of Antony and Keenan is the next thing to
+  read. Nothing is changed.

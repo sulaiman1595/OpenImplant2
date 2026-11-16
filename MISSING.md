@@ -476,10 +476,16 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   the MRS Proceedings paper on arsenic profiles against tilt and rotation angles (paywalled) would be the direct test.
 
 ## Phase 5aq (2026-11-16)
-- Claudio's thesis: the definition of its R_p (peak or mean) and the surface oxide are not stated; why
-  the measured boron range falls faster than cos(tilt) at 30-60 deg is not explained.
+- Claudio's thesis: R_p is defined in its chapter 2 as the first moment, but how the table values
+  were taken from the SIMS curves is not said; a surface oxide on the samples is mentioned nowhere
+  in the text layer (searched); twist of the antimony and boron implants not given; why the measured
+  boron range falls faster than cos(tilt) at 30-60 deg is not explained.
+- TO READ (not held): J. M. Antony and J. A. Keenan, J. Vac. Sci. Technol. A 13, 1321 (1995): arsenic
+  against tilt angle, SIMS against TRIM; reported in Claudio's thesis as finding TRIM too shallow in
+  range and peak location. The direct test of the Phase 5ap question. Also L. De Cata et al., Nucl.
+  Instr. Meth. B 4, 368 (1984): arsenic and antimony at 0-86 deg.
 - Its crystalline rows (B 10 keV and Sb 70 keV at 0-60 deg into (100) Si, 5e14) and its profile figures
   (6-17 to 6-31, 6-52 to 6-72) are NOT used yet: a possible further comparison for boron at large tilt
   with the crystal engine (twist not stated in the pages read).
-- As 30 keV at 30 deg (Phase 5ap): still open, now with an independent measurement that supports the
-  tilt handling for a heavy ion.
+- As 30 keV at 30 deg (Phase 5ap): still open. Established here: the cos(tilt) reduction is real for a
+  heavy ion (antimony). Not tested here: arsenic, thick oxide.

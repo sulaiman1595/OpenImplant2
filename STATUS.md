@@ -639,6 +639,9 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Claudio's thesis (Surrey 2004): SIMS R_p at tilt 0-60 deg, Sb 70 keV and B 10 keV in pre-amorphised Si.
 - Amorphous engine: antimony ratios R_p(tilt) / R_p(0) within 2-5 % at 15, 30, 45 deg; boron within 1 % at
   15 deg, 5-8 % off at 30 and 45 deg (measured falls faster than cos(tilt)).
-- Measured tilted profiles are as shallow as simulated or shallower: no support for "tilted implants
-  come out too shallow here"; the As 30 keV / 30 deg discrepancy of Phase 5ap more probably lies in
-  that figure. No code change.
+- Pre-set verdict MIXED (four of six ratios agree; boron at 30, 45 deg does not, measured shallower).
+- Antimony shows that the measured range follows cos(tilt): a true 30 deg implant is at about 0.84 of
+  the untilted depth.
+- The As 30 keV / 30 deg question of Phase 5ap stays OPEN: these wafers have no arsenic and no thick
+  oxide. The thesis cites Antony and Keenan (JVST A 13, 1321 (1995); not read): TRIM underestimated
+  range and peak location for tilted arsenic. No code change.

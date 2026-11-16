@@ -76,8 +76,8 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5aq; presets: bo
 ## Tilt angle, amorphous silicon (Claudio 2004; Phase 5aq)
 | Data | Setting | Result | Where |
 |---|---|---|---|
-| Sb 70 keV, R_p at tilt 15 / 30 / 45 deg relative to tilt 0 | amorphous engine | within 2-5 % (measured slightly shallower) | Phase 5aq |
-| B 10 keV, the same | amorphous engine | 15 deg within 1 %; 30 and 45 deg 5-8 % off (measured falls faster than cos(tilt)) | Phase 5aq |
+| Sb 70 keV, R_p at tilt 15 / 30 / 45 deg relative to tilt 0 | amorphous engine | within 2-5 % (measured slightly shallower): the measurement follows cos(tilt); at 60 deg 12 % off | Phase 5aq |
+| B 10 keV, the same | amorphous engine | 15 deg within 1 %; 30 and 45 deg 5-8 % off, does not agree by the pre-set rule (measured falls faster than cos(tilt)); at 60 deg 28 % off | Phase 5aq |
 
 ## Arsenic in (100) silicon (channel stopping: opt-in since Phase 5ao, hobler_table='imsil'; rows say which stopping)
 | Data | Setting | Result | Where |

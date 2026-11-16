@@ -129,9 +129,11 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
    antimony SIMS against tilt angle (not read: the user was asked whether to fetch the PDF); the MRS paper
    on arsenic against tilt and rotation is paywalled. README carries the large-tilt limit.
    Phase 5aq (the user allowed the download): Claudio's tables of R_p against tilt (Sb 70 keV, B 10 keV,
-   amorphised Si): antimony follows the simulated tilt dependence within 2-5 %, boron 5-8 % off at 30-45 deg
-   with the MEASURED profiles shallower. So the As 30 keV figure of Bohmayr is more probably the odd one.
-   Left in that thesis: crystalline rows and profile figures (boron and antimony at 0-60 deg into (100) Si). Left from that
+   amorphised Si): verdict MIXED (antimony within 2-5 % at 15-45 deg; boron 5-8 % off at 30, 45 deg, the
+   measured profiles shallower). Antimony shows the measured range follows cos(tilt). The As 30 keV
+   question stays OPEN (no arsenic, no thick oxide in that data). NEXT SOURCE TO GET: Antony and Keenan,
+   J. Vac. Sci. Technol. A 13, 1321 (1995) (arsenic against tilt, SIMS against TRIM; cited in the thesis as
+   finding TRIM too shallow). Left in the thesis: crystalline rows and profile figures (B, Sb at 0-60 deg). Left from that
    dissertation: the amorphisation chapter (energy-density criterion, Maszara's data; decision 3),
    not read in full; BF2 40 keV (needs molecular ions in the crystal engine).
 1. (FZR-448 done: Phase 5aj.) Next: 1b or 4; or, new, see 3.
@@ -167,7 +169,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 
 ## Blocked on sources (do not ask again for those marked *)
 A web search on 2026-11-16 found no open copy of any paper below (abstract pages only); list of what
-was looked for: MISSING.md, "Web search of 2026-11-16". Most wanted now, for arsenic: Simionescu et
+was looked for: MISSING.md, "Web search of 2026-11-16". Most wanted now: Antony and Keenan, J. Vac. Sci. Technol. A 13, 1321 (1995) (arsenic
+against tilt angle, SIMS against TRIM; Phase 5aq); for arsenic also Simionescu et
 al., NIM B 100, 483 (1995) (its stopping set was found in Bohmayr's dissertation, Phase 5ao; the paper
 would add the conditions of the fit and the damage settings); Hobler and Poetzl, MRS Proc. 279, 165 (1993); Yang et al., IEEE Trans.
 Semicond. Manuf. 9, 49 (1996).

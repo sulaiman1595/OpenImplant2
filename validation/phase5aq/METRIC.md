@@ -49,3 +49,19 @@ Known before the run: the measured ratios (Sb 0.94, 0.84, 0.67, 0.44; B 0.95, 0.
 to or below cos(tilt) (0.97, 0.87, 0.71, 0.50). Phase 5ap: the amorphous engine's As 30 keV maximum moves by
 0.85 between tilt 0 and 30 (through 10 nm oxide). So agreement is expected for 15 and 30 deg; not known
 for 45. No run of this phase exists.
+
+## Corrections and additions after the result was seen (2026-11-16)
+- What was read, exactly: the 148 pages were searched in the text layer for oxide, projected range, twist /
+  rotation, pre-amorphisation and straggle; sect. 2 (definitions near eq. 2-4 and Fig. 2-3), 3.2, 6.3 (start),
+  6.3.2, 6.3.3, 6.4, 6.4.2, 6.4.3 and the lines around the formulas of p. 117 were read; Tables 6-7 and 6-11 on
+  the page images. Found: the antimony wafers were pre-amorphised with Ge 160 keV like the boron ones
+  (sect. 6.3; the dose is garbled in the text layer); R_p is DEFINED in chapter 2 as the normalised first
+  moment (how the table values were obtained from the SIMS curves is not said); the "sigma_p" of the
+  tables carries a factor 2.4 (p. 117), i.e. it is a full width: the cached runs give 2.355 sigma = 44.7,
+  44.3, 43.1, 40.7, 37.1 nm for boron (table: 48.0, 48.0, 47.6, 42.0, 36.7) and 29.8 ... 24.0 nm for antimony
+  (table: 33 ... 23); a surface oxide on these samples is mentioned nowhere in the text layer; the twist
+  is given only for the arsenic set (0 deg), not for antimony and boron.
+- Sect. 3.2 of the thesis reports from the literature (NOT read by us): J. M. Antony and J. A. Keenan, J. Vac.
+  Sci. Technol. A 13, 1321 (1995), arsenic against tilt angle, SIMS against TRIM: "the TRIM code
+  underestimated the projected range and the peak location"; and L. De Cata et al., Nucl. Instr. Meth. B 4,
+  368 (1984), arsenic and antimony at 0-86 deg.
