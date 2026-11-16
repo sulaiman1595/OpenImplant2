@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5au; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
+default unless it says so. Last updated 2026-11-16 (after Phase 5av; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
 
 ## How to read the settings
 - srim = the default stopping (SRIM-2013), right for amorphous targets and off axis.
@@ -100,7 +100,7 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5au; presets: bo
 | B 10 keV and Sb 70 keV, 5e14, amorphised Si, tilt 0-60 | amorphous engine | within 7 % (B) and 3 % (Sb) at all tilts; boron dose loss reproduced | Phase 5at |
 | B 10 keV, 5e14, (100) Si, on axis | boron_imsil | -2 % bare, -10 % with 15 A oxide (default -19 / -23 %) | Phase 5at |
 | the same, tilt 45 and 60 | boron_imsil | within 7 %, except along <110> (twist 45 at tilt 45: 2.3 times too deep; twist not stated) | Phase 5at |
-| the same, tilt 15 and 30 | boron_imsil | 11-31 % too shallow at every twist and oxide (13-32 % without damage); the thesis's own simulator matches the measurement, so this leans towards too little channeling in this code at intermediate tilts | Phase 5at |
+| the same, tilt 15 and 30 | boron_imsil | 11-31 % too shallow at every twist and oxide (13-32 % without damage); the thesis's own simulator matches the measurement, so this leans towards too little channeling in this code at intermediate tilts; no setting of the code closes the gap (Phase 5av: 119-164 nm against 177) | Phases 5at, 5av |
 
 ## Arsenic in (100) silicon (channel stopping: opt-in since Phase 5ao, hobler_table='imsil'; rows say which stopping)
 | Data | Setting | Result | Where |

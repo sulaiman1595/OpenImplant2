@@ -2945,3 +2945,42 @@ What the numbers show:
   measured an effect of that kind near the threshold dose.
 - For the user's open decision 3: an energy criterion does not, at this stage, do better than the
   defect fraction; the default stays as it is.
+
+## Phase 5av - diagnosis: boron 10 keV at 15-30 deg tilt too shallow in the crystal (2026-11-16)
+Branch phase5av-tilt-diagnosis; METRIC.md (a diagnosis, no verdict) committed before the runs. B 10 keV, 5e14,
+preset 'boron_imsil', bare, 51,200 ions; X_j = depth at 1e18 (jackknife errors 0.3-2 nm in most rows, 5-15 nm
+in the rows where the profile crosses 1e18 more than once). Measured (Claudio 2004): 177 nm / maximum 5.4e19
+at 15 deg, 157 nm / 6.8e19 at 30 deg.
+| change (one at a time) | X_j, twist 0 | X_j, twist 22.5 or 45 | maximum |
+|---|---|---|---|
+| base case, tilt 15 | 144 nm | 122-125 | 8.0e19 / 9.0e19 |
+| tilt 10 to 30 (11 values at twist 0, 9 at twist 45) | 132-149 | 118-128 | 7.4-8.7e19 / 8.4-9.3e19 |
+| twist 0, 2, 5, 10, 22.5, 35, 40, 43, 45 at tilt 15 | 144, 142, 137, 128 | 122, 123, 126, 125, 125 | 8.0-9.1e19 |
+| beam divergence 0.5 / 1 / 2 deg | 141 / 146 +- 15 / 137 | 123 / 126 / 126 | 8.2-8.9e19 |
+| no dose model | 157 | 119 | 6.8e19 / 9.2e19 |
+| weak de-channeling rule | 152 | 127 | 7.2e19 / 9.1e19 |
+| 77 K instead of 300 K | 164 | 133 | 7.7e19 / 9.0e19 |
+| pmax 2.715 A | 144 | 127 +- 11 | 8.0e19 / 8.9e19 |
+| rules 'mcimpl-as-read' | 145 | 125 | 7.5e19 / 8.0e19 |
+| randomised lattice (amorphous limit) | 95 | - | 9.4e19 |
+What the scan shows:
+- NO single change reaches the measured 177 nm; the largest is 164 nm (77 K, twist 0), which is not the
+  condition of the experiment. The maximum stays at 7-9e19 against the measured 5.4e19 in every row but
+  one (no damage at twist 0: 6.8e19).
+- At twist 0 the junction depth hardly depends on the tilt between 10 and 30 deg (132-149 nm): what this
+  code has there is PLANAR channeling in the plane containing [100] and [011], worth about 20 nm over
+  the other twists; it dies out within 10 deg of twist. The minor axes ([511], [411], [311]; [510], [410], [310],
+  [210]) leave no mark at 10 keV.
+- At the other twists the crystal adds 25-30 nm to the amorphous limit (95 nm), almost independently
+  of tilt, twist, divergence, pmax and the collision rules: ions scattered into channels.
+- Damage (12 nm at twist 0) and lattice vibration (10-20 nm) are the only quantities that move the
+  result by a third of what is missing; beam divergence up to 2 deg and the two transport options do
+  nothing.
+- So the missing 30-50 nm are not a setting. The code gives too little channeling of scattered-in ions
+  for 10 keV boron, by the same sign as the known low-energy weakness (boron 15-17 keV on <100>, 6-14 %
+  too shallow; Phases 5k-5o). Candidates NOT tested here, each needing its own source: the
+  interatomic potential at low energy (ZBL universal against a pair-specific Si-B potential), the
+  simultaneous-collision treatment, the electronic stopping of slow channeled boron below the range
+  the preset was fitted for (17-150 keV).
+- Unknowns of the data remain (twist, oxide), but no value of them tried here brings agreement.
+No code change; nothing adopted.

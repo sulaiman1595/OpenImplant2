@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5au (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5av (2026-11-16).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -60,8 +60,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5au, pushed with its phase
-  branches (latest: `phase5au-energy-criterion`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5av, pushed with its phase
+  branches (latest: `phase5av-tilt-diagnosis`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -154,7 +154,10 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
    finding TRIM too shallow). Phase 5at used the thesis's junction depths (depth at 1e18): amorphised wafers within 7 % at 0-60 deg; boron in
    (100) Si: on axis -2 %, 45 / 60 deg within 7 % (not along <110>), 15 / 30 deg 11-31 % too shallow even without
    damage; the thesis's own simulator (SSUPREM4) matches the measurement there, so it leans towards too little
-   channeling in THIS code at intermediate tilts for 10 keV boron: a candidate for a diagnosis phase. Left in the
+   channeling in THIS code at intermediate tilts for 10 keV boron. Diagnosed in Phase 5av (45 runs, one change
+   each): no option closes the gap (119-164 nm against 177); only damage and lattice vibration move it at all.
+   Untested candidates, each needing a source: pair-specific Si-B potential, simultaneous collisions at low
+   energy, channel stopping below 17 keV. Left in the
    thesis: the profile figures (not digitised), antimony in crystalline Si (no damage numbers). Left from that
    dissertation: the amorphisation chapter (energy-density criterion, Maszara's data; decision 3),
    not read in full; BF2 40 keV (needs molecular ions in the crystal engine).

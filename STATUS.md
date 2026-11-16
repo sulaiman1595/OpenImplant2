@@ -688,3 +688,11 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Reason from the equations: the published position dependence stops the layer growing with dose.
   Conjecture, not tested: recoil energy is left at the collision site in this code.
 - Not recommended for use; decision 3 unchanged.
+
+### Phase 5av - diagnosis: boron 10 keV at 15-30 deg tilt (branch phase5av-tilt-diagnosis)
+- 45 runs, one change each: no setting reaches the measured junction depth (177 nm at 15 deg; this code
+  119-164 nm). Tilt, twist (beyond the planar channel at twist 0), beam divergence, pmax and the collision
+  rules do almost nothing; damage and lattice vibration move it by a third of the gap.
+- Conclusion: too little channeling of scattered-in ions at 10 keV, same sign as the known 15-17 keV
+  weakness. Untested candidates: low-energy interatomic potential, simultaneous collisions, channel
+  stopping below the preset's fitted range.

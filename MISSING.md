@@ -543,3 +543,10 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   near the threshold dose; amorphous layer 80 / 100 / 110 nm for cooling pressures 4 / 9 / 15 Torr; their
   simulator (Sentaurus KMC) calls a region amorphous above 1.5e22 point defects per cm^3. Carbon is not
   in this code's dose model, so no comparison was run.
+
+## Phase 5av (2026-11-16)
+- Boron below about 17 keV: this code channels too little (10 keV at 15-30 deg tilt: junction 20-30 % too
+  shallow; 15-17 keV on axis 6-14 %). Not explained by any option of the code. To examine, each with a
+  source: a pair-specific Si-B potential (the IMSIL manual says tables of pair-specific potentials are
+  shipped with IMSIL; none is held), the treatment of simultaneous collisions at low energy, and the
+  channel stopping below 17 keV (the preset's parameters were fitted at 17-150 keV).
