@@ -1839,3 +1839,40 @@ Two additions made on 2026-11-16, after the result was seen (additions.py, log):
    "excess" is one factor sqrt 2. Either it is a coincidence, or the geometry of those samples is
    not what the caption says. The paper cannot decide it (no wafer orientation is stated beyond the
    caption; the SIMS came from UT Austin's earlier work). Recorded in MISSING.md; nothing is changed.
+
+# VALIDATION - Phase 5ad (boron 150 keV near <111>: tilt series of Hobler et al. ESSDERC 90, Fig. 4), 2026-11-16
+
+No code change. Data: the SIMS line of the four panels (0, 0.4, 0.8, 1.2 deg from <111>) read at 0.50
+and 0.85 um (read_fig4.py; data/hobler1990/fig4_tilt_points.csv; reading uncertainty about 0.03
+decades per value). METRIC.md committed before the comparison. compare_tilt.py (log, json): (111)
+wafer emulated, depth = exact projection on [111], oxide 20 A, damage off, 102,400 ions; two azimuths
+of the tilt (not stated in the paper). R = log10[C(0.85 um) / C(0.50 um)]: the channeling peak
+against the shoulder.
+| tilt | SIMS | K1 row A | K1 row B | H91 row A | H91 row B |
+|---|---|---|---|---|---|
+| 0 deg | +0.58 | +0.519 +- 0.007 | (same run) | +0.490 +- 0.006 | (same run) |
+| 0.4 deg | +0.42 | +0.379 +- 0.006 | +0.398 +- 0.006 | +0.372 +- 0.007 | +0.393 +- 0.008 |
+| 0.8 deg | +0.06 | -0.023 +- 0.008 | -0.006 +- 0.005 | -0.013 +- 0.006 | +0.006 +- 0.006 |
+| 1.2 deg | -0.29 | -0.475 +- 0.008 | -0.532 +- 0.006 | -0.447 +- 0.006 | -0.514 +- 0.008 |
+| R = 0 at | 0.87 deg | 0.78 | 0.79 | 0.79 | 0.80 |
+RESULT by the statements fixed beforehand: R agrees (within 0.15) at 0, 0.4 and 0.8 deg for both
+parameter sets in both azimuths (differences -0.02 to -0.09), and not at 1.2 deg (-0.16 to -0.25): no
+candidate passes. R falls monotonically in every case.
+What the numbers show:
+- The engine reproduces how the channeling peak fades with a small tilt: within 0.1 decade (25 %) of
+  the measured peak-to-shoulder ratio up to 0.8 deg, and it passes through "peak = shoulder" at
+  0.78-0.80 deg where the SIMS does at 0.87 deg. Its channeling fades a little too fast: at 1.2 deg
+  the peak-to-shoulder ratio is 0.16-0.25 decades (a factor 1.4-1.8) too low. (The authors' MARLOWE
+  runs err the other way: "a little too much channeling for the larger incidence angles".)
+- The simulated R is below the SIMS at every tilt (by 0.02-0.09 up to 0.8 deg): a uniform small
+  deficit of channelled ions, of the size a beam divergence of 0.2 deg would produce (-0.05 at 0 and
+  0.4 deg, sensitivity row). The angles of this experiment are stated to about 0.1 deg.
+- The azimuth of the tilt matters little (0.02 up to 0.8 deg, 0.06 at 1.2 deg); so does the choice
+  between the two parameter sets (0.03).
+Limits: one energy, one axis, two depths read from a scan; the 0.85 um window sits 2-4 % nearer to the
+simulated edge than to the measured one (Phase 5ac), which lowers the simulated R somewhat when the
+peak narrows; same source as Phases 5o / 5ac (R5: a test of the engine, not of the parameters).
+Consequence for the other on-axis comparisons: a misalignment or divergence of a few tenths of a
+degree changes the channelled fraction by tens of per cent at 150 keV, and the engine follows the
+measured dependence closely up to 0.8 deg, so on-axis results with unstated beam conditions carry
+that uncertainty in the DATA as well as in the simulation.

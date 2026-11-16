@@ -468,3 +468,8 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   to a (100) surface instead of along the beam the same runs are within about 10 % (K1: -7 to +12 %).
   Cai's caption says zero tilt (a (110) wafer), so either a coincidence or the sample geometry is
   not as captioned. Open (MISSING.md).
+
+### Phase 5ad - tilt series near <111> (Hobler et al. ESSDERC 90, Fig. 4) (branch phase5ad-tilt-series)
+- B 150 keV at 0 / 0.4 / 0.8 / 1.2 deg from <111>: the peak-to-shoulder ratio agrees within 0.1 decade up
+  to 0.8 deg and passes through 1 at 0.78-0.80 deg (SIMS 0.87 deg); at 1.2 deg the simulation has 0.16-0.25
+  decades too little channeling: no candidate passes the four-tilt rule. Divergence 0.2 deg: -0.05.

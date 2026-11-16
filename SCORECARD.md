@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5ac).
+default unless it says so. Last updated 2026-11-16 (after Phase 5ad).
 
 ## How to read the settings
 - srim = the default stopping (SRIM-2013), right for amorphous targets and off axis.
@@ -26,6 +26,7 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5ac).
 | the same | preset | every level of all six curves within 10 % | Phase 5k |
 | 1e13, 17-150 keV on axis (Hobler 1990) | preset | within 8 % at 45-150 keV; 12-14 % too shallow at 17 keV (oxide assumed 20 A) | Phase 5o |
 | 1e13, 17-150 keV along <111> (Hobler 1990 Fig. 5; same source as the <100> edges; (111) wafer emulated) | preset | edges within 5 % at all four energies (srim: 15-22 % too shallow) | Phase 5ac |
+| 150 keV, 0-1.2 deg off <111> (Hobler 1990 Fig. 4) | preset | peak-to-shoulder ratio within 0.1 decade up to 0.8 deg; 0.2 decades too little channeling at 1.2 deg | Phase 5ad |
 | 5 keV, on axis and 7/7 (Cai Fig. 4) | preset | within 7 % IF the oxide was 16 A (not stated for these samples) | Phase 5x |
 | <110> direction, 15-80 keV (Cai Fig. 2) | preset, and the two Hobler-Poetzl 1991 sets | 31-66 % too deep with all three, by one factor close to sqrt 2: within about 10 % if those samples were (100) wafers tilted 45 deg (the caption says zero tilt). Open: coincidence or sample geometry | Phases 5l, 5ab, 5ac |
 | all of the <100> and off-axis boron data above, 5-150 keV | the two Hobler-Poetzl 1991 sets | same as the preset within about 4 points | Phase 5ab |

@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ac (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ad (2026-11-16).
 
 ## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
 1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
@@ -32,8 +32,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ac, pushed with its phase
-  branches (latest: `phase5ac-hobler90-111`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ad, pushed with its phase
+  branches (latest: `phase5ad-tilt-series`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -56,7 +56,9 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   normal to a (100) surface (as if (100) wafers had been tilted 45 deg) the same runs are within
   about 10 %; the caption says zero tilt, i.e. (110) wafers: a coincidence or a geometry not as
   captioned (MISSING.md, Phase 5ac; Klein-Park-Tasch 1990 may say). The 17 keV shortfall does not
-  appear along <111>. KADM is
+  appear along <111>. Tilt series near <111> at 150 keV (Phase 5ad): the channeling peak fades with
+  the tilt as measured up to 0.8 deg (within 0.1 decade), slightly too fast beyond (1.2 deg: 0.16-0.25
+  decades too little channeling). KADM is
   7-13 % too shallow for boron (blocked on Tian's thesis; the user could not find it: do not ask again).
 - Phosphorus: the IMSIL stopping set (in hobler_table='imsil', OFF by default) gets channelled ranges
   right at 25 keV (Herzog) and passes the four no-damage curves of Posselt 2003 at 140 keV with a
@@ -89,9 +91,6 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
 ## Next steps (start at the top)
-0. (Phase 5ac DONE: boron along <111> fits, see State of work.) Left in the same paper: the tilt
-   series at 150 keV along <111> (Fig. 4, 0-1 deg): a test of the critical angle / divergence
-   sensitivity; not digitised.
 1. Low-energy shallowness of boron at 15-17 keV (-6 to -14 %): the same with three parameter sets
    (Phase 5ab); no idea beyond the unstated oxide (10 A instead of 20 A brings it to -8 to -10 %).
 2. Low value / blocked: Tian boron RBS panel 9(b) (normalisation unstated; techniques disagree for

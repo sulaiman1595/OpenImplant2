@@ -156,6 +156,7 @@ python validation/phase5z/thickness.py check; python validation/phase5z/thicknes
 python validation/phase5aa/extract_cai_p11.py; python validation/phase5aa/compare_p11.py   # Phase 5aa (As into amorphous Si; As 5 keV), about 5 min
 bash validation/phase5ab/regress.sh; python validation/phase5ab/compare_h91.py   # Phase 5ab (Hobler-Poetzl 1991 boron sets), about 40 min
 python validation/phase5ac/digitise_fig5.py; python validation/phase5ac/compare_111.py   # Phase 5ac (boron along <111>), about 15 min
+python validation/phase5ad/read_fig4.py; python validation/phase5ad/compare_tilt.py   # Phase 5ad (tilt series near <111>), about 15 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

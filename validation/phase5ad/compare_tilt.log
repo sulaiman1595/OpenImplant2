@@ -1,0 +1,49 @@
+Phase 5ad: B 150 keV, 1e13, (111) wafer emulated, oxide 20 A, damage off, 102400 ions; R = log10[C(0.85 um) / C(0.50 um)]
+SIMS: 0.0 deg +0.58, 0.4 deg +0.42, 0.8 deg +0.06, 1.2 deg -0.29; zero crossing at 0.87 deg
+   run K1 row A 0.0 deg div 0.0: 36 s
+   run K1 row A 0.4 deg div 0.0: 34 s
+   run K1 row A 0.8 deg div 0.0: 32 s
+   run K1 row A 1.2 deg div 0.0: 30 s
+K1, azimuth row A:
+   0.0 deg: +0.519 +- 0.007 (SIMS +0.58, diff -0.06 AGREES; 5939 / 19643 ions)
+   0.4 deg: +0.379 +- 0.006 (SIMS +0.42, diff -0.04 AGREES; 7172 / 17174 ions)
+   0.8 deg: -0.023 +- 0.008 (SIMS +0.06, diff -0.08 AGREES; 10827 / 10262 ions)
+   1.2 deg: -0.475 +- 0.008 (SIMS -0.29, diff -0.19; 15052 / 5047 ions)
+   monotonic: True; zero crossing at 0.78 deg
+   run K1 row B 0.0 deg div 0.0: 34 s
+   run K1 row B 0.4 deg div 0.0: 33 s
+   run K1 row B 0.8 deg div 0.0: 32 s
+   run K1 row B 1.2 deg div 0.0: 30 s
+K1, azimuth row B:
+   0.0 deg: +0.519 +- 0.007 (SIMS +0.58, diff -0.06 AGREES; 5939 / 19643 ions)
+   0.4 deg: +0.398 +- 0.006 (SIMS +0.42, diff -0.02 AGREES; 7006 / 17500 ions)
+   0.8 deg: -0.006 +- 0.005 (SIMS +0.06, diff -0.06 AGREES; 10665 / 10523 ions)
+   1.2 deg: -0.532 +- 0.006 (SIMS -0.29, diff -0.25; 15704 / 4615 ions)
+   monotonic: True; zero crossing at 0.79 deg
+   run H91 row A 0.0 deg div 0.0: 35 s
+   run H91 row A 0.4 deg div 0.0: 34 s
+   run H91 row A 0.8 deg div 0.0: 33 s
+   run H91 row A 1.2 deg div 0.0: 30 s
+H91, azimuth row A:
+   0.0 deg: +0.490 +- 0.006 (SIMS +0.58, diff -0.09 AGREES; 6040 / 18665 ions)
+   0.4 deg: +0.372 +- 0.007 (SIMS +0.42, diff -0.04 AGREES; 7095 / 16706 ions)
+   0.8 deg: -0.013 +- 0.006 (SIMS +0.06, diff -0.07 AGREES; 10673 / 10357 ions)
+   1.2 deg: -0.447 +- 0.006 (SIMS -0.29, diff -0.16; 14762 / 5274 ions)
+   monotonic: True; zero crossing at 0.79 deg
+   run H91 row B 0.0 deg div 0.0: 35 s
+   run H91 row B 0.4 deg div 0.0: 34 s
+   run H91 row B 0.8 deg div 0.0: 32 s
+   run H91 row B 1.2 deg div 0.0: 30 s
+H91, azimuth row B:
+   0.0 deg: +0.490 +- 0.006 (SIMS +0.58, diff -0.09 AGREES; 6040 / 18665 ions)
+   0.4 deg: +0.393 +- 0.008 (SIMS +0.42, diff -0.02 AGREES; 6843 / 16904 ions)
+   0.8 deg: +0.006 +- 0.006 (SIMS +0.06, diff -0.05 AGREES; 10579 / 10737 ions)
+   1.2 deg: -0.514 +- 0.008 (SIMS -0.29, diff -0.23; 15770 / 4830 ions)
+   monotonic: True; zero crossing at 0.80 deg
+RESULT: no candidate passes in any azimuth row
+
+sensitivity: beam divergence 0.2 deg (K1, row A)
+   run K1 row A 0.0 deg div 0.2: 35 s
+   0.0 deg: R +0.519 +- 0.007 without, +0.470 +- 0.005 with divergence 0.2 deg (change -0.049)
+   run K1 row A 0.4 deg div 0.2: 35 s
+   0.4 deg: R +0.379 +- 0.006 without, +0.322 +- 0.006 with divergence 0.2 deg (change -0.058)
