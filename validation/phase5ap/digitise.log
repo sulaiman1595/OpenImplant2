@@ -1,0 +1,37 @@
+
+=== B40: B->Si, 40keV, 5e13 cm-2, 7 deg tilt, 180 deg twist, 10nm Oxid
+   frame top 38.0 bottom 506.0 left 89.0 right 651.0; ticks of 7 px or more: y at 155 238 272 389; x at 151 214 276 339 401 463 526 588
+   hits dropped (shape undecided): 0
+   circles: 54 points, depth 0.0044 to 0.4478 um, maximum 10^18.54, integral 5.22e+13 cm^-2 -> B40_sims.csv
+
+=== B280: B->Si, 280keV, 5e13 cm-2, 7 deg tilt, 63 deg twist, 10nm Oxid
+   frame top 39.0 bottom 515.0 left 91.0 right 662.0; ticks of 7 px or more: y at 134 229 250 324 420; x at 131 172 212 253 293 334 374 415 455 495 536 577 608 617 657
+   hits dropped (shape undecided): 0
+   circles: 118 points, depth 0.0114 to 1.3951 um, maximum 10^18.30, integral 4.82e+13 cm^-2 -> B280_sims.csv
+
+=== P50: P->Si, 50keV, 3e14 cm-2, 7 deg tilt, 180 deg twist, 10nm Oxid
+   frame top 38.0 bottom 506.0 left 89.0 right 651.0; ticks of 7 px or more: y at 155 272 389; x at 91 151 214 276 339 401 463 526 563 568 588 590 595 612 617 622 638
+   hits dropped (shape undecided): 0
+   circles: 134 points, depth 0.0060 to 0.4392 um, maximum 10^19.57, integral 2.94e+14 cm^-2 -> P50_sims.csv
+
+=== As50: As->Si, 50keV, 1e14 cm-2, 7 deg tilt, 180 deg twist, 10nm Oxid
+   frame top 40.0 bottom 522.0 left 92.0 right 672.0; ticks of 7 px or more: y at 200 362; x at 169 247 324 401 478 556 633
+   hits dropped (shape undecided): 0
+   circles: 105 points, depth 0.0012 to 0.1400 um, maximum 10^19.40, integral 8.77e+13 cm^-2 -> As50_sims.csv
+
+=== As30: As->Si, 30keV, 1e14 cm-2, 30 deg tilt, 180 deg twist, 10nm Oxid
+   frame top 39.0 bottom 519.0 left 92.0 right 667.0; ticks of 7 px or more: y at 130 259 389; x at 219 347 475 603
+   hits dropped (shape undecided): 0
+   circles: 64 points, depth 0.0010 to 0.0897 um, maximum 10^20.03, integral 9.02e+13 cm^-2 -> As30_sims.csv
+
+=== B5: B->Si, 5keV, 5e13 cm-2, 7 deg tilt, 22 deg twist, 0nm Oxid
+   frame top 39.0 bottom 520.0 left 92.0 right 669.0; ticks of 7 px or more: y at 124 130 139 201 244 364 484; x at 197 302 406 511 616
+   hits dropped (shape undecided): 103
+   squares (the second SIMS curve, primary beam at 40 deg): 5 hits recognised, NOT written (the exact-outline test loses most of them)
+   circles: 92 points, depth 0.0002 to 0.0992 um, maximum 10^19.21, integral 4.54e+13 cm^-2 -> B5_sims.csv
+
+=== B10: B->Si, 10keV, 5e13 cm-2, 7 deg tilt, 22 deg twist, 0nm Oxid
+   frame top 40.0 bottom 522.0 left 92.0 right 672.0; ticks of 7 px or more: y at 84 127 135 202 230 274 376; x at 160 228 297 365 433 501 569 637
+   hits dropped (shape undecided): 82
+   squares (the second SIMS curve, primary beam at 40 deg): 8 hits recognised, NOT written (the exact-outline test loses most of them)
+   circles: 69 points, depth 0.0003 to 0.1493 um, maximum 10^19.00, integral 4.73e+13 cm^-2 -> B10_sims.csv
