@@ -156,6 +156,9 @@ What each was checked against (run with exactly these options unless a note says
   energy fits). Other tilts: not checked. Amorphous layers for BF2 come out mostly TOO THIN with the default criterion (Phase 5as: 25-49 % at 5e14,
   10-28 % at 15-35 keV; right only at 65 keV and 2e15-8e15); with `amorphous_density=1e22` (0.1 of the atom density in
   pairs, Tian's criterion) nine of eleven measured points are within 10 %. Do not rely on the default there.
+- **amorphous layers, optional energy criterion** (Phase 5au): `r.amorphous_layers(criterion='energy')` uses the published
+  deposited-energy threshold (boron, silicon, phosphorus, arsenic; depends on wafer temperature). NOT recommended:
+  against measured thicknesses it is 18-63 % too thin for arsenic and 39-47 % for phosphorus, worse than the default.
 - **arsenic, optional channel stopping** (Phase 5ao; not part of any preset): `stopping='hobler', hobler_table='imsil'`
   (IMSIL's 1995 arsenic set, from Bohmayr's dissertation). Together with the weak rule (`rho_dechannel=2 * N_SI`)
   it repairs the deep tail (1-3 % instead of 11-17 % short on Posselt's curves) but puts the top of the

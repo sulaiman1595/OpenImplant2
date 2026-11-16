@@ -1,0 +1,25 @@
+=== Arsenic, 7/30, default stopping and dose model, 3 seeds of 25600 ions, 300 K; thickness in nm; F = fitted (10 % or the reading uncertainty)
+keV   dose  tech measured | default (C >= 0.2 N_Si)  | energy criterion, 300 K  | energy at 280 K, 320 K | deposited at the maximum, lowest e_c (eV/atom)
+50    1e14  RBS     29 nm |  47.9 +- 0.0 ( +65 %)    | no layer                 | none, none | 26, 32
+50    1e14  DR      17 nm |  47.9 +- 0.0 (+182 %)    | no layer                 | none, none | 26, 32
+50    5e14  RBS     57 nm |  64.1 +- 0.1 ( +12 %)    |  41.1 +- 0.0 ( -28 %)    | 44.4, 37.1 | 129, 32
+50    5e14  DR      65 nm |  64.1 +- 0.1 (  -1 %) F  |  41.1 +- 0.0 ( -37 %)    | 44.4, 37.1 | 129, 32
+50    2e15  DR      84 nm |  74.8 +- 0.3 ( -11 %)    |  45.9 +- 0.3 ( -45 %)    | 49.0, 43.4 | 513, 32
+50    8e15  DR      96 nm |  83.7 +- 0.8 ( -13 %)    |  49.3 +- 0.1 ( -49 %)    | 50.3, 45.1 | 2050, 32
+180   5e14  RBS    165 nm | 193.6 +- 0.1 ( +17 %)    | 135.9 +- 0.2 ( -18 %)    | 145.1, 125.8 | 126, 33
+180   5e14  DR     210 nm | 193.6 +- 0.1 (  -8 %) F  | 135.9 +- 0.2 ( -35 %)    | 145.1, 125.8 | 126, 33
+180   8e15  RBS    215 nm | 239.9 +- 1.7 ( +12 %)    | 154.4 +- 0.0 ( -28 %)    | 164.1, 147.7 | 2012, 33
+15    5e14  RBS     22 nm |  25.0 +- 0.1 ( +14 %)    |  13.6 +- 0.1 ( -38 %)    | 15.4, 11.5 | 111, 36
+15    5e14  DR      28 nm |  25.0 +- 0.1 ( -11 %)    |  13.6 +- 0.1 ( -51 %)    | 15.4, 11.5 | 111, 36
+15    8e15  DR      47 nm |  34.1 +- 0.6 ( -27 %)    |  17.4 +- 0.0 ( -63 %)    | 19.4, 16.7 | 1776, 36
+100   5e14  RBS    104 nm | 115.2 +- 0.5 ( +11 %)    |  77.6 +- 0.5 ( -25 %)    | 83.3, 71.6 | 130, 32
+
+defects:      fitted 0 of 6 RBS points, 2 of 7 reflectometry points; largest deviation 182 %
+energy 300 K: fitted 0 of 6 RBS points, 0 of 7 reflectometry points; largest deviation no layer
+ARSENIC VERDICT: the energy criterion does worse (0 against 2 of 13 points)
+
+=== Phosphorus 140 keV, oxide 15 A (Posselt et al. 2003: about 280 nm by RBS/C); thickness in nm
+   [001], 4.8e15      default           default criterion 299.7 +- 0.9 (+7 %) FITS | energy criterion 161.3 +- 2.8 (-42 %) | deposited at the maximum 399, lowest e_c 262 eV/atom
+   [001], 4.8e15      phosphorus_imsil  default criterion 299.2 +- 2.1 (+7 %) FITS | energy criterion 148.0 +- 0.9 (-47 %) | deposited at the maximum 383, lowest e_c 302 eV/atom
+   7 / 22.5, 6.71e15  default           default criterion 304.7 +- 1.7 (+9 %) FITS | energy criterion 171.2 +- 1.8 (-39 %) | deposited at the maximum 570, lowest e_c 243 eV/atom
+   7 / 22.5, 6.71e15  phosphorus_imsil  default criterion 286.9 +- 0.8 (+2 %) FITS | energy criterion 161.9 +- 0.9 (-42 %) | deposited at the maximum 561, lowest e_c 256 eV/atom

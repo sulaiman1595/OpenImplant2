@@ -54,3 +54,8 @@ criterion 105 nm, default 138 nm (Tian's 100 keV, 5e14 RBS point: 104 nm; not th
 testing: with the arsenic parameters at 300 K the printed equations make e_c FALL away from the damage
 maximum (25 eV per atom at the maximum, 22 at half of it) before it becomes infinite below about a tenth of
 the maximum; for silicon ions it rises, as in Fig. 5.4. No other run exists.
+
+## Additions after the result was seen (2026-11-16)
+- check_fig54.py: the position dependence for 300 keV silicon ions against values read by eye off Fig. 5.4.
+- addition.py: the criterion with ONE threshold for all depths (eq. 5.2 at the damage maximum), and the
+  threshold each measured arsenic point would need. One seed.

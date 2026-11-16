@@ -528,3 +528,15 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   Bohmayr chapter 5 (Maszara: 12 eV per atom at 82 K, 45-85 at 296 K) this points to an energy-density criterion
   as the published form; it would be a new opt-in model. Not read: chapters 2-5 and 7 (ranges, channelling, defect
   production, devices); Figs. 3.18, 3.19 (phosphorus range against misalignment; maximum channelled range) noted.
+
+## Phase 5au (2026-11-16)
+- A tally of where RECOILS deposit their energy does not exist (implant_si does not follow recoils); the
+  energy criterion was therefore tested with the energy placed at the collision site. Needed for a fair
+  test: kernel tally with cascades on (a kernel change, with the full regression).
+- The dissertation does not print e_d,max at its reference energies (computed here), nor exponents for ions
+  other than silicon. Its sect. 5.2.1 and Figs. 5.2, 5.3, 5.5-5.7 were not opened; Maszara and Rozgonyi
+  (1986) is not held.
+- Julliard et al., SISPAD 2020 (HAL hal-03095123, PDF supplied by the user, read in full): carbon 30 / 60 keV
+  near the threshold dose; amorphous layer 80 / 100 / 110 nm for cooling pressures 4 / 9 / 15 Torr; their
+  simulator (Sentaurus KMC) calls a region amorphous above 1.5e22 point defects per cm^3. Carbon is not
+  in this code's dose model, so no comparison was run.

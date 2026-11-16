@@ -676,3 +676,12 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   by eye). So the 15-30 deg miss leans towards this code (too little channeling at intermediate tilts
   for 10 keV boron), not towards the data. Cause unknown: OPEN, a candidate for a diagnosis phase.
 - The level 1e18 for boron's X_j is supported by a figure, not by a statement.
+
+### Phase 5au - amorphous layers from deposited energy (branch phase5au-energy-criterion)
+- Opt-in: result.amorphous_layers(criterion='energy') (Bohmayr chapter 5; B, Si, P, As); 86 tests; default
+  path bit for bit; no kernel change.
+- Against the measured thicknesses it does WORSE than the default: arsenic 0 of 13 points (default 2 of 13),
+  18-63 % too thin; phosphorus 140 keV 39-47 % too thin (default fits).
+- Reasons named: the published position dependence caps the layer whatever the dose; and this code
+  deposits recoil energy at the collision site (no transport), which a fair test would need.
+- Not recommended for use; decision 3 unchanged.

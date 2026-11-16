@@ -2886,3 +2886,54 @@ What the numbers show:
   channeling of phosphorus right in shape). Twist, divergence and oxide of the wafers remain unstated,
   and what SSUPREM4 assumed for them is not said either. OPEN; a candidate for a later diagnosis.
 No code change.
+
+## Phase 5au - amorphous layers from deposited energy (CED criterion of Bohmayr's chapter 5), opt-in (2026-11-16)
+Branch phase5au-energy-criterion; METRIC.md committed with the code before the comparison. The user chose the
+scope (B, Si, P, As as published) and that nothing becomes a default. New: result.amorphous_layers(criterion=
+'energy'), result.ced(), result.deposited_energy(); no kernel change. Regression: 86 tests (one new); gate4
+identical to the reference log; three cached runs bit for bit.
+Coding check: eq. 5.2 with the silicon numbers gives 12.0, 16.6, 33.8, 45.7 eV per atom at 82, 197, 274, 296 K
+(Fig. 5.4 of the dissertation: about 12, 16, 33, 45).
+RESULT, arsenic (Tian's 13 measured thicknesses; same runs for both criteria; 3 seeds, spread 0.0-1.7 nm):
+| energy, dose | measured RBS / refl. | default criterion (0.2 N_Si) | energy criterion, 300 K | at 280 / 320 K |
+|---|---|---|---|---|
+| 50 keV, 1e14 | 29 / 17 nm | 47.9 | no layer (26 eV per atom deposited, threshold 32) | none |
+| 50 keV, 5e14 | 57 / 65 | 64.1 | 41.1 | 44.4 / 37.1 |
+| 50 keV, 2e15 | - / 84 | 74.8 | 45.9 | 49.0 / 43.4 |
+| 50 keV, 8e15 | - / 96 | 83.7 | 49.3 | 50.3 / 45.1 |
+| 180 keV, 5e14 | 165 / 210 | 193.6 | 135.9 | 145.1 / 125.8 |
+| 180 keV, 8e15 | 215 / - | 239.9 | 154.4 | 164.1 / 147.7 |
+| 15 keV, 5e14 | 22 / 28 | 25.0 | 13.6 | 15.4 / 11.5 |
+| 15 keV, 8e15 | - / 47 | 34.1 | 17.4 | 19.4 / 16.7 |
+| 100 keV, 5e14 | 104 / - | 115.2 | 77.6 | 83.3 / 71.6 |
+Fitted (10 % or the reading uncertainty): default criterion 0 of 6 RBS and 2 of 7 reflectometry points
+(largest deviation +182 %, at 1e14); energy criterion 0 of 6 and 0 of 7 (18-63 % too thin; no layer at 1e14).
+ARSENIC VERDICT fixed beforehand: the energy criterion does WORSE (0 against 2 of 13 points).
+Phosphorus 140 keV (Posselt 2003: about 280 nm): default criterion 287-305 nm (fits, all four rows); energy
+criterion 148-171 nm (39-47 % too thin).
+ADDITIONS after the result:
+- check_fig54.py, 300 keV silicon ions: the maximum of the deposited energy lies at 0.29 um (figure: 0.31),
+  and e_c there is 46 eV per atom (figure 45); but towards the surface this code gives e_c 52 where the
+  figure has about 84 (at 0.02 um; e_d is 0.70 of its maximum there), and 59 against about 50 at 0.43 um.
+  So the threshold at the maximum is reproduced, its variation with depth only roughly: this code's
+  deposited-energy profile is flatter towards the surface than the dissertation's.
+- addition.py, ONE threshold for all depths (33-36 eV per atom for arsenic at 300 K): fits 1 of 13 points,
+  still 11-44 % too thin. The threshold each measured point would need ranges from 28 eV per atom down to
+  about 1 (the high-dose points): no single energy threshold serves them.
+What the numbers show:
+- The published energy criterion, as coded here, is NOT an improvement: layers come out 18-63 % too thin
+  for arsenic and 39-47 % for phosphorus, where the default defect criterion is within 17 % at 5e14 and
+  above. It stays in the code as an opt-in option that the documents advise against.
+- Two reasons can be named. (1) The position dependence (eqs. 5.3, 5.4) forbids amorphisation at any dose
+  where the deposited energy is below a fixed fraction of its maximum (about a tenth for arsenic at room
+  temperature), so the layer cannot grow with dose as the measured ones do; the model was built from
+  threshold-dose data of silicon ions. (2) This code deposits the nuclear energy where the ion transfers
+  it: recoils are not followed in implant_si, so nothing reaches the depths where the measured high-dose
+  interfaces lie (the needed threshold there is about 1 eV per atom). The second is a limit of this
+  implementation, not of the criterion: a fair test needs the recoil energy transported (the kernel can
+  follow recoils, but has no tally of where they deposit energy).
+- Temperature matters as the model says: 20 K change the arsenic thickness by 3-10 nm. Julliard et al.
+  (SISPAD 2020, HAL; carbon 60 keV, 1.5e15: 80 / 100 / 110 nm by TEM for three wafer-cooling pressures)
+  measured an effect of that kind near the threshold dose.
+- For the user's open decision 3: an energy criterion does not, at this stage, do better than the
+  defect fraction; the default stays as it is.

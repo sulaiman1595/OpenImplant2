@@ -78,7 +78,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (85 tests)
+  tests/                pytest suite (86 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -113,7 +113,7 @@ Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
 
 ## Tests and gates
 ```
-python -m pytest openimplant/tests -q                    # 85 tests, about 1.5-2 min on 2 cores
+python -m pytest openimplant/tests -q                    # 86 tests, about 1.5-2 min on 2 cores
 python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
 python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
 python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
@@ -174,6 +174,7 @@ python validation/phase5ap/as30.py; python validation/phase5ap/their_sim.py; pyt
 bash validation/phase5ar/regress.sh; python validation/phase5ar/digitise_tian7a.py; python validation/phase5ar/digitise_bohmayr_bf2.py; python validation/phase5ar/compare_bf2.py   # Phase 5ar (BF2, model A), about 20 min
 python validation/phase5as/thickness_bf2.py check; python validation/phase5as/thickness_bf2.py   # Phase 5as (BF2 amorphous-layer thickness), about 3 min
 python validation/phase5at/junction.py; python validation/phase5at/addition.py   # Phase 5at (junction depth against tilt, 0-60 deg), about 15 min
+bash validation/phase5au/regress.sh; python validation/phase5au/reference.py; python validation/phase5au/thickness_ced.py; python validation/phase5au/check_fig54.py; python validation/phase5au/addition.py   # Phase 5au (amorphous layers by deposited energy), about 15 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

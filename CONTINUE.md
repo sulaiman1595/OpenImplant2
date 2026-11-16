@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5at (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5au (2026-11-16).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -45,6 +45,12 @@ The user accepts HAL (hal.science) as a source. Search it through api.archives-o
 are bot-protected (do not work around): the user has to download a PDF and put it in refs/. Candidates noted in
 SOURCES_SEARCH_LOG.md (Julliard et al. SISPAD 2020 on amorphous-layer formation is the relevant one).
 
+## Energy criterion for amorphous layers (Phase 5au, the user's go; scope B, Si, P, As; option only)
+Built (amorphous_layers(criterion='energy'), Bohmayr chapter 5) and tested: WORSE than the default (arsenic 0 of 13
+points against 2 of 13; 18-63 % too thin; phosphorus 39-47 % too thin). Kept as an opt-in option, advised against.
+If taken up again: the fair test needs a kernel tally of where recoils deposit their energy (cascades on); and the
+published position dependence caps the layer whatever the dose. Decision 3 (default criterion) is unchanged.
+
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
 "read CONTINUE.md and continue". Do not resume the old conversation (it is very long).
@@ -52,8 +58,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5at, pushed with its phase
-  branches (latest: `phase5at-tilt-junction`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5au, pushed with its phase
+  branches (latest: `phase5au-energy-criterion`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -115,7 +121,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   (Phase 5ak; same depth and oxide in both calls; give the second call another seed). No preset, no
   default, no command-line form.
 - Command line for the crystal engine: `python -m openimplant crystal ION KEV DOSE --depth A ...`
-  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 85.
+  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 86.
 - Speed on this PC (BENCHMARKS.md): amorphous engine x520-x804 lunasrim on 16 threads (2026-11-14);
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 

@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5at; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
+default unless it says so. Last updated 2026-11-16 (after Phase 5au; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
 
 ## How to read the settings
 - srim = the default stopping (SRIM-2013), right for amorphous targets and off axis.
@@ -87,6 +87,12 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5at; presets: bo
 |---|---|---|---|
 | Sb 70 keV, R_p at tilt 15 / 30 / 45 deg relative to tilt 0 | amorphous engine | within 2-5 % (measured slightly shallower): the measurement follows cos(tilt); at 60 deg 12 % off | Phase 5aq |
 | B 10 keV, the same | amorphous engine | 15 deg within 1 %; 30 and 45 deg 5-8 % off, does not agree by the pre-set rule (measured falls faster than cos(tilt)); at 60 deg 28 % off | Phase 5aq |
+
+## Amorphous-layer thickness by the opt-in energy criterion (Phase 5au)
+| Data | Setting | Result | Where |
+|---|---|---|---|
+| As 15-180 keV, 1e14-8e15 (Tian Fig. 3, 13 points) | criterion='energy', 300 K | 18-63 % too thin, no layer at 1e14; 0 of 13 fitted (default criterion: 2 of 13, within 17 % from 5e14 up) | Phase 5au |
+| P 140 keV, about 5e15 (Posselt 2003: 280 nm) | criterion='energy' | 148-171 nm, 39-47 % too thin (default: 287-305 nm, fits) | Phase 5au |
 
 ## Tilt angle 0-60 deg, junction depth at 1e18 (Claudio 2004; Phase 5at)
 | Data | Setting | Result | Where |
