@@ -595,3 +595,9 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 - Still missing for the question "does low-energy boron channeling fade too fast with tilt in this code": a data set with
   a depth scale better than 10 % at 5-10 keV boron and tilts of 4-10 deg (Bohmayr's 7 deg profiles fit, Phase 5ap; the
   Surrey wafers do not, Phase 5av; Gupta's map leans the same way as Surrey within its depth error).
+
+## At the close of the validation phase (2026-11-16)
+- Held and not compared: Klein, Park, Tasch, NIM B 59/60, 60 (1991), Figs. 2, 3 (boron dose series, bare wafers; overlap with
+  Tian's Figs. 9, 10 not checked); Klein, Park, Tasch, APL 57, 2701 (1990), Figs. 1-3 (overlap with Cai's Figs. 1, 3 not
+  checked); Di Li's dissertation ch. 3 (boron 3 keV, BF2 5 keV; needs antimony for most of it); Gupta Figs. 1, 2; Yang Figs. 3, 4.
+- Not examined: the jackknife errors of percentiles (Phase 3-4 crystal gates) and of the KADM amorphous-layer depth.

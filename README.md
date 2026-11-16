@@ -115,16 +115,17 @@ The second implant starts from the damage of the first (same depth and oxide in 
 State at the close of the validation phase (2026-11-16, Phases 5a-5bb; one page: SCORECARD.md; every number: VALIDATION.md):
 - USABLE with the limits listed below: amorphous targets (the SRIM-2013 physics); boron with `boron_imsil` at 15-150 keV on
   and off the <100> axis, low and high dose; BF2 with the opt-in damage numbers at 35-65 keV from 1e14 to 8e15 (within about
-  15 %); arsenic with `arsenic_weak` off axis at 50 and 180 keV; phosphorus with `phosphorus_imsil` on a wafer with a thin
+  15 %); arsenic with `arsenic_weak` off axis at 50 and 180 keV (checked at 1e14-5e14); phosphorus with `phosphorus_imsil` on a wafer with a thin
   oxide (within 10-13 %, never a complete pass).
 - NOT SOLVED: arsenic on axis (needs the optional channel stopping, which costs elsewhere), at 15 keV and at 30 deg tilt;
   boron below about 15 keV off axis (the data disagree among themselves); boron along <110>; the kinetic damage model for
   boron; one de-channeling strength for all ions; the amorphisation criterion near its threshold.
-- ERRORS (Phase 5az): the statistical scatter of a level depth is 0.3-2.3 % of the depth at 102,400 ions. Take it from
-  repeated runs with different `seed=` or from disjoint parts of one run; the delete-one-group jackknife used in the
-  older validation logs is right on average but unreliable for a single run. No dependence of the result on the number
-  of ions was found (bounded at about 2 %). Choose the ion number from the lowest concentration wanted: about
-  dose / (ions x bin width) should be a hundred times below it (example: 1.6 million ions for 1e18 at a dose of 8e15).
+- ERRORS (Phase 5az): the scatter of a level depth between independent runs of 102,400 ions was 0.6-2.3 % of the depth.
+  Take it from repeated runs with different `seed=` or from disjoint parts of one run; the delete-one-group jackknife used
+  in the older validation logs is right on average but unreliable for a single run. No dependence of the result on the
+  number of ions was found (bounded at about 2 %). Choose the ion number from the lowest concentration wanted: the runs
+  that worked had about 40-160 ions per bin at that level, i.e. the level 40-160 times above dose / (ions x bin width)
+  (example: 1.6 million ions and 25 A bins for 1e18 at a dose of 8e15: about 50 ions per bin).
 
 Defaults are unchanged; each line below is an opt-in preset, a CALIBRATION valid for its ion only.
 | ion | use | what it sets |

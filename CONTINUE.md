@@ -7,7 +7,7 @@ one-page table of what fits what (for the user): keep it in step with VALIDATION
 
 Last updated: 2026-11-15 (local date; git commit dates are the reference), after the CLOSE OF THE VALIDATION PHASE (2026-11-16).
 
-## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent)
+## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
   opt-in presets and unchanged defaults. Done in Phase 5an: preset='phosphorus_imsil' (IMSIL stopping,
   f_rec 0.8, N_sat = N_Si, rho_dechannel = 2 N_Si) and preset='arsenic_weak' (default stopping,
@@ -115,9 +115,9 @@ and divergence are STATED for those very wafers. Use the conversion of Phase 5ax
    off axis stays OPEN.
    ALL FOUR planned comparisons are done: NEXT = close the validation phase (README settings page; see DECISIONS).
    For the closing page: the package's own error estimates (openimplant/tcad.py, openimplant/validation/compare.py) use
-   the delete-one-group jackknife for moments, means, standard deviations and percentiles (smooth statistics: not the
-   case found erratic in Phase 5az) and for the amorphous-layer depth of the KADM gate (a crossing depth: the same kind
-   of statistic as the level depths; NOT examined). The erratic level-depth errors live in the validation scripts
+   the delete-one-group jackknife for moments, means and standard deviations (smooth statistics: not the case found
+   erratic in Phase 5az), and for percentiles and the amorphous-layer depth of the KADM gate (order statistics / a
+   crossing depth: the same kind of statistic as the level depths; NOT examined). The erratic level-depth errors live in the validation scripts
    (validation/phase5a/compare.py and the per-phase scripts), not in the package.
 4. DONE for Fig. 1 (Phase 5ba): arsenic 15 / 50 / 180 keV, 1e14, tilt 0 / 2 / 10 at rotations 0 / 22 / 45. Verdict as fixed, preset
    arsenic_weak: 5 of 12 fitted, 1 undecided, 3 missed within 20 %, 3 missed. Read by energy: off axis at 50 and 180 keV it
@@ -142,15 +142,19 @@ After these: close the validation phase (README settings page), as planned in DE
 ## VALIDATION PHASE CLOSED (2026-11-16)
 Everything planned is done (Phases 5aw-5bb in the block above). README.md ("Recommended settings": state at the close),
 SCORECARD.md ("What this adds up to") and VALIDATION.md ("Close of the validation phase") hold the result. pytest 86 passed.
-THE NEXT MILESTONE IS THE USER'S CHOICE (asked on 2026-11-16; if no answer is recorded below, ask again, once):
+THE NEXT MILESTONE IS THE USER'S CHOICE (put to him in the closing report of 2026-11-16; if no answer is recorded below, ask once):
  a. speed / usability: speeds are measured for both engines (BENCHMARKS.md); packaging, a (111) / (110) wafer option,
     a cone model for the beam divergence, command-line access to sequences are not built;
  b. the open physics items, each blocked on data or papers: arsenic on axis and at 15 keV; boron below 15 keV off axis;
     boron along <110> (Hobler, J. Appl. Phys. 77, 3697 (1995) or the NASECODE VII paper); KADM for boron (Tian's thesis:
     the user could not find it, do not ask again);
- c. the rest of what is held: Gupta Figs. 1, 2 and Yang Figs. 3, 4 (not digitised); four unread papers (two-dimensional
-    and dual-Pearson models: outside what the code does); the rest of the two dissertations;
- d. the error estimate of the KADM amorphous-layer depth (a small check in the style of Phase 5az).
+ c. data held and not compared: Klein, Park, Tasch, NIM B 59/60, 60 (1991), Figs. 2, 3: BORON DOSE SERIES at 15 keV on axis and
+    35 keV at 7 / 30, 1e13 to 8e15, bare wafers (bears on the boron preset at high dose; first check whether it is the data
+    of Tian's Figs. 9, 10); Klein, Park, Tasch, APL 57, 2701 (1990), Figs. 1-3 (check against Cai's Figs. 1, 3); Di Li ch. 3
+    (boron 3 keV, BF2 5 keV); Gupta Figs. 1, 2; Yang Figs. 3, 4; four unread papers (two-dimensional and dual-Pearson models:
+    outside what the code does); the rest of the two dissertations;
+ d. the error estimates of the package that were not examined in Phase 5az: the KADM amorphous-layer depth and the
+    percentiles used by the Phase 3-4 crystal gates (order statistics with the same 20-group jackknife).
 His two open decisions (not urgent, do not block): decision 3 (amorphisation criterion) and BF2 model B.
 
 ## How to resume
@@ -227,7 +231,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 - Speed on this PC (BENCHMARKS.md): amorphous engine x520-x804 lunasrim on 16 threads (2026-11-14);
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
-## Next steps (start at the top)
+## Next steps (HISTORY: this list was worked through; the validation phase is CLOSED, see "VALIDATION PHASE CLOSED" above)
 0. Arsenic: (a) DONE in Phase 5am (the Phase 5al reading is not confirmed by Cai's curves; default
    rule too strong on both data sets at every oxide tried; weak rule fits Cai's 180 keV curve at
    10 A but not the 50 keV one at 5-16 A).
