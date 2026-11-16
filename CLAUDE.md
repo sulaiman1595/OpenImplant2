@@ -180,6 +180,7 @@ python validation/phase5aw/digitise_klein.py; python validation/phase5aw/compare
 python validation/phase5ax/compare_conditions.py; python validation/phase5ax/plot_conditions.py   # Phase 5ax (the Klein curves with 10 A oxide and the stated divergence), 11 min of runs on the PC
 python validation/phase5ay/digitise_gupta.py; python validation/phase5ay/compare_gupta.py; python validation/phase5ay/addition.py; python validation/phase5ay/plot_gupta.py   # Phase 5ay (BF2 35 keV dose series, Gupta 1992), a few minutes; the digitiser needs the PDF in refs/uploaded_2026-11-16
 python validation/phase5az/subsets.py; python validation/phase5az/seeds.py; python validation/phase5az/screen.py; python validation/phase5az/rerun.py; python validation/phase5az/screen_generic.py   # Phase 5az (errors of level depths, screening, re-runs), about 40 min; needs the cached runs of Phases 5k, 5ar, 5aw, 5ax, 5ay
+python validation/phase5ba/digitise_yang.py; python validation/phase5ba/compare_yang.py; python validation/phase5ba/plot_yang.py   # Phase 5ba (arsenic against tilt and rotation, Yang 1992), 43 min of runs; the digitiser needs the PDF in refs/uploaded_2026-11-16
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

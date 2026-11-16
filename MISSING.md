@@ -581,3 +581,11 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 - Not modelled: SIMS beam mixing (O2+, 3 keV per O atom), which broadens steep profiles of 8 keV boron; fluorine.
 - Not digitised: Gupta Figs. 1, 2 (tilt and rotation series at 1e13; six overlapping curves per panel) and Fig. 4 (contours
   of the boron concentration at a fixed depth in tilt / rotation space).
+
+## Phase 5ba (2026-11-16)
+- Yang et al. 1992: wafer temperature not stated (300 K used; the BF2 wafers of the same implanter were at -20 C); the Cs+
+  energy used for the 50 keV SIMS profiles (text layer damaged at "( < 50 keV)"); whether Fig. 3 and Fig. 1 show the same
+  samples (they differ by 9-10 % in depth at 50 keV for the same nominal implant, by under 2 % at 15 keV).
+- Not digitised: Yang Figs. 3 and 4 (tilt series at rotation 0; rotation series at tilt 8, 180 keV); Fig. 3 was read at one
+  level only, to identify curves.
+- Not modelled: SIMS beam mixing.

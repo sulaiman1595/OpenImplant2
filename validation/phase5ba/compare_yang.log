@@ -1,0 +1,105 @@
+Phase 5ba: arsenic 1e14, oxide 10 A, divergence 0.25 deg, 300 K, 819200 ions; deviation of the depth from SIMS in % +- honest error at the
+   levels of each curve (1e18, 10^17.5, 1e17, 10^16.5, 1e16 unless left out); ? = borderline
+
+=== 15 keV, t0 | levels 17.0 16.5 16.0 | SIMS (A): 1028 1435 1924
+   P preset 'arsenic_weak'           +7.4 +- 1.1  |  -7.5 +- 1.1  | -20.2 +- 0.3    MISSED
+   H channel stopping + weak rule   +16.2 +- 0.6  |  +5.6 +- 1.7  |  -7.7 +- 1.0    MISSED, within 20 %
+   D default                        -27.2 +- 0.7  | -29.9 +- 0.6  | -36.1 +- 1.3    MISSED
+
+=== 15 keV, t2 | levels 18.0 17.5 17.0 16.5 16.0 | SIMS (A): 467 673 956 1269 1702
+   P preset 'arsenic_weak'          +23.0 +- 0.3  | +19.0 +- 0.4  |  +7.2 +- 0.6  |  -1.6 +- 0.5  | -15.6 +- 0.6    MISSED
+   H channel stopping + weak rule   +22.8 +- 0.3  | +21.9 +- 0.5  | +16.1 +- 0.6  | +10.2 +- 0.5? |  -1.4 +- 1.0    MISSED
+   D default                        -14.5 +- 0.1  | -23.8 +- 0.3  | -26.4 +- 0.4  | -25.1 +- 0.4  | -31.0 +- 0.5    MISSED
+
+=== 15 keV, t10r0 | levels 18.0 17.5 17.0 16.5 16.0 | SIMS (A): 406 507 667 841 1093
+   P preset 'arsenic_weak'          +11.2 +- 0.2  | +16.8 +- 0.7  |  +9.6 +- 0.6? |  +4.0 +- 1.5  |  -8.1 +- 0.9    MISSED, within 20 %
+   H channel stopping + weak rule   +12.4 +- 0.5  | +19.0 +- 0.6  | +16.4 +- 0.7  | +16.5 +- 1.2  | +10.5 +- 2.3?   MISSED, within 20 %
+   D default                         -6.7 +- 0.2  | -10.3 +- 0.4? | -15.1 +- 0.6  | -15.7 +- 1.0  | -20.3 +- 1.0    MISSED
+
+=== 15 keV, t10r | levels 18.0 17.5 17.0 16.5 16.0 | SIMS (A): 364 452 587 776 993
+   P preset 'arsenic_weak'          +15.2 +- 0.2  | +20.6 +- 0.5  | +16.8 +- 0.9  |  +8.8 +- 1.1? |  +1.8 +- 1.5    MISSED
+   H channel stopping + weak rule   +15.8 +- 0.3  | +23.0 +- 0.4  | +23.0 +- 0.6  | +18.2 +- 1.1  | +15.2 +- 2.0    MISSED
+   D default                         +2.6 +- 0.1  |  -2.5 +- 0.3  |  -7.6 +- 0.6  | -11.8 +- 0.9? | -14.1 +- 1.4    MISSED, within 20 %
+
+=== 50 keV, t0 | levels 18.0 17.5 17.0 16.5 16.0 | SIMS (A): 1124 1694 2616 3809 4802
+   P preset 'arsenic_weak'           +1.7 +- 0.2  |  +1.4 +- 0.2  |  -3.1 +- 0.9  | -13.4 +- 0.7  | -19.9 +- 0.6    MISSED, within 20 %
+   H channel stopping + weak rule    +2.7 +- 0.2  |  +2.7 +- 0.4  |  +0.6 +- 1.3  |  -2.5 +- 1.4  |  -3.2 +- 1.8    FITTED
+   D default                        -23.5 +- 0.1  | -38.7 +- 0.1  | -44.8 +- 0.8  | -39.8 +- 1.0  | -36.9 +- 1.0    MISSED
+
+=== 50 keV, t2 | levels 18.0 17.5 17.0 16.5 16.0 | SIMS (A): 1009 1406 1995 2788 3651
+   P preset 'arsenic_weak'           +4.3 +- 0.1  |  +4.9 +- 0.2  |  +4.5 +- 0.5  |  -0.6 +- 0.7  |  -7.4 +- 0.6    FITTED
+   H channel stopping + weak rule    +4.8 +- 0.1  |  +6.0 +- 0.3  |  +7.6 +- 0.5  |  +6.0 +- 0.7  |  +7.6 +- 1.3?   UNDECIDED
+   D default                        -16.2 +- 0.1  | -28.7 +- 0.1  | -34.8 +- 0.3  | -33.3 +- 0.5  | -30.6 +- 0.9    MISSED
+
+=== 50 keV, t10r0 | levels 18.0 17.5 17.0 16.5 | SIMS (A): 871 1123 1509 2062
+   P preset 'arsenic_weak'           +4.8 +- 0.2  |  +4.6 +- 0.5  |  +5.7 +- 0.4  |  -0.9 +- 0.6    FITTED
+   H channel stopping + weak rule    +4.6 +- 0.2  |  +5.1 +- 0.4  |  +9.0 +- 1.0? |  +7.4 +- 2.0?   UNDECIDED
+   D default                         -5.7 +- 0.1  | -16.5 +- 0.2  | -25.0 +- 0.3  | -28.4 +- 0.6    MISSED
+
+=== 50 keV, t10r | levels 18.0 17.5 17.0 16.5 | SIMS (A): 794 976 1260 1666
+   P preset 'arsenic_weak'           +6.7 +- 0.1  |  +5.9 +- 0.3  |  +5.3 +- 0.5  |  +3.7 +- 0.9    FITTED
+   H channel stopping + weak rule    +5.7 +- 0.2  |  +7.0 +- 0.2  |  +8.0 +- 0.4  |  +7.3 +- 1.0    FITTED
+   D default                         +2.1 +- 0.1  |  -5.4 +- 0.1  | -15.0 +- 0.2  | -21.5 +- 0.5    MISSED
+
+=== 180 keV, t0 | levels 18.0 17.5 17.0 16.5 16.0 | SIMS (A): 2838 3697 5235 7892 10889
+   P preset 'arsenic_weak'           -7.0 +- 0.1  |  -7.5 +- 0.2  |  -5.3 +- 0.5  |  -9.4 +- 1.1? | -17.5 +- 0.4    MISSED, within 20 %
+   H channel stopping + weak rule    -7.6 +- 0.1  |  -6.5 +- 0.2  |  -4.7 +- 1.1  |  -1.8 +- 1.2  |  +0.5 +- 1.0    FITTED
+   D default                        -22.0 +- 0.0  | -31.0 +- 0.1  | -41.2 +- 0.2  | -46.3 +- 0.5  | -40.1 +- 1.3    MISSED
+
+=== 180 keV, t2 | levels 18.0 17.5 17.0 16.5 16.0 | SIMS (A): 2499 3057 3870 5036 7241
+   P preset 'arsenic_weak'           -4.6 +- 0.1  |  -6.7 +- 0.1  |  -8.1 +- 0.2  |  -4.8 +- 0.6  | -11.1 +- 0.7?   UNDECIDED
+   H channel stopping + weak rule    -6.6 +- 0.1  |  -7.1 +- 0.1  |  -5.9 +- 0.3  |  -0.4 +- 0.5  |  -4.6 +- 0.9    FITTED
+   D default                        -13.3 +- 0.0  | -20.1 +- 0.0  | -28.4 +- 0.1  | -34.1 +- 0.2  | -40.6 +- 0.5    MISSED
+
+=== 180 keV, t10r0 | levels 17.5 17.0 16.5 | SIMS (A): 2813 3517 4669
+   P preset 'arsenic_weak'           -5.4 +- 0.2  |  -7.5 +- 0.4  |  -4.4 +- 1.1    FITTED
+   H channel stopping + weak rule    -6.9 +- 0.1  |  -6.5 +- 0.4  |  -1.6 +- 1.6    FITTED
+   D default                        -15.4 +- 0.1  | -23.9 +- 0.2  | -34.0 +- 0.3    MISSED
+
+=== 180 keV, t10r | levels 18.0 17.5 17.0 16.5 16.0 | SIMS (A): 2122 2455 2900 3586 4601
+   P preset 'arsenic_weak'           +0.7 +- 0.0  |  +0.2 +- 0.1  |  -1.8 +- 0.2  |  -4.0 +- 0.5  |  -6.5 +- 0.6    FITTED
+   H channel stopping + weak rule    -2.6 +- 0.1  |  -2.3 +- 0.1  |  -3.1 +- 0.2  |  -2.6 +- 0.6  |  -1.4 +- 0.9    FITTED
+   D default                         -0.8 +- 0.1  |  -4.2 +- 0.1  | -10.3 +- 0.1  | -18.0 +- 0.3  | -25.6 +- 0.4    MISSED
+
+STATES by tilt group (15 / 50 / 180 keV)
+   P preset 'arsenic_weak'          t0: MISSED / MISSED, within 20 % / MISSED, within 20 % ; t2: MISSED / FITTED / UNDECIDED ; t10r0: MISSED, within 20 % / FITTED / FITTED ; t10r: MISSED / FITTED / FITTED
+   H channel stopping + weak rule   t0: MISSED, within 20 % / FITTED / FITTED ; t2: MISSED / UNDECIDED / FITTED ; t10r0: MISSED, within 20 % / UNDECIDED / FITTED ; t10r: MISSED / FITTED / FITTED
+   D default                        t0: MISSED / MISSED / MISSED ; t2: MISSED / MISSED / MISSED ; t10r0: MISSED / MISSED / MISSED ; t10r: MISSED, within 20 % / MISSED / MISSED
+   P: fitted 5, undecided 1, missed within 20 % 3, missed 3 of 12
+   H: fitted 6, undecided 2, missed within 20 % 2, missed 2 of 12
+   D: fitted 0, undecided 0, missed within 20 % 1, missed 11 of 12
+THE VERDICT is the line of P.  H against P: helps on 3 curves, harms on 2
+
+ROTATION at tilt 10: depth(rotation 0) / depth(rotations 22, 45): measured | P | H | D ; then simulated rotation 45 / rotation 22 (P)
+    15 keV 10^18.0: 1.12 | 1.08 | 1.08 | 1.01 ; 0.984
+    15 keV 10^17.5: 1.12 | 1.09 | 1.08 | 1.03 ; 0.970
+    15 keV 10^17.0: 1.14 | 1.07 | 1.08 | 1.04 ; 0.959
+    15 keV 10^16.5: 1.08 | 1.04 | 1.07 | 1.04 ; 0.948
+    15 keV 10^16.0: 1.10 | 0.99 | 1.06 | 1.02 ; 0.940
+    15 keV: reproduced (every ratio within 10 %): P yes, H yes, D yes
+    50 keV 10^18.0: 1.10 | 1.08 | 1.09 | 1.01 ; 0.997
+    50 keV 10^17.5: 1.15 | 1.14 | 1.13 | 1.02 ; 0.996
+    50 keV 10^17.0: 1.20 | 1.20 | 1.21 | 1.06 ; 0.980
+    50 keV 10^16.5: 1.24 | 1.18 | 1.24 | 1.13 ; 0.964
+    50 keV: reproduced (every ratio within 10 %): P yes, H yes, D NO
+   180 keV 10^17.5: 1.15 | 1.08 | 1.09 | 1.01 ; 1.014
+   180 keV 10^17.0: 1.21 | 1.14 | 1.17 | 1.03 ; 1.014
+   180 keV 10^16.5: 1.30 | 1.30 | 1.32 | 1.05 ; 0.995
+   180 keV: reproduced (every ratio within 10 %): P yes, H yes, D NO
+
+SENSITIVITY rows (preset P only; fixed in the METRIC): deviation in % at the levels of the curve
+    15 keV t0  tilt 0.5 instead of 0                   +6.6 +- 0.8  |  -7.7 +- 0.9  | -21.1 +- 0.9    MISSED
+    15 keV t0  tilt 0, divergence 0                    +7.6 +- 1.1  |  -8.6 +- 1.2? | -22.5 +- 0.6    MISSED
+    15 keV t2  tilt 1.5, rotation 0                   +25.1 +- 0.4  | +22.8 +- 0.5  | +11.5 +- 1.0? |  +3.5 +- 0.9  | -15.5 +- 0.9    MISSED
+    15 keV t2  tilt 2.0, rotation 0 (for reference)   +23.7 +- 0.7  | +18.7 +- 0.3  |  +7.6 +- 1.0  |  -1.1 +- 0.9  | -15.2 +- 1.2    MISSED
+    15 keV t2  tilt 2.5, rotation 0                   +19.6 +- 0.3  | +15.0 +- 0.5  |  +5.1 +- 0.7  |  -4.6 +- 1.0  | -15.8 +- 1.0    MISSED, within 20 %
+    50 keV t0  tilt 0.5 instead of 0                   +1.9 +- 0.3  |  -0.7 +- 0.4  |  -6.2 +- 0.9  | -14.8 +- 0.7  | -20.6 +- 0.4    MISSED
+    50 keV t0  tilt 0, divergence 0                    +2.1 +- 0.2  |  +1.8 +- 0.8  |  -0.7 +- 1.0  | -12.4 +- 1.0  | -20.0 +- 0.4    MISSED, within 20 %
+    50 keV t2  tilt 1.5, rotation 0                    +8.5 +- 0.4  | +10.5 +- 0.6? | +12.2 +- 0.8  |  +5.1 +- 1.0  |  -3.3 +- 1.5    MISSED, within 20 %
+    50 keV t2  tilt 2.0, rotation 0 (for reference)    +5.0 +- 0.2  |  +5.6 +- 0.3  |  +5.4 +- 1.1  |  -0.2 +- 1.2  |  -7.8 +- 0.9    FITTED
+    50 keV t2  tilt 2.5, rotation 0                    +2.2 +- 0.2  |  -0.6 +- 0.6  |  -2.2 +- 0.6  |  -4.3 +- 0.8  | -10.5 +- 1.2?   UNDECIDED
+   180 keV t0  tilt 0.5 instead of 0                   -7.8 +- 0.1  |  -9.3 +- 0.3  |  -9.4 +- 0.5? | -13.1 +- 0.9  | -20.4 +- 0.6    MISSED
+   180 keV t0  tilt 0, divergence 0                    -6.6 +- 0.2  |  -6.9 +- 0.1  |  -4.6 +- 0.6  |  -3.4 +- 0.6  | -16.4 +- 0.4    MISSED, within 20 %
+   180 keV t2  tilt 1.5, rotation 0                    -0.8 +- 0.1  |  -1.2 +- 0.2  |  +1.4 +- 0.4  |  +6.7 +- 1.2  |  +1.3 +- 1.2    FITTED
+   180 keV t2  tilt 2.0, rotation 0 (for reference)    -3.5 +- 0.1  |  -5.1 +- 0.1  |  -5.5 +- 0.4  |  -1.5 +- 1.0  |  -8.8 +- 0.9?   UNDECIDED
+   180 keV t2  tilt 2.5, rotation 0                    -5.5 +- 0.1  |  -7.1 +- 0.1  |  -7.2 +- 0.6  |  -5.4 +- 0.8  | -13.0 +- 1.2    MISSED, within 20 %

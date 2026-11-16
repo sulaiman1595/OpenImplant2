@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5az; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
+default unless it says so. Last updated 2026-11-16 (after Phase 5ba; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
 Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of the depth; a result within about 4 % of the 10 % line is not decided. No dependence on the ion number was found (bounded at about 2 %); six borderline results re-run with 16 times the ions kept their state.
 
 ## How to read the settings
@@ -132,6 +132,15 @@ Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of
 | 1e13 (Cai 1999), 16 A oxide | IMSIL arsenic stopping | fits 15 keV 8/30, 50 keV on axis without damage, 180 keV on axis with the weak rule; 100 keV 8/30 7-13 % too shallow; 50 keV on axis with the weak rule 14-15 % too shallow below the top | Phase 5ao |
 | 15-180 keV, 1e13, on axis and 8/30 (Cai 1999), 16 A oxide | default rule | fails every curve (on axis 5-47 % too shallow at 5, 10 and 16 A oxide), any stopping | Phase 5am |
 | the same, on axis | weak rule | 180 keV: fits with a 10 A oxide (16 A: 8-10 % too shallow); 50 keV: no fit at 5, 10 or 16 A (profile too steep), there the table readings without damage fit at 16 A | Phase 5am |
+
+### Arsenic against tilt and rotation, 15 / 50 / 180 keV, 1e14 (Yang 1992; oxide 1 nm and divergence stated; Phase 5ba)
+| Data | Setting | Result | Where |
+|---|---|---|---|
+| 50 and 180 keV, tilt 2 and tilt 10 at rotations 0 / 22 / 45 (six curves) | preset arsenic_weak | five fit (within 8 %), one on the line (-11 % at 1e16); the rotation effect at tilt 10 is reproduced | Phase 5ba |
+| 50 and 180 keV, on axis | preset arsenic_weak | right down to 1e17, then 13-20 % too shallow at the lowest levels (no channel stopping) | Phase 5ba |
+| the same | optional channel stopping + weak rule | both fit, every level within 8 % | Phase 5ba |
+| 15 keV, all four curves | preset, and with channel stopping | no fit: 15-23 % too deep between 1e18 and 10^17.5 off axis; on axis 20 % too shallow at 1e16 | Phase 5ba |
+| all twelve curves | default | none fits: 15-46 % too shallow | Phase 5ba |
 
 ## Amorphous layers (dose model)
 | Data | Setting | Result | Where |
