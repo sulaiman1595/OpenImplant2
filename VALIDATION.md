@@ -3105,7 +3105,7 @@ Branch phase5ay-gupta-bf2-dose; METRIC.md, the digitised data (19 crossings, ove
 before any run (commit c5ccf7e). Conditions STATED for these wafers: native oxide about 1 nm, half-angle divergence about
 0.5 deg, wafers at -20 C; SIMS depth within 10 %, concentration within 50 %. Runs: boron at 7.86 keV, preset 'boron_imsil',
 oxide 10 A, divergence 0.25 deg (conversion of Phase 5ax), 253 K (vibration amplitude only; nothing else in the dose model
-depends on temperature, by a search of crystal.py), 102,400 ions. V = model A (bf2_damage='bohmayr'), B = boron alone,
+depends on temperature, by a search of crystal.py and crystal_kernel.py), 102,400 ions. V = model A (bf2_damage='bohmayr'), B = boron alone,
 W = model A with the weak rule. Deviation of the depth from SIMS in % (compare_gupta.log has depths and jackknife errors):
 | curve | levels (log10) | V model A | B boron alone | W weak rule |
 |---|---|---|---|---|
@@ -3118,24 +3118,39 @@ W = model A with the weak rule. Deviation of the depth from SIMS in % (compare_g
 VERDICT 1 by the rule as fixed (BF2 damage option, four curves at 1e14 and 8e15): model A fits 0 of 4 (1 undecided, 1 missed
 within 20 %, 2 missed for lack of ions); needed on 0, harm on 0. Boron alone: 0 of 4.
 VERDICT 2 (low-energy boron at 1e13): 8 / 30 FITTED (5-7 % shallow); 0 / 0 missed at +14.6 % (within the data's error class).
-Scale-free 1 (ratio of depths 8 / 30 to 0 / 0): NOT reproduced: measured 0.67 (1e13), 0.91 / 0.81 / 0.74 (1e14), 0.97 (8e15);
-simulated 0.55, 0.78 / 0.69 / 0.67, 0.93: 10-17 % low at 1e13 and 1e14. The simulation separates the two orientations more
-than the measurement does (on axis 8-15 % too deep, off axis 3-7 % too shallow).
-Scale-free 2 (8e15: both orientations one curve from 10^20.5 to 10^19): reproduced with model A (0.6-2.6 % apart); NOT with
-boron alone (6-16 %) nor with the weak rule (up to 19 %).
+Ratio of depths 8 / 30 to 0 / 0 (called "scale-free" in the METRIC; it is NOT: the two orientations are two samples with two
+crater depths, each good to 10 %, so the ratio carries about 14 %): by the 10 % rule not reproduced: measured 0.67 (1e13),
+0.91 / 0.81 / 0.74 (1e14), 0.97 (8e15); simulated 0.55, 0.78 / 0.69 / 0.67, 0.93. Same sign at every level (the simulation
+separates the orientations more), 5-17 %: within the combined depth error of two craters. The 1e14 level 10^17.5 (-10 %)
+is no miss: its measured side is the hidden reading (+-59 A).
+Second statement (8e15: both orientations one curve from 10^20.5 to 10^19): reproduced with model A (0.6-2.6 % apart); NOT
+with boron alone (6-16 %) nor with the weak rule (up to 19 %).
 Maxima (simulated / measured, 0 / 0): model A 0.97, 1.03, 0.82; boron alone 0.91, 0.71, 0.79: all consistent within 1.5.
-ADDITION after the result (addition.py; statistics only, no parameter changed): at 8e15 the level 1e18 is 3 ions per bin
-with 102,400 ions, so "no tail" said nothing about the physics. With 1,638,400 ions:
+Not judged: the simulated maxima lie at 340-390 A, the read tops at 260-310 A (the tops are flat; SIMS depth good to 10 %).
+ADDITION after the result (addition.py; statistics only, no physical parameter changed): all six curves again with
+1,638,400 ions (at 8e15 the level 1e18 is 3 ions per bin with 102,400 ions: "no tail" said nothing about the physics), and
+setting V at 8e15 once more with a second seed. States with 1,638,400 ions (addition.log):
 | curve | V model A | B boron alone | W weak rule |
 |---|---|---|---|
-| 8e15, 0 / 0 (six levels) | -0.1, -1.4, -3.4, -4.7, -1.0, +5.9: FITTED | +6 to +48: missed | +1.5 to +34: missed |
-| 8e15, 8 / 30 (two levels) | -7.6, -9.6: undecided (borderline) | +14.5, +19.2: missed, within 20 % | +4.5, +9.9: undecided |
-Read with the addition: model A 1 fitted, 2 undecided (3-10 % shallow), 1 missed at +8 to +15 %; boron alone misses all four
-by up to 58 %. Model A is then "needed" on one curve (8e15, 0 / 0) and does harm on none. The ratio at 8e15: 0.91 against
-0.97 (10^18.5), 0.76 against 0.89 (10^18).
-What this shows: the fluorine damage numbers are necessary and about right at 35 keV from 1e14 to 8e15 (third data set
-after Phase 5ar; here oxide and divergence are stated); the remaining pattern is the orientation contrast, as in Phase 5ax
-at 15 keV (rotation 30 / tilt 4 shallow, weaker there). What it does not show: the
-depth scale of this paper is good to 10 % only; the damage numbers were fitted elsewhere, not for -20 C wafers (R5); SIMS
-beam mixing is not modelled; one figure, 19 readings, curve assignment by eye.
+| 1e13, 0 / 0 | +11.8: missed, within 20 % | +19.7: missed, within 20 % | +19.0: missed, within 20 % |
+| 1e13, 8 / 30 | -7.2, -6.7, -7.5: FITTED | -7.1, -5.7, -7.6: FITTED | -7.2, -6.1, -6.9: FITTED |
+| 1e14, 0 / 0 | +12.6, +15.0, +9.2: missed, within 20 % | +59, +54, +27: missed | +51, +48, +25: missed |
+| 1e14, 8 / 30 | -3.1, -3.2, -1.5, -8.1 (borderline): undecided | -1.2, +4.8, +7.9, -0.2: FITTED | -1.1, +4.3, +8.5, 0.0: FITTED |
+| 8e15, 0 / 0 | -0.1, -1.4, -3.4, -4.7, -1.0, +5.9: FITTED | +6, +8, +14, +32, +48, +36: missed | +1.5, +1.5, +4.3, +15, +34, +28: missed |
+| 8e15, 8 / 30 | -7.6, -9.6 (borderline): undecided | +14.5, +19.2: missed, within 20 % | +4.5, +9.9 (borderline): undecided |
+Read with the addition (four dose-affected curves): model A 1 fitted, 2 undecided (every level inside 10 %, one within two
+errors of the line), 1 missed at +9 to +15 %; boron alone 1 fitted, 3 missed by up to 59 %. By the definitions of the
+METRIC model A is "needed" on one curve (8e15 on axis) and "does harm" on one (1e14 at 8 / 30, where boron alone is fitted and
+model A is undecided at -8 %). On axis at 1e14 and at both orientations at 8e15 the fluorine damage is what brings the
+profile from 14-59 % too deep to within 15 %.
+R7, found here: the jackknife error of a 102,400-ion run UNDERSTATES the scatter of the level depths. The same curves with
+1,638,400 ions differ by up to 8 jackknife errors (boron alone, 1e14, 8 / 30, 10^17.5: 1194 +- 4 against 1140 +- 5 A; that
+difference changed a state from missed to fitted). Two seeds at 1,638,400 ions agree within 2.5 errors (at most 29 A, at
+the wiggly level 10^18.5). Borderline flags and states from 102,400-ion runs at these doses are therefore not reliable;
+the states of the addition are the ones to read. Earlier phases that used 102,400 ions and levels with few ions per bin
+may carry the same understatement (not re-examined).
+What this shows: the fluorine damage numbers are necessary on axis and at 8e15, and about right at 35 keV (third data set
+after Phase 5ar; here oxide, divergence and temperature are stated). What it does not show: the depth scale of this paper
+is good to 10 % only; the damage numbers were fitted elsewhere, not for -20 C wafers (R5); SIMS beam mixing is not
+modelled; one figure, 19 readings, curve assignment by eye.
 Picture inspected: runs/profiles.png (plot_gupta.py). Nothing adopted or changed; no code change; no other value tried.

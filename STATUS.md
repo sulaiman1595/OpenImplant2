@@ -728,9 +728,14 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 ### Phase 5ay - BF2 35 keV dose series (Gupta et al. 1992, Fig. 3a; branch phase5ay-gupta-bf2-dose)
 - First BF2 data with stated oxide (1 nm), divergence (0.5 deg half angle) and wafer temperature (-20 C). 19 depths read.
 - By the rule as fixed (102,400 ions): model A fits 0 of 4 dose-affected curves; two of those misses are lack of ions at
-  8e15 (level 1e18 = 3 ions per bin). Addition with 1,638,400 ions: 8e15 on axis FITTED (six levels within 6 %), 8e15 8 / 30
-  and 1e14 8 / 30 undecided (3-10 % shallow), 1e14 on axis 8-15 % too deep. Boron alone: up to 58 % too deep everywhere.
-- 1e13: 8 / 30 fitted; on axis 15 % too deep. The simulated contrast between the orientations is 10-17 % too strong.
+  8e15 (level 1e18 = 3 ions per bin).
+- Addition with 1,638,400 ions (all curves): model A: 8e15 on axis FITTED (six levels within 6 %), both 8 / 30 curves inside
+  10 % but borderline (undecided), 1e14 on axis 9-15 % too deep. Boron alone: 1e14 at 8 / 30 fitted, the other three 14-59 %
+  too deep. Model A needed on one curve, formally "harm" on one (undecided at -8 % where boron alone fits).
+- 1e13: 8 / 30 fitted; on axis 12-15 % too deep. The simulation separates the two orientations 5-17 % more than measured,
+  same sign at every level, but within the combined depth error of two SIMS craters (10 % each).
 - At 8e15 the two orientations coincide above 1e19 as measured (only with model A).
-- Lesson: at high dose the ion number must be chosen from the lowest level (dose / (ions x bin) well below it).
+- R7 finding: jackknife errors of 102,400-ion runs understate the scatter of level depths (up to 8 errors against the
+  16-times-larger run; two seeds of the large run agree within 2.5). Choose the ion number from the lowest level
+  (dose / (ions x bin) well below it); earlier phases with few ions per bin at their lowest levels were not re-examined.
 - No code change; nothing adopted.

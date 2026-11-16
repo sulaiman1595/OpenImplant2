@@ -81,9 +81,9 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5ay; presets: bo
 | BF2 40 keV, 5e13, 7 / 63, 10 nm oxide (Bohmayr) | model A + boron_imsil | 12-15 % too shallow at three levels; boron alone, or model A with the weak rule, fits | Phase 5ar |
 | BF2 65 keV, 1e13, 1 / 0 (Tian) | any | no fit: 26-33 % low at 60 nm bare, 27-37 % high with 16 A oxide | Phase 5ar |
 | BF2 amorphous-layer thickness, 15-65 keV, 5e14-8e15 (Tian Fig. 8, 11 points) | model A + boron_imsil, default criterion | too thin: 25-49 % at 5e14, 10-28 % at 15 and 35 keV; within 4 % of RBS only at 65 keV, 2e15-8e15; 2 of 5 RBS and 0 of 6 reflectometry points fitted (one more of each but for 0.2 nm of rounding). With the criterion 0.1 N_Si instead (addition): 9 of 11 | Phase 5as |
-| BF2 35 keV, 1e14 and 8e15, 0 / 0 and 8 / 30 (Gupta 1992 Fig. 3a; oxide 1 nm, divergence, -20 C stated; depth scale good to 10 %) | model A + boron_imsil | 8e15 on axis: six levels within 6 % (with 1.6 million ions); 8 / 30 curves 3-10 % shallow (undecided); 1e14 on axis 8-15 % too deep. By the rule as fixed with 102,400 ions: 0 of 4 (two for lack of ions) | Phase 5ay |
-| the same | boron alone (no fluorine damage) | all four missed, up to 58 % too deep | Phase 5ay |
-| BF2 35 keV, 1e13 (boron at 7.9 keV, low dose), 0 / 0 and 8 / 30 (Gupta) | model A + boron_imsil | 8 / 30 fitted (5-7 % shallow); 0 / 0 15 % too deep; ratio of the two orientations 17 % low | Phase 5ay |
+| BF2 35 keV, 1e14 and 8e15, 0 / 0 and 8 / 30 (Gupta 1992 Fig. 3a; oxide 1 nm, divergence, -20 C stated; depth scale good to 10 %) | model A + boron_imsil | by the rule as fixed (102,400 ions): 0 of 4 fitted, two of them for lack of ions. Addition with 1.6 million ions: 8e15 on axis fitted (six levels within 6 %); both 8 / 30 curves inside 10 % but borderline (3-10 % shallow); 1e14 on axis 9-15 % too deep | Phase 5ay |
+| the same | boron alone (no fluorine damage) | 1e14 at 8 / 30 fits (addition); the other three 14-59 % too deep | Phase 5ay |
+| BF2 35 keV, 1e13 (boron at 7.9 keV, low dose), 0 / 0 and 8 / 30 (Gupta) | model A + boron_imsil | 8 / 30 fitted (5-7 % shallow); 0 / 0 12-15 % too deep | Phase 5ay |
 
 ## Tilt angle, amorphous silicon (Claudio 2004; Phase 5aq)
 | Data | Setting | Result | Where |

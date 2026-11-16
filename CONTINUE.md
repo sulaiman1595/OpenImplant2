@@ -90,16 +90,20 @@ at 15 keV off axis" answer holds at the verdict setting only (undecided with 0.1
 Possible next phases (each with METRIC.md first; none started). The stronger tests are 3 and 4 and 2: oxide (about 1 nm)
 and divergence are STATED for those very wafers. Use the conversion of Phase 5ax (sigma 0.25 deg) and say so.
 1. DONE (Phase 5ax).
-2. DONE (Phase 5ay): Gupta Fig. 3(a), BF2 35 keV at 1e13 / 1e14 / 8e15, 0 / 0 and 8 / 30. Model A is necessary (boron alone up
-   to 58 % too deep) and about right: 8e15 on axis within 6 % (needs 1.6 million ions for the 1e18 level), 8 / 30 curves
-   3-10 % shallow, 1e14 on axis 8-15 % too deep; by the rule as fixed with 102,400 ions 0 of 4 (two for lack of ions).
-   Pattern in 5ay (weaker in 5ax): on axis too deep at low energy, off axis slightly too shallow: the simulated
-   contrast between orientations is 10-17 % too strong at 7.9 keV. Not investigated (no parameter was varied).
+2. DONE (Phase 5ay): Gupta Fig. 3(a), BF2 35 keV at 1e13 / 1e14 / 8e15, 0 / 0 and 8 / 30. By the rule as fixed (102,400 ions)
+   model A fits 0 of 4 dose-affected curves, two for lack of ions. Addition with 1,638,400 ions: 8e15 on axis fitted (within
+   6 %), both 8 / 30 curves inside 10 % but borderline, 1e14 on axis 9-15 % too deep; boron alone 14-59 % too deep except at
+   1e14, 8 / 30 (fits). 1e13: 8 / 30 fitted, on axis 12-15 % too deep. The simulation separates the orientations 5-17 % more
+   than measured, but that is within the depth error of two SIMS craters (10 % each): no conclusion.
+   R7 FINDING, carry into every later phase: the jackknife error of a 102,400-ion run understates the scatter of level
+   depths (up to 8 errors against a 16-times-larger run; two seeds of the large run agree within 2.5 errors). Choose the
+   ion number from the lowest level BEFORE the METRIC, and consider judging "borderline" from two seeds. Earlier phases
+   with few ions per bin at their lowest levels were not re-examined (a possible small phase: repeat a sample of them).
 3. Gupta Fig. 1 (boron at 3.4-14.6 keV from BF2, 1e13, tilt 0-10 deg): low-energy boron off axis (the question of Phase 5av).
 4. Yang Figs. 1, 3, 4: arsenic against tilt and rotation with the preset `arsenic_weak` and the optional channel stopping.
 Notes for 2 and 3: the Gupta wafers were at -20 C: implant_si passes `temperature=` to the crystal setup (checked with a
 small run: info['temperature_K'] = 253, vibration amplitude 0.0778 A), so run at 253 K; nothing else in implant_si depends on
-temperature (search of crystal.py, Phase 5ay). The depth scale of that
+temperature (search of crystal.py and crystal_kernel.py, Phase 5ay). The depth scale of that
 paper is only good to 10 % (concentration to 50 %): fix a criterion that respects this before digitising.
 For 3: Fig. 1 has six overlapping solid curves per panel with label arrows across them (hard to separate); Fig. 4 gives the
 same information as contours of the boron concentration at 1500 A (35 keV) and 2000 A (65 keV) in tilt / rotation space:
