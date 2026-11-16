@@ -1,0 +1,42 @@
+{
+ "source": "Herzog et al., ESSDERC 95, Fig. 1",
+ "pdf_sha256": "6c7dfc9385f6706c1f62b6f28ac0f3323eb44ff0955157072477bf439169d04d",
+ "panels": {
+  "b": {
+   "condition": "P 25 keV, (110) Si, tilt 38 / rotate 90 (7 deg off [100])",
+   "dose": "1.2e13",
+   "frame_px": [
+    2670,
+    3621,
+    1083,
+    2041
+   ],
+   "depth_max_um": 0.3,
+   "log_tick_check_decades": 0.005118973955113404,
+   "n_ticks": 4,
+   "points": 429,
+   "column_coverage": 0.45063025210084034,
+   "px_per_um": 3231.1108120836975,
+   "px_per_decade": 195.50153452685464,
+   "depth_tick_residual_um": 0.0003291479260368983
+  },
+  "e": {
+   "condition": "P 25 keV, (110) Si, tilt 10 / rotate 0 (along a (111) plane)",
+   "dose": "1.5e13",
+   "frame_px": [
+    987,
+    1944,
+    3697,
+    4650
+   ],
+   "depth_max_um": 0.5,
+   "log_tick_check_decades": 0.0017226490514303805,
+   "n_ticks": 3,
+   "points": 584,
+   "column_coverage": 0.6096033402922756,
+   "px_per_um": 1985.147869891866,
+   "px_per_decade": 193.50043066322047,
+   "depth_tick_residual_um": 0.0006804558977949182
+  }
+ }
+}

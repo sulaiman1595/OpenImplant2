@@ -1,0 +1,2 @@
+panel f axes: 9 depth ticks, max residual 0.0004 um; 4 decade ticks, max residual 0.0052 decades
+panel f low dose 1.3e13: 481 points (70 % of the columns 40-730); 10^18.09 at 0.0265 um ... 10^16.44 at 0.3720 um
