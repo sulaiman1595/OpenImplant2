@@ -1,0 +1,13 @@
+# Klein, Park, Tasch, NIM B 59/60, 60 (1991), Fig. 3(a): boron 15 keV, tilt 0 / rotation 0, SIMS; depth (nm) at which the profile NORMALISED to 5e14 cm^-2 (concentration x 5e14 / dose) falls through the level. validation/phase5bd/digitise_klein91.py
+dose,log10_conc_normalised,depth_nm,half_width_nm
+8e15,18.0,186.7,1.6
+2e15,18.0,232.6,1.5
+5e14,18.0,264.6,1.6
+1e13,18.0,288.4,1.0
+8e15,18.5,152.2,1.5
+2e15,18.5,183.6,1.5
+1e13,18.5,267.4,1.5
+8e15,17.5,231.3,1.5
+2e15,17.5,254.4,1.5
+5e14,18.5,236.9,3.0
+5e14,17.5,279.5,2.0

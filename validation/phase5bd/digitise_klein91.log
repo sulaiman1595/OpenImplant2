@@ -1,0 +1,15 @@
+frame: rows 39.5 / 1158.5, columns 95.0 / 1571.5
+major ticks: left [414.5, 433.0, 527.0, 679.5, 787.5], right [417.5, 790.5], bottom [339.5, 584.5, 832.5, 1078.5, 1325.5]
+rows of 1e20 ... 1e17: [39.5, 414.5, 787.5, 1158.5]; rotation 0.12 deg; 4.932 px per nm, zero at column 92.3 (frame 95.0); tick residuals [-0.6  1.  -0.4  0.2 -0.2]
+172 diamonds found beyond 120 nm
+
+crossings: level, then per chain (in order of depth) the depth in nm and the half distance between the two diamonds used
+   10^18.5: 152.2 +- 1.5 | 183.6 +- 1.5 | 267.4 +- 1.0
+      (3 crossings, not 4: level not used automatically)
+   10^18.0: 186.7 +- 1.6 | 232.6 +- 1.5 | 264.6 +- 1.6 | 288.4 +- 1.0
+   10^17.5: 231.3 +- 2.8 | 254.4 +- 1.6
+      (2 crossings, not 4: level not used automatically)
+   by eye: 5e14 at 10^18.5: 236.9 +- 3.0 nm
+   by eye: 5e14 at 10^17.5: 279.5 +- 2.0 nm
+
+written data/klein1991/fig3a_crossings.csv (11 crossings), runs/overlay_fig3a.png
