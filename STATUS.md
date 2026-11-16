@@ -411,6 +411,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - With its existing criterion (20 % of the atom density) the default dose model gives P 140 keV,
   5e15: 284-304 nm against 280 nm stated (Posselt, RBS/C; both orientations, either stopping) and
   As 50 keV, 5e14: 641 A against 650 A (Tian, differential reflectometry): all within 10 %.
-- The thickness does not depend on the de-channeling rule (damage profile near its maximum decides).
+- That test is insensitive to the criterion (0.1-0.3 of the atom density all pass): it confirms the
+  depth extent of the damage. Near threshold the default criterion (0.2) amorphises arsenic too
+  early (layer at 2e13; Tian: threshold near 1e14); 0.4 would match Tian's RBS edges. Boron never
+  reaches the criterion in this model (max 0.08 N_Si at 8e15; Tian: amorphous near 7e15).
+- The de-channeling rule changes the thickness by under 1 % off axis and by 6 % on axis.
 - Against Tian's RBS edges by his extrapolation measure (unstated normalisation) the model is 14-41 %
   too thick, as found for KADM in Phases 5c / 5d.

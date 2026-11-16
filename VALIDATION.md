@@ -1571,13 +1571,32 @@ W = default numbers with rho_dechannel = 2 N_Si (the thickness is still evaluate
 RESULT by the statement fixed beforehand (within 10 %): the default dose model FITS all three stated
 thicknesses (both Posselt orientations with either stopping; Tian's arsenic value); with Herzog's
 damage numbers three of four Posselt cases fit (one +11 %).
-- With the default criterion (20 % of the atom density) the dose model gives the amorphous layer of
-  P 140 keV at 5e15 within 2-9 % of the RBS/C value, the same on axis and tilted as the paper reports,
-  and of As 50 keV at 5e14 within 2 % of the differential-reflectometry value. One criterion serves
-  both data sets; the thresholds that would match exactly are 0.17-0.35 N_Si for the default numbers.
-- The thickness hardly depends on the de-channeling rule (As: 641 against 638 A): it is set by the
-  damage profile near its maximum. So the questions of Phases 5r-5x about the strength of the rule
-  leave the amorphous-layer prediction untouched.
+What that does and does not show (sensitivity.py, an addition after the result was seen; one seed):
+| case | 0.1 N_Si | 0.2 (default) | 0.3 | 0.4 | max C |
+|---|---|---|---|---|---|
+| P 140 keV [001] 4.8e15, IMSIL, default rule | 3035 A | 2855 | 2693 | 2207 | 0.40 N_Si |
+| the same with the weak rule W | 3267 | 3026 | 2872 | 2321 | 0.40 |
+| P 140 keV 7/22.5 6.71e15, IMSIL | 3022 | 2871 | 2728 | 2299 | 0.40 |
+| As 50 keV 7/30, 2e13 | 340 | 31 | none | none | 0.20 |
+| As 50 keV 7/30, 5e13 | 480 | 378 | 277 | 28 | 0.41 |
+| As 50 keV 7/30, 1e14 | 559 | 476 | 416 | 356 | 0.65 |
+| As 50 keV 7/30, 5e14 | 699 | 643 | 597 | 563 | 0.99 |
+| B 15 keV 1/0, 8e15, preset | none | none | none | none | 0.08 |
+(all layers start at the surface)
+- The fits confirm the DEPTH EXTENT of the damage profile, not the amorphisation criterion: far above
+  the threshold dose the edge sits where the damage falls steeply, and any criterion from 0.1 to 0.3
+  of the atom density gives the stated thickness within 10 % (P: 269-304 nm; As 5e14: 597-699 A).
+- Near threshold the criterion matters and the default (0.2) is too low for arsenic: it gives a
+  layer already at 2e13 and 378 A at 5e13, where Tian's text puts the amorphisation threshold near
+  1e14; at 1e14 the layer is 476 A against the only value held, the RBS edge 338 A. A criterion of 0.4
+  would give 28 A at 5e13, 356 A at 1e14 and 563 A at 5e14, i.e. the RBS edges (338, 562 A) and the
+  threshold dose; it cannot be applied to phosphorus with the default numbers (N_sat = 0.4 N_Si is
+  only reached asymptotically). Not adopted: three numbers of one species.
+- Boron is outside this test: with N_sat = 4e21 (0.08 N_Si) the default model never reaches any of
+  these criteria, while Tian reports boron amorphous at about 7e15 (medium beam current).
+- The de-channeling rule changes the thickness little off axis (As: 641 against 638 A) and by 6 % on
+  axis (P [001]: 2855 A with the default rule, 3026 A with W): the damage profile near its maximum
+  decides, but on axis the weaker rule lets ions and their damage go deeper.
 - Secondary (carries the unstated normalisation of Tian's amorphisation percentage, Phase 5d): against
   the RBS edges by Tian's extrapolation measure (338 A at 1e14, 562 A at 5e14) the same model is 41 %
   and 14 % too thick; those edges would need a threshold of about 0.40-0.43 N_Si. At 5e14 the

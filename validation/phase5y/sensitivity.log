@@ -1,0 +1,10 @@
+first layer (top - bottom, A) where C >= fraction x N_Si; default criterion = 0.20; "-" = no layer
+case                                           0.1 N_Si         0.2 N_Si         0.3 N_Si         0.4 N_Si   max C / N_Si
+P 140 keV [001] 4.8e15, IMSIL, REF             0 - 3035         0 - 2855         0 - 2693         0 - 2207   0.40
+P 140 keV [001] 4.8e15, IMSIL, W               0 - 3267         0 - 3026         0 - 2872         0 - 2321   0.40
+P 140 keV 7/22.5 6.71e15, IMSIL, REF           0 - 3022         0 - 2871         0 - 2728         0 - 2299   0.40
+As 50 keV 7/30 2e13, REF                        0 - 340           0 - 31                -                -   0.20
+As 50 keV 7/30 5e13, REF                        0 - 480          0 - 378          0 - 277           0 - 28   0.41
+As 50 keV 7/30 1e14, REF                        0 - 559          0 - 476          0 - 416          0 - 356   0.65
+As 50 keV 7/30 5e14, REF                        0 - 699          0 - 643          0 - 597          0 - 563   0.99
+B 15 keV 1/0 8e15, preset, REF                        -                -                -                -   0.08

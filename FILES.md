@@ -710,4 +710,5 @@ Total files listed below: 589
 | `validation/phase5x/extract_cai_p10.py` (+ log) | vector-path extraction of Cai Figs. 4-6 (data/cai1999/fig4_*, fig5_*, fig6_*) |
 | `validation/phase5x/absolute_levels.py` (+ log) | addition: Part 2 at absolute concentrations, simulated maxima, 0.5 deg divergence row |
 | `validation/phase5x/compare_cai_as.py` (+ log, json) | the comparison (runs cached, not in git) |
+| `validation/phase5y/sensitivity.py` (+ log) | addition: thickness against the criterion (0.1-0.4 N_Si), lower arsenic doses, boron, weak rule on axis |
 | `validation/phase5y/METRIC.md`, `layers.py` (+ log, json) | Phase 5y: amorphous-layer thickness of the dose model against Posselt's 280 nm and Tian's arsenic values |
