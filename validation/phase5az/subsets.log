@@ -1,0 +1,104 @@
+Phase 5az step 1: 16 disjoint 102,400-ion subsets of each 1,638,400-ion run of Phase 5ay
+columns: level | full run | subsets mean +- sd | mean subset jackknife error | R = sd / jackknife | bias in standard errors | actual small run, z
+
+=== 1e13  0 / 0  V model A
+   10^17.5 |   1257 |   1262 +- 14.1 | 15.5 | R  0.9 | bias  +1.5 se (+0.4 %) | small run 1289, z  +1.9
+
+=== 1e13  0 / 0  B boron alone
+   10^17.5 |   1347 |   1345 +- 13.2 | 12.5 | R  1.1 | bias  -0.4 se (-0.1 %) | small run 1360, z  +1.2
+
+=== 1e13  0 / 0  W model A, weak rule
+   10^17.5 |   1339 |   1343 +- 14.5 | 17.8 | R  0.8 | bias  +1.3 se (+0.3 %) | small run 1349, z  +0.4
+
+=== 1e13  8 / 30  V model A
+   10^17.5 |    701 |    701 +-  3.5 |  3.5 | R  1.0 | bias  -0.1 se (-0.0 %) | small run 714, z  +3.9
+   10^17.0 |    905 |    907 +-  8.1 | 11.0 | R  0.7 | bias  +0.8 se (+0.2 %) | small run 903, z  -0.4
+   10^16.5 |   1141 |   1137 +- 18.6 | 30.1 | R  0.6 | bias  -0.8 se (-0.3 %) | small run 1152, z  +0.8
+
+=== 1e13  8 / 30  B boron alone
+   10^17.5 |    701 |    701 +-  3.3 |  4.1 | R  0.8 | bias  -0.2 se (-0.0 %) | small run 699, z  -0.6
+   10^17.0 |    914 |    916 +- 10.6 | 15.0 | R  0.7 | bias  +0.8 se (+0.2 %) | small run 918, z  +0.2
+   10^16.5 |   1140 |   1149 +- 18.7 | 19.4 | R  1.0 | bias  +2.0 se (+0.8 %) | small run 1163, z  +0.7
+
+=== 1e13  8 / 30  W model A, weak rule
+   10^17.5 |    701 |    700 +-  4.1 |  4.3 | R  1.0 | bias  -0.3 se (-0.0 %) | small run 701, z  +0.0
+   10^17.0 |    911 |    910 +- 14.2 | 12.0 | R  1.2 | bias  -0.1 se (-0.0 %) | small run 919, z  +0.6
+   10^16.5 |   1148 |   1155 +- 20.0 | 26.9 | R  0.7 | bias  +1.2 se (+0.5 %) | small run 1163, z  +0.4
+
+=== 1e14  0 / 0  V model A
+   10^18.5 |    879 |    879 +-  6.4 |  5.6 | R  1.2 | bias  +0.2 se (+0.0 %) | small run 879, z  -0.1
+   10^18.0 |   1220 |   1228 +- 17.3 | 20.5 | R  0.8 | bias  +1.7 se (+0.6 %) | small run 1220, z  -0.5
+   10^17.5 |   1553 |   1555 +- 19.5 | 19.5 | R  1.0 | bias  +0.3 se (+0.1 %) | small run 1538, z  -0.9
+
+=== 1e14  0 / 0  B boron alone
+   10^18.5 |   1245 |   1244 +- 12.5 | 23.0 | R  0.5 | bias  -0.2 se (-0.0 %) | small run 1234, z  -0.8
+   10^18.0 |   1630 |   1631 +-  9.9 | 10.6 | R  0.9 | bias  +0.5 se (+0.1 %) | small run 1628, z  -0.3
+   10^17.5 |   1809 |   1807 +- 13.0 |  8.9 | R  1.5 | bias  -0.8 se (-0.2 %) | small run 1811, z  +0.4
+
+=== 1e14  0 / 0  W model A, weak rule
+   10^18.5 |   1176 |   1177 +-  8.1 | 16.8 | R  0.5 | bias  +0.6 se (+0.1 %) | small run 1172, z  -0.6
+   10^18.0 |   1573 |   1577 +- 16.7 | 12.4 | R  1.3 | bias  +1.1 se (+0.3 %) | small run 1578, z  +0.1
+   10^17.5 |   1780 |   1781 +-  8.4 | 10.4 | R  0.8 | bias  +0.4 se (+0.0 %) | small run 1792, z  +1.3
+
+=== 1e14  8 / 30  V model A
+   10^18.5 |    687 |    687 +-  3.6 |  3.4 | R  1.1 | bias  -0.1 se (-0.0 %) | small run 690, z  +0.6
+   10^18.0 |    836 |    838 +-  9.2 |  9.4 | R  1.0 | bias  +1.0 se (+0.3 %) | small run 839, z  +0.1
+   10^17.5 |   1041 |   1042 +- 19.0 | 22.0 | R  0.9 | bias  +0.1 se (+0.1 %) | small run 1024, z  -0.9
+   10^17.0 |   1272 |   1278 +- 26.7 | 32.8 | R  0.8 | bias  +0.9 se (+0.5 %) | small run 1288, z  +0.4
+
+=== 1e14  8 / 30  B boron alone
+   10^18.5 |    701 |    701 +-  3.5 |  3.1 | R  1.1 | bias  -0.1 se (-0.0 %) | small run 713, z  +3.4
+   10^18.0 |    905 |    906 +- 11.1 | 19.6 | R  0.6 | bias  +0.3 se (+0.1 %) | small run 913, z  +0.6
+   10^17.5 |   1140 |   1147 +- 17.8 | 26.8 | R  0.7 | bias  +1.6 se (+0.6 %) | small run 1194, z  +2.6
+   10^17.0 |   1383 |   1392 +- 25.4 | 29.0 | R  0.9 | bias  +1.5 se (+0.7 %) | small run 1349, z  -1.7
+
+=== 1e14  8 / 30  W model A, weak rule
+   10^18.5 |    701 |    700 +-  4.9 |  3.9 | R  1.3 | bias  -0.7 se (-0.1 %) | small run 697, z  -0.7
+   10^18.0 |    901 |    900 +- 12.7 | 10.0 | R  1.3 | bias  -0.2 se (-0.1 %) | small run 892, z  -0.7
+   10^17.5 |   1147 |   1150 +- 17.2 | 12.2 | R  1.4 | bias  +0.9 se (+0.3 %) | small run 1144, z  -0.4
+   10^17.0 |   1384 |   1381 +- 19.1 | 32.6 | R  0.6 | bias  -0.6 se (-0.2 %) | small run 1364, z  -0.9
+
+=== 8e15  0 / 0  V model A
+   10^20.5 |    652 |    652 +-  1.4 |  2.1 | R  0.7 | bias  +0.0 se (+0.0 %) | small run 649, z  -1.8
+   10^20.0 |    738 |    738 +-  3.8 |  2.7 | R  1.4 | bias  -0.4 se (-0.0 %) | small run 732, z  -1.5
+   10^19.5 |    808 |    808 +-  4.4 |  5.4 | R  0.8 | bias  +0.2 se (+0.0 %) | small run 804, z  -0.9
+   10^19.0 |    885 |    884 +- 12.7 | 10.5 | R  1.2 | bias  -0.4 se (-0.1 %) | small run 892, z  +0.7
+   10^18.5 |   1041 |   1063 +- 50.8 | 100.1 | R  0.5 | bias  +1.7 se (+2.1 %) | small run 1056, z  -0.2
+   10^18.0: reached by 6 of 16 subsets: left out
+
+=== 8e15  0 / 0  B boron alone
+   10^20.5 |    691 |    690 +-  2.6 |  2.4 | R  1.1 | bias  -0.6 se (-0.1 %) | small run 690, z  -0.3
+   10^20.0 |    807 |    808 +-  5.6 |  5.3 | R  1.1 | bias  +0.5 se (+0.1 %) | small run 803, z  -0.9
+   10^19.5 |    952 |    960 +- 20.4 | 27.4 | R  0.7 | bias  +1.6 se (+0.8 %) | small run 955, z  -0.2
+   10^19.0 |   1229 |   1259 +- 41.5 | 43.0 | R  1.0 | bias  +2.8 se (+2.4 %) | small run 1207, z  -1.2
+   10^18.5 |   1552 |   1567 +- 31.4 | 33.8 | R  0.9 | bias  +2.0 se (+1.0 %) | small run 1627, z  +1.9
+   10^18.0: reached by 0 of 16 subsets: left out
+
+=== 8e15  0 / 0  W model A, weak rule
+   10^20.5 |    662 |    662 +-  2.3 |  2.5 | R  0.9 | bias  -0.2 se (-0.0 %) | small run 655, z  -3.4
+   10^20.0 |    760 |    760 +-  3.3 |  3.6 | R  0.9 | bias  +0.4 se (+0.0 %) | small run 754, z  -1.7
+   10^19.5 |    872 |    871 +-  9.2 |  9.2 | R  1.0 | bias  -0.4 se (-0.1 %) | small run 873, z  +0.1
+   10^19.0 |   1066 |   1077 +- 40.4 | 45.0 | R  0.9 | bias  +1.1 se (+1.0 %) | small run 1117, z  +1.0
+   10^18.5 |   1408 |   1439 +- 51.0 | 86.5 | R  0.6 | bias  +2.4 se (+2.2 %) | small run 1419, z  -0.4
+   10^18.0: reached by 1 of 16 subsets: left out
+
+=== 8e15  8 / 30  V model A
+   10^18.5 |    947 |    948 +- 16.7 | 29.7 | R  0.6 | bias  +0.4 se (+0.2 %) | small run 980, z  +1.9
+   10^18.0: reached by 2 of 16 subsets: left out
+
+=== 8e15  8 / 30  B boron alone
+   10^18.5 |   1174 |   1178 +- 31.5 | 49.2 | R  0.6 | bias  +0.6 se (+0.4 %) | small run 1141, z  -1.2
+   10^18.0: reached by 2 of 16 subsets: left out
+
+=== 8e15  8 / 30  W model A, weak rule
+   10^18.5 |   1071 |   1115 +- 53.5 | 69.2 | R  0.8 | bias  +3.3 se (+4.2 %) | small run 1040, z  -1.4
+   10^18.0: reached by 4 of 16 subsets: left out
+
+levels analysed 51 (left out 6)
+(a) R = subset scatter / jackknife error: median 0.90, maximum 1.5, R > 3 at 0 of 51 levels (0 %), R > 1.5 at 0 -> jackknife ADEQUATE
+    honest error factor: root mean square of R = 0.94
+(b) bias beyond 3 standard errors and 1 % of depth at 1 of 51 levels (2 %) -> reading not biased
+(c) actual small run against the subsets of the large run: |z| > 3 at 3 of 51 levels (6 %); root mean square z 1.31 -> no ion-number dependence indicated
+    |z| > 3: 1e13|8|30|V model A 10^17.5: small run +14 A from the subset mean (+1.9 %), z +3.9
+    |z| > 3: 1e14|8|30|B boron alone 10^18.5: small run +12 A from the subset mean (+1.7 %), z +3.4
+    |z| > 3: 8e15|0|0|W model A, weak rule 10^20.5: small run -8 A from the subset mean (-1.2 %), z -3.4
