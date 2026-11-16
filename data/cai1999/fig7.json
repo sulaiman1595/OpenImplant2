@@ -1,0 +1,34 @@
+{
+ "figure": "fig7",
+ "condition": "As 180 keV into amorphous Si",
+ "source": "arXiv physics/9901056 page 11",
+ "pdf_sha256": "a19334aace98fdc340dac7d8f3c5fc903f3c7d46ef36ef5e0cd63d7370c7a563",
+ "frame_pt": [
+  220.99499841026955,
+  413.9319885899422,
+  614.5569915794877,
+  761.6450308806452
+ ],
+ "axis": [
+  0.0,
+  3.0,
+  14.0,
+  19.0
+ ],
+ "log_tick_check_decades": 0.002798040014255321,
+ "n_log_ticks": 44,
+ "point_error": {
+  "depth_um": 0.0004081643499265251,
+  "log10": 0.008923227379967156
+ },
+ "curves": {
+  "sims_180keV_amorphous": {
+   "points": 28,
+   "max_log10": 17.997605866225285,
+   "depth_range_um": [
+    0.0,
+    0.30000000000000004
+   ]
+  }
+ }
+}

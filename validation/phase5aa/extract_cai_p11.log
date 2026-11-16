@@ -1,0 +1,2 @@
+fig7: log-axis tick check 0.0028 decades over 44 ticks | half line width = 0.0004 um, 0.0089 decades | sims_180keV_amorphous: 28 points, peak 10^18.00 at 0.0000 um, to 0.300 um
+fig8: log-axis tick check 0.0017 decades over 35 ticks | half line width = 0.0001 um, 0.0071 decades | sims_10_22: 71 points, peak 10^18.10 at 0.0000 um, to 0.056 um, sims_0_0: 114 points, peak 10^17.76 at 0.0000 um, to 0.083 um
