@@ -3450,3 +3450,6 @@ Branch phase5bf-cli-sequence. No physics and no kernel touched; only openimplant
 Check: pytest 88 passed (one new test: a boron run followed by an arsenic run on the command line gives exactly the
 damage grids of the two Python calls; --prior-rule without --prior-damage is refused). The earlier command-line test
 passes unchanged. No comparison with measurements was made in this phase (the sequences were compared in Phase 5ak).
+Guards: a run without damage removes a damage.npz left in its folder by an earlier run; --prior-damage without --prior-rule,
+with --no-damage, or on a folder without damage.npz stops with one line; summary.json of the second run names the first
+implant (ion, energy, dose). The README example pair was run once from the command line (800 ions).

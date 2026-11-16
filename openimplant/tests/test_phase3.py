@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import pytest
 from openimplant import crystal as C
@@ -539,3 +540,10 @@ def test_command_line_seed_and_sequence(tmp_path):
     assert json.load(open(a + '/summary.json'))['seed'] == [0, 0]
     with pytest.raises(SystemExit):
         main(['crystal', 'As', '50', '1e13', '--depth', '6000', '--prior-rule', 'sum', '-o', b])
+    assert s['prior_implant'] == {'ion': 'B', 'energy_keV': 35.0, 'dose_cm2': 5e15}
+    with pytest.raises(SystemExit):                      # --prior-damage without --prior-rule
+        main(['crystal', 'As', '50', '1e13', '--depth', '6000', '--oxide', '5', '--prior-damage', a, '-o', b])
+    main(['crystal', 'B', '35', '1e13', '--depth', '6000', '--no-damage', '-n', '400', '--steps', '10', '-o', a])
+    assert not os.path.exists(a + '/damage.npz')         # a run without damage removes the file of the earlier run
+    with pytest.raises(SystemExit):                      # ... so a later sequence cannot pick up stale damage
+        main(['crystal', 'As', '50', '1e13', '--depth', '6000', '--oxide', '5', '--prior-damage', a, '--prior-rule', 'sum', '-o', b])

@@ -38,7 +38,15 @@ def _crystal(a):
     prior = None
     if a.prior_damage:                                   # an earlier run of this command: its damage.npz (Phase 5bf)
         import types
-        z = np.load(os.path.join(a.prior_damage, 'damage.npz'))
+        if a.no_damage:
+            raise SystemExit('--prior-damage cannot be combined with --no-damage')
+        if not a.prior_rule:
+            raise SystemExit("--prior-damage needs --prior-rule continue or --prior-rule sum")
+        fz = os.path.join(a.prior_damage, 'damage.npz')
+        if not os.path.exists(fz):
+            raise SystemExit('--prior-damage: no damage.npz in %s (it is written by a crystal run with damage, since Phase 5bf)' % a.prior_damage)
+        z = np.load(fz)
+        prior_of = {'ion': str(z['ion']), 'energy_keV': float(z['energy_keV']), 'dose_cm2': float(z['dose_cm2'])}
         prior = types.SimpleNamespace(frenkel=z['frenkel'], binw=float(z['binw']), oxide=float(z['oxide']), damage_model=str(z['damage_model']))
         kw['prior_damage'] = prior
         kw['prior_rule'] = a.prior_rule
@@ -79,6 +87,7 @@ def _crystal(a):
             'ion': a.ion, 'energy_keV': a.kev, 'dose_cm2': a.dose, 'tilt_deg': a.tilt, 'twist_deg': a.twist, 'oxide_A': a.oxide,
             'crystal_depth_A': a.depth, 'divergence_deg': a.divergence, 'divergence_model': a.divergence_model, 'damage': not a.no_damage, 'dose_steps': a.steps,
             'seed': [int(a.seed[0]), int(a.seed[1])], 'prior_damage': a.prior_damage, 'prior_rule': a.prior_rule,
+            'prior_implant': prior_of if prior is not None else None,
             'options': {k: (v if not isinstance(v, float) else float(v)) for k, v in kw.items() if k != 'prior_damage'},
             'ions': int(len(F)), 'seconds': float(r.seconds),
             'fraction_stopped': float(stopped.mean()), 'fraction_backscattered': float((F[:, 4] == 1).mean()),
@@ -99,7 +108,10 @@ def _crystal(a):
         for d, c, g in zip(r.depth_grid, r.frenkel, r.generated):
             fh.write('%.1f,%.6g,%.6g\n' % (d, c, g))
     if not a.no_damage:                                  # exact damage grid, for --prior-damage of a later run
-        np.savez(os.path.join(a.out, 'damage.npz'), frenkel=np.asarray(r.frenkel, dtype=float), binw=r.binw, oxide=r.oxide, damage_model=r.damage_model)
+        np.savez(os.path.join(a.out, 'damage.npz'), frenkel=np.asarray(r.frenkel, dtype=float), binw=r.binw, oxide=r.oxide, damage_model=r.damage_model,
+                 ion=a.ion, energy_keV=a.kev, dose_cm2=a.dose)
+    elif os.path.exists(os.path.join(a.out, 'damage.npz')):
+        os.remove(os.path.join(a.out, 'damage.npz'))     # a file left by an earlier run into this folder would not belong to this run
     print('%d ions in %.1f s' % (len(F), r.seconds))
     print('  stopped %.4f, backscattered %.4f, transmitted %.4f' % (summ['fraction_stopped'], summ['fraction_backscattered'], summ['fraction_transmitted']))
     print('  mean depth %.1f +- %.1f A; 99 %% of the ions shallower than %.0f A' % (x.mean(), summ['mean_depth_A']['stderr'], summ['depth_99_percent_A']))

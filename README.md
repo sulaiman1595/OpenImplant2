@@ -225,7 +225,7 @@ r = C.implant_si('P', 25, 1e14, tilt=7, twist=0, depth=8000, oxide=10, n_ions=10
 ```
     python -m openimplant crystal As 50 1e14 --depth 12000 --tilt 0 --twist 0 --oxide 5 --preset arsenic_weak -o out_as
 
-Command line, further options (Phase 5bf): `--seed A B` (two integers; repeat a run with another seed to see its
+Command line, further options of the `crystal` command only (Phase 5bf): `--seed A B` (two integers; repeat a run with another seed to see its
 statistical scatter) and implant sequences: run the first implant, then the second with
 `--prior-damage FOLDER_OF_THE_FIRST --prior-rule continue` (or `sum`), the same `--depth` and `--oxide`, and another `--seed`:
 
