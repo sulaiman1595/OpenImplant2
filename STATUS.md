@@ -430,8 +430,11 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   180 keV. Nothing adopted.
 
 ### Phase 5aa - arsenic into amorphous Si and arsenic 5 keV against Cai Figs. 7, 8 (branch phase5aa-cai-p11)
-- Amorphous engine against a measured profile for the first time (As 180 keV into amorphous Si): Rp
-  +4.9 %, straggling -4.2 %, maximum +4 %, falling side within 4 % over 2.5 decades; the rising side
-  about 60 A deeper than the SIMS (outside the pre-set tolerance; not explained).
-- As 5 keV in the crystal (oxide 3 A stated): srim fits off axis (10/22), 13-22 % too shallow on
-  axis; none of the eight table readings passes. With 16 A oxide on axis: 49-59 % too shallow.
+- Amorphous engine against a measured profile for the first time (As 180 keV into amorphous Si; one
+  curve): the simulated profile sits about 60 A deeper around its maximum (Rp +4.9 %) and is 3-4 %
+  narrower; everything within 5 % of the depth except the two rising-side levels (60 A = 12-21 %).
+  SIMS depth origin, tilt and the density of the amorphous layer are not stated.
+- As 5 keV in the crystal (oxide 3 A stated), absolute levels: srim fits off axis (10/22) within 4 %;
+  on axis the tail is 16 % too shallow (40-47 % with a 16 A oxide); none of the eight table readings
+  passes. On-axis error of srim for arsenic by energy: 5 and 15 keV too shallow (to -26 %), 50 keV
+  +13 to -5 %, 180 keV +14 to +18 %: it changes sign with energy.

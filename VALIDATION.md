@@ -1679,13 +1679,20 @@ As 180 keV into amorphous silicon, 200,000 ions:
 | falling side, C_max x 10^(-k/2), k = 1 ... 5 | 1775, 2087, 2322, 2528, 2684 | 1845, 2136, 2343, 2501, 2666 | +4.0, +2.3, +0.9, -1.1, -0.7 % AGREE |
 | rising side, k = 1, 2 | 494, 299 | 555 +- 3, 361 +- 3 | +12 %, +21 % (61 and 62 A) |
 With 16 A SiO2 on top the numbers are the same within 1 point (Rp +4.9 %, dRp -4.6 %).
-- Range, straggling, position of the maximum and the whole falling side over 2.5 decades agree with
-  the SIMS within 5 %: the first check of the amorphous engine against experiment (Phase 1 proved
-  equivalence with SRIM-2013, not agreement with a measurement). The simulated maximum is 10^17.98
-  for 1e13 cm^-2 against 10^18.00 measured.
-- On the rising (surface) side the simulated profile reaches a given level about 60 A deeper than
-  the SIMS, outside the tolerance set beforehand (10 % or 50 A). Not explained here (how the
-  amorphous layer was made, its surface and the SIMS conditions are not stated).
+- Read as one statement: the simulated profile sits about 60 A deeper around its maximum (Rp +58 A,
+  maximum +46 A, first falling level +70 A, rising levels +61 / +62 A) and is 3-4 % narrower, so the
+  deep falling side coincides with the SIMS (within 1 %) and the surface side does not. All of it is
+  within 5 % of the depth except on the rising side, where 60 A is 12-21 % of a small depth (outside
+  the tolerance set beforehand: 10 % or 50 A). The simulated maximum is 10^17.98 for 1e13 cm^-2
+  against 10^18.00 measured.
+- The first check of the amorphous engine against experiment (Phase 1 proved equivalence with
+  SRIM-2013, not agreement with a measurement). Scope: one ion, one energy, one curve.
+- Not stated and able to move a profile by this much: the depth origin and calibration of the SIMS,
+  the tilt, how the amorphous layer was made and its density (the simulation uses SRIM's silicon
+  density, the crystalline one; a less dense amorphous layer would move the simulation deeper).
+- The SIMS moments do not depend on how the 28 points are integrated: linear trapezoid Rp 1161.2,
+  dRp 428.0 A; log-linear interpolation on a fine grid 1160.3, 422.2 A (additions.log); against the
+  latter the simulated straggling is -2.9 %.
 
 Part 2 - arsenic 5 keV in the crystal, 1e12 cm^-2, damage off, oxide 3 A (stated), 10 A bins:
 | curve | srim | the eight table readings |
@@ -1695,8 +1702,19 @@ Part 2 - arsenic 5 keV in the crystal, 1e12 cm^-2, damage off, oxide 3 A (stated
 | 0/0 with 16 A oxide (sensitivity) | -49, -59, -58 % | - |
 | 10/22 with 16 A oxide (sensitivity) | -10, -12, -8, -3 % | - |
 RESULT by the rule fixed beforehand: no candidate passes (none fits the on-axis curve).
-- Same picture as at 15-180 keV (Phase 5x): off axis the default srim stopping fits arsenic; on axis
-  it is 13-22 % too shallow, and none of the eight readings of the unverified table repairs that.
-  Arsenic on axis lacks a channel stopping at every energy from 5 to 180 keV.
-- The thin oxide stated for these wafers matters: with a normal 16 A oxide the on-axis profile would
-  be 49-59 % too shallow.
+The levels of that table are relative to each profile's own maximum, and the simulated maxima are
+higher than the measured ones (0/0: 10^17.90 with 3 A oxide, 10^18.19 with 16 A, SIMS 10^17.76; 10/22:
+10^18.18 / 10^18.22, SIMS 10^18.10). At ABSOLUTE concentrations (additions.py, made after the result
+was seen; valid because both SIMS curves integrate to 1.00e12), srim, depth error at 1e17, 3e16, 1e16:
+| curve | oxide 3 A (stated) | oxide 16 A (sensitivity) |
+|---|---|---|
+| 0/0 | -4, -16, -16 % | -40, -47, -45 % |
+| 10/22 | -4, +1, -4 % | -4, +3, -1 % |
+- Off axis the default srim stopping fits arsenic at 5 keV within 4 % (as at 15 and 100 keV, Phase
+  5x). On axis the channelled tail is 16 % too shallow with the stated 3 A oxide; with a normal 16 A
+  oxide it would be 40-47 % too shallow, so the thin oxide stated for these wafers matters.
+- Across energies, on axis, srim at absolute levels (Phases 5x and this one): 5 keV -4 to -16 %;
+  15 keV -7 to -26 %; 50 keV +13 to -5 %; 180 keV +14, +18 %. So arsenic on axis is too shallow at 5
+  and 15 keV and slightly too deep at 180 keV: the error changes sign with energy, and none of the
+  eight readings of the unverified table removes it. "No candidate fits on axis" holds at every
+  energy; "too shallow" only at the low ones.

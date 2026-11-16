@@ -1,0 +1,9 @@
+1. As 5 keV, 1e12 cm^-2 (Cai Fig. 8), srim, damage off: absolute levels 1e+17, 3e+16, 1e+16 cm^-3
+0/0 | SIMS maximum 10^17.76 | SIMS depth (A): 292 473 568
+   oxide  3 A: simulated maximum 10^17.90 (102400 of 102400 ions stopped in the crystal) | 280 +- 2 (-4.2 %) | 398 +- 4 (-15.7 %) | 475 +- 3 (-16.3 %)
+   oxide 16 A: simulated maximum 10^18.19 (102396 of 102400 ions stopped in the crystal) | 177 +- 3 (-39.6 %) | 250 +- 1 (-47.1 %) | 315 +- 8 (-44.5 %)
+10/22 | SIMS maximum 10^18.10 | SIMS depth (A): 164 202 249
+   oxide  3 A: simulated maximum 10^18.18 (102400 of 102400 ions stopped in the crystal) | 158 +- 1 (-3.6 %) | 204 +- 1 (+0.9 %) | 238 +- 1 (-4.2 %)
+   oxide 16 A: simulated maximum 10^18.22 (102382 of 102400 ions stopped in the crystal) | 157 +- 1 (-4.3 %) | 207 +- 1 (+2.6 %) | 247 +- 4 (-0.8 %)
+
+2. Fig. 7 SIMS moments: linear trapezoid on the 28 points: Rp 1161.2, dRp 428.0 A; log-linear interpolation on a 0.1 A grid: Rp 1160.3, dRp 422.2 A

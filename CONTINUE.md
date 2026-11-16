@@ -41,7 +41,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 ## State of work (short; details in STATUS.md / VALIDATION.md)
 - Amorphous targets: same physics as SRIM-2013, proven statistically (Phase 1); against a measured
   profile (As 180 keV into amorphous Si, Cai Fig. 7, Phase 5aa): range +4.9 %, straggling -4.2 %,
-  falling side within 4 %; rising side about 60 A too deep.
+  the profile sits about 60 A deeper around the maximum (one curve; SIMS depth origin unstated).
 - Boron in crystalline Si: preset='boron_imsil' (the user's choice) fits low-dose profiles within
   about 10 % at 15-150 keV on and off axis (Cai, Hobler 1990, Tian), and at 5 keV if the oxide was
   16 A (Phase 5x); slightly shallow at 15-17 keV (-6 to -14 %). High dose: the statistical dose model
@@ -54,7 +54,9 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   five times weaker (rho_dechannel = 2 N_Si, or the interstitial mode with vacant sites removed,
   which is the same thing in effect) is within about 10-13 % with a thin oxide. See decision 1.
 - Arsenic: no channel stopping (none of the eight table readings fits Cai's on-axis curves at 5-180
-  keV; srim fits off axis at 5, 15, 100 keV and is 13-34 % too shallow on axis; Phases 5x, 5aa). The default dose model over-de-channels arsenic already at 1e13 (Phase 5x).
+  keV; srim fits off axis at 5, 15, 100 keV; on axis at absolute levels it is too shallow at 5 and 15 keV
+  (-4 to -26 %), about right at 50 keV (+13 to -5 %) and too deep at 180 keV (+14 to +18 %); Phases
+  5x, 5aa). The default dose model over-de-channels arsenic already at 1e13 (Phase 5x).
 - Dose model numerics: default n_batches = 400 since 2026-11-15 (the user's decision; 50 was too few
   near axis at high dose). Scripts of phases up to 5p are pinned to 50 so their logs reproduce.
 - Options added this round, all OFF by default: implant_si(rho_dechannel=...), implant_si(
