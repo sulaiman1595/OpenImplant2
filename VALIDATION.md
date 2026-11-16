@@ -1906,22 +1906,32 @@ REF = default dose model and rule; W = rho_dechannel = 2 N_Si; none = damage off
 | | none | +15.9, +6.2 % | no tail | +13.4 %, no tail | no tail |
 (SIMS depths: 5e15: 6316, 6954, 7383, 7678 A; 2e15: 6461, 6865, 7098, 7346 A. "no tail": fewer than 20
 simulated ions beyond the level.)
-RESULT by the statement fixed beforehand: neither REF nor W fits both curves in either oxide row,
-because at the two deepest levels of each curve the simulation has no tail: the simulated profile
-ends at about 7200-7400 A (the range of the best-channelled ions) while the SIMS still shows 3e17 at
-7383 A and 1e17 at 7678 A (5e15). Nothing is adopted.
+RESULT by the statement fixed beforehand, with 204,800 ions: neither REF nor W fits both curves in
+either oxide row, because the two deepest levels of each curve have fewer than 20 simulated ions
+beyond them. That is an ion-count artefact (the Phase 5o lesson again), not a missing tail: the
+levels WERE crossed, with 1-16 ions beyond, at depths within 7 % of the SIMS.
+Addition after the result was seen (more_ions.py, log): REF and W with the 16 A oxide re-run with
+1,638,400 ions; depth error per level (ions beyond the level):
+| setting | 5e15: 3e18 | 1e18 | 3e17 | 1e17 | 2e15: 1e18 | 3e17 | 1e17 | 3e16 |
+|---|---|---|---|---|---|---|---|---|
+| REF | -1.0 % | -3.0 % | -4.8 % | -7.3 % (23) | +4.3 % | +2.1 % | +0.5 % | -1.2 % (13) |
+| W | +9.1 % | +1.8 % | -2.5 % | -5.2 % (18) | +9.5 % | +4.9 % | +2.6 % | +0.2 % (8) |
+(jackknife errors 0.1-0.3 %.) By the rule, REF now FITS the 5e15 curve; its 2e15 curve and both W curves
+have every level within 10 % but one level each with fewer than 20 ions beyond it (13, 18, 8). Nothing
+is adopted.
 What the numbers show:
-- On the levels both have, with the 16 A oxide: the default rule is within 5 % at both doses (-3 to
-  +5 %); the weak rule is within 10 % and on the deep side (+2 to +10 %); without any damage the
-  profile is 5-15 % too deep. Without oxide everything is 4-7 points deeper and the weak rule is
-  outside 10 % at one level of each curve.
-- So for boron on axis at 80 keV the data sit nearer the default strength than the weak one, as on
-  the 8e15 curves of Phase 5v; but the lever is short: the whole effect of damage on these levels is
-  only 6-16 points (none against REF), because boron's damage saturates low (N_sat = 4e21).
-- The measured tails beyond the simulated end (the last 200-400 A, below about 1e18 at 5e15) are
-  not reproduced by any setting: the simulated channelled range has a sharp end. Whether that is
-  SIMS depth resolution, a beam property, or the 0-3 % range deficit of the preset at 80 keV cannot
-  be told from this figure. The 1e13 curve of the same figure shows the same kind of tail (it was
-  fitted in Phase 5k at levels above it).
+- With a 16 A oxide both rules put every level of both curves within 10 % of the SIMS: the default
+  rule within 7 % (-7 to +4 %), the weak rule within 10 % (-5 to +10 %, deep side at the upper
+  levels). Without any damage the profile is 5-15 % too deep at the upper levels. Without oxide (the
+  204,800-ion row) everything is 4-7 points deeper: REF within 8 % on the levels reached there, W
+  12 % too deep at one level of each curve.
+- So boron on axis at 80 keV is compatible with either strength of the rule and sits slightly
+  nearer the default; the lever is short (the whole effect of damage on these levels is 6-16
+  points, because boron's damage saturates low, N_sat = 4e21), and the difference between the rules
+  (5-10 points) is of the size of the preset's own range error at 80-100 keV (+3 to -8 %, Phases 5k,
+  5o).
+- The 16 A oxide is Cai et al.'s SIMULATION setting for the 1e13 sample of this figure, carried over
+  to the high-dose samples by assumption; it is not a measured value. The statement that holds in
+  both oxide rows: the default rule is within about 8 % on the levels reached.
 Limits: sparse digitised points (25 and 18); the dose assignment is an argument, supported by the
 integrals; one energy.

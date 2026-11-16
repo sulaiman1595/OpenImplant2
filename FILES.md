@@ -725,4 +725,5 @@ Total files listed below: 589
 | `validation/phase5ac/METRIC.md`, `digitise_fig5.py` (+ log, overlays), `compare_111.py` (+ log, json) | Phase 5ac: boron <111> edges of Hobler 1990 Fig. 5 (data/hobler1990/fig5_*, digitise_fig5.json) against the emulated (111) wafer |
 | `validation/phase5ad/additions.py` (+ log) | additions: windows scaled by the range deficit, a generic tilt azimuth, 10 A oxide |
 | `validation/phase5ad/METRIC.md`, `read_fig4.py` (+ log, fig4_overlay.png), `compare_tilt.py` (+ log, json) | Phase 5ad: tilt series of Hobler 1990 Fig. 4 (data/hobler1990/fig4_tilt_points.csv): peak-to-shoulder ratio against the tilt |
+| `validation/phase5ae/more_ions.py` (+ log) | addition: the same with 1,638,400 ions (the deepest levels need them) |
 | `validation/phase5ae/METRIC.md`, `compare_fig10b.py` (+ log, json) | Phase 5ae: Tian Fig. 10(b) boron 80 keV on axis at 2e15 / 5e15 (curves assigned by monotonicity in dose): default against weak rule |

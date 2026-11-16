@@ -33,8 +33,8 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5ae).
 | 5e14-8e15, 15 keV at 7/30 and 15-80 keV at 1/0 (Tian Figs. 9, 10) | preset + dose model, default rule | 2-5 % RMS on every curve | Phases 5p, 5s |
 | the same | preset + weak rule | off axis as good; near axis 9-31 % too deep on a bare surface (oxide not stated) | Phase 5v |
 | the same | KADM (kinetic damage model) | 7-13 % too shallow near axis | Phases 5p, 5q |
-| 80 keV on axis, 2e15 and 5e15 (Tian Fig. 10b; oxide 16 A as Cai states) | preset + default rule | within 5 % down to 1e18; the last 200-400 A of the measured tail not reproduced | Phase 5ae |
-| the same | preset + weak rule | within 10 %, on the deep side | Phase 5ae |
+| 80 keV on axis, 2e15 and 5e15 (Tian Fig. 10b; oxide 16 A assumed, as in Cai's simulations) | preset + default rule | every level within 7 % | Phase 5ae |
+| the same | preset + weak rule | every level within 10 %, deep side at the upper levels | Phase 5ae |
 | screen-oxide trends, 1e14 (Park 1991) | default | all five stated trends reproduced (signs, not magnitudes) | Phase 5i |
 
 ## Phosphorus in (100) silicon

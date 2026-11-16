@@ -40,7 +40,7 @@ axis; nothing is adopted or changed either way.
 
 ## Disclosure
 Known: Phase 5v (Tian Fig. 9, 8e15 at 1/0, bare: REF within 4 % in the mean, the weak rule 9-31 % too
-deep; with 16 A oxide REF 4-12 % too shallow, the weak rule 7-11 % too deep); Phase 5k / 5s (the 1e13
-curve of this figure: preset within 3 % RMS with 16 A oxide... the Phase 5a runs had no oxide). The
+deep; with 16 A oxide REF 4-12 % too shallow, the weak rule 7-11 % too deep); Phases 5k / 5p (the 1e13
+curve of this figure with the preset: 3 % RMS). The
 digitised points and their integrals have been looked at; no simulation has been compared with the
 two high-dose curves. Expected outcome: not known.

@@ -15,8 +15,9 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
 2. The default strength of the de-channeling rule (rho_a = 2e22 cm^-3, one number for all species):
    too high for phosphorus by about five (thin oxide assumed), too high for arsenic by an
    undetermined factor (Phase 5x, 1e13), about right for boron near axis on a bare surface (Phase 5v)
-   and on axis at 80 keV, 2e15 / 5e15, with 16 A oxide (Phase 5ae: default within 5 %, weak rule within
-   10 % on the deep side; a short lever, since boron's damage saturates low).
+   and on axis at 80 keV, 2e15 / 5e15, with an assumed 16 A oxide (Phase 5ae: default within 7 %, weak
+   rule within 10 % on the deep side: compatible with both; a short lever, since boron's damage
+   saturates low).
    Options: per-species rho_a, a new default, the interstitial mode. Any of them changes default
    results (R6). Note: amorphous_layers() uses the same density as its criterion, and the interstitial
    mode has no criterion; a weaker default would silently change or empty the amorphous layers. The
