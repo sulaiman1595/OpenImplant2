@@ -1,0 +1,13 @@
+Phase 5ai addition: SIMS integral (read surface part + digitised part) of panels b, e, f against the stated dose and the simulation
+panel b dose 1.2e+13: window 37-2965 A; maximum read 10^18.48; SIMS integral / dose = 0.984 +- 0.036 (reading)
+     digitised points of Phase 5ah before the end of the read part: 4 (left out here); of these 4 lie more than 0.1 decade below the read line (stray: tick marks)
+     oxide  0 A: simulation holds 0.958 +- 0.001 of the dose in the window; S = SIMS / simulation = 1.027 +- 0.037   agree
+     oxide 10 A: simulation holds 0.964 +- 0.000 of the dose in the window; S = SIMS / simulation = 1.020 +- 0.037   agree
+panel e dose 1.5e+13: window 81-4857 A; maximum read 10^18.34; SIMS integral / dose = 0.871 +- 0.026 (reading)
+     digitised points of Phase 5ah before the end of the read part: 9 (left out here); of these 8 lie more than 0.1 decade below the read line (stray: tick marks)
+     oxide  0 A: simulation holds 0.954 +- 0.001 of the dose in the window; S = SIMS / simulation = 0.913 +- 0.027   agree
+     oxide 10 A: simulation holds 0.957 +- 0.001 of the dose in the window; S = SIMS / simulation = 0.910 +- 0.027   agree
+panel f dose 1.3e+13: window 28-3720 A; maximum read 10^18.19; SIMS integral / dose = 0.891 +- 0.016 (reading)
+     digitised points of Phase 5ah before the end of the read part: 0 (left out here)
+     oxide  0 A: simulation holds 0.987 +- 0.000 of the dose in the window; S = SIMS / simulation = 0.903 +- 0.016   agree
+     oxide 10 A: simulation holds 0.985 +- 0.000 of the dose in the window; S = SIMS / simulation = 0.904 +- 0.016   agree

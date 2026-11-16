@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ah (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ai (2026-11-16).
 
 ## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
 1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
@@ -28,10 +28,10 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
    thickness; only the second would also weaken arsenic de-channeling, which Phase 5x asks for).
    Reflectometry disagrees with RBS. Nothing fitted; his call whether to pursue either.
 
-NOTE on decisions 1 and 2 (added in Phase 5ah, 2026-11-16): part of their phosphorus evidence is
-Herzog's panel a (tilt 7), which was run at one assumed wafer rotation, and Herzog's absolute levels,
-whose scale disagrees with the stated dose by about 30 % in the panels where it could be checked.
-Posselt 2003 (Phase 5w) and the on-axis panel c do not depend on the rotation. Next step 0 checks it.
+NOTE on decisions 1 and 2 (Phases 5ah / 5ai, 2026-11-16): Herzog's 7 deg panel was always run at one
+assumed wafer rotation (the paper gives none). Checked in Phase 5ai: the conclusion "the default rule
+is too shallow for phosphorus at 1e14-1e15, the weak rule closer" holds at all three rotations tried,
+so it does not hang on that assumption. Herzog's curves hold the stated doses within about 10 %.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -40,8 +40,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ah, pushed with its phase
-  branches (latest: `phase5ah-herzog-panels`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ai, pushed with its phase
+  branches (latest: `phase5ai-herzog-twist-scale`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -105,21 +105,19 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
 ## Next steps (start at the top)
-0. Herzog follow-up from Phase 5ah (cheap, do first): (i) re-run the key panel-a rows of Phase 5r
-   (dose dependence) at twist 45 and one intermediate twist: panel a was always run at twist 0 and
-   the low-dose tail moves 25-30 % with twist; panel c (on axis) is unaffected. (ii) digitise the peak
-   regions of panels a, c, d and compare the SIMS integral with the stated dose: in b, e, f the SIMS
-   holds about 30 % less than the dose, which is enough to change which de-channeling rule looks
-   right (validation/phase5ah/supplement2.log).
-1. FZR-448 (see 3 below).
+1. FZR-448 (see 3 below): do this first.
 1b. Park et al. 1991: Fig. 1 is left (15-80 keV at 7/30, bare against 22.5 nm oxide: crowded, noisy).
    Open from Phase 5ag: the bare 7/30 profile at 35 keV is 11-18 % too shallow with the preset two
    decades below its maximum; the range comes from Figs. 6 and 8 of the paper labelling the same two
    curves in opposite ways (MISSING.md; J. Electrochem. Soc. 138, 2107 (1991) would settle it).
 2. Herzog et al. 1995 panels b, e, f: lowest dose DONE (Phase 5ah: b fits with 10 A oxide; {111} plane
    and [211]: shape right, shoulder concentration within about +-50 %; no fit by the 10 % rule). Left: the mid and high doses of b, e, f; rows with beam divergence. Phase 5ah also showed
-   that the Phase 5n fit of panel a (tilt 7) is for twist 0 (twist 45: 22-33 % too shallow); the paper
-   gives no rotation reference.
+   that the Phase 5n fit of panel a (tilt 7) is for twist 0; Phase 5ai: twist 22.5 and 45 are 18-32 % too
+   shallow at the lowest dose, and the dose-dependence conclusion holds at all three twists.
+   DATA WARNING: data/herzog1995/*_sims_lowdose.csv lack the maxima and hold a few stray points near
+   the surface (tick marks): good for level depths behind the maximum only. A wrong "30 % dose
+   deficit" came from integrating them (Phase 5ah, withdrawn in 5ai). Before integrating or using
+   the top of any digitised curve, look at the overlay near the maximum.
    For a (110) or (111) wafer emulated on the (100) crystal: oxide AND dose passed to implant_si are
    multiplied by cos(tilt in this code) / cos(wafer tilt); depth = projection on the wafer normal
    (validation/phase5ah/supplement.py).

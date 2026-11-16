@@ -355,5 +355,9 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   The three verbal descriptions of b, e, f cannot follow from one rotation reference (METRIC.md).
 - Herzog et al. 1995: beam divergence not given; oxide not given (as Phase 5n); whether the dose at
   38 / 30 deg tilt is per wafer area is not said.
-- Herzog et al. 1995: the digitised SIMS curves of b, e, f integrate to 0.63-0.68 of the stated dose
-  (the simulation over the same window: about 0.9). Not explained; SIMS calibration is not described.
+- (Withdrawn in Phase 5ai: an apparent 30 % deficit of the SIMS curves of b, e, f against the dose;
+  it was a digitising artefact.)
+
+## Phase 5ai (2026-11-16)
+- Herzog et al. 1995: rotation reference still not stated. With the IMSIL P stopping only this code's
+  twist 0 (tilt towards [011]) reproduces the lowest-dose 7 deg curve; that is inferred, not read.

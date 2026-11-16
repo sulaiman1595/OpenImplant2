@@ -1,0 +1,78 @@
+Phase 5ai, Part B: panel a (tilt 7), P 25 keV, 102400 ions, IMSIL P stopping; D0 = default dose model, D3 = weak rule; difference from SIMS at absolute levels
+SIMS low dose (1.3e+13): 3e+17: 1005 A, 1e+17: 1429 A, 3e+16: 1951 A
+SIMS mid dose (1.2e+14): 3e+18: 828 A, 1e+18: 1067 A, 3e+17: 1412 A, 1e+17: 1841 A
+SIMS high dose (1.2e+15): 3e+19: 781 A, 1e+19: 932 A, 3e+18: 1115 A, 1e+18: 1346 A, 3e+17: 1739 A, 1e+17: 2135 A
+
+=== twist 0
+   oxide  0 A D0 low  +3.7 +- 0.5 % | +0.0 +- 0.4 % | -6.5 +- 0.7 %   [3 of 3 within 10 %]
+   oxide  0 A D0 mid  -6.2 +- 0.2 % | -12.0 +- 0.5 % | -11.0 +- 1.6 % | -17.1 +- 0.6 %   [1 of 4 within 10 %]
+   oxide  0 A D0 high -6.5 +- 0.2 % | -12.0 +- 0.3 % | -17.2 +- 0.4 % | -19.6 +- 0.7 % | -24.7 +- 1.2 % | -21.9 +- 1.5 %   [1 of 6 within 10 %]
+   oxide  0 A D3 low  +22.4 +- 0.9 % | +15.1 +- 0.8 % | +1.8 +- 0.8 %   [1 of 3 within 10 %]
+   oxide  0 A D3 mid  +15.9 +- 0.6 % | +24.4 +- 1.1 % | +21.3 +- 1.0 % | +8.9 +- 2.7 %   [1 of 4 within 10 %]
+   oxide  0 A D3 high -2.4 +- 0.2 % | -3.7 +- 0.4 % | +1.2 +- 1.3 % | +5.6 +- 2.1 % | +4.1 +- 1.4 % | +1.9 +- 1.0 %   [5 of 6 within 10 %]
+   oxide 10 A D0 low  -6.2 +- 0.7 % | -8.4 +- 0.8 % | -12.1 +- 0.6 %   [2 of 3 within 10 %]
+   oxide 10 A D0 mid  -7.5 +- 0.2 % | -14.4 +- 0.4 % | -19.2 +- 1.3 % | -17.4 +- 1.3 %   [1 of 4 within 10 %]
+   oxide 10 A D0 high -6.8 +- 0.2 % | -11.8 +- 0.2 % | -17.8 +- 0.4 % | -22.9 +- 1.0 % | -26.3 +- 1.7 % | -26.4 +- 17.0 %   [1 of 6 within 10 %]
+   oxide 10 A D3 low  +4.9 +- 1.0 % | +4.0 +- 0.5 % | -2.6 +- 0.8 %   [3 of 3 within 10 %]
+   oxide 10 A D3 mid  +7.7 +- 0.4 % | +12.6 +- 0.6 % | +12.9 +- 1.5 % | +4.5 +- 1.4 %   [2 of 4 within 10 %]
+   oxide 10 A D3 high -4.1 +- 0.4 % | -5.5 +- 0.3 % | -2.5 +- 0.8 % | -0.1 +- 2.1 % | -1.9 +- 14.8 % | -2.1 +- 0.9 %   [6 of 6 within 10 %]
+
+=== twist 22.5
+   oxide  0 A D0 low  -23.1 +- 0.3 % | -29.8 +- 0.3 % | -30.1 +- 0.6 %   [0 of 3 within 10 %]
+   oxide  0 A D0 mid  -11.1 +- 0.2 % | -18.8 +- 0.4 % | -25.6 +- 0.7 % | -30.0 +- 0.6 %   [0 of 4 within 10 %]
+   oxide  0 A D0 high -6.7 +- 0.2 % | -12.0 +- 0.2 % | -18.4 +- 0.3 % | -24.3 +- 0.8 % | -30.4 +- 4.6 % | -34.7 +- 3.9 %   [1 of 6 within 10 %]
+   oxide  0 A D3 low  -23.1 +- 0.3 % | -30.3 +- 0.4 % | -29.4 +- 0.5 %   [0 of 3 within 10 %]
+   oxide  0 A D3 mid  -8.0 +- 0.4 % | -9.8 +- 0.5 % | -9.8 +- 2.6 % | -10.6 +- 2.1 %   [3 of 4 within 10 %]
+   oxide  0 A D3 high -6.0 +- 0.2 % | -8.5 +- 0.7 % | -9.2 +- 0.4 % | -9.7 +- 1.4 % | -14.2 +- 1.4 % | -8.1 +- 3.0 %   [5 of 6 within 10 %]
+   oxide 10 A D0 low  -19.8 +- 0.2 % | -26.4 +- 0.9 % | -23.3 +- 1.1 %   [0 of 3 within 10 %]
+   oxide 10 A D0 mid  -10.6 +- 0.2 % | -18.1 +- 0.3 % | -25.5 +- 1.2 % | -27.5 +- 1.9 %   [0 of 4 within 10 %]
+   oxide 10 A D0 high -6.9 +- 0.2 % | -12.5 +- 0.3 % | -18.0 +- 0.4 % | -23.2 +- 0.8 % | -31.6 +- 2.0 % | -27.3 +- 15.4 %   [1 of 6 within 10 %]
+   oxide 10 A D3 low  -18.3 +- 0.4 % | -21.5 +- 0.9 % | -19.1 +- 0.7 %   [0 of 3 within 10 %]
+   oxide 10 A D3 mid  -5.4 +- 0.3 % | -5.2 +- 0.5 % | -4.1 +- 1.6 % | -6.7 +- 0.8 %   [4 of 4 within 10 %]
+   oxide 10 A D3 high -6.3 +- 0.3 % | -8.2 +- 0.4 % | -8.2 +- 0.9 % | -3.1 +- 2.6 % | -4.8 +- 14.5 % | +1.3 +- 24.8 %   [5 of 6 within 10 %]
+
+=== twist 45
+   oxide  0 A D0 low  -22.2 +- 0.3 % | -31.5 +- 0.3 % | -31.6 +- 0.9 %   [0 of 3 within 10 %]
+   oxide  0 A D0 mid  -10.9 +- 0.2 % | -19.2 +- 0.5 % | -24.4 +- 0.6 % | -30.0 +- 1.1 %   [0 of 4 within 10 %]
+   oxide  0 A D0 high -6.8 +- 0.2 % | -12.0 +- 0.3 % | -17.5 +- 0.5 % | -23.4 +- 0.9 % | -32.2 +- 0.9 % | -30.6 +- 3.3 %   [1 of 6 within 10 %]
+   oxide  0 A D3 low  -22.8 +- 0.2 % | -30.8 +- 0.4 % | -32.0 +- 0.7 %   [0 of 3 within 10 %]
+   oxide  0 A D3 mid  -7.4 +- 0.4 % | -10.8 +- 0.8 % | -11.6 +- 1.4 % | -11.4 +- 1.0 %   [1 of 4 within 10 %]
+   oxide  0 A D3 high -5.7 +- 0.2 % | -8.4 +- 0.4 % | -10.6 +- 0.7 % | -11.0 +- 1.3 % | -10.1 +- 1.2 % | -14.6 +- 1.9 %   [2 of 6 within 10 %]
+   oxide 10 A D0 low  -21.1 +- 0.2 % | -29.0 +- 0.4 % | -26.6 +- 2.0 %   [0 of 3 within 10 %]
+   oxide 10 A D0 mid  -10.3 +- 0.2 % | -18.4 +- 0.3 % | -25.2 +- 1.0 % | -29.5 +- 0.8 %   [0 of 4 within 10 %]
+   oxide 10 A D0 high -7.1 +- 0.2 % | -12.3 +- 0.3 % | -17.5 +- 0.5 % | -23.3 +- 0.8 % | -35.0 +- 0.8 % | -33.2 +- 1.4 %   [1 of 6 within 10 %]
+   oxide 10 A D3 low  -20.3 +- 0.3 % | -25.4 +- 0.6 % | -25.3 +- 1.2 %   [0 of 3 within 10 %]
+   oxide 10 A D3 mid  -6.6 +- 0.3 % | -7.8 +- 0.5 % | -6.5 +- 0.9 % | -8.1 +- 0.9 %   [4 of 4 within 10 %]
+   oxide 10 A D3 high -6.1 +- 0.3 % | -9.0 +- 0.3 % | -9.6 +- 0.7 % | -4.8 +- 1.1 % | -10.3 +- 3.4 % | +0.9 +- 5.9 %   [4 of 6 within 10 %]
+
+=== statements
+   twist    0 oxide  0 A: mid + high dose levels within 10 %: D0 2, D3 6 of 10
+   twist    0 oxide 10 A: mid + high dose levels within 10 %: D0 2, D3 8 of 10
+   twist    0: "weak rule closer at the higher doses" HOLDS; lowest dose COMPATIBLE (D0 oxide 0, D3 oxide 10)
+   twist 22.5 oxide  0 A: mid + high dose levels within 10 %: D0 1, D3 8 of 10
+   twist 22.5 oxide 10 A: mid + high dose levels within 10 %: D0 1, D3 9 of 10
+   twist 22.5: "weak rule closer at the higher doses" HOLDS; lowest dose not compatible
+   twist   45 oxide  0 A: mid + high dose levels within 10 %: D0 1, D3 3 of 10
+   twist   45 oxide 10 A: mid + high dose levels within 10 %: D0 1, D3 8 of 10
+   twist   45: "weak rule closer at the higher doses" HOLDS; lowest dose not compatible
+   ROBUST over the three twists: yes
+
+Phase 5ai, Part A: SIMS integral (read surface part + digitised part) against the stated dose and against the simulation (P1 D0, twist 0)
+panel a low  dose 1.3e+13: window 48-2952 A; maximum 10^18.29; SIMS integral / dose = 0.961 +- 0.041 (reading); read part = 73 % of the integral
+     oxide  0 A: simulation holds 0.989 +- 0.000 of the dose in the window; S = SIMS / simulation = 0.972 +- 0.042   agree
+     oxide 10 A: simulation holds 0.990 +- 0.000 of the dose in the window; S = SIMS / simulation = 0.971 +- 0.042   agree
+panel a mid  dose 1.2e+14: window 48-1967 A; maximum 10^19.32; SIMS integral / dose = 0.939 +- 0.023 (reading); read part = 51 % of the integral
+     oxide  0 A: simulation holds 0.988 +- 0.000 of the dose in the window; S = SIMS / simulation = 0.951 +- 0.024   agree
+     oxide 10 A: simulation holds 0.987 +- 0.000 of the dose in the window; S = SIMS / simulation = 0.951 +- 0.024   agree
+panel a high dose 1.2e+15: window 48-2473 A; maximum 10^20.39; SIMS integral / dose = 1.006 +- 0.033 (reading); read part = 63 % of the integral
+     oxide  0 A: simulation holds 0.986 +- 0.000 of the dose in the window; S = SIMS / simulation = 1.020 +- 0.034   agree
+     oxide 10 A: simulation holds 0.987 +- 0.000 of the dose in the window; S = SIMS / simulation = 1.019 +- 0.034   agree
+panel c low  dose 1.5e+13: window 49-2946 A; maximum 10^18.15; SIMS integral / dose = 0.939 +- 0.014 (reading); read part = 28 % of the integral
+     oxide  0 A: simulation holds 0.987 +- 0.000 of the dose in the window; S = SIMS / simulation = 0.951 +- 0.014   agree
+     oxide 10 A: simulation holds 0.990 +- 0.000 of the dose in the window; S = SIMS / simulation = 0.949 +- 0.014   agree
+panel c mid  dose 1.5e+14: window 58-1572 A; maximum 10^19.24; SIMS integral / dose = 0.915 +- 0.012 (reading); read part = 23 % of the integral
+     oxide  0 A: simulation holds 0.968 +- 0.000 of the dose in the window; S = SIMS / simulation = 0.945 +- 0.013   agree
+     oxide 10 A: simulation holds 0.978 +- 0.000 of the dose in the window; S = SIMS / simulation = 0.936 +- 0.012   agree
+panel c high dose 1.5e+15: window 49-1694 A; maximum 10^20.46; SIMS integral / dose = 1.040 +- 0.032 (reading); read part = 59 % of the integral
+     oxide  0 A: simulation holds 0.984 +- 0.000 of the dose in the window; S = SIMS / simulation = 1.057 +- 0.032   agree
+     oxide 10 A: simulation holds 0.987 +- 0.000 of the dose in the window; S = SIMS / simulation = 1.054 +- 0.032   agree

@@ -1,4 +1,4 @@
-# Herzog et al., ESSDERC 95, Fig. 1 panels a and c: surface-to-maximum part of the SIMS curves, READ BY EYE (Phase 5ai) on validation/phase5ai/overlays/zoom_*.png; x, y = pixels of the panel frame (validation/phase5ai/calib.json converts); hidden = 1 where the SIMS line is under the simulation staircase and the staircase level was taken
+# Herzog et al., ESSDERC 95, Fig. 1 panels a and c (and, added after the Phase 5ai result, b, e, f; calib_bef.json): surface-to-maximum part of the SIMS curves, READ BY EYE (Phase 5ai) on validation/phase5ai/overlays/zoom_*.png; x, y = pixels of the panel frame (validation/phase5ai/calib.json converts); hidden = 1 where the SIMS line is under the simulation staircase and the staircase level was taken
 panel,dose,x_px,y_px,hidden
 a,low,0,560,0
 a,low,10,553,0
@@ -61,3 +61,32 @@ c,high,60,107,0
 c,high,75,103,0
 c,high,85,100,1
 c,high,92,98,1
+b,low,0,502,0
+b,low,8,497,0
+b,low,15,492,0
+b,low,22,484,0
+b,low,30,482,0
+b,low,38,486,0
+b,low,45,491,0
+b,low,52,494,1
+b,low,58,497,1
+b,low,62,500,0
+b,low,70,505,0
+b,low,80,511,0
+b,low,88,518,0
+b,low,92,522,0
+e,low,0,540,0
+e,low,4,525,0
+e,low,10,512,0
+e,low,20,507,1
+e,low,35,507,1
+e,low,45,514,0
+e,low,55,522,0
+e,low,60,527,0
+f,low,2,552,0
+f,low,6,540,0
+f,low,12,534,0
+f,low,22,533,0
+f,low,30,538,0
+f,low,40,543,0
+f,low,48,550,0

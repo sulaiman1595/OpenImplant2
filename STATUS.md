@@ -509,13 +509,25 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - e and f: the IMSIL P set gives the measured shape (peak plus long shoulder); concentration on the
   shoulder, simulation / SIMS: default rule 0.9-1.1 (e, no oxide), 1.0-1.7 (f, no oxide), 0.3-1.15 (10 A);
   weak rule with 10 A 0.8-1.3. srim: shoulder 30 % too short along [211].
-- FOUND IN THE DATA: over the digitised window the SIMS curves of b, e, f hold 1.23-1.39 times less
-  phosphorus than the simulation with the stated dose (SIMS integrates to 0.63-0.68 of the dose).
-  Scaling by 0.75 would make the weak rule with 10 A fit e and f: a sensitivity, not a result. The
-  same check is not possible for panels a, c, d (peak not digitised): open for Phases 5n, 5r, 5u.
+- WITHDRAWN (Phase 5ai): a 30 % deficit of the SIMS curves against the stated dose reported here was
+  an artefact (the digitised curves lack their maxima); with the maxima read in they agree.
 - Emulation error found and corrected after the first result (damage dose must be scaled like the
   oxide); verdicts unchanged.
 - CAVEAT ADDED TO PHASES 5n, 5r, 5u: panel a (tilt 7) was run at twist 0 (beam in a {110} plane) and
   fits there; at twist 45 it is 22-33 % too shallow; other twists not run; the paper does not give
   the rotation reference. Panel c (on axis) does not depend on twist.
 - Not done: mid and high dose of b, e, f; beam divergence rows.
+
+### Phase 5ai - Herzog 1995: wafer rotation of the 7 deg panel; SIMS scale against the dose (branch phase5ai-herzog-twist-scale)
+- SIMS integral against the stated dose, maxima read by eye: panels a and c at all three doses
+  0.92-1.04 of the dose; b, e, f (added) 0.87-0.98. All agree with the simulation's content within
+  0.90-1.06. The Phase 5ah "30 % deficit" is withdrawn (digitising artefact).
+- Panel a at twist 0 / 22.5 / 45: the default de-channeling rule is too shallow at 1.2e14 and 1.2e15
+  at every twist (1-2 of 10 levels within 10 %), the weak rule closer at every twist (3-9 of 10):
+  the Phase 5r conclusion does not depend on the unstated rotation.
+- The lowest dose fits only at twist 0 (beam in a {110} plane); 18-32 % too shallow at 22.5 and 45
+  with any damage setting.
+- No single twist / oxide / rule fits all three doses of panel a.
+- Known weakness of the data files: data/herzog1995/*_sims_lowdose.csv do not contain the maxima and
+  (b, e, a) hold a few stray points near the surface; use them for level depths behind the maximum
+  only; peak_points.csv has the maxima as read by eye.

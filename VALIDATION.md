@@ -2114,7 +2114,11 @@ ADDITIONS after the result was seen (supplement.py):
    is 8-52 % low and the weak rule 6-33 % high. f: without oxide everything is high (REF 1.0-1.7);
    with 10 A REF is 0.34-1.15 and W 0.82-1.33. The deepest level of f (3e16) lies between -16 and +9 %
    across the rows; e has no usable level below 1e17, so the end of its shoulder is not tested.
-3. Dose and SIMS scale (supplement2.log, section 3). Over the depth window of each digitised curve
+3. WITHDRAWN IN PHASE 5ai (2026-11-16): the deficit described in this item is an artefact. The
+   digitised curves of b, e, f lack their maxima (the automatic digitiser started behind them and
+   kept a few stray points at tick marks near the surface); with the maxima read in, the SIMS curves
+   hold 0.90-1.03 of what the simulation holds. The scale sensitivity below is void. Original text:
+   Dose and SIMS scale (supplement2.log, section 3). Over the depth window of each digitised curve
    the simulation holds MORE phosphorus than the SIMS curve, whatever the model: b 1.32-1.34 times,
    e 1.31 times, f 1.23-1.39 times (jackknife +-0.002). The SIMS curves integrate to 0.68, 0.68 and
    0.63 of the stated dose over their windows, the simulation to about 0.9. cos(wafer tilt) = 0.79,
@@ -2145,7 +2149,61 @@ What the numbers show:
   shape (peak plus long shoulder), srim does not. The height of the shoulder is reproduced within
   about +-50 % by the default rule (10 A oxide: low; none: on e right, on f high) and by the weak
   rule with 10 A (high by 6-33 %); which is right cannot be said, because the oxide is not stated,
-  the divergence was not run, and the SIMS scale and the dose disagree by about 30 % (item 3).
-- That 30 % applies to the data, not to a model: until it is understood, comparisons of absolute
-  levels with Herzog's curves (Phases 5n, 5r, 5u too) carry an unknown of this size, worth about
-  5-15 % in depth on a tail. Nothing is adopted or changed.
+  and the divergence was not run. (A third reason given here at first, a 30 % disagreement between
+  the SIMS scale and the dose, was an artefact of the digitising: withdrawn in Phase 5ai.) Nothing
+  is adopted or changed.
+
+## Phase 5ai - Herzog et al. 1995: wafer rotation of the 7 deg panel; SIMS scale against the stated dose (2026-11-16)
+Branch phase5ai-herzog-twist-scale. METRIC.md, the peak points read by eye (data/herzog1995/
+peak_points.csv) and the script were committed before the runs (aeb863e). Logs: validation/phase5ai/
+twist_scale.log (pre-set), scale_bef.log (addition).
+
+Part A - do the SIMS curves hold the stated dose? The surface-to-maximum part of each curve, which
+the digitisers had not captured, was read by eye on 4x enlargements (reading error +-5 px = +-6 % in
+concentration) and joined to the digitised part. S = SIMS integral / simulated content of the same
+depth window (P1, default dose model; the same for oxide 0 and 10 A to 0.01):
+| curve | SIMS integral / stated dose | S |
+|---|---|---|
+| a (tilt 7), 1.3e13 / 1.2e14 / 1.2e15 | 0.96 +- 0.04 / 0.94 +- 0.02 / 1.01 +- 0.03 | 0.97 / 0.95 / 1.02 |
+| c ([100]), 1.5e13 / 1.5e14 / 1.5e15 | 0.94 +- 0.01 / 0.92 +- 0.01 / 1.04 +- 0.03 | 0.95 / 0.94 / 1.06 |
+| ADDITION: b, 1.2e13 | 0.98 +- 0.04 | 1.03 |
+| ADDITION: e, 1.5e13 | 0.87 +- 0.03 | 0.91 |
+| ADDITION: f, 1.3e13 | 0.89 +- 0.02 | 0.90 |
+RESULT by the rule fixed beforehand (S within 0.85-1.15): all six curves of panels a and c AGREE with
+the stated dose. The same check on b, e, f, added afterwards, also agrees (0.90-1.03).
+CORRECTION OF PHASE 5ah: its statement that the SIMS curves of b, e, f hold 1.23-1.39 times less than
+the simulation is withdrawn. Cause: data/herzog1995/b_, e_, f_sims_lowdose.csv start behind the
+maximum (b from 0.032 um, e from 0.038 um, f from 0.027 um) and b and e contain 4 and 9 stray points at
+tick marks near the surface; the integral over such a curve misses the maximum. The level depths used
+in Phase 5ah (deepest crossings, all behind the maximum) and its concentration ratios at 1000 A and
+deeper are not affected; its 0.75-scale sensitivity is void. Lesson recorded in CONTINUE.md.
+
+Part B - panel a (tilt 7, "rotate 0") at this code's twist 0, 22.5 and 45; P1 stopping; D0 = default
+dose model, D3 = weak rule (f_rec 0.8, N_sat = N_Si, rho_dechannel = 2 N_Si); 102,400 ions, 400 dose
+steps; number of levels within 10 % of SIMS (lowest dose: 3 levels; 1.2e14 and 1.2e15 together: 10):
+| twist | oxide | D0 low | D3 low | D0 mid + high | D3 mid + high |
+|---|---|---|---|---|---|
+| 0 | 0 | 3 of 3 (+4, 0, -7 %) | 1 (+22, +15, +2 %) | 2 | 6 |
+| 0 | 10 A | 2 (-6, -8, -12 %) | 3 of 3 (+5, +4, -3 %) | 2 | 8 |
+| 22.5 | 0 | 0 (-23, -30, -30 %) | 0 (-23, -30, -29 %) | 1 | 8 |
+| 22.5 | 10 A | 0 (-20, -26, -23 %) | 0 (-18, -22, -19 %) | 1 | 9 |
+| 45 | 0 | 0 (-22, -32, -32 %) | 0 (-23, -31, -32 %) | 1 | 3 |
+| 45 | 10 A | 0 (-21, -29, -27 %) | 0 (-20, -25, -25 %) | 1 | 8 |
+Statistical errors 0.2-2.7 % (larger only on four entries where a level runs along a flat part:
+15-25 % in the log). Full numbers: twist_scale.log.
+RESULT by the rules fixed beforehand:
+- "The weak rule is closer than the default rule at the two higher doses" HOLDS at each of the three
+  twists and both oxides: ROBUST. The default rule is 6-35 % too shallow at 1.2e14 and 1.2e15 at
+  every twist (1-2 of 10 levels within 10 %). So the Phase 5r / 5u conclusion for panel a does not
+  depend on the unstated wafer rotation.
+- Only twist 0 is COMPATIBLE with the lowest-dose curve; at 22.5 and 45 every model is 18-32 % too
+  shallow there, damage model and oxide making no difference (at 1.3e13 the tail off the {110} plane
+  is not a damage effect).
+What the numbers show:
+- With the IMSIL phosphorus stopping the measured 7 deg profile at 1.3e13 needs the beam to lie in
+  (or near) a {110} plane, i.e. the wafer tilted towards its flat without rotation: the conventional
+  meaning of "rotate 0". That is a consistency argument, not a statement of the paper.
+- At the weak rule and twist 22.5 / 45 the two higher doses fit (8-9 of 10 with 10 A oxide) while the
+  lowest dose does not, and at twist 0 the highest dose fits (5-6 of 6) while the middle dose is
+  9-24 % too deep without oxide: no single (twist, oxide, rule) fits all three doses of panel a.
+Nothing is adopted or changed.

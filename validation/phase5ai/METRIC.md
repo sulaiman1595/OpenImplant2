@@ -42,3 +42,8 @@ Known: Phase 5ah (panel a, lowest dose, P1 default, no oxide: twist 0 +5 / 0 / -
 Phases 5n, 5r, 5u (all at twist 0). The peak points were read before this file was written; no
 integral of them has been computed and no run of this phase exists. Expected: at twist 45 the low
 dose will not be compatible (seen); the rest is not known.
+
+## Addition after the result was seen (2026-11-16; calib_bef.py, scale_bef.py)
+The integral check of Part A repeated for panels b, e, f (lowest dose) with their maxima read by eye
+in the same way: they agree with the dose too; the "30 % deficit" of Phase 5ah was an artefact of
+digitised curves without maxima and is withdrawn (VALIDATION.md).
