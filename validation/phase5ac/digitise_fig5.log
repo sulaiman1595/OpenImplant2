@@ -1,0 +1,7 @@
+frame lines: x = 943.6 1444.0 1942.5; y = 1020.5 1697.1 2377.5 (px); panel 499.5 x 678.5 px = 1.5 um x 3 decades
+top-frame ticks: 13 found; largest distance from the expected 0.1 um grid 32.0 px (0.0963 um)
+concentration axis: from the frame lines only (1e5 at the upper, 1e2 at the lower line of each panel row); the decade ticks are too faint in the halftone to be checked automatically.  On the steep edges 0.05 decades are about 0.004 um.
+B 150 keV: 333.6 px/um, 225.5 px/decade; 533 rows; edge at 1e4 cm^-1: 0.9530 um (spread 0.0000 over 9 rows); at 1e3 cm^-1: 1.0010 um (spread 0.0000 over 9 rows)
+B 100 keV: 332.4 px/um, 225.5 px/decade; 533 rows; edge at 1e4 cm^-1: 0.7748 um (spread 0.0030 over 9 rows); at 1e3 cm^-1: 0.8169 um (spread 0.0000 over 9 rows)
+B  45 keV: 333.6 px/um, 226.8 px/decade; 536 rows; edge at 1e4 cm^-1: 0.4734 um (spread 0.0000 over 9 rows); at 1e3 cm^-1: 0.5034 um (spread 0.0000 over 9 rows)
+B  17 keV: 332.4 px/um, 226.8 px/decade; 536 rows; edge at 1e4 cm^-1: 0.2753 um (spread 0.0000 over 9 rows); at 1e3 cm^-1: 0.3024 um (spread 0.0000 over 9 rows)
