@@ -1,0 +1,14 @@
+symbol centres: listed px -> centroid of the dark pixels within +-9 px (lines and overlapping symbols pull it); values from the listed px
+panel b  50 keV  1e14 RBS listed (177, 466) = 1.0e+14, 29 nm (file: 29 nm) | centroid (177.0, 466.1), 184 dark px, offset 0.1 px = 0.0 nm
+panel b  50 keV  1e14 DR  listed (177, 488) = 1.0e+14, 17 nm (file: 17 nm) | centroid (177.2, 488.3), 108 dark px, offset 0.4 px = 0.1 nm
+panel b  50 keV  5e14 RBS listed (412, 413) = 5.0e+14, 57 nm (file: 57 nm) | centroid (412.1, 412.8), 193 dark px, offset 0.2 px = 0.1 nm
+panel b  50 keV  5e14 DR  listed (412, 402) = 5.0e+14, 62 nm (file: 62 nm) | centroid (411.6, 403.7), 142 dark px, offset 1.8 px = 0.9 nm
+panel b  50 keV  2e15 DR  listed (614, 361) = 2.0e+15, 84 nm (file: 84 nm) | centroid (613.1, 361.7), 80 dark px, offset 1.1 px = 0.4 nm
+panel b  50 keV  8e15 DR  listed (816, 338) = 8.0e+15, 96 nm (file: 96 nm) | centroid (815.4, 341.2), 165 dark px, offset 3.3 px = 1.7 nm
+panel b 180 keV  5e14 RBS listed (412, 207) = 5.0e+14, 165 nm (file: 165 nm) | centroid (410.0, 205.9), 67 dark px, offset 2.3 px = 0.6 nm
+panel b 180 keV  5e14 DR  listed (412, 122) = 5.0e+14, 210 nm (file: 210 nm) | centroid (410.6, 121.8), 70 dark px, offset 1.5 px = 0.1 nm
+panel b 180 keV  8e15 RBS listed (816, 111) = 8.0e+15, 215 nm (file: 215 nm) | centroid (814.1, 110.6), 58 dark px, offset 1.9 px = 0.2 nm
+panel a  15 keV  5e14 RBS listed (226, 483) = 15 keV, 22 nm (file: 22 nm) | centroid (226.0, 483.5), 229 dark px, offset 0.5 px = 0.3 nm
+panel a  15 keV  5e14 DR  listed (226, 473) = 15 keV, 28 nm (file: 28 nm) | centroid (226.2, 474.9), 168 dark px, offset 1.9 px = 1.2 nm
+panel a  15 keV  8e15 DR  listed (226, 443) = 15 keV, 47 nm (file: 47 nm) | centroid (226.6, 444.7), 82 dark px, offset 1.8 px = 1.1 nm
+panel a 100 keV  5e14 RBS listed (513, 351) = 100 keV, 104 nm (file: 104 nm) | centroid (512.9, 351.6), 172 dark px, offset 0.6 px = 0.4 nm

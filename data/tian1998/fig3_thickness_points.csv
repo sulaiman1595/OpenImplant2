@@ -1,0 +1,20 @@
+# Tian et al. 1998, Fig. 3 (arsenic amorphous-layer thickness), MEASURED points only (open circle = RBS, triangle = differential reflectometry)
+# read by eye on the 300 dpi page image validation/phase5a/pages/page08.png (crop 250,230 for panel a; 250,950 for panel b); symbol centres in crop px
+# panel a axes: energy 0 keV at x 175, 200 keV at x 852; thickness 0 nm at y 518, 300 nm at y 37
+# panel b axes: dose 1e14 at x 177, 1e15 at x 513, 1e16 at x 849; thickness 0 nm at y 521, 250 nm at y 45
+# reading uncertainty about 3 px = 2 nm (5 nm where symbols overlap); tilt / rotation: panel b not stated; panel a: 5e14 at 1/0 and 7/30, 8e15 at 7/30
+# points of panel a whose dose cannot be told (the two triangles at 100 keV) are NOT listed
+panel,energy_keV,dose_cm2,technique,thickness_nm,reading_err_nm,px_x,px_y,note
+b,50,1e14,RBS,29,2,177,466,
+b,50,1e14,DR,17,2,177,488,
+b,50,5e14,RBS,57,5,412,413,overlaps the triangle
+b,50,5e14,DR,62,5,412,402,text: 650 A by differential reflectometry
+b,50,2e15,DR,84,2,614,361,
+b,50,8e15,DR,96,2,816,338,
+b,180,5e14,RBS,165,2,412,207,
+b,180,5e14,DR,210,2,412,122,
+b,180,8e15,RBS,215,2,816,111,
+a,15,5e14,RBS,22,3,226,483,two open circles (1/0 and 7/30) at 20 and 24 nm: mean
+a,15,5e14,DR,28,2,226,473,
+a,15,8e15,DR,47,2,226,443,on the dashed 8e15 line
+a,100,5e14,RBS,104,5,513,351,two open circles (1/0 and 7/30) at 100 and 108 nm: mean
