@@ -1786,3 +1786,36 @@ between the sets are statistically real, though small.)
   surface, Phase 5l), or Cai's <110> boron curves differ from the data the 1991 sets were fitted
   to. Those data are not held: ref. [7] of the 1991 paper is G. Hobler et al., NASECODE VII Proc.,
   p. 85 (1991). (The ESSDERC 90 paper that is held has <111> and <100>, checked on the page.)
+
+# VALIDATION - Phase 5ac (boron along <111>: Hobler et al. ESSDERC 90, Fig. 5), 2026-11-15
+
+No code change. Data: Fig. 5 of the paper (B into <111> Si in channeling direction, 1e13, 17 / 45 / 100 /
+150 keV): falling edge of the SIMS line digitised as Fig. 6 was in Phase 5o (digitise_fig5.py; overlays
+inspected; data/hobler1990/fig5_*). METRIC.md committed before the comparison. compare_111.py (log,
+json): the (111) wafer emulated on the (100) crystal (beam along [111]: tilt 54.7356, twist 90; oxide
+x cos(tilt); depth along the beam); 102,400 ions; damage off.
+Depth error where concentration / dose = 1e4, 1e3 cm^-1 (jackknife errors of the simulation 0.0-0.3 %;
+98-322 ions beyond the 1e3 level):
+| row | setting | 17 keV | 45 keV | 100 keV | 150 keV |
+|---|---|---|---|---|---|
+| oxide 20 A (nominal) | srim | -17, -18 % | -15, -17 % | -21, -22 % | -18, -20 % |
+| | K1 = preset 'boron_imsil' | -4, -5 % | +2, +1 % | -3, -5 % | -2, -4 % |
+| | H91 (Hobler-Poetzl 1991) | -4, -4 % | +3, +3 % | -2, -3 % | -1, -3 % |
+| oxide 10 A | srim | -15, -18 % | -15, -17 % | -20, -22 % | -18, -20 % |
+| | K1 | -1, -3 % | +4, +2 % | -2, -4 % | -1, -3 % |
+| | H91 | 0, -3 % | +5, +3 % | -1, -3 % | 0, -2 % |
+RESULT by the rule fixed beforehand: K1 and H91 FIT at all four energies, in both oxide rows (every
+level within 5 %); the default srim stopping does not (15-22 % too shallow).
+By the reading fixed beforehand: this engine, with a wafer of another orientation emulated on the
+(100) crystal, handles boron channeling along a non-normal axis; the <110> excess (31-66 % against
+Cai's SIMS, Phases 5l / 5ab) is therefore specific to <110>, the widest channel, or to Cai's <110>
+curves. It is not a general fault of the engine off the normal axis or of the emulation.
+Also:
+- A third independent boron data set on which the preset is within 5 %, from 17 to 150 keV; the
+  default stopping is 15-22 % too shallow along <111>, as it is along <100> (21-27 %, Phase 5o).
+- At 17 keV the preset fits along <111> (-4, -5 % with 20 A oxide) where along <100> the same paper's
+  edge is 12-14 % deeper than the simulation: the low-energy shortfall of Phases 5k / 5o is specific
+  to the <100> data, not a general property of the stopping at 17 keV.
+- Little dependence on the oxide here (1-3 points between 10 and 20 A), unlike <100> at 17 keV.
+Limits: edges only (two levels behind the peak, not the profile shape); the concentration axis rests
+on the frame lines; <111> is a narrower channel than <110>, so the <110> question itself stays open.

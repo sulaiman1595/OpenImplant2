@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-15 (after Phase 5ab).
+default unless it says so. Last updated 2026-11-15 (after Phase 5ac).
 
 ## How to read the settings
 - srim = the default stopping (SRIM-2013), right for amorphous targets and off axis.
@@ -25,8 +25,9 @@ default unless it says so. Last updated 2026-11-15 (after Phase 5ab).
 | 1e13, 15 / 35 / 80 keV, on axis and 7/30 (Cai Figs. 1, 3; oxide 16 A stated) | srim | off axis fits; on axis 11-22 % too shallow | Phase 5f |
 | the same | preset | every level of all six curves within 10 % | Phase 5k |
 | 1e13, 17-150 keV on axis (Hobler 1990) | preset | within 8 % at 45-150 keV; 12-14 % too shallow at 17 keV (oxide assumed 20 A) | Phase 5o |
+| 1e13, 17-150 keV along <111> (Hobler 1990 Fig. 5; (111) wafer emulated) | preset | within 5 % at all four energies (srim: 15-22 % too shallow) | Phase 5ac |
 | 5 keV, on axis and 7/7 (Cai Fig. 4) | preset | within 7 % IF the oxide was 16 A (not stated for these samples) | Phase 5x |
-| <110> direction, 15-80 keV (Cai Fig. 2) | preset, and the two Hobler-Poetzl 1991 sets | 31-66 % too deep with all three: NOT understood, and not a matter of the parameter set | Phases 5l, 5ab |
+| <110> direction, 15-80 keV (Cai Fig. 2) | preset, and the two Hobler-Poetzl 1991 sets | 31-66 % too deep with all three: NOT understood; choosing among the sets does not help, and <111> fits, so it is specific to <110> or to these curves | Phases 5l, 5ab, 5ac |
 | all of the <100> and off-axis boron data above, 5-150 keV | the two Hobler-Poetzl 1991 sets | same as the preset within about 4 points | Phase 5ab |
 | 5e14-8e15, 15 keV at 7/30 and 15-80 keV at 1/0 (Tian Figs. 9, 10) | preset + dose model, default rule | 2-5 % RMS on every curve | Phases 5p, 5s |
 | the same | preset + weak rule | off axis as good; near axis 9-31 % too deep on a bare surface (oxide not stated) | Phase 5v |
@@ -67,7 +68,7 @@ default unless it says so. Last updated 2026-11-15 (after Phase 5ab).
 
 ## What this adds up to
 - Usable now, with stated limits: amorphous targets; boron at 15-150 keV on and off the <100> axis
-  with the preset, low and high dose (statistical dose model); at 5 keV only if the surface oxide
+  and along <111> with the preset, low and high dose (statistical dose model); at 5 keV only if the surface oxide
   was about 16 A (not stated for that data set).
 - Close, awaiting a decision: phosphorus with the IMSIL stopping and the weak rule (needs a thin
   oxide; never a complete pass).

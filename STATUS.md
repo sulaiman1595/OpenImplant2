@@ -457,3 +457,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   31-66 % too deep against Cai's SIMS with all three, although the 1991 sets were calibrated on <110>
   data (ref. [7]: Hobler et al., NASECODE VII Proc., 85 (1991), not held). Choosing among the three sets
   does not help; they share k and have similar non-local shares. Preset unchanged.
+
+### Phase 5ac - boron along <111> (Hobler et al. ESSDERC 90, Fig. 5) (branch phase5ac-hobler90-111)
+- (111) wafer emulated on the (100) crystal. The preset (and the 1991 set) fit the SIMS edges within
+  5 % at 17, 45, 100 and 150 keV with 10 or 20 A oxide; srim is 15-22 % too shallow.
+- So the engine and the emulation are sound for boron on a non-normal axis; the <110> excess against
+  Cai's SIMS is specific to <110> or to those curves. The 17 keV shortfall seen along <100> does not
+  appear along <111>.
