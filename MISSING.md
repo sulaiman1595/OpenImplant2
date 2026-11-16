@@ -361,3 +361,13 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 ## Phase 5ai (2026-11-16)
 - Herzog et al. 1995: rotation reference still not stated. With the IMSIL P stopping only this code's
   twist 0 (tilt towards [011]) reproduces the lowest-dose 7 deg curve; that is inferred, not read.
+
+## Phase 5aj (2026-11-16)
+- Posselt et al., FZR-448: beam divergence, flux, and the real oxide after the HF clean are not given
+  (0.5 nm is their simulation's setting). The journal version (Appl. Phys. Lett. 87, 043109 (2005)) is
+  not held.
+- Arsenic channel stopping: still none in this code. FZR-448 gives Crystal-TRIM's parameters for
+  arsenic (C_lambda = 0.9, C_el = 1.57) and boron (1.01, 1.1), but they belong to the stopping model of
+  Posselt, Radiat. Eff. Defects Solids 130/131, 87 (1994), which is not held: read, not usable.
+- Implant sequences in the crystal (damage of one implant seen by the next): not implemented; FZR-448
+  Figs. 1(b), 2(b) would test it.

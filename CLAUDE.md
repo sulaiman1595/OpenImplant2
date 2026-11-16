@@ -162,6 +162,7 @@ python validation/phase5af/read_park.py; python validation/phase5af/compare_park
 python validation/phase5ag/read_park2.py; python validation/phase5ag/compare_park2.py   # Phase 5ag (boron 35 keV: bare / oxide / preamorphised), about 5 min
 python validation/phase5ah/digitise_bef.py; python validation/phase5ah/trace_f.py; python validation/phase5ah/compare_bef.py; python validation/phase5ah/supplement.py   # Phase 5ah (Herzog panels b, e, f on (110) wafers), about 45 min
 python validation/phase5ai/calib.py; python validation/phase5ai/twist_scale.py; python validation/phase5ai/calib_bef.py; python validation/phase5ai/scale_bef.py   # Phase 5ai (Herzog: wafer rotation, SIMS integrals), about 40 min
+cd validation/phase5aj; python extract.py; cd ../..; python validation/phase5aj/compare_fzr.py; python validation/phase5aj/plot_fzr.py   # Phase 5aj (Posselt 2005: B 35 keV, As 50 keV on axis), about 1 h
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

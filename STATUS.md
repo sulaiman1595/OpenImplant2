@@ -534,3 +534,17 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   (b, e, a) hold a few stray points near the surface; use them for level depths behind the maximum
   only; peak_points.csv has the maxima as read by eye. Panel d and the higher doses of b, e, f were
   not checked.
+
+### Phase 5aj - B 35 keV and As 50 keV along [001], HF-cleaned (Posselt et al., FZR-448, 2005) (branch phase5aj-fzr448)
+- SIMS curves read exactly from the vector figures (data/posselt2005; integrals 0.96-1.05 of the
+  fluences). Nominal oxide 5 A = the authors' assumption.
+- Boron 2.3e13: preset fits (+1, -2, -3 %), srim 16-23 % too shallow. Boron 5.6e15: measured profile
+  between the default rule (16-18 % too shallow near the top) and the weak rule (12-15 % too deep).
+- Arsenic: data show the dose effect starting between 1.2e12 and 1.2e13. srim stopping: fits 8.1e10,
+  not 1.2e12 (tail 15-22 % short; simulated profiles end near 450 nm, SIMS runs beyond 500 nm).
+  Default de-channeling rule 18-45 % too shallow at 1.2e13-1.3e14; weak rule fits 7.6e13 and 1.3e14
+  and misses 1.2e13 by one level (-12 %).
+- Arsenic is very sensitive to the oxide (0 / 5 / 15 A: +35 / +3 / -16 % at the top level of 8.1e10); the
+  verdict on the rule does not depend on it.
+- Not done: the two implant sequences of the report (B then As, As then B): no sequence of crystal
+  implants in this code.

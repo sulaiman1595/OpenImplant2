@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ai (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5aj (2026-11-16).
 
 ## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
 1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
@@ -13,8 +13,11 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
    5r, 5u, 5w (Herzog 25 keV; Posselt 140 keV). It never passed a pre-set rule completely (misses of
    0.3-3 points outside 10 %), and it needs a thin oxide (10-15 A, assumed in both data sets).
 2. The default strength of the de-channeling rule (rho_a = 2e22 cm^-3, one number for all species):
-   too high for phosphorus by about five (thin oxide assumed), too high for arsenic by an
-   undetermined factor (Phase 5x, 1e13), about right for boron near axis on a bare surface (Phase 5v)
+   too high for phosphorus by about five (thin oxide assumed), too high for arsenic by about five
+   as well (Phase 5aj, Posselt 2005, 50 keV on axis, 1.2e13-1.3e14: default 18-45 % too shallow, the
+   five times weaker rule fits two of three curves and is within 12 % on the third; any oxide 0-15 A),
+   and for boron between the two (Phase 5aj, 35 keV on axis at 5.6e15: default 16-18 % too shallow,
+   weak rule 12-15 % too deep); about right for boron near axis on a bare surface (Phase 5v)
    and on axis at 80 keV, 2e15 / 5e15, with an assumed 16 A oxide (Phase 5ae: default within 7 %, weak
    rule within 10 % on the deep side: compatible with both; a short lever, since boron's damage
    saturates low).
@@ -43,8 +46,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ai, pushed with its phase
-  branches (latest: `phase5ai-herzog-twist-scale`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5aj, pushed with its phase
+  branches (latest: `phase5aj-fzr448`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -108,7 +111,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
 ## Next steps (start at the top)
-1. FZR-448 (see 3 below): do this first.
+1. (FZR-448 done: Phase 5aj.) Next: 1b or 4; or, new, see 3.
 1b. Park et al. 1991: Fig. 1 is left (15-80 keV at 7/30, bare against 22.5 nm oxide: crowded, noisy).
    Open from Phase 5ag: the bare 7/30 profile at 35 keV is 11-18 % too shallow with the preset two
    decades below its maximum; the range comes from Figs. 6 and 8 of the paper labelling the same two
@@ -125,9 +128,15 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
    For a (110) or (111) wafer emulated on the (100) crystal: oxide AND dose passed to implant_si are
    multiplied by cos(tilt in this code) / cos(wafer tilt); depth = projection on the wafer normal
    (validation/phase5ah/supplement.py).
-3. FZR-448 (Posselt et al., "Multiple implantations into Si", pp. 29-32 of HZDR-Publications-1013): B
-   35 keV and As 50 keV with a 0.5 nm oxide stated (HF clean). First check that its figures show single
-   implants with a stated tilt; if so, an arsenic data set with a stated surface.
+3. FZR-448 single implants DONE (Phase 5aj; data/posselt2005, read exactly from vector figures).
+   Open from it: (i) arsenic's maximum channeled range is too short with srim stopping (profiles end
+   near 450 nm, SIMS beyond 500 nm): needs an arsenic channel stopping, none held; (ii) the report's
+   implant SEQUENCES (B then As, As then B; Figs. 1(b), 2(b), curves already extracted for 2(a)) would
+   test a damage hand-over between implants: not implemented in the crystal engine (a possible new
+   option, OFF by default); (iii) an intermediate boron rule strength (between default and weak) was
+   not run: it would be a fit to one curve, so only with Tian Fig. 10(b) (Phase 5ae) as a check.
+   TIP: look for vector figures first (validation/phase5aj/paths.py lists the paths of a PDF page):
+   exact points, no digitising.
 4. Low-energy shallowness of boron at 15-17 keV on <100> (-6 to -14 %): the same with three parameter
    sets, absent along <111> (Phases 5ab, 5ac); no idea beyond the unstated oxide.
 5. Low value / blocked: Tian boron RBS panel 9(b); Tian P curves fig5a (peak not digitised); BF2
