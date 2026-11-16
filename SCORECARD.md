@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5af).
+default unless it says so. Last updated 2026-11-16 (after Phase 5ag).
 
 ## How to read the settings
 - srim = the default stopping (SRIM-2013), right for amorphous targets and off axis.
@@ -18,6 +18,7 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5af).
 |---|---|---|---|
 | SRIM-2013 itself (lunasrim, 47 cases) | default | statistically the same; ion by ion in sequential mode | Phase 1 |
 | As 180 keV into amorphous Si, SIMS (Cai Fig. 7) | default | range +4.9 %, straggling -4 %; profile about 60 A deeper around the maximum | Phase 5aa |
+| B 35 keV into preamorphised Si, SIMS (Park 1991 Fig. 8) | default | +1 % at 1e18, -7 % at 1e17 | Phase 5ag |
 
 ## Boron in (100) silicon
 | Data | Setting | Result | Where |
@@ -37,6 +38,8 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5af).
 | the same | preset + weak rule | every level within 10 %, deep side at the upper levels | Phase 5ae |
 | screen-oxide trends, 1e14 (Park 1991) | default | all five stated trends reproduced (signs, not magnitudes) | Phase 5i |
 | 80 keV, 1e14, bare and through 10 / 20 / 40 nm of thermal oxide (stated), 0/0 and 7/30 (Park 1991 Figs. 2, 3) | preset | all eight curves within 6 %; oxide-induced shift 119 % (0/0) and 86 % (7/30) of the measured size (srim: one curve of eight, 30-35 % of the shift) | Phase 5af |
+| 35 keV, 1e14: bare 0/0, through 40 nm oxide at 0/0 and 7/30 (Park 1991 Fig. 6) | preset | within 5 % (srim: 9-24 % too shallow) | Phase 5ag |
+| 35 keV, 1e14: bare at 7/30, two decades below the maximum (Park 1991 Fig. 6) | preset | 17-18 % too shallow: NOT understood | Phase 5ag |
 
 ## Phosphorus in (100) silicon
 | Data | Setting | Result | Where |

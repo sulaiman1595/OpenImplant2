@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5af (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ag (2026-11-16).
 
 ## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
 1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
@@ -35,8 +35,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5af, pushed with its phase
-  branches (latest: `phase5af-park-magnitudes`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ag, pushed with its phase
+  branches (latest: `phase5ag-park-35kev`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -49,6 +49,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 - Boron through screen oxides (Park 1991, 80 keV, 1e14, 0-40 nm thermal oxide, 0/0 and 7/30; Phase 5af):
   with the preset all eight curves within 5.6 %: the one complete pass on data with a STATED surface
   layer; srim fits one of eight.
+  At 35 keV (Phase 5ag): bare 0/0 and through 40 nm within 5 %; bare 7/30 17-18 % too shallow low in the
+  tail (no pass). Amorphous engine against preamorphised Si at 35 keV: +1 %, -7 %.
 - Boron in crystalline Si: preset='boron_imsil' (the user's choice) fits low-dose profiles within
   about 10 % at 15-150 keV on and off axis (Cai, Hobler 1990, Tian), and at 5 keV if the oxide was
   16 A (Phase 5x); slightly shallow at 15-17 keV (-6 to -14 %). High dose: the statistical dose model
@@ -97,10 +99,13 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
 ## Next steps (start at the top)
-1. Park et al. 1991, the other figures (same paper and reader as Phase 5af, validation/phase5af/
-   read_park.py): Fig. 1 (15-80 keV at 7/30, bare against 22.5 nm oxide), Figs. 6, 7 (35 and 80 keV, 0/0
-   against 7/30, bare and through 40 nm), Fig. 8 (35 keV through 40 nm against preamorphised Si).
-   Magnitudes at two levels, preset against srim; extends the stated-oxide boron test to 15-50 keV.
+1. Park et al. 1991, Fig. 1 only is left (15-80 keV at 7/30, bare against 22.5 nm oxide: crowded,
+   noisy tails). Would test the new finding of Phase 5ag at 15 and 50 keV: the preset's off-axis
+   (7/30) tail on BARE silicon at 35 keV is 17-18 % too shallow two decades below the maximum.
+1b. That finding itself: off-axis tails at 15-35 keV fall off too early with the preset (Cai 7/30:
+   -5 to -10 %; Park 35 keV: -17 %), not at 80 keV. Ideas, none tried: compare the three boron
+   parameter sets on this case; the effect of pmax / simultaneous collisions on feeding the
+   channels from a 7/30 beam; a twist-angle scan (planar channeling) around 30 deg.
 2. Herzog et al. 1995, the panels not yet digitised: b ((110) wafer at 38 deg), e ((111) plane), f
    ([211]); phosphorus 25 keV, three doses; tests planar and minor-axis channeling with the IMSIL P set.
 3. FZR-448 (Posselt et al., "Multiple implantations into Si", pp. 29-32 of HZDR-Publications-1013): B

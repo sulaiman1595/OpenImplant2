@@ -159,6 +159,7 @@ python validation/phase5ac/digitise_fig5.py; python validation/phase5ac/compare_
 python validation/phase5ad/read_fig4.py; python validation/phase5ad/compare_tilt.py   # Phase 5ad (tilt series near <111>), about 15 min
 python validation/phase5ae/compare_fig10b.py     # Phase 5ae (boron 80 keV on axis, 2e15 / 5e15), about 10 min
 python validation/phase5af/read_park.py; python validation/phase5af/compare_park.py   # Phase 5af (boron through screen oxides, magnitudes), about 10 min
+python validation/phase5ag/read_park2.py; python validation/phase5ag/compare_park2.py   # Phase 5ag (boron 35 keV: bare / oxide / preamorphised), about 5 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

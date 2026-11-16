@@ -728,3 +728,4 @@ Total files listed below: 589
 | `validation/phase5ae/more_ions.py` (+ log) | addition: the same with 1,638,400 ions (the deepest levels need them) |
 | `validation/phase5ae/METRIC.md`, `compare_fig10b.py` (+ log, json) | Phase 5ae: Tian Fig. 10(b) boron 80 keV on axis at 2e15 / 5e15 (curves assigned by monotonicity in dose): default against weak rule |
 | `validation/phase5af/METRIC.md`, `read_park.py` (+ log, overlay_fig2.png, overlay_fig3.png), `compare_park.py` (+ log, json) | Phase 5af: Park 1991 Figs. 2, 3 read at two levels (data/park1991/fig2_fig3_levels.csv); boron through screen oxides in magnitude |
+| `validation/phase5ag/METRIC.md`, `read_park2.py` (+ log, overlay_fig6/7/8.png), `compare_park2.py` (+ log, json) | Phase 5ag: Park 1991 Figs. 6-8 (data/park1991/fig6_fig7_fig8_levels.csv): boron 35 keV bare / through 40 nm oxide / preamorphised |

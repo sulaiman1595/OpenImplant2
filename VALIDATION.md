@@ -1992,3 +1992,46 @@ What the numbers show:
 Scope: one energy, one dose, two levels per curve read from a scan. As far as the papers held show,
 the preset was calibrated by its authors on other measurements (TU Wien / Erlangen), not on these UT
 Austin data; its calibration sources are not all held, so "independent" is not verified.
+
+# VALIDATION - Phase 5ag (boron 35 keV: bare, through 40 nm oxide, preamorphised; Park et al. 1991, Figs. 6, 8), 2026-11-16
+
+No code change. Data: read_park2.py (overlays inspected BEFORE the comparison; a first assignment of
+the Fig. 6 curves was wrong and was corrected on the overlay); data/park1991/fig6_fig7_fig8_levels.csv.
+Consistency of the readings between figures of the paper: about 1 % for most curves, 3-6 % for the
+40 nm curves (Fig. 6 against Fig. 8; Fig. 7 against Fig. 2). METRIC.md committed before the comparison.
+compare_park2.py (log, json): 102,400 ions; default damage model.
+Depth error at 1e17, 3e16 against the Fig. 6 readings:
+| case | SIMS (A) | srim | preset 'boron_imsil' |
+|---|---|---|---|
+| bare, 0/0 | 4756, 4951 | -22.4, -24.4 % | -2.4, -4.7 % (fits) |
+| bare, 7/30 | 3718, 4134 | -23.5, -22.9 % | -18.4 +- 0.5, -17.0 +- 1.3 % |
+| 40 nm oxide, 0/0 | 3411, 3900 | -8.5, -12.6 % | -1.4, -2.9 % (fits) |
+| 40 nm oxide, 7/30 | 3411, 3900 | -10.5, -13.7 % | -3.1, -3.1 % (fits) |
+RESULT by the rule fixed beforehand: no candidate passes. The preset fits three of the four cases
+and is 17-18 % too shallow on the bare 7/30 profile; srim fits none. Sensitivity rows: with a 16 A
+native oxide on the bare wafers the preset's bare 7/30 error is -15.7, -14.4 %; with 0.5 deg divergence
+-18.5, -17.3 %; the other three cases still fit.
+Against the Fig. 8 reading of the 40 nm curve (6 % deeper than the Fig. 6 reading) the preset is 7-9 %
+too shallow, srim 6-19 %.
+Reported:
+- Preamorphised silicon (Fig. 8), amorphous engine: 2183 +- 3 A at 1e18 (SIMS 2153; +1.4 %), 2471 +- 5 A
+  at 1e17 (SIMS 2667; -7.3 %). The second check of the amorphous engine against a measured profile
+  (after As 180 keV, Phase 5aa); both levels within 10 %, the tail 7 % short.
+- Residual channeling through the "completely randomizing" 40 nm oxide, D(40 nm) - D(amorphous) at
+  1e17: SIMS +958 A (within Fig. 8); preset +834 to +891 A; srim +583 to +649 A.
+- Through 40 nm the simulated 0/0 and 7/30 profiles differ by 56 +- 56 A (preset) and 66 +- 27 A (srim)
+  at 1e17: "almost identical", as the paper says.
+What the numbers show:
+- With the preset, boron at 35 keV through 40 nm of oxide and on axis into bare silicon is within
+  5 %, as at 80 keV (Phase 5af); the default stopping is 9-24 % too shallow.
+- The bare 7/30 profile at 35 keV is the exception: two decades below the maximum the simulated tail
+  is 17-18 % too shallow, and the SIGN of the oxide effect is wrong there: measured, the bare 7/30
+  profile is 0.03 um DEEPER than the profile through 40 nm; simulated (preset), 0.03 um shallower.
+  The reading uncertainty of that curve (an arrow crosses it: 0.008 um, 2 %) does not cover it. The
+  same direction, smaller, is in earlier off-axis results at these energies: Cai 35 keV 7/30 (1e13)
+  -5, -7, -10 % going down the tail, Cai 15 keV 7/30 -8 % at the deepest level (Phase 5k). So the
+  preset's off-axis tails at 15-35 keV fall off too early, more so the further down the tail;
+  at 80 keV (Phase 5af) they do not.
+- Not explained. Candidates that this phase cannot separate: ions scattered into channels from a
+  7/30 beam (the feeding of the tail), the unstated native oxide (16 A makes it 3 points better),
+  planar channeling at 7/30.
