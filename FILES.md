@@ -744,3 +744,5 @@ Total files listed below: 589
 | `data/bohmayr1995/*_sims.csv` | the digitised SIMS points (B 5, 10, 40, 280 keV; P 50 keV; As 30, 50 keV) |
 | `validation/phase5ap/as30.py` (+ log), `their_sim.py` (+ log) | Phase 5ap investigation: As 30 keV at 30 deg tilt on the amorphous and the crystal engine, other oxides and tilts |
 | `validation/phase5aq/METRIC.md`, `tilt_range.py` (+ log) | Phase 5aq: range against tilt angle, SIMS tables of Claudio's thesis (Surrey 2004) against the amorphous engine |
+| `validation/phase5ar/METRIC.md`, `digitise_tian7a.py` (+ overlays/fig7a.png), `digitise_bohmayr_bf2.py` (+ log), `compare_bf2.py` (+ log, json), `regress.sh` (+ logs) | Phase 5ar: BF2 as boron with the damage numbers of the molecule, against Bohmayr Fig. 6.8 and Tian Fig. 7(a) |
+| `data/tian1998/fig7a_*.csv`, `fig7a.json`; `data/bohmayr1995/BF2_40_sims.csv` | digitised BF2 SIMS curves (boron concentration) |

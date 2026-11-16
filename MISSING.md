@@ -489,3 +489,14 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   with the crystal engine (twist not stated in the pages read).
 - As 30 keV at 30 deg (Phase 5ap): still open. Established here: the cos(tilt) reduction is real for a
   heavy ion (antimony). Not tested here: arsenic, thick oxide.
+
+## Phase 5ar (2026-11-16)
+- BF2: the damage numbers (f_rec 1.2, N_sat 5e22) are from a dissertation table (Bohmayr 2.6); the primary
+  source (Simionescu, Hobler, Lau, on multiple-species implantation) is not held, nor the doses and
+  energies they were fitted at.
+- How the fluorine damage should enter at LOW dose is not settled by the data: model A is too strong
+  at 5e13 (10 nm oxide) and right at 5e14-2e15 (bare, near axis). Model B (following the fluorine atoms;
+  Tian 1998, UT-MARLOWE BF2 paper held) is not coded.
+- Tian Fig. 7(a): oxide not stated; the SIMS tails beyond 0.13 um and most of the 8e15 curve cannot be
+  separated from the simulated histograms; y calibration residual factor 1.065.
+- Not compared: amorphous-layer thickness for BF2 (Tian Figs. 7(b), 8).

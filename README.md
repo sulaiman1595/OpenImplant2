@@ -145,6 +145,11 @@ What each was checked against (run with exactly these options unless a note says
   investigation). Separately, for AMORPHISED silicon and the amorphous engine (Phase 5aq: Sb 70 keV, B 10 keV,
   measured ranges against tilt): the change of range with tilt agrees within 2-8 % at 15-45 deg and is 12-28 % off at
   60 deg. So for crystalline silicon at large tilt there is one profile, and it is 10-14 % off.
+- **BF2** (Phase 5ar; an option, not a preset): `C.implant_si('BF2', 65, 2e15, tilt=7, twist=30, depth=4000, n_ions=102400,
+  preset='boron_imsil', bf2_damage='bohmayr')` runs the boron atom of the molecule at 22.5 % of the energy with damage
+  numbers fitted for the molecule; the dose counts boron atoms; fluorine is not followed (no fluorine profile).
+  Checked: 5e14-2e15 near the axis within 10 % (without it 28-41 % too deep); at 5e13 through 10 nm oxide it is
+  12-15 % too shallow (there plain boron at the reduced energy fits). Amorphous layers for BF2: not checked.
 - **arsenic, optional channel stopping** (Phase 5ao; not part of any preset): `stopping='hobler', hobler_table='imsil'`
   (IMSIL's 1995 arsenic set, from Bohmayr's dissertation). Together with the weak rule (`rho_dechannel=2 * N_SI`)
   it repairs the deep tail (1-3 % instead of 11-17 % short on Posselt's curves) but puts the top of the

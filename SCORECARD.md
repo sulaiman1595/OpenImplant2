@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5aq; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
+default unless it says so. Last updated 2026-11-16 (after Phase 5ar; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
 
 ## How to read the settings
 - srim = the default stopping (SRIM-2013), right for amorphous targets and off axis.
@@ -72,6 +72,14 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5aq; presets: bo
 | As 30 keV, 1e14, 30 deg tilt | any | 10-14 % too shallow, the same with every setting and with the amorphous engine; matches if run at 7 deg tilt; the dissertation's own simulation at 30 deg is within 3-6 %: open (geometry of the figure, simulator difference, or SIMS depth) | Phase 5ap |
 | B 280 keV, 5e13 | default (the preset refuses above about 150 keV) | within 8 % | Phase 5ap |
 | B 5 and 10 keV, bare | default / boron_imsil | 13-30 % too deep against one SIMS curve; a second SIMS of the same implant lies deeper: no verdict | Phase 5ap |
+
+## BF2 in (100) silicon (opt-in: ion 'BF2' with bf2_damage='bohmayr'; boron atom only; Phase 5ar)
+| Data | Setting | Result | Where |
+|---|---|---|---|
+| BF2 65 keV, 5e14 and 2e15, 1 / 0 (Tian Fig. 7a; two levels each) | model A + boron_imsil | fits (within 10 %; within 7 % with 16 A oxide); without the fluorine damage 28-41 % too deep | Phase 5ar |
+| the same, 8e15 (one level, 4 points) | model A + boron_imsil | +5 % | Phase 5ar |
+| BF2 40 keV, 5e13, 7 / 63, 10 nm oxide (Bohmayr) | model A + boron_imsil | 12-15 % too shallow at three levels; boron alone, or model A with the weak rule, fits | Phase 5ar |
+| BF2 65 keV, 1e13, 1 / 0 (Tian) | any | no fit: 26-33 % low at 60 nm bare, 27-37 % high with 16 A oxide | Phase 5ar |
 
 ## Tilt angle, amorphous silicon (Claudio 2004; Phase 5aq)
 | Data | Setting | Result | Where |

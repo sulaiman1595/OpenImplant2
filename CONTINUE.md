@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5aq (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ar (2026-11-16).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -42,8 +42,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5aq, pushed with its phase
-  branches (latest: `phase5aq-tilt-range`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ar, pushed with its phase
+  branches (latest: `phase5ar-bf2`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -105,7 +105,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   (Phase 5ak; same depth and oxide in both calls; give the second call another seed). No preset, no
   default, no command-line form.
 - Command line for the crystal engine: `python -m openimplant crystal ION KEV DOSE --depth A ...`
-  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 84.
+  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 85.
 - Speed on this PC (BENCHMARKS.md): amorphous engine x520-x804 lunasrim on 16 threads (2026-11-14);
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
@@ -136,6 +136,10 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
    finding TRIM too shallow). Left in the thesis: crystalline rows and profile figures (B, Sb at 0-60 deg). Left from that
    dissertation: the amorphisation chapter (energy-density criterion, Maszara's data; decision 3),
    not read in full; BF2 40 keV (needs molecular ions in the crystal engine).
+0d. BF2 (Phase 5ar, the user's choice: model A only, option not preset): DONE. implant_si('BF2', ..., bf2_damage=
+   'bohmayr'). Fits Tian's 5e14 and 2e15 curves (needed there), too strong on Bohmayr's 5e13 curve, Tian 1e13
+   fits with nothing (oxide). Open for the user: build model B (fluorine followed)? Left: BF2 amorphous
+   layers (Tian Figs. 7b, 8).
 1. (FZR-448 done: Phase 5aj.) Next: 1b or 4; or, new, see 3.
 1b. Park et al. 1991: Fig. 1 is left (15-80 keV at 7/30, bare against 22.5 nm oxide: crowded, noisy).
    Open from Phase 5ag: the bare 7/30 profile at 35 keV is 11-18 % too shallow with the preset two

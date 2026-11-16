@@ -2735,3 +2735,41 @@ Bearing on Phase 5ap (As 30 keV at 30 deg, Bohmayr Fig. 6.24, measured 13 % deep
   both speak for a real effect that SRIM-type ranges miss for tilted low-energy arsenic; the antimony
   data here speak against a general one. OPEN. The paper of Antony and Keenan is the next thing to
   read. Nothing is changed.
+
+## Phase 5ar - BF2 in the crystal engine, model A "boron with BF2 damage numbers" (2026-11-16)
+Branch phase5ar-bf2; METRIC.md committed with the code before any comparison run. The user chose model A
+only, as an explicit option (implant_si('BF2', ..., bf2_damage='bohmayr')), no preset.
+Model: the boron atom of the molecule at E0 m_B / m_BF2 = 0.2247 E0; fluorine not followed; damage numbers
+of the molecule f_rec 1.2, N_sat 5e22 (Bohmayr Table 2.6; CALIBRATION of another simulator). 102,400 ions.
+Regression (regress.sh): 85 tests (one new); gate4 identical to the reference log; three cached runs
+bit for bit.
+Deviation in depth from SIMS at the fixed levels (Tian 1e13: simulated / measured concentration at 60,
+100, 125 nm), with the preset 'boron_imsil'; jackknife errors 0.2-1.3 points unless given:
+| curve | boron alone (no fluorine) | model A | model A, weak rule |
+|---|---|---|---|
+| Bohmayr, BF2 40 keV, 5e13, 7 / 63, 10 nm oxide | -7, -8, -6, -1, +3 %: fits | -7, -12, -15, -13, 0 % | -7, -9, -6, -6 +- 9, +2 %: fits |
+| Tian, BF2 65 keV, 1 / 0, 1e13, bare | 0.69, 0.88, 1.11 | 0.74, 0.99, 1.16 | 0.69, 0.89, 1.12 |
+| Tian, 5e14, bare | +40, +41 % | +10, +3 %: fits | +32, +29 % |
+| Tian, 2e15, bare | +29, +28 % | +7, +3 %: fits | +21, +17 % |
+| Tian, 8e15, bare (no verdict: 4 points) | +13 % | +5 % | +8 % |
+With the default stopping instead of the preset: model A +11, +4 % (5e14) and +10, +3 % (2e15), i.e. one
+level just outside; Bohmayr's curve 12-15 % too shallow at the lower levels with every damage setting.
+Sensitivity, Tian with a 16 A oxide: model A +3, -2 % (5e14), +7, +1 % (2e15), +5 % (8e15); boron alone
++17, +18 % and +18, +15 %; the 1e13 ratios become 1.37, 1.03, 0.87 (model A) against 0.74, 0.99, 1.16 bare.
+VERDICT fixed beforehand (model A with boron_imsil, nominal rows): fits 2 of 4 curves (Tian 5e14 and
+2e15); "needed" on those two (boron alone is 28-41 % too deep there); "does harm" on one (Bohmayr's
+5e13 curve, which boron alone fits and model A makes 12-15 % too shallow at three levels).
+What the numbers show:
+- At 5e14-8e15 near the axis the fluorine damage is essential and model A captures it: from 28-41 %
+  too deep to within 10 % (within 7 % with a 16 A oxide), with numbers fitted in another simulator
+  and nothing adjusted here.
+- At 5e13 through 10 nm of oxide model A de-channels too much: boron alone, or model A with the
+  five-times-weaker rule, fits. But the weaker rule is 17-32 % too deep on Tian's curves. So the two
+  data sets pull the de-channeling strength in opposite directions, as phosphorus and arsenic did
+  against boron earlier; no single number serves both.
+- Tian's 1e13 curve fits with no setting: the simulated profile is 26-33 % low at 60 nm on a bare
+  surface and 27-37 % high with a 16 A oxide. It is governed by the unknown oxide, not by the BF2
+  model (damage hardly matters at 1e13: boron alone and model A differ by 0.05-0.11).
+- Limits of the data: Tian's digitised curves are sparse (8, 11 and 4 points; none beyond 0.13 um)
+  and their y calibration is flagged (factor 1.065); the comparison uses two levels per curve.
+Nothing becomes a default; no preset is added.

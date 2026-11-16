@@ -78,7 +78,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (84 tests)
+  tests/                pytest suite (85 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -105,6 +105,7 @@ repository root so that `import openimplant` finds the package.
 python -m openimplant run path/to/TRIM.IN -n 100000 -t 16 -o out      # amorphous, fast mode
 python -m openimplant run path/to/TRIM.IN --sequential                 # random numbers as TRIM
 python -m openimplant crystal B 35 1e13 --depth 20000 --tilt 0 --twist 0 --oxide 16 --no-damage --preset boron_imsil -o out   # crystal
+python -m openimplant crystal BF2 65 2e15 --depth 4000 --preset boron_imsil --bf2-damage bohmayr -o out_bf2                  # BF2 (boron atom only)
 python examples/phase2_demo.py                                          # TCAD outputs demo
 ```
 Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
@@ -112,7 +113,7 @@ Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
 
 ## Tests and gates
 ```
-python -m pytest openimplant/tests -q                    # 84 tests, about 1.5-2 min on 2 cores
+python -m pytest openimplant/tests -q                    # 85 tests, about 1.5-2 min on 2 cores
 python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
 python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
 python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
@@ -170,6 +171,7 @@ bash validation/phase5an/regress.sh              # Phase 5an (presets phosphorus
 bash validation/phase5ao/regress.sh; python validation/phase5ao/read_figs.py; python validation/phase5ao/compare_fig.py; python validation/phase5ao/addition.py; python validation/phase5ao/compare_dose.py; python validation/phase5ao/lowdose.py   # Phase 5ao (arsenic channel stopping), about 1 h
 python validation/phase5ap/digitise.py; python validation/phase5ap/compare_bohmayr.py   # Phase 5ap (Bohmayr's SIMS profiles, 10 nm oxide), about 15 min; digitise.py needs the GIF figures in validation/phase5ap/runs/img
 python validation/phase5ap/as30.py; python validation/phase5ap/their_sim.py; python validation/phase5aq/tilt_range.py   # Phase 5ap investigation and Phase 5aq (range against tilt angle), about 5 min
+bash validation/phase5ar/regress.sh; python validation/phase5ar/digitise_tian7a.py; python validation/phase5ar/digitise_bohmayr_bf2.py; python validation/phase5ar/compare_bf2.py   # Phase 5ar (BF2, model A), about 20 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

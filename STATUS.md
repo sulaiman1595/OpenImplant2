@@ -645,3 +645,12 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - The As 30 keV / 30 deg question of Phase 5ap stays OPEN: these wafers have no arsenic and no thick
   oxide. The thesis cites Antony and Keenan (JVST A 13, 1321 (1995); not read): TRIM underestimated
   range and peak location for tilted arsenic. No code change.
+
+### Phase 5ar - BF2, model A (branch phase5ar-bf2)
+- implant_si('BF2', E0, dose, bf2_damage='bohmayr'): boron at 0.2247 E0 with f_rec 1.2, N_sat 5e22; opt-in,
+  refused without the source name; fluorine not followed, no fluorine profile. 85 tests; default path
+  bit for bit. Command line: `crystal BF2 KEV DOSE --bf2-damage bohmayr`.
+- Verdict (with boron_imsil): fits 2 of 4 curves. Needed at 5e14-2e15 near the axis (Tian: boron alone
+  28-41 % too deep, model A within 10 %); too strong at 5e13 through 10 nm oxide (Bohmayr: 12-15 % too
+  shallow, boron alone fits). Tian's 1e13 curve fits with nothing (unknown oxide).
+- Not done: model B (fluorine followed), amorphous layers for BF2 (Tian Figs. 7b, 8), a preset.
