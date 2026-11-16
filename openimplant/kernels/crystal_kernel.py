@@ -188,7 +188,7 @@ def ed_loss(e, px, py, pz, dx, dy, dz, l, a_lat, BASIS, thickness, EDEN):
 def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e_stop, a_lat, BASIS, thickness,
                      lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
                      STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
-                     emode, kse, a_scr, y_nl, q_nl, e_unit, ndens, EDEN,
+                     emode, kse, a_scr, y_nl, q_nl, e_unit, f_var, ndens, EDEN,
                      c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, T, S, FIN):
     reach = np.sqrt(lmax * lmax + pmax * pmax)
     pmax2 = pmax * pmax
@@ -445,7 +445,13 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e
                     x_nl = y_nl * (e / e_unit) ** q_nl
                     if x_nl > 1.0:
                         x_nl = 1.0
-                    de = ndens * kse * np.sqrt(e) * l_used * (x_nl + (1.0 - x_nl) * tail_nl)
+                    if f_var != 0.0:
+                        # screening length that depends on the non-local fraction (Hobler and Poetzl,
+                        # IEDM 1991, eq. 4: f = f1 + (f2 - f1) x_nl; a_scr holds a for f1, f_var = f2 / f1 - 1)
+                        a_e = a_scr * (1.0 + f_var * x_nl)
+                        de = ndens * kse * np.sqrt(e) * l_used * (x_nl + (1.0 - x_nl) * (1.0 + pmax / a_e) * np.exp(-pmax / a_e))
+                    else:
+                        de = ndens * kse * np.sqrt(e) * l_used * (x_nl + (1.0 - x_nl) * tail_nl)
                     if de > e:
                         de = e
                 xb = px
@@ -684,7 +690,11 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e
                         x_nl = y_nl * (e / e_unit) ** q_nl
                         if x_nl > 1.0:
                             x_nl = 1.0
-                        eloc += (1.0 - x_nl) * kse * se / (6.283185307179586 * a_scr * a_scr) * np.exp(-p / a_scr)
+                        if f_var != 0.0:
+                            a_e = a_scr * (1.0 + f_var * x_nl)
+                            eloc += (1.0 - x_nl) * kse * se / (6.283185307179586 * a_e * a_e) * np.exp(-p / a_e)
+                        else:
+                            eloc += (1.0 - x_nl) * kse * se / (6.283185307179586 * a_scr * a_scr) * np.exp(-p / a_scr)
                     elif emode == 3 and spc == 0:
                         x_nl = y_nl * (e / e_unit) ** q_nl
                         if x_nl < 1.0:
@@ -845,7 +855,7 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e
 def run_crystal_chunks(nchunk, chunk, n_total, seeds, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e_stop, a_lat, BASIS, thickness,
                        lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
                        STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
-                       emode, kse, a_scr, y_nl, q_nl, e_unit, ndens, EDEN,
+                       emode, kse, a_scr, y_nl, q_nl, e_unit, f_var, ndens, EDEN,
                        c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, T, S, FIN):
     for c in prange(nchunk):
         i0 = c * chunk
@@ -854,5 +864,5 @@ def run_crystal_chunks(nchunk, chunk, n_total, seeds, jump1, jump2, DIR, E0A, PD
         run_crystal_ions(n, rs, jump1, jump2, DIR[i0:i0 + n], E0A[i0:i0 + n], PD, dmode, PV, ga, gb, e0, e_stop, a_lat, BASIS, thickness,
                          lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
                          STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
-                         emode, kse, a_scr, y_nl, q_nl, e_unit, ndens, EDEN,
+                         emode, kse, a_scr, y_nl, q_nl, e_unit, f_var, ndens, EDEN,
                          c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, T[c], S[c], FIN[i0:i0 + n])

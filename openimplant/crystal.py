@@ -54,7 +54,19 @@ HOBLER_SI_HOE = {5: (1.750, 0.450, 0.050, 0.230), 7: (1.6861, 0.436, 0.318, 0.11
 # 3 <= Z1 <= 33; the lower bound 0.8 is used for the Bethe-Bloch guard only (it gives the largest change).
 HOBLER_IMSIL = {5: (1.5, 0.8, 0.15, 0.11), 15: (1.3, 0.55, 0.26, 0.05)}
 HOBLER_IMSIL_C = {5: 0.9, 15: 0.8}
-HOBLER_TABLES = {'wittmann': HOBLER_SI, 'hoessinger': HOBLER_SI_HOE, 'imsil': HOBLER_IMSIL}
+# Hobler and Poetzl, IEDM 1991, pp. 693-696 (read; eqs. 1-4 and the parameters on the page image): the
+# earlier boron calibration, from channeling experiments in <100> AND <110> silicon at 17 and 150 keV:
+# S_e = k sqrt(E), k = 1.5 k_L, a = f a_12 / 0.3 (a_12: screening length of the ZBL potential), pmax = 2.35 A;
+#   'hobler1991_const': x_nl = 0.4, f = 0.8 (their first set);
+#   'hobler1991': the refined set, x_nl = min(y_nl E^q, 1), y_nl = 0.035 eV^-0.25, q = 0.25,
+#                 f = f1 + (f2 - f1) x_nl with f1 = 1, f2 = 0.5 (eq. 4).
+# CALIBRATION, boron only (R5); the column is f and E is in eV, as printed.  Third entry of 'hobler1991': f1.
+HOBLER_1991 = {5: (1.5, 1.0, 0.035, 0.25)}
+HOBLER_1991_F2 = {5: 0.5}
+HOBLER_1991_CONST = {5: (1.5, 0.8, 0.4, 0.0)}
+HOBLER_TABLES = {'wittmann': HOBLER_SI, 'hoessinger': HOBLER_SI_HOE, 'imsil': HOBLER_IMSIL,
+                 'hobler1991': HOBLER_1991, 'hobler1991_const': HOBLER_1991_CONST}
+HOBLER_FIXED = ('imsil', 'hobler1991', 'hobler1991_const')        # tables whose source fixes column and unit
 # Named presets (chosen by the user, 2026-11-16).  A preset only sets options; nothing is a default.
 #   'boron_imsil': IMSIL's boron calibration (Hobler and Murthy 2000) = stopping='hobler',
 #   hobler_table='imsil'.  CALIBRATION valid for boron in (100) silicon; validated here against the
@@ -119,9 +131,9 @@ def hobler_setup(z1, m1, z2, column_is, energy_unit, table='wittmann'):
     if z1 not in tab:
         raise KeyError('no Hobler parameters for Z1 = %d in the %s table' % (z1, table))
     kcorr, col, y_nl, q = tab[z1]
-    if table == 'imsil':                                   # the source fixes both readings
+    if table in HOBLER_FIXED:                              # the source fixes both readings
         if column_is not in (None, 'f') or energy_unit not in (None, 'eV'):
-            raise ValueError("hobler_table='imsil': the column is f and the energy unit is eV (Hobler and Murthy 2000)")
+            raise ValueError("hobler_table='%s': the column is f and the energy unit is eV (as printed in its source)" % table)
         column_is, energy_unit = 'f', 'eV'
     a_u = 0.8854 * 0.529 / (z1 ** 0.23 + z2 ** 0.23)       # Wittmann eq. 3.14
     a = col * a_u / 0.3 if column_is == 'f' else col
@@ -280,17 +292,22 @@ class Setup(object):
         else:
             raise ValueError(rules)
         emode, kse, a_scr, y_nl, q_nl, e_unit = 0, 0.0, 1.0, 0.0, 0.0, 1.0
+        f_var = 0.0
         EDEN = np.zeros(CK.ED_HDR + 1)
         if stopping in ('hobler', 'hobler_srim'):
             # 'hobler': S_e = k sqrt(E) (Lindhard, corrected);  'hobler_srim': the same local / non-local
             # partition applied to the SRIM stopping (a construction of this code, Phase 5k)
-            if hobler_table not in HOBLER_TABLES or (hobler_table != 'imsil' and (
+            if hobler_table not in HOBLER_TABLES or (hobler_table not in HOBLER_FIXED and (
                     hobler_column not in ('f', 'a') or hobler_energy_unit not in ('eV', 'keV'))):
-                raise ValueError("stopping='%s': choose hobler_table ('imsil': boron, Hobler and Murthy 2000; or "
+                raise ValueError("stopping='%s': choose hobler_table ('imsil': boron, phosphorus; 'hobler1991' / 'hobler1991_const': boron, Hobler and Poetzl 1991; or "
                                  "'wittmann' / 'hoessinger', UNVERIFIED, which also need hobler_column ('f' or 'a') "
                                  "and hobler_energy_unit ('eV' or 'keV')) explicitly; see MISSING.md" % stopping)
             emode = 1 if stopping == 'hobler' else 3
             kse, a_scr, y_nl, q_nl, e_unit = hobler_setup(z1, m1, z2, hobler_column, hobler_energy_unit, hobler_table)
+            if hobler_table == 'hobler1991':
+                if stopping != 'hobler':
+                    raise ValueError("hobler_table='hobler1991' (energy-dependent screening length) is coded for stopping='hobler' only")
+                f_var = HOBLER_1991_F2[z1] / HOBLER_1991[z1][1] - 1.0
             if stopping == 'hobler' and hobler_table == 'imsil':
                 # the kernel has S_e = S_L only; refuse where the Bethe-Bloch interpolation (eq. 1) matters
                 r = hobler_se_ratio(z1, m1, z2, energy_kev * 1000.0, kse, HOBLER_IMSIL_C[z1])
@@ -313,13 +330,13 @@ class Setup(object):
         self.args = (float(t.e0), float(e_stop), a, BASIS_DIAMOND * a, float(thickness),
                      lmin, 0.95 * a, float(pmax), dmin, 0.10 * a, cmin, float(sigma_vib), 50_000_000,
                      STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
-                     emode, float(kse), float(a_scr), float(y_nl), float(q_nl), float(e_unit), ndens, EDEN,
+                     emode, float(kse), float(a_scr), float(y_nl), float(q_nl), float(e_unit), float(f_var), ndens, EDEN,
                      c724, c728, ed, float(thickness) / 100.0, int(bool(cascades)), float(e_disp))
         self.kadm_args = (0, np.zeros(17), 1, 1.0, 0.0, 0)
         self.info = {'sigma_vib_A': float(sigma_vib), 'pmax_A': float(pmax), 'e_stop_eV': e_stop,
                      'stopping': stopping, 'atom_density_per_A3': ndens, 'lattice_constant_A': a,
                      'temperature_K': temperature, 'srim_Se_eV_per_A_at_E0': float(STOP[0, 0, 998]),
-                     'hobler': (kse, a_scr, y_nl, q_nl, e_unit), 'damage_constants': damage_constants,
+                     'hobler': (kse, a_scr, y_nl, q_nl, e_unit), 'hobler_f_var': f_var, 'damage_constants': damage_constants,
                      'cascades': bool(cascades), 'e_disp_eV': e_disp, 'preset': preset}
 
     def run(self, dirs_sim, energies, seed_state, first_ion, PD=None, threads=None, chunk=64, PV=None):

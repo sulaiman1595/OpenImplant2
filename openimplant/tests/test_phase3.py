@@ -318,3 +318,24 @@ def test_command_line_crystal(tmp_path):
           '-n', '405', '--steps', '10', '-o', out])
     s = json.load(open(out + '/summary.json'))
     assert s['ions'] == 410 and s['options'] == {'preset': 'boron_imsil'} and s['amorphous_layers_A'] == []
+
+
+def test_hobler_poetzl_1991_tables():
+    # Phase 5ab: the two boron sets of Hobler and Poetzl (IEDM 1991); column and unit are fixed by the source
+    kw = dict(tilt=0, twist=0, n_ions=256, thickness=6000)
+    a = C.simulate_si('B', 15, stopping='hobler', hobler_table='hobler1991_const', **kw)
+    b = C.simulate_si('B', 15, stopping='hobler', hobler_table='hobler1991', **kw)
+    assert a.info['hobler'][2:] == (0.4, 0.0, 1.0) and a.info['hobler_f_var'] == 0.0
+    assert b.info['hobler'][2:] == (0.035, 0.25, 1.0) and b.info['hobler_f_var'] == -0.5
+    assert abs(b.info['hobler'][1] / a.info['hobler'][1] - 1.0 / 0.8) < 1e-12         # a for f1 = 1 against f = 0.8
+    assert abs(a.info['hobler'][0] - b.info['hobler'][0]) < 1e-15                     # the same k = 1.5 k_L
+    for r in (a, b):
+        parts, total = r.energy_balance()
+        assert abs(total - 15000.0) < 1e-6 * 15000.0          # all of the ion energy is accounted for
+    assert not np.array_equal(a.FIN, b.FIN)
+    with pytest.raises(ValueError):
+        C.simulate_si('B', 15, stopping='hobler', hobler_table='hobler1991', hobler_energy_unit='keV', **kw)
+    with pytest.raises(ValueError):
+        C.simulate_si('B', 15, stopping='hobler_srim', hobler_table='hobler1991', **kw)
+    with pytest.raises(KeyError):
+        C.simulate_si('P', 15, stopping='hobler', hobler_table='hobler1991', **kw)
