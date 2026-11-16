@@ -789,3 +789,8 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   slightly too strong if the oxide is the 10 A that Phase 5ax favoured. Posselt's 35 keV on-axis curve goes the other way.
 - The 1e13 and 8e15 curves are not independent of Klein 1990 (5aw / 5ax) and Tian Fig. 9a (5p / 5s; there bare, 2-5 % RMS).
 - No code change; nothing adopted.
+
+### Correction (2026-11-16): package error estimates
+- The errors of percentiles and of the KADM amorphous-layer depth were examined when the gates were first run on the PC
+  (validation/pc_run/error_check*.log): right on average (median ratio 0.94), single values off by up to a factor of about 3.
+  Earlier statements here and in VALIDATION.md that they were "not examined" were wrong.

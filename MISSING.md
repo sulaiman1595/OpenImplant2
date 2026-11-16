@@ -600,4 +600,5 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 - Held and not compared: Klein, Park, Tasch, NIM B 59/60, 60 (1991), Fig. 3(b) and Fig. 2 (Fig. 3(a) was compared in Phase 5bd;
   3(b): four chains on top of each other; Fig. 2: three of the same curves in absolute units); Klein, Park, Tasch, APL 57, 2701 (1990), Figs. 1-3 (overlap with Cai's Figs. 1, 3 not
   checked); Di Li's dissertation ch. 3 (boron 3 keV, BF2 5 keV; needs antimony for most of it); Gupta Figs. 1, 2; Yang Figs. 3, 4.
-- Not examined: the jackknife errors of percentiles (Phase 3-4 crystal gates) and of the KADM amorphous-layer depth.
+- (Corrected 2026-11-16: the errors of percentiles and of the KADM amorphous-layer depth WERE examined, validation/pc_run/error_check*.log:
+  estimate / seed scatter median 0.94, range 0.37-1.67; single estimates can be off by a factor of about 3.)

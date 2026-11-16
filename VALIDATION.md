@@ -3402,3 +3402,15 @@ What it does not show: the oxide cuts both ways on these wafers and is not state
 5e14 and 2e15 curves are new; the other on-axis high-dose boron set (Posselt, 35 keV, 5.6e15, Phase 5aj) goes the other
 way (default 13-21 % too shallow at any oxide, weak rule within 8 % at 15 A): the same sign as the 8e15 curve here.
 Nothing adopted or changed; no code change; no other value tried.
+
+## Correction (2026-11-16): the package's own error estimates WERE examined earlier
+The closing note above and Phase 5az say the errors of percentiles and of the KADM amorphous-layer depth were "not
+examined". That was wrong: it was done when the gates were first run on the PC (validation/pc_run/error_check.py,
+error_check_orderstat.py, error_check_amorph.py and their logs; read again today, not re-run).
+- Percentiles in the Phase 3-4 gates do NOT use the jackknife: pct_err() uses an order-statistic error.
+- error_check.log (10 seeds, 23 quantities: means, 50-99.9 % depths, amorphous depths of the gate cases): estimated error /
+  seed-to-seed scatter: median 0.94, range 0.37-1.67.
+- error_check_amorph.log (KADM amorphous depth, four cases, 10 seeds): mean estimate / scatter 0.53-1.13; the estimate of a
+  single run varies by up to a factor of about 12 between seeds within one case (4 to 49 A for a scatter of 14 A): the
+  same erratic behaviour as the level depths of Phase 5az, of similar size.
+So: right on average, a single value can be off by a factor of about 3 either way. Nothing new was run for this note.

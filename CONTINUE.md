@@ -147,7 +147,8 @@ THE USER'S ANSWER (2026-11-16): "pick what makes more sense". Chosen and DONE: t
 four (both new curves, 5e14 and 2e15); 8e15 is 9-13 % too shallow (fits bare); the weak rule is 8-27 % too deep at 2e15 / 8e15:
 at 15 keV the default rule is far closer (consistent with his decision 2), though Posselt's 35 keV on-axis curve goes the
 other way. The 1e13 and 8e15 curves are the data of Klein 1990 and Tian Fig. 9a again; the oxide is not stated. With the same freedom, the order that makes
-sense next: d (the unexamined error estimates: small), then the rest of c; a (new features) needs his word on which.
+sense next: d turned out to be ALREADY DONE (validation/pc_run/error_check*.log: estimate / seed scatter median 0.94, range
+0.37-1.67; percentiles use an order-statistic error, not the jackknife); see the correction at the end of VALIDATION.md.
 The candidates as put to him:
  a. speed / usability: speeds are measured for both engines (BENCHMARKS.md); packaging, a (111) / (110) wafer option,
     a cone model for the beam divergence, command-line access to sequences are not built;
@@ -158,7 +159,7 @@ The candidates as put to him:
     top of each other); Klein, Park, Tasch, APL 57, 2701 (1990), Figs. 1-3 (check against Cai's Figs. 1, 3); Di Li ch. 3
     (boron 3 keV, BF2 5 keV); Gupta Figs. 1, 2; Yang Figs. 3, 4; four unread papers (two-dimensional and dual-Pearson models:
     outside what the code does); the rest of the two dissertations;
- d. the error estimates of the package that were not examined in Phase 5az: the KADM amorphous-layer depth and the
+ d. (ALREADY DONE earlier, see above) the error estimates of the package: the KADM amorphous-layer depth and the
     percentiles used by the Phase 3-4 crystal gates (order statistics with the same 20-group jackknife).
 His two open decisions (not urgent, do not block): decision 3 (amorphisation criterion) and BF2 model B.
 
