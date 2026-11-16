@@ -517,8 +517,10 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
       damage_model='tian1997': 'continue' (the only rule; Tian et al. 1997, sect. III: the earlier
         damage profile is the initial damage profile and eq. 2 goes on from it; N_alpha is the same
         for every species).
-      damage_model='mcimpl': REQUIRED input, because N_sat differs between species in this model and
-        no source read says what happens then (MISSING.md):
+      damage_model='mcimpl': REQUIRED input.  MCIMPL itself stores the damage of a step and uses it
+        "to set an initial damage distribution" of the next (Hoessinger, sect. 4.5.1): that is
+        'continue'.  What it does where the earlier damage exceeds the new ion's N_sat (N_sat differs
+        between species) is not stated (MISSING.md):
         'continue': the accumulation law d C / d G = f_rec (1 - C / N_sat) of the new ion acts on the
           total density; where the total already exceeds the new ion's N_sat nothing is added (and
           nothing removed).  A split dose of one species reproduces the single implant.

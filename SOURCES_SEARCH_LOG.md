@@ -78,3 +78,11 @@ papers. Full citations are in MISSING.md.
 | Wittmann et al., B into SiGe (2006/2007) | https://www.iue.tuwien.ac.at/pdf/ib_2007/JB2006_Wittmann_1.pdf | read; no stopping-model details beyond k_L = 1.75 (B in Si) |
 | in4.iue.tuwien.ac.at directory indexes (sispad1997, sisdep1993, sisdep1995) | - | HTTP 403: no listing; papers reachable only by file name |
 | Hobler et al. JAP 1995; Hobler and Poetzl MRS 1993; Simionescu et al. NIMB 1995 | publisher pages | abstracts only (paywalled); not used |
+
+## 2026-11-16 web search (Phase 5al)
+| what | where | result |
+|---|---|---|
+| Hoessinger diss. sect. 4.4.4, 4.5, 4.5.1 | iue.tuwien.ac.at/phd/hoessinger/node62.html, node63.html, node64.html | read (HTML text; sha256 of node64 starts c48cdeda51bedcf5): several implantation steps = stored damage file as initial damage distribution |
+| IMSIL manual / arsenic parameters | web search | not found |
+| paywalled papers listed in CONTINUE.md | publisher and repository pages | abstracts only; nothing taken |
+| Current, Kawasaki, Hobler, IWJT 2019 slides | nccavs-usergroups.avs.org/wp-content/uploads/JTG2019/JTG719-3-MCurrent-CurrentScientific.pdf | open; text of all 35 slides read; MeV channeling data, no parameters |

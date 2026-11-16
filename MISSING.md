@@ -378,3 +378,8 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   'sum'); both are this code's choices. Would be settled by the MCIMPL documentation of multiple
   implants (not held) or by data that separate the two rules (a second implant whose own damage
   matters: high dose after a moderate pre-implant of another species).
+
+## Web search of 2026-11-16 (asked by the user)
+- FOUND, open: Hoessinger sect. 4.5.1 (MCIMPL sets the earlier damage as the initial damage distribution of the next step): 'continue' is MCIMPL's rule; 'sum' stays a transfer of Posselt's. Still not stated: earlier damage above the new ion's N_sat.
+- NOT open (publisher pages show the abstract only; no repository copy found): Hobler et al., J. Appl. Phys. 77, 3697 (1995); Simionescu et al., NIM B 100, 483 (1995) and the stopping-maximum paper (NIM B, doi 10.1016/0168-583X(95)00676-1); Hobler and Poetzl, MRS Proc. 279, 165 (1993) (three-parameter model for B, P, As); Yang, Morris, Tian, Parab, Tasch, MRS Proc. (1995) and IEEE Trans. Semicond. Manuf. 9, 49 (1996) (UT-MARLOWE arsenic stopping); Morris et al., MRS Proc. 389 / 438 (1996); Posselt et al., Appl. Phys. Lett. 87, 043109 (2005); Hobler, NIM B 96, 155 (1995); Hobler, Radiat. Eff. Defects Solids 139, 21 (1996). No UT Austin thesis found in the university repository through search.
+- Open but not used: Current, Kawasaki, Hobler, IWJT 2019 slides (on-axis B 1.5 / 3 MeV, P 0.8 / 2.2 MeV, As 1.4 / 3.1 MeV with SIMS and IMSIL; no stopping parameters given; MeV range, outside what this code has been checked for); DeLuca and Cai, MRS Advances (2022), on the publisher-independent company page (multiple-implant damage; not read beyond the first page).
