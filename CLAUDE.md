@@ -77,7 +77,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (73 tests)
+  tests/                pytest suite (74 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -110,7 +110,7 @@ Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
 
 ## Tests and gates
 ```
-python -m pytest openimplant/tests -q                    # 73 tests, about 1.5-2 min on 2 cores
+python -m pytest openimplant/tests -q                    # 74 tests, about 1.5-2 min on 2 cores
 python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
 python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
 python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
@@ -142,6 +142,7 @@ python validation/phase5n/digitise_herzog.py; python validation/phase5n/compare_
 python validation/phase5o/digitise_hobler90.py; python validation/phase5o/compare_hobler90.py; python validation/phase5o/supplement.py   # Phase 5o (boron check), about 25 min
 python validation/phase5p/tian_reruns.py; python validation/phase5p/park_preset.py   # Phase 5p (re-runs with the preset), about 1 h
 python validation/phase5q/onset_flux.py; python validation/phase5q/retention.py; python validation/phase5q/amorph_switch.py   # Phase 5q (KADM boron diagnosis), about 40 min
+cd validation/phase5r; python digitise_herzog_doses.py; python predisclosure.py; python compare_doses.py 400 204800   # Phase 5r (phosphorus dose dependence), about 30 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

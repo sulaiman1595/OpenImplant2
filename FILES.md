@@ -680,3 +680,10 @@ Total files listed below: 589
 | `validation/phase5q/onset_flux.py` (+ log) | boron amorphisation in implant_kadm against the beam current |
 | `validation/phase5q/retention.py` (+ log) | retained fraction of generated defect pairs per species and dose |
 | `validation/phase5q/amorph_switch.py` (+ log, json) | diagnostic: Fig. 9(a) boron tails with the amorphisation criterion at 10 %, 30 %, off |
+| `validation/phase5r/METRIC.md` | Phase 5r metric (phosphorus dose dependence, Herzog 1995), fixed before the runs; addendum on dose steps and ions |
+| `validation/phase5r/digitise_herzog_doses.py`, `seeds.json` (+ log, overlays) | digitiser of the two higher-dose SIMS curves of Herzog Fig. 1 a, c (line following from seeds; common tail of panel c) |
+| `data/herzog1995/*_sims_middose.csv`, `*_sims_highdose.csv`, `c_sims_merged_tail.csv`, `digitise_doses.json` | those curves |
+| `validation/phase5r/common.py` | candidates D0-D3, levels, runs (cached, not in git), ratios with jackknife errors |
+| `validation/phase5r/predisclosure.py` (+ log, json), `steps800.log` | de-channeling probability against dose; dose-step convergence (50 / 200 / 400 / 800) |
+| `validation/phase5r/compare_doses.py` (+ log, json) | the comparison and the rule |
+| `validation/phase5r/pytest.log`, `regress_gate4.log` | tests and default-path regression |

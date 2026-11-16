@@ -286,3 +286,13 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - implant_kadm's default flux (1e-3 A/cm^2) is the paper's footnote example, not the study's stated
   5-20 uA/cm^2. Left unchanged (R6: defaults stay bit for bit; the effect is small in this
   implementation); give flux=5e-6 ... 2e-5 when reproducing that study.
+
+## Phase 5r (2026-11-17)
+- How IMSIL lets the stored defects act on the ion: Herzog et al. 1995 say only "interstitials are
+  located at random positions in the lattice"; cross-section / partner selection for them, and
+  whether vacancies remove lattice atoms, are not stated ("further details" in Hobler, J. Appl. Phys.
+  77, 3697 (1995), not held). This code's rule (random partner with probability (rho_V + rho_I) /
+  rho_a) needs a density rho_a that IMSIL's papers do not give: rho_dechannel is an input; D2 / D3 of
+  Phase 5r are this code's readings, not published values.
+- Number of dose steps: no source gives one (a numerical parameter of this code). 50 (default) is too
+  few for P 25 keV at 1.5e15 on axis.

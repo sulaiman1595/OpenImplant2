@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-16, Phase 5q merged and pushed; session ended at high context, continue in a NEW session.
+Last updated: 2026-11-17, Phase 5r done (merged and pushed); Phase 5s (dose-step convergence of earlier results) is next.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -13,8 +13,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root.
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5k, pushed with its phase branches
-  (latest: `phase5k-hobler-murthy`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5r, pushed with its phase branches
+  (latest: `phase5r-imsil-damage`). Start the next phase on a new branch from master.
 - Standing instruction from the user (2026-11-15): keep moving phase to phase without waiting for
   "go"; at the end of each phase fast-forward master, push master and the phase branch, then go on.
   Stop only for decisions that are the user's (sources he must supply, changing defaults).
@@ -61,6 +61,14 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
    (2026-11-16) and could NOT find Tian's IEDM 1996 paper, Ph.D. / Master's theses or Klein et al.
    TED 39, 1614 (1992): do not ask again; KADM for boron stays as it is (statistical dose model is
    the one that fits boron, Phase 5p).
+   Phase 5r DONE (VALIDATION.md): Herzog's higher-dose phosphorus curves digitised; new input
+   implant_si(rho_dechannel=...) (default unchanged). No candidate passes: the default de-channeling
+   rule (rho_a = 2e22) is 15-27 % too shallow in the tail at 1.5e14 / 1.5e15 with either parameter set;
+   Herzog's f_rec 0.8, N_sat = N_Si with rho_a = 2 N_Si and 10 A oxide misses two ratios by 12 %.
+   FOUND: 50 dose steps (implant_si default) are not converged for P at 1.5e15 on axis (400 needed).
+   NEXT, FIRST: Phase 5s = re-check the dose-step convergence of the earlier high-dose implant_si
+   results (Tian boron / other curves of Phases 5a, 5e, 5p, up to 8e15, run with 50 steps): same
+   quantities as Phase 5p, 50 vs 200 vs 400 steps; report which earlier statements change.
    NEXT (start here in a new session; the user wants work to continue without being asked, see
    'Git' above): (i) IMSIL's phosphorus damage settings (f_rec 0.8,
    N_sat = N_Si) as an option, own metric (Herzog data, Phase 5n); (ii) low-energy shallowness of

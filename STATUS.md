@@ -333,3 +333,13 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   8 %), so boron is amorphous at 1-3e15 instead of about 7e15 and the 8e15 profiles come out 7-13 %
   too shallow; delaying amorphisation (diagnostic) moves the tails through the SIMS. The stated beam
   current (5-20 uA/cm^2) hardly matters here. Missing: the paper's quench step (Tian's thesis).
+
+### Phase 5r - phosphorus dose dependence, IMSIL damage numbers (branch phase5r-imsil-damage)
+- New input implant_si(rho_dechannel=...), default unchanged (bit for bit; pytest 74).
+- Herzog 1995 Fig. 1 a, c: SIMS curves of the two higher doses digitised (data/herzog1995).
+- No candidate passes the pre-set rule. Default rule (rho_a = 2e22) 15-27 % too shallow in the
+  channeling tail at 1.5e14 and 1.5e15, with the default or with Herzog's f_rec / N_sat; with rho_a =
+  2 N_Si and 10 A oxide all but two ratios fit (+12 %). Nothing adopted.
+- KNOWN ISSUE found here: implant_si's default of 50 dose steps is not converged for phosphorus at
+  1.5e15 on axis (needs about 400). The Tian comparisons of Phases 5a / 5e / 5p (up to 8e15) used 50
+  steps and are not yet re-checked. The default is unchanged (R6).

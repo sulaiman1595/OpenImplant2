@@ -1093,3 +1093,54 @@ one sentence is the suspect: the "quench" after each cascade, "taken into accoun
 approximately by recombining the close interstitial-vacancy pairs, as in Klein's model and
 Jaraiz's model" (sect. II-A); how close, and how it differs from the later reaction radius
 (0.8 a), is not stated. Its reference for the details is S. Tian's Ph.D. thesis (UT Austin, 1997).
+
+# VALIDATION - Phase 5r (phosphorus dose dependence against Herzog et al.; IMSIL damage numbers), 2026-11-17
+
+Code change: one new input, implant_si(rho_dechannel=...), the density rho_a of the de-channeling
+rule (default None = 2e22 as before; pytest 74 passed; gate4 log identical to the Phase 5k regression
+log except a timing). Data: Herzog et al., ESSDERC 95, Fig. 1 panels a and c, the two higher doses
+digitised (digitise_herzog_doses.py; overlays inspected; in panel c the 1.5e14 and 1.5e15 SIMS lines
+share one tail beyond 0.17 um, taken as one straight line, scatter 0.042 decades). METRIC.md committed
+(33f3d12) before the runs; addendum (more dose steps, more ions) committed before the comparison.
+
+Preconditions (predisclosure.log, steps800.log):
+- The default of 50 dose steps is NOT converged for phosphorus at 1.5e15 on axis: ratio at the 1e18
+  level 0.79 (50 steps), 0.54 (200), 0.51 (400), 0.51 (800). 400 steps used; 204,800 ions per run.
+  Earlier high-dose results of implant_si (Phases 5a, 5e, 5p: Tian curves up to 8e15) were run with
+  50 steps and have NOT been re-checked for this (next step).
+- De-channeling probability at the damage peak, 1.5e14: D0 0.29, D1 0.24, D2 0.10, D3 0.05; at 1.5e15:
+  1, 1, 0.79, 0.39. Changing f_rec and N_sat alone (D0 -> D1) changes little; rho_a is the lever.
+
+Candidates, all with the IMSIL phosphorus stopping: D0 = default (f_rec 1.0, N_sat 2e22, rho_a 2e22);
+D1 = Herzog's f_rec 0.8, N_sat = N_Si with rho_a 2e22 (hybrid); D2 = same with rho_a = N_Si; D3 = same
+with rho_a = 2 N_Si (this code's reading of "interstitials at random positions"). Quantity: depth of a
+level divided by the depth of the 1e17 level of the lowest-dose curve of the same panel (SIMS and
+simulation each with their own). Error of that ratio against the SIMS ratio, range over the levels
+(compare_doses.log has every level with its jackknife error and the absolute depth errors):
+| row | candidate | c [100] 1.5e14 | c [100] 1.5e15 | a 7 deg 1.2e14 | a 7 deg 1.2e15 |
+|---|---|---|---|---|---|
+| oxide 0 | D0 | -16 to -27 % | -9 to -24 % | -7 to -18 % | -7 to -25 % |
+| | D1 | -16 to -24 % | -11 to -24 % | -9 to -15 % | -10 to -27 % |
+| | D2 | -0 to -3 % (fits) | -0 to -18 % | -3 to -8 % (fits) | -15 to -20 % |
+| | D3 | +6 to +21 % | -11 to +19 % | -6 to +5 % (fits) | -9 to -19 % |
+| oxide 10 A | D0 | -11 to -26 % | -19 to +11 % | -12 to +1 % | -21 to +2 % |
+| | D1 | -11 to -24 % | -18 to +8 % | -12 to -1 % | -18 to -1 % |
+| | D2 | -4 to -10 % (fits) | -11 to +2 % | -4 to +1 % (fits) | -7 to -14 % |
+| | D3 | +6 to +10 % (fits) | -4 to +12 % | +1 to +10 % (fits) | -3 to -9 % (fits) |
+
+RESULT by the rule fixed beforehand (every ratio within 10 % on panel c AND panel a, same row): NO
+candidate passes. Nearest: D3 with 10 A oxide, which fits panel a at both doses and panel c at
+1.5e14, and misses two of the five panel-c levels at 1.5e15 by +11.6 and +11.7 % (the common tail,
+1e18 and 3e17); its absolute depths are within 9 % of the SIMS at all eight panel-c levels and within
+14 % on panel a. Nothing is adopted.
+What the numbers show:
+- With this code's rule and rho_a = 2e22 (D0, D1) the tail collapses too early: 15-27 % too shallow at
+  the levels of the channeling tail at both higher doses, with or without oxide, whatever f_rec and
+  N_sat. For phosphorus on axis the default dose model de-channels too strongly.
+- Herzog's f_rec and N_sat only work together with a weaker de-channeling rule (rho_a of N_Si to
+  2 N_Si), i.e. they belong to IMSIL's mechanism, as expected. The data lie between D2 and D3.
+- The near-surface levels at 1.5e15 (3e19, 1e19) are 9-18 % too shallow in ratio for D2 / D3 without
+  oxide, because their lowest-dose reference is 8-11 % too deep there (the Phase 5n baseline problem);
+  in absolute depth they are within 0-11 %.
+- This is the phosphorus counterpart of the Phase 5e / 5q finding: the unstated part is how defects
+  act on the ion (random partner against added interstitial), not the defect count.
