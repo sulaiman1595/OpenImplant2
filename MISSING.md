@@ -531,11 +531,14 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 
 ## Phase 5au (2026-11-16)
 - A tally of where RECOILS deposit their energy does not exist (implant_si does not follow recoils); the
-  energy criterion was therefore tested with the energy placed at the collision site. Needed for a fair
-  test: kernel tally with cascades on (a kernel change, with the full regression).
-- The dissertation does not print e_d,max at its reference energies (computed here), nor exponents for ions
-  other than silicon. Its sect. 5.2.1 and Figs. 5.2, 5.3, 5.5-5.7 were not opened; Maszara and Rozgonyi
-  (1986) is not held.
+  energy criterion was tested with the damage energy placed at the collision site. Whether that explains
+  the thin high-dose layers is a conjecture (the default criterion uses the same sites and does better).
+- The dissertation prints e_d,max for silicon ions only (Fig. 5.3: 21.8 at 300 keV, about 24.7 at 150 keV, by
+  eye); for B, P, As it is computed here in a randomised lattice. No exponents for ions other than silicon.
+  Its sect. 5.2.1 and Figs. 5.2, 5.5, 5.7 were not opened; Maszara and Rozgonyi (1986) is not held.
+- Noticed while correcting: in a PERFECT crystal at 7 / 30 the damage energy of 120 keV arsenic is much
+  higher near the surface (147 eV per A in the first 30 A, about 100 in the next 300 A) than in a randomised
+  lattice (about 78 throughout); the totals agree (73 keV). Not examined further.
 - Julliard et al., SISPAD 2020 (HAL hal-03095123, PDF supplied by the user, read in full): carbon 30 / 60 keV
   near the threshold dose; amorphous layer 80 / 100 / 110 nm for cooling pressures 4 / 9 / 15 Torr; their
   simulator (Sentaurus KMC) calls a region amorphous above 1.5e22 point defects per cm^3. Carbon is not

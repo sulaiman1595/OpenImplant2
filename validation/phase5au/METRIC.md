@@ -59,3 +59,23 @@ the maximum; for silicon ions it rises, as in Fig. 5.4. No other run exists.
 - check_fig54.py: the position dependence for 300 keV silicon ions against values read by eye off Fig. 5.4.
 - addition.py: the criterion with ONE threshold for all depths (eq. 5.2 at the damage maximum), and the
   threshold each measured arsenic point would need. One seed.
+
+## CORRECTION after the first result (2026-11-16); the first result stays on record as v1_*.log
+A review found that the reference e_d,max (235.9 eV per A and ion for As 120 keV) was about twice what the
+comparison runs themselves gave (about 130). Two errors of this code's own choices, both in the text above:
+1. e_d was taken as the RAW nuclear energy transfer (tally T[1]). The dissertation's "damage energy" is the
+   transfer less what the recoils lose to electrons. Evidence: its Fig. 5.3 (opened only now) shows, for 300 keV
+   silicon ions, a maximum of 21.8 eV per A and ion at 0.335 um; this code gives 32.4 at 0.29 um with the raw
+   transfer and 21.9 at 0.32-0.35 um with the modified Kinchin-Pease damage energy (recovered from the defect
+   tally T[2]). e_d is now the damage energy.
+2. The reference runs were made in a PERFECT crystal (damage off), where the arsenic profile has its maximum
+   in the first bin at the surface (147 against about 80 eV per A in the body of the profile), while the
+   comparison runs, with damage, have none. The reference is now computed in a randomised lattice (the
+   code's stand-in for amorphous silicon): 7.245, 21.89, 35.90, 86.05 eV per A and ion for B 40, Si 300, P 40,
+   As 120 keV (the silicon value against the dissertation's 21.8).
+METRIC's statement that the dissertation does not print e_d,max is wrong for silicon ions (Fig. 5.3).
+Everything was rerun with the corrected quantity (thickness_ced.log, check_fig54.log, addition.log). The
+statements fixed beforehand are unchanged and are applied to the corrected runs; the first verdict
+(v1_thickness_ced.log: "worse", 0 against 2 of 13) is the same.
+The phosphorus test is Posselt's stated 280 nm, as written above, not the Tian damage profiles named in
+the plan shown to the user (those have the normalisation problem of Phase 5y).

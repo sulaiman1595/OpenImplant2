@@ -10,9 +10,9 @@ from openimplant import crystal as C
 out = open(os.path.join(here, 'check_fig54.log'), 'w', newline=chr(10))
 def log(s):
     print(s, flush=True); out.write(s + chr(10))
-r = C.implant_si('Si', 300, 1e15, tilt=7.0, twist=30.0, depth=10000.0, n_ions=25600, damage=False)
+r = C.implant_si('Si', 300, 1e15, tilt=7.0, twist=30.0, depth=10000.0, n_ions=25600, damage=False, sigma_vib=1.0, pmax=C.A_SI)      # randomised lattice
 dep = r.deposited_energy(); z = r.depth_grid / 1e4
-log('300 keV Si, 7/30, no damage: maximum of e_d at %.2f um (Fig. 5.4: minimum of e_c near 0.31 um)' % z[int(np.argmax(dep))])
+log('300 keV Si, 7/30, randomised lattice: maximum of the damage energy %.1f eV per A and ion at %.2f um (Fig. 5.3: 21.8 at 0.335 um), at the surface %.1f (Fig. 5.3: about 10 simulated, 7 measured)' % (dep.max() / r.dose * C.N_SI_CM3 * 1e-8, z[int(np.argmax(dep))], dep[0] / r.dose * C.N_SI_CM3 * 1e-8))
 FIG = {296.0: (84, 62, 50, 45, 50), 274.0: (43, 36, 33, 33, 36)}
 for T, want in FIG.items():
     d, ec = r.ced(T)

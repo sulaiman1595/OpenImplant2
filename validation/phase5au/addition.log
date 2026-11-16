@@ -1,15 +1,15 @@
 Arsenic, 7/30, 300 K: thickness (nm) with ONE threshold e_c(T) taken at the damage maximum; and the threshold each measured point would need
- 50 keV  1e14 RBS measured  29 nm | uniform threshold 33 eV/atom: no layer | threshold needed for the measured value: 17 eV/atom
- 50 keV  1e14 DR  measured  17 nm | uniform threshold 33 eV/atom: no layer | threshold needed for the measured value: 23 eV/atom
- 50 keV  5e14 RBS measured  57 nm | uniform threshold 33 eV/atom: 45.1 nm (-21 %) | threshold needed for the measured value: 12 eV/atom
- 50 keV  5e14 DR  measured  65 nm | uniform threshold 33 eV/atom: 45.1 nm (-31 %) | threshold needed for the measured value: 5 eV/atom
- 50 keV  2e15 DR  measured  84 nm | uniform threshold 33 eV/atom: 60.1 nm (-28 %) | threshold needed for the measured value: 1 eV/atom
- 50 keV  8e15 DR  measured  96 nm | uniform threshold 33 eV/atom: 71.2 nm (-26 %) | threshold needed for the measured value: 1 eV/atom
-180 keV  5e14 RBS measured 165 nm | uniform threshold 34 eV/atom: 146.5 nm (-11 %) | threshold needed for the measured value: 18 eV/atom
-180 keV  5e14 DR  measured 210 nm | uniform threshold 34 eV/atom: 146.5 nm (-30 %) | threshold needed for the measured value: 2 eV/atom
-180 keV  8e15 RBS measured 215 nm | uniform threshold 34 eV/atom: 212.0 nm (-1 %) F | threshold needed for the measured value: 28 eV/atom
- 15 keV  5e14 RBS measured  22 nm | uniform threshold 36 eV/atom: 15.6 nm (-29 %) | threshold needed for the measured value: 11 eV/atom
- 15 keV  5e14 DR  measured  28 nm | uniform threshold 36 eV/atom: 15.6 nm (-44 %) | threshold needed for the measured value: 2 eV/atom
- 15 keV  8e15 DR  measured  47 nm | uniform threshold 36 eV/atom: 28.1 nm (-40 %) | threshold needed for the measured value: 0 eV/atom
-100 keV  5e14 RBS measured 104 nm | uniform threshold 33 eV/atom: 84.8 nm (-18 %) | threshold needed for the measured value: 12 eV/atom
+ 50 keV  1e14 RBS measured  29 nm | uniform threshold 25 eV/atom: no layer | threshold needed for the measured value: 12 eV/atom
+ 50 keV  1e14 DR  measured  17 nm | uniform threshold 25 eV/atom: no layer | threshold needed for the measured value: 17 eV/atom
+ 50 keV  5e14 RBS measured  57 nm | uniform threshold 25 eV/atom: 45.0 nm (-21 %) | threshold needed for the measured value: 9 eV/atom
+ 50 keV  5e14 DR  measured  65 nm | uniform threshold 25 eV/atom: 45.0 nm (-31 %) | threshold needed for the measured value: 4 eV/atom
+ 50 keV  2e15 DR  measured  84 nm | uniform threshold 25 eV/atom: 60.2 nm (-28 %) | threshold needed for the measured value: 1 eV/atom
+ 50 keV  8e15 DR  measured  96 nm | uniform threshold 25 eV/atom: 71.3 nm (-26 %) | threshold needed for the measured value: 0 eV/atom
+180 keV  5e14 RBS measured 165 nm | uniform threshold 26 eV/atom: 144.0 nm (-13 %) | threshold needed for the measured value: 13 eV/atom
+180 keV  5e14 DR  measured 210 nm | uniform threshold 26 eV/atom: 144.0 nm (-31 %) | threshold needed for the measured value: 2 eV/atom
+180 keV  8e15 RBS measured 215 nm | uniform threshold 26 eV/atom: 211.2 nm (-2 %) F | threshold needed for the measured value: 21 eV/atom
+ 15 keV  5e14 RBS measured  22 nm | uniform threshold 26 eV/atom: 16.2 nm (-26 %) | threshold needed for the measured value: 8 eV/atom
+ 15 keV  5e14 DR  measured  28 nm | uniform threshold 26 eV/atom: 16.2 nm (-42 %) | threshold needed for the measured value: 2 eV/atom
+ 15 keV  8e15 DR  measured  47 nm | uniform threshold 26 eV/atom: 28.5 nm (-39 %) | threshold needed for the measured value: 0 eV/atom
+100 keV  5e14 RBS measured 104 nm | uniform threshold 25 eV/atom: 83.7 nm (-20 %) | threshold needed for the measured value: 9 eV/atom
 uniform threshold: fitted 1 of 13 points

@@ -47,9 +47,11 @@ SOURCES_SEARCH_LOG.md (Julliard et al. SISPAD 2020 on amorphous-layer formation 
 
 ## Energy criterion for amorphous layers (Phase 5au, the user's go; scope B, Si, P, As; option only)
 Built (amorphous_layers(criterion='energy'), Bohmayr chapter 5) and tested: WORSE than the default (arsenic 0 of 13
-points against 2 of 13; 18-63 % too thin; phosphorus 39-47 % too thin). Kept as an opt-in option, advised against.
-If taken up again: the fair test needs a kernel tally of where recoils deposit their energy (cascades on); and the
-published position dependence caps the layer whatever the dose. Decision 3 (default criterion) is unchanged.
+points against 2 of 13; 10-54 % too thin; phosphorus 24-29 % too thin). Kept as an opt-in option, advised against.
+A first run had two wrong choices (raw nuclear transfer; perfect-crystal reference), corrected after review; the
+code now reproduces the dissertation's damage-energy figure for silicon. The published position dependence stops
+the layer growing with dose. Conjecture only: recoil energy left at the collision site. LESSON: open a source's
+own figures of the quantity being coded BEFORE fixing the metric. Decision 3 (default criterion) is unchanged.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:

@@ -1,0 +1,5 @@
+e_d,max at the reference energies (eV per A and ion); 7/30, bare, no damage, 25,600 ions, 3 seeds
+   B  (Z1 =  5)    40 keV, crystal  4000 A (bins of  40 A): 10.1149 +- 0.1894
+   Si (Z1 = 14)   300 keV, crystal 10000 A (bins of 100 A): 32.2240 +- 0.1010
+   P  (Z1 = 15)    40 keV, crystal  2000 A (bins of  20 A): 86.2980 +- 0.7007
+   As (Z1 = 33)   120 keV, crystal  3000 A (bins of  30 A): 235.8801 +- 1.5229

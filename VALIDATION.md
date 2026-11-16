@@ -2892,47 +2892,55 @@ Branch phase5au-energy-criterion; METRIC.md committed with the code before the c
 scope (B, Si, P, As as published) and that nothing becomes a default. New: result.amorphous_layers(criterion=
 'energy'), result.ced(), result.deposited_energy(); no kernel change. Regression: 86 tests (one new); gate4
 identical to the reference log; three cached runs bit for bit.
-Coding check: eq. 5.2 with the silicon numbers gives 12.0, 16.6, 33.8, 45.7 eV per atom at 82, 197, 274, 296 K
-(Fig. 5.4 of the dissertation: about 12, 16, 33, 45).
+CORRECTION (METRIC.md): the first run used the raw nuclear energy transfer and a reference made in a perfect
+crystal; both were wrong choices of this code, found in review. The numbers below are from the corrected
+runs (damage energy; reference in a randomised lattice); the first ones are kept in v1_*.log. The verdict
+is the same in both.
+Coding checks against the dissertation's figures (silicon ions):
+- damage energy for 300 keV: maximum 21.8-21.9 eV per A and ion at 0.32-0.35 um (Fig. 5.3: 21.8 at 0.335 um);
+  at the surface 11.1 (Fig. 5.3: about 10 simulated, 7 measured);
+- threshold at the maximum: 12.0, 16.6, 33.8, 45.7 eV per atom at 82, 197, 274, 296 K (Fig. 5.4: about 12, 16, 33, 45);
+- threshold against depth at 296 K: 72, 55, 49, 46, 50 at 0.02, 0.10, 0.20, 0.31, 0.43 um (figure: about 84, 62, 50,
+  45, 50); at 274 K: 39, 35, 34, 34, 34 (figure: 43, 36, 33, 33, 36). Within 15 % at the surface, 5 % elsewhere.
 RESULT, arsenic (Tian's 13 measured thicknesses; same runs for both criteria; 3 seeds, spread 0.0-1.7 nm):
 | energy, dose | measured RBS / refl. | default criterion (0.2 N_Si) | energy criterion, 300 K | at 280 / 320 K |
 |---|---|---|---|---|
-| 50 keV, 1e14 | 29 / 17 nm | 47.9 | no layer (26 eV per atom deposited, threshold 32) | none |
-| 50 keV, 5e14 | 57 / 65 | 64.1 | 41.1 | 44.4 / 37.1 |
-| 50 keV, 2e15 | - / 84 | 74.8 | 45.9 | 49.0 / 43.4 |
-| 50 keV, 8e15 | - / 96 | 83.7 | 49.3 | 50.3 / 45.1 |
-| 180 keV, 5e14 | 165 / 210 | 193.6 | 135.9 | 145.1 / 125.8 |
-| 180 keV, 8e15 | 215 / - | 239.9 | 154.4 | 164.1 / 147.7 |
-| 15 keV, 5e14 | 22 / 28 | 25.0 | 13.6 | 15.4 / 11.5 |
-| 15 keV, 8e15 | - / 47 | 34.1 | 17.4 | 19.4 / 16.7 |
-| 100 keV, 5e14 | 104 / - | 115.2 | 77.6 | 83.3 / 71.6 |
+| 50 keV, 1e14 | 29 / 17 nm | 47.9 | no layer (18 eV per atom deposited, threshold 21) | none |
+| 50 keV, 5e14 | 57 / 65 | 64.1 | 46.6 | 49.0 / 43.9 |
+| 50 keV, 2e15 | - / 84 | 74.8 | 53.6 | 56.5 / 51.6 |
+| 50 keV, 8e15 | - / 96 | 83.7 | 56.1 | 59.1 / 54.3 |
+| 180 keV, 5e14 | 165 / 210 | 193.6 | 148.0 | 154.2 / 140.5 |
+| 180 keV, 8e15 | 215 / - | 239.9 | 174.6 | 177.1 / 165.9 |
+| 15 keV, 5e14 | 22 / 28 | 25.0 | 16.8 | 17.9 / 15.5 |
+| 15 keV, 8e15 | - / 47 | 34.1 | 21.8 | 22.1 / 19.9 |
+| 100 keV, 5e14 | 104 / - | 115.2 | 86.1 | 90.1 / 81.5 |
 Fitted (10 % or the reading uncertainty): default criterion 0 of 6 RBS and 2 of 7 reflectometry points
-(largest deviation +182 %, at 1e14); energy criterion 0 of 6 and 0 of 7 (18-63 % too thin; no layer at 1e14).
+(largest deviation +182 %, at 1e14; -27 % at 15 keV, 8e15; otherwise within 17 %); energy criterion 0 of 6 and
+0 of 7 (10-54 % too thin; no layer at 1e14; the 180 keV, 5e14 RBS point misses by a hair: -10.3 %).
 ARSENIC VERDICT fixed beforehand: the energy criterion does WORSE (0 against 2 of 13 points).
 Phosphorus 140 keV (Posselt 2003: about 280 nm): default criterion 287-305 nm (fits, all four rows); energy
-criterion 148-171 nm (39-47 % too thin).
-ADDITIONS after the result:
-- check_fig54.py, 300 keV silicon ions: the maximum of the deposited energy lies at 0.29 um (figure: 0.31),
-  and e_c there is 46 eV per atom (figure 45); but towards the surface this code gives e_c 52 where the
-  figure has about 84 (at 0.02 um; e_d is 0.70 of its maximum there), and 59 against about 50 at 0.43 um.
-  So the threshold at the maximum is reproduced, its variation with depth only roughly: this code's
-  deposited-energy profile is flatter towards the surface than the dissertation's.
-- addition.py, ONE threshold for all depths (33-36 eV per atom for arsenic at 300 K): fits 1 of 13 points,
-  still 11-44 % too thin. The threshold each measured point would need ranges from 28 eV per atom down to
-  about 1 (the high-dose points): no single energy threshold serves them.
+criterion 200-213 nm (24-29 % too thin).
+ADDITION after the result (addition.py), ONE threshold for all depths (25-26 eV per atom for arsenic at
+300 K): fits 1 of 13 points, 2-42 % too thin. The threshold each measured point would need ranges from 21 eV
+per atom down to below 1 (the high-dose points); the two 1e14 points need 12-17, between the model's low-
+temperature value (12) and its room-temperature value (21).
 What the numbers show:
-- The published energy criterion, as coded here, is NOT an improvement: layers come out 18-63 % too thin
-  for arsenic and 39-47 % for phosphorus, where the default defect criterion is within 17 % at 5e14 and
-  above. It stays in the code as an opt-in option that the documents advise against.
-- Two reasons can be named. (1) The position dependence (eqs. 5.3, 5.4) forbids amorphisation at any dose
-  where the deposited energy is below a fixed fraction of its maximum (about a tenth for arsenic at room
-  temperature), so the layer cannot grow with dose as the measured ones do; the model was built from
-  threshold-dose data of silicon ions. (2) This code deposits the nuclear energy where the ion transfers
-  it: recoils are not followed in implant_si, so nothing reaches the depths where the measured high-dose
-  interfaces lie (the needed threshold there is about 1 eV per atom). The second is a limit of this
-  implementation, not of the criterion: a fair test needs the recoil energy transported (the kernel can
-  follow recoils, but has no tally of where they deposit energy).
-- Temperature matters as the model says: 20 K change the arsenic thickness by 3-10 nm. Julliard et al.
+- The published energy criterion, coded and checked against the dissertation's own figures, is NOT an
+  improvement on the measured thicknesses held: 10-54 % too thin for arsenic and 24-29 % for phosphorus,
+  where the default defect criterion is within 17 % at most points from 5e14 up. It stays in the code as
+  an opt-in option that the documents advise against.
+- One reason can be named from the equations: the position dependence (eqs. 5.3, 5.4) forbids
+  amorphisation at any dose where the damage energy is below a fixed fraction of its maximum, so the
+  layer stops growing with dose while the measured ones keep growing (50 keV: 57 / 65 -> 84 -> 96 nm from 5e14
+  to 8e15; the criterion gives 47 -> 54 -> 56). The model was built from threshold-dose data of silicon ions.
+- Even one threshold for all depths leaves the high-dose layers 26-39 % too thin: where those measured
+  interfaces lie, this code has deposited almost no damage energy. A CONJECTURE for why: recoils are not
+  followed in implant_si, so their energy stays at the collision site. Against it as the whole story:
+  the default criterion uses defects generated at the same sites and is within 13 % at 50 keV, 8e15.
+  Not tested.
+- Near the threshold dose (1e14) the criterion gives no layer where one was measured: the deposited
+  18 eV per atom is below the room-temperature threshold of 21 and above the low-temperature 12.
+- Temperature matters as the model says: 20 K change the arsenic thickness by 3-8 nm. Julliard et al.
   (SISPAD 2020, HAL; carbon 60 keV, 1.5e15: 80 / 100 / 110 nm by TEM for three wafer-cooling pressures)
   measured an effect of that kind near the threshold dose.
 - For the user's open decision 3: an energy criterion does not, at this stage, do better than the

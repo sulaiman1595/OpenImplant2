@@ -512,7 +512,11 @@ def simulate_si(ion, energy_kev, tilt=0.0, twist=0.0, n_ions=2000, thickness=1.0
 # (amorphous_layers(criterion='energy')).  W. Bohmayr, dissertation TU Wien 1995, chapter 5 (text, eqs. 5.1-5.5 and
 # Tables 5.1, 5.2 read; https://www.iue.tuwien.ac.at/phd/bohmayr/node94.html ff.), after Maszara and Rozgonyi:
 #   a depth is amorphous when  dose x e_d(z) >= e_c(z, T)                                          (eq. 5.1)
-#   e_d(z): nuclear energy transferred by the ions per atom and unit dose (the kernel's tally T[1])
+#   e_d(z): DAMAGE energy per atom and unit dose: the nuclear energy transferred by the ions less what the recoils
+#           lose to electrons (the modified Kinchin-Pease nu), recovered from the kernel's defect tally T[2] =
+#           0.8 nu / (2 E_d) (a recoil between E_d and 2.5 E_d counts as one pair = 2.5 E_d).  With this definition the
+#           code reproduces the dissertation's Fig. 5.3 (300 keV Si: 21.9 eV/A at 0.32 um; figure 21.8 at 0.335);
+#           the raw nuclear transfer T[1] does not (32.4 at 0.29 um) and was the first, wrong, choice of Phase 5au
 #   e_c(z, T) = e_c0 (1 - exp(E_act(z) (T - T_inf(z)) / (2 k T T_inf(z))))^-2,  e_c0 = 12 eV/atom  (eq. 5.2)
 #   T_inf(z) = T_inf,max (e_d(z) / e_d,max)^e_T ;  E_act(z) = E_act,min (e_d,max / e_d(z))^e_E     (eqs. 5.3, 5.4)
 #   at another ion energy T_inf,max scales with (e_d,max / e_d,max at the reference energy)^e_T    (eq. 5.5)
@@ -524,9 +528,9 @@ CED_TABLE = {5: (40.0, 0.077, 305.0), 14: (300.0, 0.120, 426.0), 15: (40.0, 0.09
 CED_EE, CED_ET = 0.63, 0.31
 K_BOLTZMANN_EV = 8.617333e-5
 # e_d,max at the reference energies, eV per A and ion, computed with THIS code (validation/phase5au/reference.py:
-# 7 / 30, bare surface, no damage, default stopping, 25,600 ions): a choice of this code, needed by eq. 5.5
-# because the dissertation's own values are not printed.
-CED_EDMAX_REF = {5: 10.11, 14: 32.22, 15: 86.30, 33: 235.9}       # validation/phase5au/reference.log (+- 0.2, 0.1, 0.7, 1.5)
+# 7 / 30, bare surface, randomised lattice, default stopping, 25,600 ions): a choice of this code, needed by eq. 5.5
+# because the dissertation prints them for silicon ions only (Fig. 5.3).
+CED_EDMAX_REF = {5: 7.245, 14: 21.89, 15: 35.90, 33: 86.05}       # validation/phase5au/reference.log (+- 0.02, 0.05, 0.04, 0.5)
 
 
 def ced_threshold(ed_rel, e_act_min, t_inf_max, temperature):
@@ -560,9 +564,10 @@ class ImplantSiResult(object):
         return _concentration(self.FIN, interleaved(len(self.FIN), nb), edges, self.dose)
 
     def deposited_energy(self):
-        """nuclear energy transferred by the ions, eV per atom, on the 100 depth bins (dose x e_d(z))"""
-        t1 = np.asarray(self.T)[:, 1, :].sum(axis=0)                     # eV per bin, all simulated ions
-        return t1 / self.n_ions / (self.binw * 1e-8) * self.dose / N_SI_CM3
+        """damage energy (nuclear transfer less the recoils' electronic losses), eV per atom, on the 100 depth
+        bins: dose x e_d(z); from the Kinchin-Pease tally, see the note at CED_TABLE"""
+        nu = np.asarray(self.T)[:, 2, :].sum(axis=0) * (2.0 * self.e_displacement / 0.8)      # eV per bin, all ions
+        return nu / self.n_ions / (self.binw * 1e-8) * self.dose / N_SI_CM3
 
     def ced(self, temperature=None):
         """(deposited energy, threshold e_c) in eV per atom on the depth bins: the CED criterion (see CED_TABLE)"""
@@ -843,7 +848,7 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
         extra = dict(frenkel_own=own, frenkel_prior=C0, prior_rule=prior_rule)
     if molecule is not None:
         extra.update(molecule)
-    extra.update(z1=int(z1), energy_kev=float(energy_kev), temperature=float(st.info['temperature_K']))
+    extra.update(z1=int(z1), energy_kev=float(energy_kev), temperature=float(st.info['temperature_K']), e_displacement=15.0)
     return ImplantSiResult(FIN=FINALL, T=np.concatenate(Ts), S=np.concatenate(Ss), dose=float(dose), n_ions=n,
                            oxide=float(oxide), binw=binw, depth_grid=oxide + binw * (np.arange(100) + 0.5),
                            frenkel=C, generated=gen, history=hist, info=st.info, f_rec=f_rec, n_sat=n_sat,

@@ -485,7 +485,9 @@ def test_ced_energy_criterion():
     old = r.amorphous_layers()
     assert old == r.amorphous_layers(criterion='defects')                        # the default is unchanged
     dep, thr = r.ced()
-    assert abs(dep.sum() * r.binw * 1e-8 * C.N_SI_CM3 / r.dose - np.asarray(r.T)[:, 1, :].sum() / r.n_ions) < 1e-6 * dep.sum() * r.binw
+    tot = dep.sum() * r.binw * 1e-8 * C.N_SI_CM3 / r.dose                     # damage energy per ion, eV
+    assert abs(tot - np.asarray(r.T)[:, 2, :].sum() / r.n_ions * 37.5) < 1e-6 * tot
+    assert 0.5 * 120e3 < tot < 0.75 * 120e3                                      # less than the nuclear transfer (about 106 keV)
     lay = r.amorphous_layers(criterion='energy')
     assert len(lay) == 1 and 800 < lay[0][1] < 1300
     assert r.amorphous_layers(criterion='energy', temperature=700.0) == []      # hot wafer: no layer

@@ -680,8 +680,11 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 ### Phase 5au - amorphous layers from deposited energy (branch phase5au-energy-criterion)
 - Opt-in: result.amorphous_layers(criterion='energy') (Bohmayr chapter 5; B, Si, P, As); 86 tests; default
   path bit for bit; no kernel change.
+- Corrected after review (the first run used the raw nuclear transfer and a perfect-crystal reference;
+  now the damage energy and a randomised-lattice reference, which reproduce the dissertation's Fig. 5.3:
+  21.9 against 21.8 eV per A for 300 keV silicon). The verdict did not change.
 - Against the measured thicknesses it does WORSE than the default: arsenic 0 of 13 points (default 2 of 13),
-  18-63 % too thin; phosphorus 140 keV 39-47 % too thin (default fits).
-- Reasons named: the published position dependence caps the layer whatever the dose; and this code
-  deposits recoil energy at the collision site (no transport), which a fair test would need.
+  10-54 % too thin, no layer at 1e14; phosphorus 140 keV 24-29 % too thin (default fits).
+- Reason from the equations: the published position dependence stops the layer growing with dose.
+  Conjecture, not tested: recoil energy is left at the collision site in this code.
 - Not recommended for use; decision 3 unchanged.

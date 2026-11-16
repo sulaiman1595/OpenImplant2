@@ -91,8 +91,8 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5au; presets: bo
 ## Amorphous-layer thickness by the opt-in energy criterion (Phase 5au)
 | Data | Setting | Result | Where |
 |---|---|---|---|
-| As 15-180 keV, 1e14-8e15 (Tian Fig. 3, 13 points) | criterion='energy', 300 K | 18-63 % too thin, no layer at 1e14; 0 of 13 fitted (default criterion: 2 of 13, within 17 % from 5e14 up) | Phase 5au |
-| P 140 keV, about 5e15 (Posselt 2003: 280 nm) | criterion='energy' | 148-171 nm, 39-47 % too thin (default: 287-305 nm, fits) | Phase 5au |
+| As 15-180 keV, 1e14-8e15 (Tian Fig. 3, 13 points) | criterion='energy', 300 K | 10-54 % too thin, no layer at 1e14; 0 of 13 fitted (default criterion: 2 of 13, within 17 % at most points from 5e14 up) | Phase 5au |
+| P 140 keV, about 5e15 (Posselt 2003: 280 nm) | criterion='energy' | 200-213 nm, 24-29 % too thin (default: 287-305 nm, fits) | Phase 5au |
 
 ## Tilt angle 0-60 deg, junction depth at 1e18 (Claudio 2004; Phase 5at)
 | Data | Setting | Result | Where |
