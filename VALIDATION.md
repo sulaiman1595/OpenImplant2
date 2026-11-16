@@ -2976,11 +2976,28 @@ What the scan shows:
 - Damage (12 nm at twist 0) and lattice vibration (10-20 nm) are the only quantities that move the
   result by a third of what is missing; beam divergence up to 2 deg and the two transport options do
   nothing.
-- So the missing 30-50 nm are not a setting. The code gives too little channeling of scattered-in ions
-  for 10 keV boron, by the same sign as the known low-energy weakness (boron 15-17 keV on <100>, 6-14 %
-  too shallow; Phases 5k-5o). Candidates NOT tested here, each needing its own source: the
-  interatomic potential at low energy (ZBL universal against a pair-specific Si-B potential), the
-  simultaneous-collision treatment, the electronic stopping of slow channeled boron below the range
-  the preset was fitted for (17-150 keV).
-- Unknowns of the data remain (twist, oxide), but no value of them tried here brings agreement.
+- So the missing 30-50 nm are not a setting of this code (changes C to F were run at tilt 15 only; the oxide
+  was varied in Phase 5at, 0 and 15 A, not here).
+ADDITION after the result: the measured data sets compared with each other at C / dose = 2000 per cm:
+| data | depth at C / dose = 2000 per cm | maximum C / dose | this code |
+|---|---|---|---|
+| Bohmayr, B 10 keV, 5e13, 7 / 22, bare, crystalline | 128 nm | 2.0e5 per cm | +2 % (default), +6 % (preset) at that level |
+| Bohmayr, BF2 40 keV (boron at 9 keV), 5e13, 7 / 63, 10 nm oxide | 145 nm | 1.9e5 | boron alone, preset: -1 % |
+| Claudio, B 10 keV, 5e14, amorphised wafers, 0-30 deg | 95-90 nm | 2.1e5 | +3 to +4 % |
+| Claudio, B 10 keV, 5e14, crystalline, 15 deg | 177 nm | 1.1e5 | -21 to -31 % |
+| Claudio, B 10 keV, 5e14, crystalline, 30 deg | 157 nm | 1.4e5 | -11 to -25 % |
+- The two crystalline data sets disagree with each other by about the size of the gap, and in the
+  direction opposite to what tilt and dose should do: Claudio's wafers at 15 and 30 deg, at ten times
+  the dose, are 30-50 nm DEEPER than Bohmayr's at 7 deg and have half its maximum, i.e. far more of the
+  boron is channeled. Bohmayr's crystalline profile at 7 deg has the same maximum as Claudio's
+  amorphised wafers.
+- This code agrees with Bohmayr's 7 deg profiles (within 6 % at this level; 13-30 % too deep at the
+  upper levels against the SIMS curve digitised, a second SIMS curve lying deeper) and not with Claudio's
+  15-30 deg ones. Each thesis's own simulator follows its own measurement.
+- So this is NOT shown to be a general weakness of the code for low-energy boron. Other results at
+  these energies: on axis at 10 keV -2 % (Phase 5at); Tian's 15 keV within 2-5 % (Phase 5p); 15-17 keV on
+  <100> 6-14 % too shallow (Phases 5k-5o). What is established: Claudio's crystalline junction depths at
+  15 and 30 deg are not reproduced, no option of the code closes the gap, and they are also at odds
+  with another measurement. Unknown for Claudio's wafers: twist, oxide, beam divergence and scan mode
+  of the implanter; unknown for both: who is right.
 No code change; nothing adopted.

@@ -545,8 +545,8 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   in this code's dose model, so no comparison was run.
 
 ## Phase 5av (2026-11-16)
-- Boron below about 17 keV: this code channels too little (10 keV at 15-30 deg tilt: junction 20-30 % too
-  shallow; 15-17 keV on axis 6-14 %). Not explained by any option of the code. To examine, each with a
-  source: a pair-specific Si-B potential (the IMSIL manual says tables of pair-specific potentials are
-  shipped with IMSIL; none is held), the treatment of simultaneous collisions at low energy, and the
-  channel stopping below 17 keV (the preset's parameters were fitted at 17-150 keV).
+- Boron 10 keV in crystalline silicon: two measurements disagree. Claudio (5e14, 15 and 30 deg): junction at
+  177 and 157 nm, maximum half that of amorphised wafers; Bohmayr (5e13, 7 deg): 128 nm at the same
+  concentration per dose, maximum as on amorphised wafers. This code matches the second and not the
+  first, with no option closing the gap. Would be settled by the implant geometry of Claudio's wafers
+  (twist, oxide, scan mode) or by a third measurement of boron at 10-15 deg tilt and about 10 keV.

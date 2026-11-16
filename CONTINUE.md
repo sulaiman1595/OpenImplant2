@@ -155,9 +155,10 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
    (100) Si: on axis -2 %, 45 / 60 deg within 7 % (not along <110>), 15 / 30 deg 11-31 % too shallow even without
    damage; the thesis's own simulator (SSUPREM4) matches the measurement there, so it leans towards too little
    channeling in THIS code at intermediate tilts for 10 keV boron. Diagnosed in Phase 5av (45 runs, one change
-   each): no option closes the gap (119-164 nm against 177); only damage and lattice vibration move it at all.
-   Untested candidates, each needing a source: pair-specific Si-B potential, simultaneous collisions at low
-   energy, channel stopping below 17 keV. Left in the
+   each): no option closes the gap (119-164 nm against 177). BUT at equal concentration per dose Bohmayr's 10 keV
+   profile at 7 deg (128 nm; matched within 6 %) disagrees with Claudio's 15-30 deg wafers by the size of the gap:
+   two measurements at odds, not a shown weakness of the code. Needs Claudio's implant geometry or a third
+   measurement. Left in the
    thesis: the profile figures (not digitised), antimony in crystalline Si (no damage numbers). Left from that
    dissertation: the amorphisation chapter (energy-density criterion, Maszara's data; decision 3),
    not read in full; BF2 40 keV (needs molecular ions in the crystal engine).

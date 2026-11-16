@@ -30,3 +30,9 @@ missing 30-50 nm at all.
 Known (Phase 5at): 15 deg: twist 0: 140 nm, 22.5: 127, 45: 123; without damage 154, 120, 120; 30 deg: 132, 121, 126;
 without damage 137, 113, 114. 45 deg at twist 45 (the [110] axis): 281 nm. Amorphous engine at 15 deg: 97 nm.
 No run of this phase exists.
+
+## Addition after the result was seen (2026-11-16)
+The measured data sets for boron near 10 keV compared with EACH OTHER at equal concentration per dose
+(Claudio's X_j is C = 1e18 at 5e14, i.e. C / dose = 2000 per cm; in Bohmayr's 5e13 curves that is the 1e17
+level, already in validation/phase5ap/compare_bohmayr.log and phase5ar/compare_bf2.log). Scope of the scan:
+changes C to F were run at tilt 15 only; the oxide was not varied here (0 and 15 A in Phase 5at).
