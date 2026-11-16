@@ -600,4 +600,4 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   defaults unchanged (83 tests; gate4 and cached runs identical; the presets reproduce the validated
   runs bit for bit). README.md has the table of recommended settings and their limits.
 - Decisions 1 and 2 of CONTINUE.md are closed by this (no default was changed). Decision 3
-  (amorphisation criterion) is left as it is, on the user's agreement with that recommendation.
+  (amorphisation criterion) is unchanged and still the user's.

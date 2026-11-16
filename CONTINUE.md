@@ -7,14 +7,16 @@ one-page table of what fits what (for the user): keep it in step with VALIDATION
 
 Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5an (2026-11-16).
 
-## DECISIONS (all answered on 2026-11-16; nothing is waiting)
+## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
   opt-in presets and unchanged defaults. Done in Phase 5an: preset='phosphorus_imsil' (IMSIL stopping,
   f_rec 0.8, N_sat = N_Si, rho_dechannel = 2 N_Si) and preset='arsenic_weak' (default stopping,
   rho_dechannel = 2 N_Si); 'boron_imsil' as before. README.md: table of what each was checked against.
-- Decision 3 (amorphisation criterion 0.2 N_Si): left as it is (RBS and reflectometry disagree).
+- Decision 3 (amorphisation criterion 0.2 N_Si; Tian's arsenic RBS thicknesses want about 0.4, or
+  f_rec about 0.9; Phases 5y / 5z): NOT decided by the user. Recommendation given to him: leave it,
+  because RBS and reflectometry disagree. Unchanged until he says otherwise.
 - The unverified arsenic table reading of Phase 5al is NOT in any preset (not confirmed in 5am).
-- Agreed plan for what is left: (i) read the arsenic values off the Hobler-Murthy figures (next
+- Plan proposed to the user for what is left (he answered yes to the presets only): (i) read the arsenic values off the Hobler-Murthy figures (next
   step 0 (b) below), (ii) then close the validation phase with the settings page (README.md has it).
 The evidence table behind decision 2, kept for reference:
    What each data set says (default rule against the five times weaker one, rho_dechannel = 2 N_Si):
