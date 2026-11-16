@@ -75,3 +75,17 @@ Phase 5n (lowest dose; P1 fits panels a and d without oxide, +13 % at one level 
 overlays have been looked at, including the paper's IMSIL staircases. SIMS reference values from the
 digitiser log: panel c merged tail 1e18 at 1835 A, 3e17 at 2510 A. No simulation of this project has
 been compared with the higher-dose curves. Expected outcome: not known.
+
+## Addendum after the preconditions (2026-11-17, before compare_doses.py was run)
+predisclosure.log: with 50 dose steps the high-dose tail is NOT converged (D1, 1.5e15: ratio at 1e18
+0.79 with 50 steps, 0.54 with 200, 0.51 with 400). By the rule as written 200 steps would be used (it
+"agrees" with 400 only through the 2-sigma clause, the jackknife error of one level being large).
+Two changes, both on the side of numerical accuracy, both made before the comparison script was run:
+- 400 dose steps for all runs (checked against 800 steps, steps800.log: D0, D1, D3 agree within 2 %
+  at every level that has enough ions);
+- 204,800 ions per run instead of 51,200: at 1.5e15 the 3e17 level has only 11-52 ions beyond it with
+  51,200 ions (it sits at the 20-ion limit), and the deepest crossing is then noisy.
+Disclosure: the SIMS ratios were known from the digitiser when the step-check numbers were looked at
+(e.g. panel c, 1.5e15: 0.52 / 0.68 / 0.93 at 3e18 / 1e18 / 3e17), so the direction of the outcome for
+D0, D1 and D3 without oxide was visible before the formal comparison. Levels, tolerance, candidates,
+rows and the rule are unchanged.

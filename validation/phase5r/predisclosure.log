@@ -1,0 +1,44 @@
+1. De-channeling probability against dose (P 25 keV, [100], oxide 0, P1 stopping; generation profile of a
+   damage-free run of 12,800 ions; C = N_sat (1 - exp(-f_rec G / N_sat)); PD = min(2 C / rho, 1))
+   generated pairs per ion: 247; peak of the generation profile at 40 A: 2.08e+07 cm^-3 per (ion cm^-2)
+   at the damage peak (40 A):
+   dose            D0      D1      D2      D3
+   1.5e+13      0.031   0.025   0.010   0.005
+   5.0e+13      0.102   0.083   0.033   0.017
+   1.5e+14      0.289   0.244   0.098   0.049
+   5.0e+14      0.812   0.768   0.307   0.154
+   1.5e+15      1.000   1.000   0.788   0.394
+   at 1000 A (1000 A):
+   dose            D0      D1      D2      D3
+   1.5e+13      0.016   0.013   0.005   0.003
+   5.0e+13      0.052   0.042   0.017   0.008
+   1.5e+14      0.151   0.124   0.050   0.025
+   5.0e+14      0.461   0.402   0.161   0.081
+   1.5e+15      1.000   1.000   0.445   0.223
+   at 2000 A (1960 A):
+   dose            D0      D1      D2      D3
+   1.5e+13      0.007   0.006   0.002   0.001
+   5.0e+13      0.023   0.019   0.008   0.004
+   1.5e+14      0.069   0.056   0.022   0.011
+   5.0e+14      0.222   0.185   0.074   0.037
+   1.5e+15      0.595   0.534   0.214   0.107
+
+2. Dose steps (panel c, 1.5e15, oxide 0): ratio to the own lowest-dose 1e17 depth, 51200 ions
+   run c high D1 ox0  b50: 2 s
+   run c low  D1 ox0  b50: 3 s
+   D1   50 steps: d_ref 2740 A; 3e+19: 0.282 +- 0.002  1e+19: 0.324 +- 0.003  3e+18: 0.414 +- 0.008  1e+18: 0.790 +- 0.013  3e+17: 1.101 +- 0.023
+   run c high D1 ox0  b200: 5 s
+   run c low  D1 ox0  b200: 11 s
+   D1  200 steps: d_ref 2726 A; 3e+19: 0.281 +- 0.002  1e+19: 0.322 +- 0.002  3e+18: 0.390 +- 0.009  1e+18: 0.540 +- 0.018  3e+17: 0.876 +- 0.451   | against the previous step number: DIFFERS (3e+18 -5.8 %, 3e+17 -20.4 %)
+   run c high D1 ox0  b400: 10 s
+   run c low  D1 ox0  b400: 20 s
+   D1  400 steps: d_ref 2730 A; 3e+19: 0.282 +- 0.002  1e+19: 0.322 +- 0.002  3e+18: 0.377 +- 0.006  1e+18: 0.510 +- 0.059  3e+17: 0.802 +- 0.016   | against the previous step number: AGREES (3e+18 -3.4 %, 3e+17 -8.5 %)
+   run c high D3 ox0  b50: 2 s
+   run c low  D3 ox0  b50: 4 s
+   D3   50 steps: d_ref 3002 A; 3e+19: 0.292 +- 0.002  1e+19: 0.390 +- 0.005  3e+18: 0.580 +- 0.015  1e+18: 0.886 +- 0.057  3e+17: 1.070 +- 0.012
+   run c high D3 ox0  b200: 6 s
+   run c low  D3 ox0  b200: 13 s
+   D3  200 steps: d_ref 2998 A; 3e+19: 0.291 +- 0.002  1e+19: 0.376 +- 0.006  3e+18: 0.582 +- 0.033  1e+18: 0.820 +- 0.008  3e+17: 1.058 +- 0.008   | against the previous step number: AGREES (3e+18 +0.4 %, 3e+17 -1.1 %)
+   run c high D3 ox0  b400: 11 s
+   run c low  D3 ox0  b400: 24 s
+   D3  400 steps: d_ref 2996 A; 3e+19: 0.290 +- 0.002  1e+19: 0.380 +- 0.006  3e+18: 0.620 +- 0.055  1e+18: 0.810 +- 0.013  3e+17: 1.025 +- 0.029   | against the previous step number: AGREES (3e+18 +6.5 %, 3e+17 -3.0 %)
