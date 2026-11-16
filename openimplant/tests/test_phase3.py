@@ -519,3 +519,23 @@ def test_cone_divergence_directions():
     assert np.array_equal(g0, beam_directions(1000, 7.0, 30.0, 0.5, (3, 4), 'gaussian'))
     with pytest.raises(ValueError):
         beam_directions(10, 0.0, 0.0, 0.5, (1, 1), 'box')
+
+
+def test_command_line_seed_and_sequence(tmp_path):
+    """Phase 5bf: --seed and --prior-damage / --prior-rule give exactly what the Python calls give."""
+    import json
+    from openimplant.__main__ import main
+    a, b = str(tmp_path / 'a'), str(tmp_path / 'b')
+    main(['crystal', 'B', '35', '5e15', '--depth', '6000', '--tilt', '0', '--twist', '0', '--oxide', '5', '-n', '800', '--steps', '10', '--preset', 'boron_imsil', '-o', a])
+    main(['crystal', 'As', '50', '1e13', '--depth', '6000', '--tilt', '0', '--twist', '0', '--oxide', '5', '-n', '800', '--steps', '10', '--preset', 'arsenic_weak',
+          '--seed', '1', '2', '--prior-damage', a, '--prior-rule', 'continue', '-o', b])
+    kw = dict(tilt=0, twist=0, depth=6000, oxide=5, n_ions=800, n_batches=10)
+    first = C.implant_si('B', 35, 5e15, preset='boron_imsil', **kw)
+    second = C.implant_si('As', 50, 1e13, preset='arsenic_weak', seed=(1, 2), prior_damage=first, prior_rule='continue', **kw)
+    assert np.array_equal(np.load(a + '/damage.npz')['frenkel'], first.frenkel)
+    assert np.array_equal(np.load(b + '/damage.npz')['frenkel'], second.frenkel)
+    s = json.load(open(b + '/summary.json'))
+    assert s['seed'] == [1, 2] and s['prior_rule'] == 'continue' and 'prior_damage' not in s['options']
+    assert json.load(open(a + '/summary.json'))['seed'] == [0, 0]
+    with pytest.raises(SystemExit):
+        main(['crystal', 'As', '50', '1e13', '--depth', '6000', '--prior-rule', 'sum', '-o', b])

@@ -5,6 +5,7 @@
 
   python -m openimplant crystal ION KEV DOSE --depth A [--tilt 7 --twist 30 --oxide A ...] [-o DIR]
       (100) silicon crystal with channeling and the statistical dose model (crystal.implant_si)
+      a second implant into the same wafer: add --prior-damage DIR_OF_THE_FIRST --prior-rule continue|sum --seed 1 2
 """
 import argparse
 import json
@@ -34,11 +35,21 @@ def _crystal(a):
         kw['dechanneling'] = a.dechanneling
     if a.bf2_damage:
         kw['bf2_damage'] = a.bf2_damage
+    prior = None
+    if a.prior_damage:                                   # an earlier run of this command: its damage.npz (Phase 5bf)
+        import types
+        z = np.load(os.path.join(a.prior_damage, 'damage.npz'))
+        prior = types.SimpleNamespace(frenkel=z['frenkel'], binw=float(z['binw']), oxide=float(z['oxide']), damage_model=str(z['damage_model']))
+        kw['prior_damage'] = prior
+        kw['prior_rule'] = a.prior_rule
+    elif a.prior_rule:
+        raise SystemExit('--prior-rule belongs to --prior-damage')
     n = int(a.ions)
     if n % a.steps:
         n += a.steps - n % a.steps                      # n_ions must be a multiple of the dose steps
     r = C.implant_si(a.ion, a.kev, a.dose, tilt=a.tilt, twist=a.twist, n_ions=n, depth=a.depth, oxide=a.oxide,
-                     damage=not a.no_damage, n_batches=a.steps, threads=a.threads, divergence=a.divergence, divergence_model=a.divergence_model, **kw)
+                     damage=not a.no_damage, n_batches=a.steps, threads=a.threads, divergence=a.divergence, divergence_model=a.divergence_model,
+                     seed=tuple(a.seed), **kw)
     F = r.FIN
     stopped = F[:, 4] == 0
     x = F[stopped, 0]
@@ -59,12 +70,16 @@ def _crystal(a):
         notes.append('BF2: only the boron atom is followed, at %.2f keV (%.1f %% of the energy); the dose counts boron atoms; NO fluorine profile; '
                      'the damage numbers are a CALIBRATION of another simulator; amorphous layers for BF2 come out mostly too thin with the default '
                      'criterion, by up to 49 %% (VALIDATION.md, Phases 5ar, 5as)' % (r.atom_kev, 100 * r.atom_kev / r.molecule_kev))
+    if prior is not None:
+        notes.append("implant sequence: starts from the damage of %s (rule '%s'); the presets as they are do not reproduce the measured "
+                     'sequences (README.md, Phases 5ak, 5an); the two runs should have different --seed' % (a.prior_damage, a.prior_rule))
     if a.dechanneling != 'partner' or a.rho_dechannel is not None:
         notes.append('de-channeling option in use: not an adopted default (VALIDATION.md, Phases 5r-5x)')
     summ = {'engine': 'openimplant crystal ((100) Si, statistical dose model)',
             'ion': a.ion, 'energy_keV': a.kev, 'dose_cm2': a.dose, 'tilt_deg': a.tilt, 'twist_deg': a.twist, 'oxide_A': a.oxide,
             'crystal_depth_A': a.depth, 'divergence_deg': a.divergence, 'divergence_model': a.divergence_model, 'damage': not a.no_damage, 'dose_steps': a.steps,
-            'options': {k: (v if not isinstance(v, float) else float(v)) for k, v in kw.items()},
+            'seed': [int(a.seed[0]), int(a.seed[1])], 'prior_damage': a.prior_damage, 'prior_rule': a.prior_rule,
+            'options': {k: (v if not isinstance(v, float) else float(v)) for k, v in kw.items() if k != 'prior_damage'},
             'ions': int(len(F)), 'seconds': float(r.seconds),
             'fraction_stopped': float(stopped.mean()), 'fraction_backscattered': float((F[:, 4] == 1).mean()),
             'fraction_transmitted': float((F[:, 4] == 2).mean()),
@@ -83,6 +98,8 @@ def _crystal(a):
         fh.write('depth_A,stable_frenkel_pairs_cm3,generated_pairs_cm3\n')
         for d, c, g in zip(r.depth_grid, r.frenkel, r.generated):
             fh.write('%.1f,%.6g,%.6g\n' % (d, c, g))
+    if not a.no_damage:                                  # exact damage grid, for --prior-damage of a later run
+        np.savez(os.path.join(a.out, 'damage.npz'), frenkel=np.asarray(r.frenkel, dtype=float), binw=r.binw, oxide=r.oxide, damage_model=r.damage_model)
     print('%d ions in %.1f s' % (len(F), r.seconds))
     print('  stopped %.4f, backscattered %.4f, transmitted %.4f' % (summ['fraction_stopped'], summ['fraction_backscattered'], summ['fraction_transmitted']))
     print('  mean depth %.1f +- %.1f A; 99 %% of the ions shallower than %.0f A' % (x.mean(), summ['mean_depth_A']['stderr'], summ['depth_99_percent_A']))
@@ -133,6 +150,9 @@ def main(argv=None):
     c.add_argument('--rho-dechannel', dest='rho_dechannel', type=float, default=None, help='cm^-3 (default 2e22)')
     c.add_argument('--dechanneling', default='partner', choices=('partner', 'interstitial'))
     c.add_argument('--vacancy-sites', dest='vacancy_sites', default=None, choices=('keep', 'remove'))
+    c.add_argument('--seed', type=int, nargs=2, default=[0, 0], metavar=('A', 'B'), help='random seed, two integers (default 0 0); use another one for a second implant')
+    c.add_argument('--prior-damage', dest='prior_damage', default=None, help='output folder of an EARLIER crystal run into the same wafer (same --depth and --oxide): this implant starts from its damage (Phase 5ak; experimental)')
+    c.add_argument('--prior-rule', dest='prior_rule', default=None, choices=('continue', 'sum'), help='how the earlier damage and the new damage combine; required with --prior-damage')
     c.add_argument('--amorphous-density', dest='amorphous_density', type=float, default=None, help='cm^-3: criterion for the amorphous layers')
     a = p.parse_args(argv)
     if a.cmd == 'crystal':

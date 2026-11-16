@@ -761,4 +761,5 @@ Total files listed below: 589
 | `validation/phase5bc/pytest.log` | pytest at the close of the validation phase (86 passed) |
 | `validation/phase5bd/METRIC.md`, `digitise_klein91.py` (+ log), `compare_klein91.py` (+ log, json), `addition.py` (+ log); `data/klein1991/fig3a_crossings.csv` | Phase 5bd: boron 15 keV on axis at 1e13, 5e14, 2e15, 8e15 (Klein, Park, Tasch 1991, Fig. 3a) against the preset with the default and the weak rule |
 | `validation/phase5be/METRIC.md`, `regress.sh` (+ logs), `compare_cone.py` (+ log, json), `addition.py` (+ log) | Phase 5be: opt-in cone model of the beam divergence: regression of the default path; cone against the Gaussian stand-in on the Klein boron curves |
+| (Phase 5bf: no validation folder) | command line: `--seed`, `--prior-damage`, `--prior-rule`, damage.npz; test in openimplant/tests/test_phase3.py |
 | `data/klein1990/crossings.csv` | depths at which the SIMS curves of Klein 1990, Figs. 3, 4 fall through three levels |

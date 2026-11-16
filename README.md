@@ -224,3 +224,13 @@ r = C.implant_si('As', 50, 1e14, tilt=0, twist=0, depth=12000, oxide=5, n_ions=1
 r = C.implant_si('P', 25, 1e14, tilt=7, twist=0, depth=8000, oxide=10, n_ions=102400, preset='phosphorus_imsil')
 ```
     python -m openimplant crystal As 50 1e14 --depth 12000 --tilt 0 --twist 0 --oxide 5 --preset arsenic_weak -o out_as
+
+Command line, further options (Phase 5bf): `--seed A B` (two integers; repeat a run with another seed to see its
+statistical scatter) and implant sequences: run the first implant, then the second with
+`--prior-damage FOLDER_OF_THE_FIRST --prior-rule continue` (or `sum`), the same `--depth` and `--oxide`, and another `--seed`:
+
+    python -m openimplant crystal B 35 5.6e15 --depth 12000 --tilt 0 --twist 0 --oxide 5 --preset boron_imsil --rho-dechannel 9.99e22 -o out_b
+    python -m openimplant crystal As 50 1e13 --depth 12000 --tilt 0 --twist 0 --oxide 5 --preset arsenic_weak --seed 1 2 --prior-damage out_b --prior-rule continue -o out_as2
+
+(9.99e22 cm^-3 is twice the atom density of silicon: the weak rule in the boron step, without which the measured
+sequences are not reproduced; see "Implant sequences" above.)

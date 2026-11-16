@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5be (2026-11-16; the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5bf (2026-11-16; the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -154,7 +154,8 @@ Phase 5be (DONE, chosen with the same freedom; the user also said "speed it up")
 Phases 5ax-5bd: about 1 % apart at most on the ten Klein boron curves (no state changes), under 2 % on arsenic 180 keV at
 tilt 0 and 2: adequate where tested (not tested: BF2, high-dose boron). The option is in the crystal functions,
 engine.simulate and the crystal command line (summary.json records it); tcad.Implant / tcad.run do not take it.
-NEXT, in the order that makes sense: (i) command-line access to implant sequences (prior_damage) and to `seed`; (ii) Yang
+Phase 5bf (DONE): command line `--seed A B`, `--prior-damage DIR --prior-rule continue|sum`, damage.npz; pytest 88.
+NEXT, in the order that makes sense: (i) DONE (Phase 5bf); (ii) Yang
 Figs. 3, 4 and Gupta Figs. 1, 2 only if a question needs them; (iii) a (111) / (110) wafer option is a larger piece: ask
 him before starting it. Keep phases short.
 The candidates as put to him:
@@ -178,8 +179,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5be, pushed with its phase
-  branches (latest: `phase5be-cone-divergence`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5bf, pushed with its phase
+  branches (latest: `phase5bf-cli-sequence`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -241,7 +242,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   (Phase 5ak; same depth and oxide in both calls; give the second call another seed). No preset, no
   default, no command-line form.
 - Command line for the crystal engine: `python -m openimplant crystal ION KEV DOSE --depth A ...`
-  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 87 (since Phase 5be).
+  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 88 (since Phase 5bf).
 - Speed on this PC (BENCHMARKS.md): amorphous engine x520-x804 lunasrim on 16 threads (2026-11-14);
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 

@@ -801,3 +801,7 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   cached runs reproduced exactly.
 - Cone 0.5 deg against the Gaussian stand-in (sd 0.25 deg): about 1 % apart at most on the ten Klein boron curves (no state
   changes) and under 2 % on arsenic 180 keV at tilt 0 and 2 (addition): adequate where tested (not tested: BF2, high-dose boron).
+
+### Phase 5bf - command line: seed and implant sequences (branch phase5bf-cli-sequence)
+- `crystal ... --seed A B` and `--prior-damage DIR --prior-rule continue|sum`; damage.npz written by every run with damage.
+- pytest 88; the command-line sequence equals the Python calls exactly. No physics touched.

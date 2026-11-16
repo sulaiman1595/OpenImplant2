@@ -3438,3 +3438,15 @@ under 2 % everywhere, none beyond 2.5 errors. Not tested: BF2 (Phases 5ay, 5bb) 
 The command line was run once with the option (summary.json now records divergence_model); pytest 87 again.
 tcad.Implant / tcad.run (the amorphous TCAD front end) do not take the option.
 Nothing becomes a default; no preset changes.
+
+## Phase 5bf - command line: random seed and implant sequences (2026-11-16)
+Branch phase5bf-cli-sequence. No physics and no kernel touched; only openimplant/__main__.py (the `crystal` command).
+- `--seed A B` (default 0 0 = the seed implant_si has always used: the default path is unchanged).
+- `--prior-damage DIR --prior-rule continue|sum`: the implant starts from the damage of an earlier `crystal` run whose output
+  folder is DIR (Phase 5ak's prior_damage; same --depth and --oxide required). Every run with damage now also writes
+  damage.npz (the damage grid in full precision; damage.csv is rounded to six digits), which is what a later run reads.
+- summary.json records seed, prior_damage, prior_rule; a note says that the presets as they are do not reproduce the
+  measured sequences (Phases 5ak, 5an).
+Check: pytest 88 passed (one new test: a boron run followed by an arsenic run on the command line gives exactly the
+damage grids of the two Python calls; --prior-rule without --prior-damage is refused). The earlier command-line test
+passes unchanged. No comparison with measurements was made in this phase (the sequences were compared in Phase 5ak).
