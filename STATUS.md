@@ -627,8 +627,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   shallow in all three tails.
 - Phosphorus: the gain comes from the weak rule, not from the stopping or f_rec / N_sat (additions).
 - As 30 keV at 30 deg tilt: every setting 10-14 % too shallow, the maximum itself by 13 %. Investigated:
-  the amorphous engine shows the same, and at 7 deg tilt both engines match the measurement: a
-  question about the stated tilt or the SIMS depth scale, not about the crystal model.
+  the amorphous engine shows the same, and at 7 deg tilt both engines match the measurement; but the
+  dissertation's own simulation at 30 deg is within 3-6 % of the SIMS. Not specific to the crystal
+  model; open between figure geometry, a simulator difference at 30 keV through thick oxide, and
+  the SIMS depth scale.
 - B 5 / 10 keV, bare: 13-30 % too deep against one SIMS curve; a second SIMS of the same implant lies
   deeper; no verdict.
 - No code change.

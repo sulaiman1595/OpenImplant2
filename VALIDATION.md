@@ -2657,19 +2657,31 @@ Bohmayr's Fig. 6.24 in: centre of the top 30 % of the profile / depth at 1e19 / 
 | crystal, arsenic_weak, 10 nm oxide, tilt 7 | 0 / -2 / -3 % | +22 % |
 For comparison, As 50 keV at 7 deg (Fig. 6.14): amorphous -1 / -1 / -10 %, crystal with the preset
 -4 / -3 / -8 %, maximum +35 and +29 %.
+The dissertation's OWN simulation, read from the figures (their_sim.py: the step line, 69 and 68 steps;
+its integral is 0.99e14 and 0.87e14):
+| figure | their simulation against the SIMS | ours (crystal, preset) | ours (amorphous) |
+|---|---|---|---|
+| As 30 keV, 30 deg (Fig. 6.24) | -3 / -4 / -6 %, maximum +42 % | -13 / -12 / -12 %, +32 % | -10 / -10 / -13 %, +35 % |
+| As 50 keV, 7 deg (Fig. 6.14) | 0 / -1 / -3 %, maximum +16 % | -4 / -3 / -8 %, +29 % | -1 / -1 / -10 %, +35 % |
 What this shows:
-- The shortfall is NOT in the crystal, damage or channel-stopping models: the amorphous engine, which
-  is SRIM-2013 physics checked against the reference, has the same 10-13 %.
-- It is the size of the tilt effect: cos 30 deg = 0.87. Run at 7 deg (or 0), both engines reproduce
-  the measured depths within 0-5 %. The measured profile has the depth of a nearly untilted implant.
-- The oxide cannot explain it: removing it altogether recovers only 3-4 points.
-- So either the measured wafer was not at 30 deg to the beam (or the tilt is defined differently for
-  this figure), or the SIMS depth scale of this shallow profile is off by about 13 %. The data held
-  cannot say which. At 50 keV and 7 deg the same amorphous engine is within 1 % at the maximum, so
-  there is no sign that the arsenic range itself is short.
-- By eye, the dissertation's own simulation in Fig. 6.24 follows the SIMS depth more closely than
-  ours does at 30 deg; why is not known (its tilt handling is not described on the pages read).
-- In both arsenic figures every simulation has a maximum 22-35 % above the SIMS, and the SIMS curves
-  hold 0.88-0.90 of the stated dose: the measured profiles are lower and broader than any simulated
-  one. Broadening of a shallow arsenic profile by the SIMS itself would do that and would also push
-  the measured tail levels deeper; this is a possibility, not shown.
+- The shortfall is not specific to the crystal, damage or channel-stopping models: the amorphous
+  engine (SRIM-2013 physics, checked against the reference) has the same 10-13 %; so has the run with
+  the IMSIL arsenic stopping (-13, -13 %) and the one with twist 45 (-11, -12 %).
+- Its size is that of the tilt effect, cos 30 deg = 0.87: run at 7 deg (or 0), both engines here
+  reproduce the measured depths within 0-5 %. The oxide explains at most 3-4 points.
+- BUT the dissertation's own simulator, at the stated 30 deg, is within 3-6 % of the SIMS, i.e. about
+  8-10 % deeper than ours, while at 50 keV and 7 deg the two simulators agree within 1-4 % at the
+  maximum and the first level. So "the wafer was not at 30 deg" does not follow: a peer simulator
+  with the same nominal inputs reproduces the measurement.
+- Three possibilities remain, and the data held cannot decide between them: (i) simulation and
+  measurement of that figure share a geometry that is not a 30 deg tilt in the sense used here
+  (its Fig. 6.25 shows the beam in a {100} plane, 30 deg from the normal, which is what the twist-45
+  row ran); (ii) the two simulators differ in the range of 30 keV arsenic through 10 nm of oxide
+  (stopping in the oxide, low-energy collisions), which matters less at 50 keV; (iii) the SIMS depth
+  scale. Against (ii) as a general range error: Cai's 15 keV arsenic profile at 8 / 30 fits within
+  4 % with the same engine (Phase 5x / 5aa).
+- In both arsenic figures every simulation, theirs included, has a maximum 16-42 % above the SIMS:
+  the measured profiles are lower and broader than any simulated one (SIMS broadening of a shallow
+  profile is a possible cause, not shown).
+The by-eye remark in the main Phase 5ap text ("the dissertation's own simulation is also too shallow
+in the tail of this figure") is replaced by the numbers above: it is 4-6 % too shallow there.

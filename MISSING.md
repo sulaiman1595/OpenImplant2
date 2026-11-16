@@ -456,9 +456,13 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 - As 30 keV, 30 deg tilt, 10 nm oxide: 10-14 % too shallow with every setting, the maximum itself
   by 13 % (23.3 against 20.3 nm). Investigated (VALIDATION.md, Phase 5ap investigation): the amorphous
   engine has the same shortfall, the oxide explains at most 3-4 points, and at 7 deg tilt both
-  engines match the measured depths. So it is either the tilt of the measured wafer (or its
-  definition in that figure) or the SIMS depth scale: a question about the data, not the model.
-  Would be settled by the source of the measurement (not stated in the dissertation pages read).
+  engines match the measured depths. The dissertation's own simulation (read from the figure) is
+  within 3-6 % of the SIMS at the stated 30 deg, i.e. 8-10 % deeper than ours, while the two
+  simulators agree at 50 keV and 7 deg. OPEN between: the geometry of that figure, a difference
+  between the simulators for 30 keV arsenic through 10 nm of oxide, the SIMS depth scale. Would be
+  settled by another arsenic profile at large tilt, or one through a thick oxide below 30 keV.
+  The large-tilt section (node125-128) was read in full: it says only that the wafer was tilted
+  by 30 deg against [100].
 - B 5 and 10 keV: two SIMS measurements of the same implant (primary beam 0 and 40 deg) disagree by
   more than the 10 % rule; only the 0 deg curve is digitised (the digitiser does not separate the
   square markers reliably).

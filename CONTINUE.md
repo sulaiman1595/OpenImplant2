@@ -43,7 +43,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 
 ## Git
 - GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ap, pushed with its phase
-  branches (latest: `phase5ap-bohmayr-sims`). Start the next phase on a new branch from master.
+  branches (latest: `phase5ap2-as30`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -122,7 +122,9 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 0c. DONE in Phase 5ap: Bohmayr's seven SIMS profiles (10 nm oxide stated) digitised and compared: the
    three presets hold (boron fits, arsenic 50 keV fits, phosphorus one level of six out); default too
    shallow; As 30 keV at 30 deg tilt 10-14 % too shallow with every setting: investigated, the amorphous
-   engine shows the same and a 7 deg run matches, so it is the data (tilt or SIMS depth), not the model. Left from that
+   engine shows the same and a 7 deg run matches, but the dissertation's own simulation at 30 deg is within
+   3-6 % of the SIMS: OPEN (figure geometry / simulator difference at 30 keV through thick oxide / SIMS
+   depth); not specific to the crystal model. Needs another large-tilt or thick-oxide arsenic profile. Left from that
    dissertation: the amorphisation chapter (energy-density criterion, Maszara's data; decision 3),
    not read in full; BF2 40 keV (needs molecular ions in the crystal engine).
 1. (FZR-448 done: Phase 5aj.) Next: 1b or 4; or, new, see 3.
