@@ -458,7 +458,7 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     off axis and at low dose, but gives tails 5-18 % too deep for doses above about 1e14 cm^-2
     within a few degrees of a channel; VALIDATION.md, Phases 5r / 5s).  n_ions must be a multiple
     of n_batches; chunk (a threading parameter that does not change results) is reduced
-    automatically to divide the ions per step.
+    automatically so that it divides the ions per step and a step has about 16 chunks.
     Each simulated ion stands for dose / n_ions real ions per cm^2.
     depth: thickness of the simulated crystal (A) = range of the damage grid (100 bins).
     damage_model: 'mcimpl' (default; Wittmann Table 3.4) or 'tian1997' (UT-MARLOWE's Kinchin-Pease
@@ -473,7 +473,10 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     n = int(n_ions)
     if n % n_batches:
         raise ValueError('n_ions must be a multiple of n_batches = %d' % n_batches)
-    chunk = math.gcd(int(chunk), n // n_batches)       # batches must start at a multiple of the chunk size
+    # batches must start at a multiple of the chunk size, and a step should be split into about 16
+    # chunks for the threads: the largest divisor of the ions per step that is not above that
+    nb_ = n // n_batches
+    chunk = max(c for c in range(1, max(1, min(int(chunk), nb_ // 16)) + 1) if nb_ % c == 0)
     if depth is None:
         raise ValueError('give depth (A): thickness of the simulated crystal and of the damage grid')
     st = Setup(ion, energy_kev, depth, damage_constants='mcimpl', **kw)

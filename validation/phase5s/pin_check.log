@@ -1,0 +1,5 @@
+pinned 50 steps, new code, against the Phase 5a cached run (B 15 keV 5e14 7/30, 64000 ions): stopped depths identical: True
+As 5e14, 6400 ions, 400 steps, chunk 64: 2.2 s
+As 5e14, 6400 ions, 400 steps, chunk 16: 2.2 s
+As 5e14, 6400 ions, 400 steps, chunk  4: 0.7 s
+As 5e14, 6400 ions, 400 steps, chunk  1: 0.4 s

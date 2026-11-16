@@ -117,7 +117,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
 
 ## Working rules that matter here (full list in CLAUDE.md)
 - Nothing made up: unstated values become required inputs or stay missing. New physics OFF by default;
-  default results must stay bit for bit (re-run the affected gate and compare with validation/pc_run).
+  default results must stay bit for bit (re-run the affected gate and compare with validation/pc_run;
+  EXCEPT gate4: its reference since the 400-step default is validation/phase5s/gate4_default400.log).
 - Fix the metric before comparing; report "no decision" when the rule says so.
 - Python on Windows: write files with `newline='\n'`; the repo stores bytes exactly (`* -text`).
 - Gates that write into validation/phase1/gate1 or validation/phase4/kadm_series.npz overwrite the

@@ -1233,13 +1233,21 @@ chunk); chunk is reduced automatically to divide the ions per step and does not 
 (unit test test_default_dose_steps; chunk_check.log).
 - pytest: 75 passed.
 - gate4 PASSED with the new default; old log validation/phase5r/regress_gate4.log, new reference
-  validation/phase5s/gate4_default400.log. Every changed number is within its error (As 50 keV 7/30,
+  validation/phase5s/gate4_default400.log. The changed numbers are within about one combined sigma (largest:
+  the 1e13 row, 1.2 sigma) (As 50 keV 7/30,
   99 % depth, 50 -> 400 steps: 1267 +- 38 -> 1302 +- 38 A at 1e12, 1077 +- 36 -> 1146 +- 44 at 1e13,
   804 +- 9 -> 798 +- 11 at 5e14, 789 +- 13 -> 777 +- 6 at 2e15; amorphous layers the same except
-  P 80 keV 5e14: 1360 -> 1440 A; B 15 keV 8e15: 1229 +- 20 -> 1214 +- 17 A). (Low-dose rows change
-  because the ions are grouped into different steps, not because of convergence.)
+  P 80 keV 5e14: 1360 -> 1440 A; B 15 keV 8e15: 1229 +- 20 -> 1214 +- 17 A). Low-dose rows change
+  although nothing has to converge there: the kernel draws the de-channeling random number only
+  where the damage probability is above zero (crystal_kernel: `pdv > 0.0 and rnd(rs) < pdv`), so an
+  ion that used to fall into the damage-free first step (2 % of the dose) now has a shifted random
+  sequence; same statistics, other sample (the 1e8 check: KS p 0.670 -> 0.758, damage nil).
 - The scripts of the earlier phases (pc_run error checks, phases 5a-5p) are pinned to the 50 steps
   they were run with (one line each: functools.partial(C.implant_si, n_batches=50)), so their logs
   stay reproducible: phase5p tian_reruns.py and phase5n compare_herzog.py re-run from their caches
   give identical logs. Their statements are corrected in the Phase 5s section above, not rewritten.
-- To reproduce any old default result: pass n_batches=50.
+- To reproduce any old default result: pass n_batches=50. Checked through the new code
+  (validation/phase5s/pin_check.log): the pinned call of phase5a compare.py reproduces the cached
+  Phase 5a run (B 15 keV, 5e14, 7/30, 64,000 ions) with identical stopped depths.
+- Speed: the automatic chunk gives a step about 16 chunks for the threads (As 5e14, 6400 ions, 400
+  steps: 2.2 s with one chunk per step, 0.4 s with chunk 1).

@@ -294,5 +294,5 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   77, 3697 (1995), not held). This code's rule (random partner with probability (rho_V + rho_I) /
   rho_a) needs a density rho_a that IMSIL's papers do not give: rho_dechannel is an input; D2 / D3 of
   Phase 5r are this code's readings, not published values.
-- Number of dose steps: no source gives one (a numerical parameter of this code). 50 (default) is too
+- Number of dose steps: no source gives one (a numerical parameter of this code). 50 (the default until 2026-11-15, now 400) is too
   few for P 25 keV at 1.5e15 on axis.
