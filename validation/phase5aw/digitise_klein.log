@@ -1,0 +1,21 @@
+Klein, Park, Tasch (IEDM 1990), Figs. 3, 4: crossings of the SIMS bands with fixed levels (400 dpi; 1 px = 0.39 nm (15 keV) or 0.62 nm (35 keV), 0.005 decades)
+
+=== fig3a: boron 15 keV, rotation 0 deg
+   10^17.0: 172.2 +- 6.6 nm | 253.3 +- 2.9 nm   (4 and 9 deg merged)
+   10^16.5: 198.7 +- 2.3 nm | 218.9 +- 2.9 nm | 280.3 +- 2.2 nm
+   10^16.0: 227.6 +- 1.6 nm | 246.8 +- 5.5 nm | 296.0 +- 1.6 nm
+
+=== fig3b: boron 15 keV, rotation 30 deg
+   10^17.0: 132.2 +- 2.2 nm | 178.0 +- 3.3 nm | 254.5 +- 3.1 nm
+   10^16.5: 165.1 +- 2.9 nm | 223.4 +- 2.9 nm | 280.5 +- 2.5 nm
+   10^16.0: 202.8 +- 5.5 nm | 259.7 +- 2.2 nm | 296.5 +- 1.8 nm
+
+=== fig4a: boron 35 keV, rotation 0 deg
+   10^17.0: 297.1 +- 9.2 nm | 402.8 +- 4.0 nm   (4 and 9 deg merged)
+   10^16.5: 334.6 +- 13.6 nm | 432.9 +- 3.4 nm   (4 and 9 deg merged)
+   10^16.0: 375.5 +- 5.2 nm | 456.6 +- 3.1 nm   (4 and 9 deg merged)
+
+=== fig4b: boron 35 keV, rotation 30 deg
+   10^17.0: 216.0 +- 4.0 nm | 253.4 +- 4.9 nm | 402.8 +- 4.3 nm
+   10^16.5: 261.6 +- 4.0 nm | 315.6 +- 4.3 nm | 433.2 +- 4.0 nm
+   10^16.0: 313.1 +- 6.2 nm | 376.3 +- 7.1 nm | 456.9 +- 3.1 nm
