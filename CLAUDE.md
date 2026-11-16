@@ -53,7 +53,7 @@ README.md               short usage examples
 INVENTORY.md            Phase 0 report (what lunasrim / SRIM contain, sha256 of the inputs)
 PROVENANCE.md           every physics item -> source -> status, deliberate differences
 VALIDATION.md           all gate results, per phase
-BENCHMARKS.md           speed measurements (2-core cloud machine only)
+BENCHMARKS.md           speed measurements (cloud machine and the PC; crystal engine on the PC)
 MISSING.md              sources and details still missing, per phase
 openimplant/            the simulator (package)
   __init__.py           exports simulate, Target, Result
@@ -90,7 +90,7 @@ third_party/            LunaSRIM-main (frozen reference), mytrim (INL, not read,
 Python 3.13.18, numba 0.68.1, numpy 2.5.3, scipy 1.18.1, lunasrim 1.0.0 (PyPI sdist,
 sha256 9b2ac99b60380f3bad384208bdedacdfb991268e103f348e1976e344cb59afed).
 Phases 0-4 were developed on a 2-core Linux cloud machine (Intel); Phase 5 runs on the user's PC
-(Windows 11, Ryzen 7 7700, 32 GB; `.venv`, Python 3.13). BENCHMARKS.md still has only the cloud machine.
+(Windows 11, Ryzen 7 7700, 32 GB; `.venv`, Python 3.13). BENCHMARKS.md has both machines.
 
 ## Install
 ```

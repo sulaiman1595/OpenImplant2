@@ -45,3 +45,31 @@ Python 3.13 venv, numba 0.68.1. Log: validation/pc_run/bench.log. Reference = lu
   only 1.7-1.9x faster. Absolute fast-engine speed per thread: 1.6-1.8x the cloud machine.
 - Over the 47 Gate 1 cases (16 threads, validation/pc_run/gate1.log) the speed-up was x550 to
   x2229. Single runs, no repeat statistics; the PC was otherwise idle but not isolated.
+
+## Crystal engine on the user's PC (2026-11-15): AMD Ryzen 7 7700, 8 cores / 16 threads, Windows 11
+
+Python 3.13.17, numba 0.68.1. Script: benchmarks/bench_crystal.py 1 8 16 (log:
+benchmarks/bench_crystal_pc.log). There is no reference engine for the crystal, so these are rates
+only. Each case: one first call (numba cache already on disk), then 3 runs per thread count; best
+rate, worst in brackets. The results were identical for 1, 8 and 16 threads in every case.
+
+| Case | first call | 1 thread (ions/s) | 8 threads | 16 threads |
+|---|---|---|---|---|
+| B 15 keV, perfect crystal, 0/0, srim (102,400 ions) | 0.7 s | 1,305 (1,300) | 9,067 (8,770) | 12,742 (12,207) |
+| B 15 keV, perfect crystal, 0/0, preset 'boron_imsil' | 0.6 s | 1,202 (1,202) | 8,237 (8,131) | 11,621 (11,050) |
+| B 80 keV, perfect crystal, 7/30, srim (51,200 ions) | 1.3 s | 553 (550) | 3,885 (3,769) | 5,772 (5,758) |
+| As 50 keV, 5e14, 7/30, dose model (400 steps) | 0.4 s | 3,677 (3,657) | 22,076 (21,719) | 33,744 (32,919) |
+| P 140 keV, 5e15, 0/0, dose model, IMSIL stopping, 15 A oxide | 1.2 s | 879 (873) | 5,539 (5,488) | 8,130 (8,107) |
+| the same, interstitial mode | 1.3 s | 802 (800) | 5,084 (5,042) | 7,447 (7,442) |
+| B 15 keV, 8e15, 1/0, dose model, preset | 0.6 s | 1,677 (1,675) | 10,548 (10,302) | 16,186 (15,999) |
+
+- Scaling from 1 thread: 6.0-7.0x on 8 threads, 9.2-10.4x on 16 threads, as for the amorphous engine.
+- The crystal engine is 20-70 times slower per ion than the amorphous one (it searches lattice
+  partners at every step and channelled ions travel far): B 15 keV on axis 12,700 ions/s on 16
+  threads against about 400,000 ions/s for B 30 keV in amorphous silicon.
+- 400 dose steps cost little with the automatic chunk size: a 102,400-ion dose-model run takes 3 s
+  (As 50 keV) to 13 s (P 140 keV on axis) on 16 threads.
+- The preset stopping is 8-9 % slower than srim; the interstitial mode 8 % slower than the default
+  rule.
+- Spread between repeats 0-4 %. "First call" is with the compiled code already cached on disk; a
+  cold compile (after a kernel change) takes about 15 s more, once.

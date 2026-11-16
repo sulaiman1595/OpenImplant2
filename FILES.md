@@ -717,3 +717,4 @@ Total files listed below: 589
 | `validation/phase5z/METRIC.md`, `thickness.py` (+ thickness.log, check_points.log, json) | Phase 5z: dose-model layer thickness against those points for criteria 0.2 / 0.3 / 0.4 N_Si |
 | `validation/phase5aa/additions.py` (+ log) | additions: Fig. 8 at absolute levels with the simulated maxima; SIMS moments of Fig. 7 on a fine grid |
 | `validation/phase5aa/METRIC.md`, `extract_cai_p11.py` (+ log), `compare_p11.py` (+ log, json) | Phase 5aa: Cai Figs. 7, 8 (data/cai1999/fig7_*, fig8_*): amorphous engine against SIMS; As 5 keV in the crystal |
+| `benchmarks/bench_crystal.py`, `bench_crystal_pc.log` | speed of the crystal engine (perfect crystal, dose model, options) on 1 / 8 / 16 threads; the PC run of 2026-11-15 |

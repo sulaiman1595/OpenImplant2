@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5aa.
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5aa and the crystal benchmark.
 
 ## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
 1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
@@ -32,7 +32,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 
 ## Git
 - GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5aa, pushed with its phase
-  branches (latest: `phase5aa-cai-p11`). Start the next phase on a new branch from master.
+  branches (latest: `benchmark-pc`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -71,14 +71,14 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   and 65 % at 1e14; 0.4 fits 5 of 6 RBS points; RBS and reflectometry disagree with each other.
   Criterion and f_rec are one knob in the dose model (0.4 at f_rec 2.1 = 0.2 at f_rec 0.92).
 - 'tian1997' damage model: worse than the default with 50 or 400 steps (Phases 5e, 5t). Not adopted.
+- Speed on this PC (BENCHMARKS.md): amorphous engine x520-x804 lunasrim on 16 threads (2026-11-14);
+  crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
 ## Next steps (start at the top)
-1. Record benchmark on this PC: benchmarks/bench.py and the timing of the gates (BENCHMARKS.md has
-   only the 2-core cloud machine). No physics.
-2. Separate the amorphisation criterion from the de-channeling density in implant_si (an explicit
+1. Separate the amorphisation criterion from the de-channeling density in implant_si (an explicit
    input, default = today's value, bit for bit): needed before decision 2 can be taken cleanly.
-3. Low-energy shallowness of boron at 15-17 keV (-6 to -14 %): no idea yet beyond the unstated oxide.
-4. Low value / blocked: Tian boron RBS panel 9(b) (normalisation unstated; techniques disagree for
+2. Low-energy shallowness of boron at 15-17 keV (-6 to -14 %): no idea yet beyond the unstated oxide.
+3. Low value / blocked: Tian boron RBS panel 9(b) (normalisation unstated; techniques disagree for
    boron in the paper's own words); Tian P curves fig5a (peak not digitised); BF2 (needs molecular
    ions in the crystal engine); Qin 2016 high-dose data; "A compact model ..." (page 1 only held).
 
