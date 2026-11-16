@@ -3378,15 +3378,27 @@ deviation from SIMS in %:
 | 5e14 (new) | -5.1, -3.0, -3.1: FITTED | +4.6, +1.5, +0.9: fitted | -10.1, -7.0, -5.4: undecided | +7.6, +2.5, +0.9: fitted |
 | 2e15 (new) | -8.2, -6.5, -0.7: FITTED | +7.3, +3.8, +4.6: fitted | -10.9, -11.0, -4.8: undecided | +26.9, +12.4, +8.1: missed |
 | 8e15 | -10.4, -13.0, -8.6: MISSED | -4.0, 0.0, +1.8: fitted | -11.6, -14.6, -13.5: missed | +24.7, +24.5, +11.0: missed |
-THE VERDICT (preset, default rule, 10 A oxide): 3 of 4 curves fitted, both new ones among them; 8e15 missed, 9-13 % too
-shallow. Dose effect (depth relative to the 1e13 curve; measured 0.886 / 0.917, 0.687 / 0.807, 0.569 / 0.647): simulated
-0.857 / 0.928, 0.643 / 0.786, 0.520 / 0.587: reproduced at all three doses by the 10 % rule (8e15: 9 % low at both levels).
-Rows: on a bare surface all four curves fit (within 7 %); with tilt 1 instead of 0 everything is 2-6 points shallower;
-with the weak rule the 2e15 and 8e15 curves are 8-27 % too DEEP and the dose effect is not reproduced (0.888 against 0.687).
-What this shows: for boron on axis the DEFAULT de-channeling rule gives the measured compaction of the profile with dose
-from 1e13 to 8e15; the weak rule (right for phosphorus and arsenic) does not: it confirms the user's choice to leave the
-boron preset on the default rule (decision 2), now on the most damage-sensitive geometry. At 8e15 the result depends on
-the surface: 10 A of oxide (inferred, not stated for these wafers) makes it 9-13 % too shallow, a bare surface fits.
-What it does not show: the oxide; one figure, four chains told apart by their order; Posselt's 35 keV on-axis curve at
-5.6e15 was 13-21 % too shallow with the default rule (Phase 5aj): the same sign as the 8e15 curve here with oxide.
+THE VERDICT (preset, default rule, 10 A oxide inferred): 3 of 4 curves fitted, both new ones among them (2e15 at -8.2 %
+at its top level); 8e15 missed, 9-13 % too shallow. Dose effect (depth relative to the 1e13 curve; measured 0.886 / 0.917,
+0.687 / 0.807, 0.569 / 0.647): simulated 0.857 / 0.928, 0.643 / 0.786, 0.520 / 0.587: reproduced at all three doses by the 10 %
+rule, at 8e15 close to the line (-8.6 and -9.3 %).
+Rows (no verdict): on a bare surface all four curves fit (within about 8 %); with tilt 1 instead of 0 everything is 2-6
+points shallower; with the weak rule (run with the 10 A oxide only) the 2e15 and 8e15 curves are 8-27 % too DEEP and the
+dose effect is not reproduced (0.888 against 0.687).
+ADDITIONS after the result, not judged (addition.py; no new runs):
+- the 1e13 chain is the curve of Klein 1990 Fig. 3 used in Phases 5aw / 5ax (267.4 and 288.4 nm here against 264.0 and
+  286.5 nm interpolated there: within 1.3 %): NOT independent; it confirms the calibration and the normalisation;
+- the 8e15 chain against Tian 1998 Fig. 9(a) (15 keV, 8e15, labelled 1 / 0): Tian's curve is 3-5 % shallower at the same
+  absolute levels: the same implant condition, the same or a sister measurement: NOT independent. Phases 5p / 5s ran that
+  curve at tilt 1 with no oxide and found 2-5 % RMS; here, with 10 A oxide and tilt 0, the same data are 9-13 % too
+  shallow, and on a bare surface they fit: the two verdicts differ by the ASSUMED SURFACE, not by the data;
+- absolute scale: simulated maximum of the normalised 8e15 profile 6.85e19 at 66 nm; the top of the SIMS chain about
+  6.9e19 near 60 nm (by eye): consistent.
+What this shows: at 15 keV on axis the default de-channeling rule is far closer than the weak rule from 5e14 to 8e15
+(8-13 % too shallow at worst against 8-27 % too deep) and gives the measured compaction with dose; this is consistent
+with leaving the boron preset on the default rule. At 8e15 it is slightly too strong IF the surface carried the 10 A that
+Phase 5ax favoured for the off-axis curves of these wafers (4, 7, 8 of 8 with 0, 10, 15 A); with a bare surface it is right.
+What it does not show: the oxide cuts both ways on these wafers and is not stated; one energy, one figure; only the
+5e14 and 2e15 curves are new; the other on-axis high-dose boron set (Posselt, 35 keV, 5.6e15, Phase 5aj) goes the other
+way (default 13-21 % too shallow at any oxide, weak rule within 8 % at 15 A): the same sign as the 8e15 curve here.
 Nothing adopted or changed; no code change; no other value tried.

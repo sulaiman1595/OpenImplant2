@@ -145,7 +145,8 @@ SCORECARD.md ("What this adds up to") and VALIDATION.md ("Close of the validatio
 THE USER'S ANSWER (2026-11-16): "pick what makes more sense". Chosen and DONE: the boron dose series (Phase 5bd): boron
 15 keV on axis at 1e13 / 5e14 / 2e15 / 8e15 (Klein 1991 Fig. 3a): preset + default rule with 10 A oxide (inferred) fits three of
 four (both new curves, 5e14 and 2e15); 8e15 is 9-13 % too shallow (fits bare); the weak rule is 8-27 % too deep at 2e15 / 8e15:
-the default rule is right for boron on axis (supports his decision 2). With the same freedom, the order that makes
+at 15 keV the default rule is far closer (consistent with his decision 2), though Posselt's 35 keV on-axis curve goes the
+other way. The 1e13 and 8e15 curves are the data of Klein 1990 and Tian Fig. 9a again; the oxide is not stated. With the same freedom, the order that makes
 sense next: d (the unexamined error estimates: small), then the rest of c; a (new features) needs his word on which.
 The candidates as put to him:
  a. speed / usability: speeds are measured for both engines (BENCHMARKS.md); packaging, a (111) / (110) wafer option,

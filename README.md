@@ -136,8 +136,9 @@ Defaults are unchanged; each line below is an opt-in preset, a CALIBRATION valid
 
 What each was checked against (run with exactly these options unless a note says otherwise) and where it fails:
 - **boron_imsil**: Cai 1999, Park 1991, Hobler 1990 / 1991, Posselt 2005, 5-150 keV, on axis and tilted, 0-40 nm
-  oxide, mostly 1e13-1e14: usually within 5-10 %. On axis at 15 keV from 1e13 to 8e15 (Phase 5bd, Klein 1991): within 8 % up to
-  2e15, at 8e15 9-13 % too shallow with a 10 A oxide and right on a bare surface; the weak rule would be 8-27 % too deep there. Limits: 15-17 keV on <100> 6-14 % too shallow; on axis at
+  oxide, mostly 1e13-1e14: usually within 5-10 %. On axis at 15 keV from 1e13 to 8e15 (Phase 5bd, Klein 1991): within about 8 % up to
+  2e15, at 8e15 9-13 % too shallow with a 10 A oxide and right on a bare surface (oxide not stated); the weak rule, run with
+  the 10 A oxide, is 8-27 % too deep at 2e15 and 8e15. Limits: 15-17 keV on <100> 6-14 % too shallow; on axis at
   5.6e15 the (default) dose model is 13-21 % too shallow near the top; along <110> see VALIDATION.md.
 - **phosphorus_imsil**: Herzog 1995, 25 keV, 7 deg and on axis, 1.3e13-1.5e15 (Phases 5r, 5ai): with 10 A oxide
   most levels within 10 %, misses up to about 13 %; WITHOUT oxide up to 24 % too deep. Closely related

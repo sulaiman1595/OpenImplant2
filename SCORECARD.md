@@ -43,8 +43,8 @@ Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of
 | 35 keV, 1e14: bare at 7/30, two decades below the maximum (Park 1991 Fig. 6) | preset | 11-18 % too shallow (range: two figures of the paper label the curves in opposite ways) | Phase 5ag |
 | 35 keV on axis, 2.3e13, HF-cleaned (Posselt 2005) | preset | level depths within 4 %, plateau within 8 % in concentration (srim: 16-23 % too shallow) | Phase 5aj |
 | 35 keV on axis, 5.6e15 (Posselt 2005) | preset | default rule 13-21 % too shallow near the top whatever the oxide; weak rule 12-21 % too deep on a 0-5 A surface, within 8 % with 15 A | Phase 5aj |
-| 15 keV on axis, 1e13 / 5e14 / 2e15 / 8e15 (Klein 1991 Fig. 3a; oxide not stated, 10 A inferred) | preset + default rule | 1e13, 5e14, 2e15 fit (within 8 %); 8e15 9-13 % too shallow (fits on a bare surface); the change of depth with dose is reproduced | Phase 5bd |
-| the same | preset + weak rule | 2e15 and 8e15 8-27 % too deep: the weak rule is wrong for boron on axis at high dose | Phase 5bd |
+| 15 keV on axis, 1e13 / 5e14 / 2e15 / 8e15 (Klein 1991 Fig. 3a; oxide not stated, 10 A inferred) | preset + default rule | 1e13, 5e14, 2e15 fit (within about 8 %); 8e15 9-13 % too shallow (fits on a bare surface); the change of depth with dose is reproduced. The 1e13 and 8e15 curves are the data of Klein 1990 and Tian Fig. 9a (same or sister measurements): new are 5e14 and 2e15 | Phase 5bd |
+| the same | preset + weak rule | 2e15 and 8e15 8-27 % too deep (at 15 keV with a 10 A oxide) | Phase 5bd |
 
 ## Phosphorus in (100) silicon
 | Data | Setting | Result | Where |

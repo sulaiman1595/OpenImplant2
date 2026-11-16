@@ -785,5 +785,7 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 ### Phase 5bd - boron 15 keV on axis, dose series (Klein 1991, Fig. 3a; branch phase5bd-klein91-boron-dose; after the close)
 - 11 depths from four SIMS chains (1e13, 5e14, 2e15, 8e15; normalised profiles). New: 5e14 and 2e15 on axis.
 - Preset + default rule, 10 A oxide (inferred): 3 of 4 fitted (both new curves); 8e15 9-13 % too shallow; bare: all four fit.
-- The weak rule is 8-27 % too deep at 2e15 and 8e15: the default rule is the right one for boron on axis.
+- The weak rule (10 A oxide) is 8-27 % too deep at 2e15 and 8e15: at 15 keV the default rule is far closer; at 8e15 it is
+  slightly too strong if the oxide is the 10 A that Phase 5ax favoured. Posselt's 35 keV on-axis curve goes the other way.
+- The 1e13 and 8e15 curves are not independent of Klein 1990 (5aw / 5ax) and Tian Fig. 9a (5p / 5s; there bare, 2-5 % RMS).
 - No code change; nothing adopted.
