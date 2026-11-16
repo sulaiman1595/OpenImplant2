@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5ae (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5af (2026-11-16).
 
 ## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
 1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
@@ -35,8 +35,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5ae, pushed with its phase
-  branches (latest: `phase5ae-fig10b-hidose`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5af, pushed with its phase
+  branches (latest: `phase5af-park-magnitudes`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -46,6 +46,9 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 - Amorphous targets: same physics as SRIM-2013, proven statistically (Phase 1); against a measured
   profile (As 180 keV into amorphous Si, Cai Fig. 7, Phase 5aa): range +4.9 %, straggling -4.2 %,
   the profile sits about 60 A deeper around the maximum (one curve; SIMS depth origin unstated).
+- Boron through screen oxides (Park 1991, 80 keV, 1e14, 0-40 nm thermal oxide, 0/0 and 7/30; Phase 5af):
+  with the preset all eight curves within 5.6 %: the one complete pass on data with a STATED surface
+  layer; srim fits one of eight.
 - Boron in crystalline Si: preset='boron_imsil' (the user's choice) fits low-dose profiles within
   about 10 % at 15-150 keV on and off axis (Cai, Hobler 1990, Tian), and at 5 keV if the oxide was
   16 A (Phase 5x); slightly shallow at 15-17 keV (-6 to -14 %). High dose: the statistical dose model

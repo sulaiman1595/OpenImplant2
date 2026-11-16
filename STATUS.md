@@ -481,3 +481,9 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   upper levels), no damage 5-15 % too deep (1.6 million ions; with 204,800 the deepest levels had too
   few ions for the rule). Boron on axis is compatible with both strengths, slightly nearer the
   default; the lever is short.
+
+### Phase 5af - boron through screen oxides, magnitudes (Park et al. 1991) (branch phase5af-park-magnitudes)
+- B 80 keV, 1e14, bare and through 10 / 20 / 40 nm of thermal oxide, at 0/0 and 7/30: with the preset
+  every level of all eight curves is within 5.6 % of the SIMS readings (PASSES the pre-set rule; also
+  with 16 A native oxide on the bare wafers and with 0.5 deg divergence); the oxide-induced shifts
+  come out at -1354 A (SIMS -1135) and +687 A (SIMS +802). srim fits one curve of eight.

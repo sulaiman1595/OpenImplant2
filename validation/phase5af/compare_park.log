@@ -1,0 +1,103 @@
+Phase 5af: B 80 keV, 1e14, 102400 ions; depth (A, from the top surface) at 3e17 and 1e17 cm^-3; error against the SIMS reading; FITS = both within 10 %
+
+=== row: nominal
+fig2 (0/0), oxide 0 nm | SIMS 6939, 7241 A
+   run fig2 oxide 0 A srim div 0: 25 s
+   srim   5560 +- 3 (-19.9 +- 0.0 %) | 5617 +- 6 (-22.4 +- 0.1 %)
+   run fig2 oxide 0 A preset div 0: 28 s
+   preset 7135 +- 8 (+2.8 +- 0.1 %) | 7258 +- 4 (+0.2 +- 0.1 %)   FITS
+fig2 (0/0), oxide 10 nm | SIMS 6190, 6646 A
+   run fig2 oxide 100 A srim div 0: 20 s
+   srim   5356 +- 9 (-13.5 +- 0.2 %) | 5486 +- 6 (-17.5 +- 0.1 %)
+   run fig2 oxide 100 A preset div 0: 22 s
+   preset 6170 +- 19 (-0.3 +- 0.3 %) | 6621 +- 19 (-0.4 +- 0.3 %)   FITS
+fig2 (0/0), oxide 20 nm | SIMS 5634, 6376 A
+   run fig2 oxide 200 A srim div 0: 19 s
+   srim   5196 +- 16 (-7.8 +- 0.3 %) | 5419 +- 14 (-15.0 +- 0.2 %)
+   run fig2 oxide 200 A preset div 0: 20 s
+   preset 5608 +- 125 (-0.5 +- 2.2 %) | 6269 +- 26 (-1.7 +- 0.4 %)   FITS
+fig2 (0/0), oxide 40 nm | SIMS 5287, 6106 A
+   run fig2 oxide 400 A srim div 0: 18 s
+   srim   4809 +- 24 (-9.0 +- 0.4 %) | 5273 +- 15 (-13.6 +- 0.2 %)
+   run fig2 oxide 400 A preset div 0: 19 s
+   preset 5139 +- 38 (-2.8 +- 0.7 %) | 5904 +- 18 (-3.3 +- 0.3 %)   FITS
+fig3 (7/30), oxide 0 nm | SIMS 4270, 4867 A
+   run fig3 oxide 0 A srim div 0: 19 s
+   srim   4235 +- 14 (-0.8 +- 0.3 %) | 4613 +- 27 (-5.2 +- 0.6 %)   FITS
+   run fig3 oxide 0 A preset div 0: 19 s
+   preset 4316 +- 20 (+1.1 +- 0.5 %) | 4781 +- 35 (-1.8 +- 0.7 %)   FITS
+fig3 (7/30), oxide 10 nm | SIMS 4592, 5331 A
+   run fig3 oxide 100 A srim div 0: 19 s
+   srim   4323 +- 18 (-5.9 +- 0.4 %) | 4647 +- 41 (-12.8 +- 0.8 %)
+   run fig3 oxide 100 A preset div 0: 19 s
+   preset 4486 +- 26 (-2.3 +- 0.6 %) | 5153 +- 42 (-3.3 +- 0.8 %)   FITS
+fig3 (7/30), oxide 20 nm | SIMS 4749, 5456 A
+   run fig3 oxide 200 A srim div 0: 19 s
+   srim   4440 +- 23 (-6.5 +- 0.5 %) | 4814 +- 17 (-11.8 +- 0.3 %)
+   run fig3 oxide 200 A preset div 0: 19 s
+   preset 4573 +- 51 (-3.7 +- 1.1 %) | 5342 +- 47 (-2.1 +- 0.9 %)   FITS
+fig3 (7/30), oxide 40 nm | SIMS 4914, 5669 A
+   run fig3 oxide 400 A srim div 0: 18 s
+   srim   4491 +- 11 (-8.6 +- 0.2 %) | 4893 +- 15 (-13.7 +- 0.3 %)
+   run fig3 oxide 400 A preset div 0: 18 s
+   preset 4640 +- 18 (-5.6 +- 0.4 %) | 5467 +- 25 (-3.6 +- 0.4 %)   FITS
+srim: fits 1 of 8 curves | fig2 D(40 nm) - D(bare) at 1e17: -344 +- 16 A (SIMS -1135 A) | fig3 D(40 nm) - D(bare) at 1e17: +280 +- 31 A (SIMS +802 A)
+preset: fits 8 of 8 curves   PASSES | fig2 D(40 nm) - D(bare) at 1e17: -1354 +- 18 A (SIMS -1135 A) | fig3 D(40 nm) - D(bare) at 1e17: +687 +- 43 A (SIMS +802 A)
+
+=== row: native 16 A on bare
+fig2 (0/0), oxide 0 nm | SIMS 6939, 7241 A
+   run fig2 oxide 16 A srim div 0: 22 s
+   srim   5509 +- 3 (-20.6 +- 0.0 %) | 5576 +- 5 (-23.0 +- 0.1 %)
+   run fig2 oxide 16 A preset div 0: 26 s
+   preset 6950 +- 8 (+0.2 +- 0.1 %) | 7113 +- 8 (-1.8 +- 0.1 %)   FITS
+fig3 (7/30), oxide 0 nm | SIMS 4270, 4867 A
+   run fig3 oxide 16 A srim div 0: 19 s
+   srim   4250 +- 16 (-0.5 +- 0.4 %) | 4613 +- 21 (-5.2 +- 0.4 %)   FITS
+   run fig3 oxide 16 A preset div 0: 19 s
+   preset 4360 +- 17 (+2.1 +- 0.4 %) | 4945 +- 56 (+1.6 +- 1.1 %)   FITS
+srim: fits 1 of 2 curves
+preset: fits 2 of 2 curves
+
+=== row: divergence 0.5 deg
+fig2 (0/0), oxide 0 nm | SIMS 6939, 7241 A
+   run fig2 oxide 0 A srim div 0.5: 22 s
+   srim   5499 +- 4 (-20.8 +- 0.1 %) | 5574 +- 4 (-23.0 +- 0.1 %)
+   run fig2 oxide 0 A preset div 0.5: 25 s
+   preset 6810 +- 8 (-1.9 +- 0.1 %) | 7015 +- 18 (-3.1 +- 0.3 %)   FITS
+fig2 (0/0), oxide 10 nm | SIMS 6190, 6646 A
+   run fig2 oxide 100 A srim div 0.5: 20 s
+   srim   5348 +- 9 (-13.6 +- 0.1 %) | 5477 +- 5 (-17.6 +- 0.1 %)
+   run fig2 oxide 100 A preset div 0.5: 21 s
+   preset 6090 +- 21 (-1.6 +- 0.3 %) | 6601 +- 20 (-0.7 +- 0.3 %)   FITS
+fig2 (0/0), oxide 20 nm | SIMS 5634, 6376 A
+   run fig2 oxide 200 A srim div 0.5: 19 s
+   srim   5169 +- 18 (-8.2 +- 0.3 %) | 5391 +- 6 (-15.5 +- 0.1 %)
+   run fig2 oxide 200 A preset div 0.5: 20 s
+   preset 5663 +- 35 (+0.5 +- 0.6 %) | 6275 +- 29 (-1.6 +- 0.5 %)   FITS
+fig2 (0/0), oxide 40 nm | SIMS 5287, 6106 A
+   run fig2 oxide 400 A srim div 0.5: 18 s
+   srim   4802 +- 23 (-9.2 +- 0.4 %) | 5282 +- 17 (-13.5 +- 0.3 %)
+   run fig2 oxide 400 A preset div 0.5: 18 s
+   preset 5064 +- 54 (-4.2 +- 1.0 %) | 5904 +- 20 (-3.3 +- 0.3 %)   FITS
+fig3 (7/30), oxide 0 nm | SIMS 4270, 4867 A
+   run fig3 oxide 0 A srim div 0.5: 19 s
+   srim   4250 +- 20 (-0.5 +- 0.5 %) | 4661 +- 10 (-4.2 +- 0.2 %)   FITS
+   run fig3 oxide 0 A preset div 0.5: 20 s
+   preset 4320 +- 20 (+1.2 +- 0.5 %) | 4887 +- 31 (+0.4 +- 0.6 %)   FITS
+fig3 (7/30), oxide 10 nm | SIMS 4592, 5331 A
+   run fig3 oxide 100 A srim div 0.5: 19 s
+   srim   4360 +- 15 (-5.1 +- 0.3 %) | 4714 +- 17 (-11.6 +- 0.3 %)
+   run fig3 oxide 100 A preset div 0.5: 19 s
+   preset 4491 +- 32 (-2.2 +- 0.7 %) | 5062 +- 52 (-5.1 +- 1.0 %)   FITS
+fig3 (7/30), oxide 20 nm | SIMS 4749, 5456 A
+   run fig3 oxide 200 A srim div 0.5: 18 s
+   srim   4440 +- 29 (-6.5 +- 0.6 %) | 4799 +- 26 (-12.0 +- 0.5 %)
+   run fig3 oxide 200 A preset div 0.5: 19 s
+   preset 4561 +- 11 (-4.0 +- 0.2 %) | 5342 +- 50 (-2.1 +- 0.9 %)   FITS
+fig3 (7/30), oxide 40 nm | SIMS 4914, 5669 A
+   run fig3 oxide 400 A srim div 0.5: 18 s
+   srim   4477 +- 20 (-8.9 +- 0.4 %) | 4899 +- 10 (-13.6 +- 0.2 %)
+   run fig3 oxide 400 A preset div 0.5: 18 s
+   preset 4693 +- 53 (-4.5 +- 1.1 %) | 5452 +- 53 (-3.8 +- 0.9 %)   FITS
+srim: fits 1 of 8 curves | fig2 D(40 nm) - D(bare) at 1e17: -292 +- 18 A (SIMS -1135 A) | fig3 D(40 nm) - D(bare) at 1e17: +238 +- 14 A (SIMS +802 A)
+preset: fits 8 of 8 curves | fig2 D(40 nm) - D(bare) at 1e17: -1111 +- 27 A (SIMS -1135 A) | fig3 D(40 nm) - D(bare) at 1e17: +565 +- 61 A (SIMS +802 A)

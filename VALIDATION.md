@@ -1935,3 +1935,47 @@ What the numbers show:
   both oxide rows: the default rule is within about 8 % on the levels reached.
 Limits: sparse digitised points (25 and 18); the dose assignment is an argument, supported by the
 integrals; one energy.
+
+# VALIDATION - Phase 5af (boron 80 keV through screen oxides, magnitudes: Park et al. IEDM 1991, Figs. 2, 3), 2026-11-16
+
+No code change. Data: depth at which each of the eight SIMS curves crosses 3e17 and 1e17 cm^-3 (B 80 keV,
+1e14 cm^-2; bare and through 10 / 20 / 40 nm of thermal oxide; Fig. 2 at 0/0, Fig. 3 at 7/30), read from
+the scan (read_park.py; tick residuals 0.0005 um and 0.003 decades; data/park1991). METRIC.md committed
+before the comparison. compare_park.py (log, json): implant_si with the default damage model, 102,400
+ions, depth from the top surface.
+Depth error at 3e17, 1e17 (jackknife errors of the simulation 0.0-2.2 %):
+| curve | SIMS (A) | srim | preset 'boron_imsil' |
+|---|---|---|---|
+| 0/0, bare | 6939, 7241 | -19.9, -22.4 % | +2.8, +0.2 % |
+| 0/0, 10 nm | 6190, 6646 | -13.5, -17.5 % | -0.3, -0.4 % |
+| 0/0, 20 nm | 5634, 6376 | -7.8, -15.0 % | -0.5, -1.7 % |
+| 0/0, 40 nm | 5287, 6106 | -9.0, -13.6 % | -2.8, -3.3 % |
+| 7/30, bare | 4270, 4867 | -0.8, -5.2 % | +1.1, -1.8 % |
+| 7/30, 10 nm | 4592, 5331 | -5.9, -12.8 % | -2.3, -3.3 % |
+| 7/30, 20 nm | 4749, 5456 | -6.5, -11.8 % | -3.7, -2.1 % |
+| 7/30, 40 nm | 4914, 5669 | -8.6, -13.7 % | -5.6, -3.6 % |
+RESULT by the rule fixed beforehand: the preset PASSES (fits all eight curves in the nominal row;
+every level within 5.6 %); the default srim stopping fits one curve of eight (bare at 7/30).
+Sensitivity rows: with a 16 A native oxide on the "bare" wafers the preset still fits both bare curves
+(+0.2, -1.8 % and +2.1, +1.6 %); with a beam divergence of 0.5 deg it still fits all eight (every
+level within 5.1 %). srim fits one of eight in every row.
+Size of the oxide effect, D(40 nm) - D(bare) at 1e17:
+| | SIMS | srim | preset | preset, divergence 0.5 deg |
+|---|---|---|---|---|
+| 0/0 (oxide makes it shallower) | -1135 A | -344 +- 16 A | -1354 +- 18 A | -1111 +- 27 A |
+| 7/30 (oxide makes it deeper: the "paradox") | +802 A | +280 +- 31 A | +687 +- 43 A | +565 +- 61 A |
+What the numbers show:
+- With the preset this engine reproduces boron at 80 keV through a measured screen oxide of 0-40 nm
+  in magnitude, at normal incidence and at 7/30: the first complete pass of a pre-set rule on data
+  whose surface layer is stated. It tests the chain oxide (amorphous engine) -> hand-over of energy,
+  direction and position at the interface -> crystal with the channel stopping.
+- The default srim stopping is too shallow by 8-23 % in seven of the eight curves, including the
+  implants through 40 nm of oxide, where the beam is largely randomised: ions scattered into
+  channels behind the oxide matter there too, and the "paradox" of the paper (deeper profiles
+  through thicker oxide at 7/30) is reproduced at 86 % of its size with the preset and at 35 % with
+  srim.
+- Not tested here: the damage model (1e14 of boron hardly damages); the assignment of the three
+  oxide curves within each figure rests on line styles and the paper's stated order.
+Scope: one energy, one dose, two levels per curve read from a scan; the preset was calibrated by
+its authors on other data (not on these UT Austin measurements), so this is an independent check of
+both the engine and the parameters at 80 keV.
