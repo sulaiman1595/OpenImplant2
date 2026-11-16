@@ -20,7 +20,7 @@ the two agree within 0.02 decade everywhere; used once, as 1.2e13).
 ## Data (extract.py; no digitising)
 The figures are vector drawings; the plotted points of each SIMS line were read from the PDF and
 converted with the tick marks of the frame (data/posselt2005/*_sims.csv; the paper's Crystal-TRIM
-histograms in *_ctrim.csv). Overlays overlay_fig1a / fig1c inspected (the points lie on the SIMS
+histograms in *_ctrim.csv). Overlays overlay_fig1a / fig1c inspected (fig2a after the comparison) (the points lie on the SIMS
 lines). Check without simulation: each curve integrates to 0.96-1.05 of its stated fluence over
 0-500 nm (extract.log). Maxima included.
 Boron levels (half decades on the falling side, deepest crossing; first and deepest crossing within

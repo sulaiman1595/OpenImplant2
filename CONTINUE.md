@@ -13,11 +13,13 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
    5r, 5u, 5w (Herzog 25 keV; Posselt 140 keV). It never passed a pre-set rule completely (misses of
    0.3-3 points outside 10 %), and it needs a thin oxide (10-15 A, assumed in both data sets).
 2. The default strength of the de-channeling rule (rho_a = 2e22 cm^-3, one number for all species):
-   too high for phosphorus by about five (thin oxide assumed), too high for arsenic by about five
-   as well (Phase 5aj, Posselt 2005, 50 keV on axis, 1.2e13-1.3e14: default 18-45 % too shallow, the
-   five times weaker rule fits two of three curves and is within 12 % on the third; any oxide 0-15 A),
-   and for boron between the two (Phase 5aj, 35 keV on axis at 5.6e15: default 16-18 % too shallow,
-   weak rule 12-15 % too deep); about right for boron near axis on a bare surface (Phase 5v)
+   too high for phosphorus by about five (thin oxide assumed); too high for arsenic (Phase 5aj,
+   Posselt 2005, 50 keV on axis, 1.2e13-1.3e14: default 17-51 % too shallow at any oxide 0-15 A; the
+   five times weaker rule is about right with the 5 A oxide the authors assume, too weak without
+   oxide, too strong with 15 A: the factor is tied to the oxide); too high for boron at 35 keV on
+   axis, 5.6e15 (Phase 5aj: default 13-21 % too shallow at any oxide; weak rule 12-21 % too deep at
+   0-5 A, within 8 % at 15 A or with 0.5 deg divergence), which is in tension with Phase 5ae below;
+   about right for boron near axis on a bare surface (Phase 5v)
    and on axis at 80 keV, 2e15 / 5e15, with an assumed 16 A oxide (Phase 5ae: default within 7 %, weak
    rule within 10 % on the deep side: compatible with both; a short lever, since boron's damage
    saturates low).

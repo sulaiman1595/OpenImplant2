@@ -2226,8 +2226,10 @@ channeling RBS; surface HF-cleaned; the authors assume 0.5 nm oxide in their own
 NOMINAL row here. SIMS depth accuracy stated: 5 %. Tolerance here: 10 %.
 From the data alone (arsenic, depth at equal concentration per fluence): the profile is the same at
 8.1e10 and 1.2e12 (within 5 %) and already shallower at 1.2e13 (247 against 322 nm at C / fluence =
-1e4 cm^-1), then 137 nm at 7.6e13 and 118 nm at 1.3e14: arsenic's own damage de-channels it from
-about 1e13 on.
+1e4 cm^-1), then 137 nm at 7.6e13 and 118 nm at 1.3e14: read as arsenic's own damage de-channeling
+it from about 1e13 on (the samples are separate pieces; a different surface oxide on the 1.2e13
+piece would act in the same direction, see the oxide rows below, but the trend continues
+monotonically to 7.6e13 and 1.3e14).
 
 Nominal row (oxide 5 A, no divergence), difference of the level depths from SIMS, highest level first:
 | curve | run | differences | verdict |
@@ -2250,15 +2252,23 @@ RESULTS by the statements fixed beforehand:
 - BORON stopping: the preset fits the 2.3e13 curve and is the closer one; srim does not (16-23 % too
   shallow). On the overlay the preset follows the whole measured profile, plateau and edge
   (concentration ratios 0.92-1.01 at 100-300 nm, 1.31 at 400 nm on the falling edge).
-- BORON dose effect (5.6e15, preset): neither rule fits; the weak rule is the closer by the pre-set
-  measure (largest deviation 15 % against 18 %). The measured profile lies BETWEEN the two: the
-  default rule de-channels too much (16-18 % too shallow at 1e20-3e19), the five times weaker rule
-  too little (12-15 % too deep at 3e19-1e19).
-- ARSENIC stopping: srim does NOT reproduce on-axis arsenic at 50 keV by the rule: it fits 8.1e10 but
-  not 1.2e12 (15-22 % too shallow from C / fluence 1e4 down, with or without damage). The overlay
-  shows why: the simulated profiles follow the measured ones to about 300-350 nm and then drop to
-  nothing near 450 nm, while the SIMS tails run on beyond 500 nm (simulation / SIMS at 400 nm: 0.2-0.4
-  at every fluence). The best-channelled arsenic ions stop too early with the srim stopping.
+- BORON dose effect (5.6e15, preset): neither rule fits in the nominal row; the weak rule is the
+  closer by the pre-set measure (largest deviation 15 % against 18 %). There the measured profile
+  lies between the two: the default rule 16-18 % too shallow at 1e20-3e19, the five times weaker
+  rule 12-15 % too deep at 3e19-1e19. This depends on the row (see the sensitivity rows): with 15 A
+  oxide or 0.5 deg divergence the weak rule is within 8 %, the default rule 13-21 % too shallow.
+- ARSENIC stopping: srim with the default dose model does NOT reproduce on-axis arsenic at 50 keV
+  by the rule: it fits 8.1e10 but not 1.2e12 (-15, -16, -22 % at the three lower levels). Two causes,
+  separable with the no-damage run at 1.2e12 (+5, +9, -4, -7, -18 %: four of five levels within
+  10 %): the middle levels fail because the default dose model already de-channels at 1.2e12; only
+  the deepest level is a matter of stopping. The overlay shows the latter: the simulated profiles
+  follow the measured ones to about 300-350 nm and then drop to nothing near 450 nm, while the SIMS
+  tails run on beyond 500 nm (simulation / SIMS at 400 nm: 0.30 at 8.1e10; 0.39 without damage at
+  1.2e12; 0.72 without damage and 0.29 with the weak rule at 1.2e13; 0.33 / 0.24 with the weak rule at
+  7.6e13 / 1.3e14). The best-channelled arsenic ions stop too early with the srim stopping. That
+  the long tail is real and reachable by a stopping model: the paper's own Crystal-TRIM histograms
+  are 0.73-1.20 of the SIMS at 300-490 nm for all five fluences (data/posselt2005/*_ctrim.csv).
+  The one arsenic fit (8.1e10) is lost with 0 or 15 A oxide and with 0.5 deg divergence (-13 %).
 - ARSENIC dose effect: the default rule is far too strong at 1.2e13, 7.6e13 and 1.3e14 (18-45 % too
   shallow; concentration 0.2-0.3 of the measured one at 100-300 nm at the two higher fluences); the
   weak rule fits 7.6e13 and 1.3e14 and misses 1.2e13 by one level (-12 %); it is the closer at all
@@ -2266,18 +2276,33 @@ RESULTS by the statements fixed beforehand:
   89 / 85 nm; weak rule (from 1.2e13) 245 / 136 / 113 nm. The default model already de-channels at
   1.2e12 (-15 % against -4 % without damage), where the data show no dose effect yet.
 Sensitivity rows:
-- Oxide: boron barely moves (preset fits 2.3e13 with 0, 5 and 15 A). Arsenic moves a great deal: at
-  8.1e10 the three levels are +35, +24, +2 % without oxide and -16, -23, -27 % with 15 A; the fit at
-  5 A therefore rests on the authors' assumed oxide. For the dose effect the verdict does not depend
-  on it: the default rule is 17-51 % too shallow in every row; the weak rule is within 17 % in every
-  row (0 A: 0 to +17 %; 15 A: -10 to -23 %).
-- Divergence 0.5 deg: boron preset -4 to -6 % (still fits); arsenic 1.2e12 worse (-11 to -24 %); the
-  weak rule still fits 7.6e13 and 1.3e14.
+- Boron 2.3e13: barely moves (the preset fits with 0, 5 and 15 A and with 0.5 deg divergence).
+- Boron 5.6e15, preset, the six levels that pass the 20-ion rule:
+  | row | default rule | weak rule |
+  |---|---|---|
+  | oxide 0 | -13, -15, -7, -2, -1, -2 % | +12, +21, +14, +5, +2, +1 % |
+  | oxide 5 A (nominal) | -16, -18, -14, -5, -3, -3 % | +7, +15, +12, +4, +2, 0 % |
+  | oxide 15 A | -18, -21, -21, -12, -6, -5 % | 0, +6, +7, +2, 0, -1 % |
+  | oxide 5 A, divergence 0.5 deg | -16, -20, -18, -11, -7, -6 % | +3, +8, +7, +1, -1, -2 % |
+  The default rule is 13-21 % too shallow near the top in every row; the weak rule goes from 21 %
+  too deep (no oxide) to within 8 % (15 A, or 0.5 deg). (The log prints no FITS for the last two
+  only because of the seventh level, which has 15-16 ions.)
+- Arsenic moves a great deal with the oxide: at 8.1e10 the three levels are +35, +24, +2 % without
+  oxide and -16, -23, -27 % with 15 A; the fit at 5 A rests on the authors' assumed oxide. Dose
+  effect: the default rule is 17-51 % too shallow in every row and the weak rule is the closer in
+  every row; the weak rule itself is -12 to +4 % at 5 A, 0 to +22 % without oxide and -10 to -23 %
+  with 15 A, so HOW MUCH weaker the rule must be is tied to the assumed oxide.
+- Divergence 0.5 deg, arsenic: 1.2e12 +5, -11, -19, -21, -24 %; the weak rule still fits 7.6e13 and
+  1.3e14.
 What the numbers show:
 - Boron 35 keV on axis at low dose: the preset is right over the whole profile on a third data set
   (after Park and Cai); the default stopping is 16-23 % too shallow.
-- Boron at 5.6e15: the right de-channeling strength lies between the default and one fifth of it.
+- Boron at 5.6e15: the default rule is too strong (13-21 % too shallow near the top in every row);
+  the five times weaker one is too weak on a bare or 5 A surface without divergence and about right
+  with 15 A or 0.5 deg. This is in tension with Phase 5ae (80 keV on axis, 2e15 / 5e15, Tian: default
+  within 7 %); the two data sets differ in energy and in what is known about the surface.
 - Arsenic 50 keV on axis: with a 5 A oxide the srim stopping gives the right profile down to about
-  a tenth of the maximum, and too short a maximum range. From 1e13 on, arsenic needs a de-channeling
-  rule about five times weaker than the default, as phosphorus does (Phases 5r, 5w, 5ai).
+  a tenth of the maximum, and too short a maximum range. From 1e13 on, the default de-channeling
+  rule is far too strong for arsenic whatever the oxide; the five times weaker one is about right
+  with the assumed 5 A, too weak without oxide, too strong with 15 A.
 Nothing is adopted or changed.

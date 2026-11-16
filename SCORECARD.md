@@ -40,8 +40,8 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5aj).
 | 80 keV, 1e14, bare and through 10 / 20 / 40 nm of thermal oxide (stated), 0/0 and 7/30 (Park 1991 Figs. 2, 3) | preset | all eight curves within 6 %; oxide-induced shift 119 % (0/0) and 86 % (7/30) of the measured size (srim: one curve of eight, 30-35 % of the shift) | Phase 5af |
 | 35 keV, 1e14: bare 0/0; through 40 nm oxide at 0/0 and 7/30 (Park 1991 Fig. 6) | preset | bare 0/0 within 5 %; through oxide within 3-9 % (srim: 9-24 % too shallow) | Phase 5ag |
 | 35 keV, 1e14: bare at 7/30, two decades below the maximum (Park 1991 Fig. 6) | preset | 11-18 % too shallow (range: two figures of the paper label the curves in opposite ways) | Phase 5ag |
-| 35 keV on axis, 2.3e13, HF-cleaned (Posselt 2005) | preset | whole profile within 4 % (srim: 16-23 % too shallow) | Phase 5aj |
-| 35 keV on axis, 5.6e15 (Posselt 2005) | preset | measured profile between the default rule (16-18 % too shallow) and the weak rule (12-15 % too deep) | Phase 5aj |
+| 35 keV on axis, 2.3e13, HF-cleaned (Posselt 2005) | preset | level depths within 4 %, plateau within 8 % in concentration (srim: 16-23 % too shallow) | Phase 5aj |
+| 35 keV on axis, 5.6e15 (Posselt 2005) | preset | default rule 13-21 % too shallow near the top whatever the oxide; weak rule 12-21 % too deep on a 0-5 A surface, within 8 % with 15 A | Phase 5aj |
 
 ## Phosphorus in (100) silicon
 | Data | Setting | Result | Where |
@@ -67,7 +67,7 @@ default unless it says so. Last updated 2026-11-16 (after Phase 5aj).
 | the same | srim + weak rule | off axis 4-9 %; near axis 21 % too deep (bare) / 8 % too shallow (16 A oxide) | Phase 5v |
 | 50 keV on axis, 8e10-1.2e12, HF-cleaned (Posselt 2005) | default (srim), 5 A oxide assumed | right down to a tenth of the maximum; deep tail 15-22 % short (maximum range too short); very sensitive to the oxide | Phase 5aj |
 | 50 keV on axis, 1.2e13-1.3e14 (Posselt 2005) | default dose model | 18-45 % too shallow: de-channeling far too strong | Phase 5aj |
-| the same | weak rule (rho_dechannel = 2 N_Si) | fits 7.6e13 and 1.3e14; 1.2e13 within 12 % | Phase 5aj |
+| the same | weak rule (rho_dechannel = 2 N_Si) | with the assumed 5 A oxide: fits 7.6e13 and 1.3e14, 1.2e13 within 12 %; without oxide up to 22 % too deep, with 15 A 10-23 % too shallow | Phase 5aj |
 
 ## Amorphous layers (dose model)
 | Data | Setting | Result | Where |
