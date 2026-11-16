@@ -396,3 +396,27 @@ def test_prior_damage_other_models():
         assert np.all(cont.frenkel >= a.frenkel - 1e-6 * a.frenkel.max())
     with pytest.raises(ValueError):
         C.implant_si('As', 50, 5e13, n_ions=800, prior_damage=a, prior_rule='sum', damage_model='tian1997', amorphous_at=0.95, **kw)   # other damage model
+
+
+def test_presets_phosphorus_arsenic():
+    """Phase 5an: the opt-in presets 'phosphorus_imsil' and 'arsenic_weak' are exactly the options they name"""
+    n_si = 8.0 / C.A_SI ** 3 * 1e24
+    kw = dict(tilt=0.0, twist=0.0, depth=6000.0, oxide=10.0, n_ions=1600, n_batches=100)
+    p = C.implant_si('P', 25, 1e14, preset='phosphorus_imsil', **kw)
+    q = C.implant_si('P', 25, 1e14, stopping='hobler', hobler_table='imsil', f_rec=0.8, n_sat=n_si, rho_dechannel=2 * n_si, amorphous_density=2e22, **kw)
+    assert np.array_equal(p.FIN, q.FIN) and np.array_equal(p.frenkel, q.frenkel) and p.amorphous_pairs == 1e22
+    a = C.implant_si('As', 50, 1e14, preset='arsenic_weak', **kw)
+    b = C.implant_si('As', 50, 1e14, rho_dechannel=2 * n_si, amorphous_density=2e22, **kw)
+    d = C.implant_si('As', 50, 1e14, **kw)
+    assert np.array_equal(a.FIN, b.FIN) and not np.array_equal(a.FIN, d.FIN)
+    md = lambda r: r.FIN[r.FIN[:, 4] == 0, 0].mean()
+    assert md(a) > md(d)                                   # weaker de-channeling: deeper on axis
+    with pytest.raises(ValueError):
+        C.implant_si('B', 35, 1e14, preset='arsenic_weak', **kw)                    # wrong ion
+    with pytest.raises(ValueError):
+        C.implant_si('As', 50, 1e14, preset='arsenic_weak', rho_dechannel=1e22, **kw)   # clash
+    with pytest.raises(ValueError):
+        C.implant_si('P', 25, 1e14, preset='phosphorus_imsil', dechanneling='interstitial', vacancy_sites='remove', **kw)
+    # without damage the arsenic preset changes nothing (it has no stopping of its own)
+    s0 = C.simulate_si('As', 50, n_ions=400, thickness=6000.0); s1 = C.simulate_si('As', 50, n_ions=400, thickness=6000.0, preset='arsenic_weak')
+    assert np.array_equal(s0.FIN, s1.FIN)

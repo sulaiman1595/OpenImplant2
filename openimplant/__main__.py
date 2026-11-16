@@ -46,11 +46,13 @@ def _crystal(a):
     means = np.array([F[stopped & (grp == g), 0].mean() for g in range(20)])
     os.makedirs(a.out, exist_ok=True)
     notes = []
-    if a.preset or a.stopping or a.hobler_table:
+    if a.preset:
+        notes.append('preset %s in use: an opt-in CALIBRATION, valid for its ion and the conditions it was checked for (README.md, VALIDATION.md)' % a.preset)
+    elif a.stopping or a.hobler_table:
         notes.append('channel stopping option in use: a published CALIBRATION, valid for the ion and energies it was fitted for (VALIDATION.md)')
     else:
         notes.append('default srim stopping: channelled tails of on-axis implants come out too shallow (boron about 20 %; VALIDATION.md); '
-                     "for boron use --preset boron_imsil")
+                     "presets: boron_imsil, phosphorus_imsil, arsenic_weak")
     if a.dechanneling != 'partner' or a.rho_dechannel is not None:
         notes.append('de-channeling option in use: not an adopted default (VALIDATION.md, Phases 5r-5x)')
     summ = {'engine': 'openimplant crystal ((100) Si, statistical dose model)',
@@ -115,7 +117,7 @@ def main(argv=None):
     c.add_argument('--bin', type=float, default=50.0, help='bin width of profile.csv, A')
     c.add_argument('--steps', type=int, default=400, help='dose steps of the damage model')
     c.add_argument('--no-damage', action='store_true', help='perfect crystal for every ion (low dose)')
-    c.add_argument('--preset', default=None, help="named calibration, e.g. boron_imsil (boron)")
+    c.add_argument('--preset', default=None, help="named calibration: boron_imsil (boron), phosphorus_imsil (phosphorus), arsenic_weak (arsenic); see README.md for what each was checked against")
     c.add_argument('--stopping', default=None, help="srim (default), hobler, hobler_srim")
     c.add_argument('--hobler-table', dest='hobler_table', default=None, help='imsil (boron, phosphorus); hobler1991, hobler1991_const (boron)')
     c.add_argument('--f-rec', dest='f_rec', type=float, default=None)

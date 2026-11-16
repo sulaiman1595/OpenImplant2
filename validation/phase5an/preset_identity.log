@@ -1,0 +1,2 @@
+preset 'phosphorus_imsil' = the validated Phase 5ai run (P 25 keV 1.2e14, 7 deg, 10 A): identical True
+preset 'arsenic_weak' = the validated Phase 5aj run (As 50 keV 7.6e13 on axis, 5 A): identical True

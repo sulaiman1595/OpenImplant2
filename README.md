@@ -108,3 +108,20 @@ second = C.implant_si('As', 50, 1e13, tilt=0, twist=0, depth=12000, oxide=5, n_i
                       prior_damage=first, prior_rule='continue')      # or 'sum'; one of them must be given
 ```
 The second implant starts from the damage of the first (same depth and oxide in both calls).
+
+## Recommended settings for (100) silicon, and their known limits (2026-11-16)
+Defaults are unchanged; each line below is an opt-in preset, a CALIBRATION valid for its ion only.
+| ion | use | what it sets | checked against | how far off it can be |
+|---|---|---|---|---|
+| boron | `preset='boron_imsil'` | IMSIL boron channel stopping | Cai 1999, Park 1991, Hobler 1990 / 1991, Posselt 2005 (5-150 keV, on axis and tilted, 0-40 nm oxide) | usually within 5-10 %; 15-17 keV on <100> 6-14 % too shallow; high doses on axis (5e15): the default dose model is 13-21 % too shallow near the top |
+| phosphorus | `preset='phosphorus_imsil'` | IMSIL phosphorus stopping, f_rec 0.8, N_sat = N_Si, de-channeling five times weaker than the default | Herzog 1995 (25 keV, 1e13-1e15), Posselt 2003 (140 keV, a closely related setting) | never a complete pass: misses up to about 13 %; needs a thin oxide (10-15 A); planar / minor-axis channeling: shape right, shoulder height within about 50 % |
+| arsenic | `preset='arsenic_weak'` | default stopping, de-channeling five times weaker than the default | Posselt 2005 (50 keV on axis, 8e10-1.3e14), Cai 1999 (1e13) | three of five Posselt curves within 10 % at 5 A oxide; no arsenic channel stopping, so the deepest channelled ions stop too early; results move by tens of percent between 0 and 15 A of oxide |
+Always give the oxide you believe is on the wafer (`oxide=` in A): for on-axis implants it matters as
+much as the model. Without a preset (the default) phosphorus and arsenic profiles near a channel come
+out 15-50 % too shallow from about 1e13-1e14 cm^-2 on. Details and numbers: SCORECARD.md, VALIDATION.md.
+```python
+from openimplant import crystal as C
+r = C.implant_si('As', 50, 1e14, tilt=0, twist=0, depth=12000, oxide=5, n_ions=102400, preset='arsenic_weak')
+r = C.implant_si('P', 25, 1e14, tilt=7, twist=0, depth=8000, oxide=10, n_ions=102400, preset='phosphorus_imsil')
+```
+    python -m openimplant crystal As 50 1e14 --depth 12000 --tilt 0 --twist 0 --oxide 5 --preset arsenic_weak -o out_as

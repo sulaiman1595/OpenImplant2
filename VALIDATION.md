@@ -2490,3 +2490,24 @@ unverified reading. For arsenic on axis near 1e13: "weaker than the default" hol
 sets at every oxide tried; the five times weaker rule is compatible with Posselt's five curves
 (5 A) and with Cai's 180 keV curve (10 A), and not with Cai's 50 keV curve at any oxide tried (5, 10,
 16 A only). Nothing is adopted.
+
+## Phase 5an - presets 'phosphorus_imsil' and 'arsenic_weak' (the user's decision, 2026-11-16)
+Branch phase5an-presets. The user decided to add the phosphorus and arsenic settings as named,
+opt-in presets; defaults are unchanged. No new physics and no new comparison: a preset is exactly
+the options it names.
+- 'phosphorus_imsil' = stopping='hobler', hobler_table='imsil', f_rec = 0.8, n_sat = N_Si, rho_dechannel
+  = 2 N_Si, amorphous_density = 2e22: candidate D3 of Phases 5r / 5ai. Re-run through the preset, the
+  Phase 5ai run (P 25 keV, 1.2e14, 7 deg, 10 A oxide, 102,400 ions) comes out bit for bit.
+- 'arsenic_weak' = default stopping, rho_dechannel = 2 N_Si, amorphous_density = 2e22: the "weak rule"
+  runs of Phases 5aj / 5ak / 5am. The Phase 5aj run (As 50 keV, 7.6e13, on axis, 5 A, 409,600 ions) comes
+  out bit for bit (validation/phase5an/preset_identity.log).
+- Both keep amorphous_layers() on the default criterion (2e22), which otherwise would follow
+  rho_dechannel; that criterion with these presets has NOT been compared with any measurement.
+- Refused: a preset for another ion; a preset together with f_rec / n_sat / rho_dechannel /
+  amorphous_density, damage_model or dechanneling.
+Regression (validation/phase5an/regress.sh): 83 tests (one new); gate4 identical to the reference log;
+three cached runs made without presets reproduced bit for bit.
+What the presets were checked against, and their limits: README.md ("Recommended settings"), and
+the phases named above. They are CALIBRATIONS (R5): phosphorus and arsenic in (100) silicon, at the
+energies and doses of those data; the unverified arsenic table reading of Phase 5al is NOT part of
+'arsenic_weak'.

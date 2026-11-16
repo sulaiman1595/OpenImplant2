@@ -5,14 +5,18 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5am (2026-11-16).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5an (2026-11-16).
 
-## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
-1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
-   dechanneling='interstitial', vacancy_sites='remove', f_rec=0.8, n_sat=N_Si. Evidence: Phases 5n,
-   5r, 5u, 5w (Herzog 25 keV; Posselt 140 keV). It never passed a pre-set rule completely (misses of
-   0.3-3 points outside 10 %), and it needs a thin oxide (10-15 A, assumed in both data sets).
-2. The default strength of the de-channeling rule (rho_a = 2e22 cm^-3, one number for all species).
+## DECISIONS (all answered on 2026-11-16; nothing is waiting)
+- Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
+  opt-in presets and unchanged defaults. Done in Phase 5an: preset='phosphorus_imsil' (IMSIL stopping,
+  f_rec 0.8, N_sat = N_Si, rho_dechannel = 2 N_Si) and preset='arsenic_weak' (default stopping,
+  rho_dechannel = 2 N_Si); 'boron_imsil' as before. README.md: table of what each was checked against.
+- Decision 3 (amorphisation criterion 0.2 N_Si): left as it is (RBS and reflectometry disagree).
+- The unverified arsenic table reading of Phase 5al is NOT in any preset (not confirmed in 5am).
+- Agreed plan for what is left: (i) read the arsenic values off the Hobler-Murthy figures (next
+  step 0 (b) below), (ii) then close the validation phase with the settings page (README.md has it).
+The evidence table behind decision 2, kept for reference:
    What each data set says (default rule against the five times weaker one, rho_dechannel = 2 N_Si):
    | species, data | default rule | weak rule | note |
    |---|---|---|---|
@@ -24,34 +28,6 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
    | B then As, As then B (Posselt 2005; 5ak): change of depth | 0 of 6 curves | 5 of 6 curves | same samples as 5aj: not independent |
    | B 80 keV on axis, 2e15 / 5e15 (Tian; 5ae) | within 7 % | within 10 %, deep side | 16 A oxide assumed; short lever |
    | B, P, As off axis and near axis, bare (Tian curves; 5v) | about right for boron | better off axis, too deep near axis | - |
-   Options: per-species rho_a, a new default, the interstitial mode. Any of them changes default
-   results (R6). Note: amorphous_layers() uses the same density as its criterion, and the interstitial
-   mode has no criterion; a weaker default would silently change or empty the amorphous layers. The
-   criterion is now a separate input (amorphous_density), so a change of the rule can keep it.
-3. The amorphisation criterion (rho_V + rho_I >= 2e22, i.e. 0.2 of the atom density): for arsenic
-   the RBS thicknesses of Tian Fig. 3 want about 2.3 times more generated damage at the edge (Phase
-   5z): either a criterion of about 0.4, or f_rec about 0.9 instead of 2.1 (the same thing for the
-   thickness; only the second would also weaken arsenic de-channeling, which Phase 5x asks for).
-   Reflectometry disagrees with RBS. Nothing fitted; his call whether to pursue either.
-
-4. (new, Phase 5al) Arsenic: nothing to decide yet, but know this before deciding 2: one of the
-   eight unverified readings of the TU Wien arsenic stopping table (stopping='hobler',
-   hobler_column='a', hobler_energy_unit='keV', hobler_table='hoessinger') with the weak rule is
-   within 10 % on four of the five single arsenic curves of Posselt 2005 at the assumed 5 A oxide and
-   -10.4 % at one level of the fifth (default stopping: three of five). It was one of nine candidates
-   and passed its pre-set rule by 0.1 point. It failed all five arsenic curves of Cai in Phase 5x,
-   but that was run with damage off. CHECKED in Phase 5am with the dose model: NOT CONFIRMED (weak
-   rule: 0 of Cai's 5 curves; without damage it fits Cai's 50 keV on-axis curve). It is a fit to
-   one data set, not a sourced parameter set. Drop it unless a paper supports it. What would settle it: the IMSIL / MCIMPL arsenic
-   parameters from a paper (Simionescu et al., NIM B 100, 483 (1995); Hobler and Poetzl, MRS Proc.
-   279, 165 (1993)), both paywalled.
-NOTE on decisions 1 and 2 (Phases 5ah / 5ai, 2026-11-16): Herzog's 7 deg panel was always run at one
-assumed wafer rotation (the paper gives none). Checked in Phase 5ai: the conclusion "the default rule
-is too shallow for phosphorus at 1e14-1e15, the weak rule closer" holds at all three rotations tried,
-so it does not hang on that assumption. Herzog's curves hold 0.87-1.04 of the stated doses. Of the 12
-combinations run for the 7 deg panel (3 rotations, oxide 0 / 10 A, default / weak rule) none fits all
-three doses; the nearest is rotation 0, weak rule, 10 A oxide: 11 of 13 levels within 10 % (two
-misses at +13 %, middle dose). A fact for decision 1, not a recommendation.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -60,8 +36,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5am, pushed with its phase
-  branches (latest: `phase5am-arsenic-cai-damage`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5an, pushed with its phase
+  branches (latest: `phase5an-presets`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -123,7 +99,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   (Phase 5ak; same depth and oxide in both calls; give the second call another seed). No preset, no
   default, no command-line form.
 - Command line for the crystal engine: `python -m openimplant crystal ION KEV DOSE --depth A ...`
-  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 82.
+  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 83.
 - Speed on this PC (BENCHMARKS.md): amorphous engine x520-x804 lunasrim on 16 threads (2026-11-14);
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 

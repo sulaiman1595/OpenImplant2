@@ -75,7 +75,24 @@ HOBLER_FIXED = ('imsil', 'hobler1991', 'hobler1991_const')        # tables whose
 #   12-14 % too shallow at 17 keV with a 20 A oxide (within 10 % with 10 A).
 #   KNOWN LIMIT: along <110> the deepest channelled ions come out 30-40 % too deep against the same
 #   paper's SIMS (VALIDATION.md, Phase 5l; open).  Not validated: higher doses with damage, other ions.
-PRESETS = {'boron_imsil': dict(ions=(5,), options=dict(stopping='hobler', hobler_table='imsil'))}
+#   'phosphorus_imsil' and 'arsenic_weak' (chosen by the user, 2026-11-16, Phase 5an): opt-in CALIBRATIONS for
+#   implant_si.  Besides the stopping they set dose-model options ('dose'), which implant_si applies:
+#   'phosphorus_imsil': IMSIL's phosphorus stopping (hobler_table='imsil'; Herzog et al. 1995) with IMSIL's
+#     f_rec = 0.8, N_sat = N_Si and the de-channeling rule five times weaker than the default
+#     (rho_dechannel = 2 N_Si).  Checked against Herzog 1995 (25 keV, 1e13-1e15; Phases 5r, 5ai) and Posselt
+#     2003 (140 keV; Phase 5w, a closely related setting): closer than the default, never a complete pass
+#     (misses up to about 13 %), and it needs a thin oxide (10-15 A, assumed in both data sets).
+#   'arsenic_weak': default (srim) stopping with rho_dechannel = 2 N_Si.  Checked against Posselt 2005
+#     (50 keV on axis, 8e10-1.3e14, 5 A oxide assumed: three of five curves within 10 %; Phases 5aj, 5al)
+#     and Cai 1999 (1e13; 180 keV on axis fits with 10 A oxide, 50 keV on axis does not at 5-16 A; Phase
+#     5am).  KNOWN LIMITS: no arsenic channel stopping (the deepest channelled ions stop too early);
+#     strong dependence on the oxide thickness.
+#   Both keep amorphous_layers() on the default criterion (amorphous_density = RHO_AMORPH).
+N_SI_CM3 = 8.0 / A_SI ** 3 * 1e24
+PRESETS = {'boron_imsil': dict(ions=(5,), options=dict(stopping='hobler', hobler_table='imsil')),
+           'phosphorus_imsil': dict(ions=(15,), options=dict(stopping='hobler', hobler_table='imsil'),
+                                    dose=dict(f_rec=0.8, n_sat=N_SI_CM3, rho_dechannel=2 * N_SI_CM3, amorphous_density=2e22)),
+           'arsenic_weak': dict(ions=(33,), options={}, dose=dict(rho_dechannel=2 * N_SI_CM3, amorphous_density=2e22))}
 
 
 def bethe_bloch_hobler(z1, m1, z2, e_ev):
@@ -257,8 +274,8 @@ class Setup(object):
                 raise ValueError('preset %r is a calibration for Z1 in %s only' % (preset, PRESETS[preset]['ions']))
             if stopping != 'srim' or hobler_table is not None:
                 raise ValueError('give either preset or stopping / hobler_table, not both')
-            stopping = PRESETS[preset]['options']['stopping']
-            hobler_table = PRESETS[preset]['options']['hobler_table']
+            stopping = PRESETS[preset]['options'].get('stopping', stopping)
+            hobler_table = PRESETS[preset]['options'].get('hobler_table', hobler_table)
         z2 = 14
         m2 = lunasrim.material('Si').elements[0][2]
         self.z1, self.m1, self.z2, self.m2 = z1, m1, z2, m2
@@ -528,7 +545,19 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
           de-channeling sees earlier + own (the rule Posselt et al. 2005 (FZR-448) state for
           Crystal-TRIM's damage probability, transferred to this model's defect density).
     The result has frenkel (the total, read by amorphous_layers()), frenkel_own and frenkel_prior.
+    preset (keyword of Setup, passed on): 'boron_imsil' sets the stopping only; 'phosphorus_imsil' and
+    'arsenic_weak' (Phase 5an) also set f_rec / n_sat / rho_dechannel / amorphous_density as listed at
+    PRESETS above.  Giving one of those arguments together with such a preset is refused.
     """
+    pdose = PRESETS.get(kw.get('preset'), {}).get('dose')
+    if pdose:
+        given = dict(f_rec=f_rec, n_sat=n_sat, rho_dechannel=rho_dechannel, amorphous_density=amorphous_density)
+        clash = [k for k in pdose if given[k] is not None]
+        if clash or damage_model != 'mcimpl' or dechanneling != 'partner':
+            raise ValueError('preset %r sets the dose model (%s): do not give %s, damage_model or dechanneling with it'
+                             % (kw['preset'], ', '.join(sorted(pdose)), ', '.join(clash) or 'these'))
+        f_rec = pdose.get('f_rec', f_rec); n_sat = pdose.get('n_sat', n_sat)
+        rho_dechannel = pdose.get('rho_dechannel', rho_dechannel); amorphous_density = pdose.get('amorphous_density', amorphous_density)
     n = int(n_ions)
     if n % n_batches:
         raise ValueError('n_ions must be a multiple of n_batches = %d' % n_batches)

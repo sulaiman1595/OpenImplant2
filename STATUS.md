@@ -594,3 +594,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   10 A; no damage 14-64 % too deep). Cai's 50 keV curve does not fit with the weak rule at 5, 10 or
   16 A (profile too steep); without damage the table readings fit it at 16 A. The two measured
   50 keV profiles differ in shape (Posselt 24 % deeper near the top, 7 % in the tail).
+
+### Phase 5an - presets for phosphorus and arsenic (branch phase5an-presets)
+- By the user's decision (2026-11-16): preset='phosphorus_imsil' and preset='arsenic_weak', opt-in,
+  defaults unchanged (83 tests; gate4 and cached runs identical; the presets reproduce the validated
+  runs bit for bit). README.md has the table of recommended settings and their limits.
+- Decisions 1 and 2 of CONTINUE.md are closed by this (no default was changed). Decision 3
+  (amorphisation criterion) is left as it is, on the user's agreement with that recommendation.
