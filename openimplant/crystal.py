@@ -64,8 +64,16 @@ HOBLER_IMSIL_C = {5: 0.9, 15: 0.8}
 HOBLER_1991 = {5: (1.5, 1.0, 0.035, 0.25)}
 HOBLER_1991_F2 = {5: 0.5}
 HOBLER_1991_CONST = {5: (1.5, 0.8, 0.4, 0.0)}
+# Arsenic as PLOTTED by Hobler and Murthy, Proc. IIT 2000, Figs. 1 and 3 (Phase 5ao; marker centroids measured on
+# the page image, validation/phase5ao/read_figs.py; the same reading gives 1.502 / 0.806 / 0.550 where the paper
+# prints 1.5 / 0.8 / 0.55): k/k_L = 0.994 -> 1.0, (k/k_L) x_nl = 0.295 -> x_nl = 0.30 ("a value for As determined
+# in [56]", Simionescu et al. 1995, not held), f point 0.398 -> 0.40 (eq. 6 gives 0.427).  Reading error about 0.01.
+# The set is INCOMPLETE: the paper states neither the energy E1 at which x_nl = 0.30 holds nor the exponent q for
+# arsenic, nor which f goes with it; c has no measured point at Z1 = 33.  So hobler_q, hobler_e_ref and hobler_f
+# are REQUIRED inputs (R4) and nothing here is a verified arsenic parameter set.  (k/k_L, f point, x_nl at E1)
+HOBLER_MURTHY_FIG = {33: (1.0, 0.40, 0.30)}
 HOBLER_TABLES = {'wittmann': HOBLER_SI, 'hoessinger': HOBLER_SI_HOE, 'imsil': HOBLER_IMSIL,
-                 'hobler1991': HOBLER_1991, 'hobler1991_const': HOBLER_1991_CONST}
+                 'hobler1991': HOBLER_1991, 'hobler1991_const': HOBLER_1991_CONST, 'hobler_murthy_fig': HOBLER_MURTHY_FIG}
 HOBLER_FIXED = ('imsil', 'hobler1991', 'hobler1991_const')        # tables whose source fixes column and unit
 # Named presets (chosen by the user, 2026-11-16).  A preset only sets options; nothing is a default.
 #   'boron_imsil': IMSIL's boron calibration (Hobler and Murthy 2000) = stopping='hobler',
@@ -263,7 +271,7 @@ class Setup(object):
 
     def __init__(self, ion, energy_kev, thickness, temperature=300.0, theta_d=THETA_D_SI, pmax=2.35,
                  e_stop=15.0, rules='once', stopping='srim', hobler_column=None, hobler_energy_unit=None,
-                 hobler_table=None, sigma_vib=None, damage_constants='trim', cascades=False, e_disp=15.0,
+                 hobler_table=None, hobler_f=None, hobler_q=None, hobler_e_ref=None, sigma_vib=None, damage_constants='trim', cascades=False, e_disp=15.0,
                  density_correction=None, density_charge=None, density_bracket=None, density_rs0=None,
                  density_table=None, preset=None):
         z1, m1 = lunasrim.resolve_ion(ion)
@@ -314,13 +322,41 @@ class Setup(object):
         if stopping in ('hobler', 'hobler_srim'):
             # 'hobler': S_e = k sqrt(E) (Lindhard, corrected);  'hobler_srim': the same local / non-local
             # partition applied to the SRIM stopping (a construction of this code, Phase 5k)
-            if hobler_table not in HOBLER_TABLES or (hobler_table not in HOBLER_FIXED and (
+            fig = hobler_table == 'hobler_murthy_fig'
+            if not fig and (hobler_f is not None or hobler_q is not None or hobler_e_ref is not None):
+                raise ValueError("hobler_f, hobler_q and hobler_e_ref belong to hobler_table='hobler_murthy_fig' only")
+            if hobler_table not in HOBLER_TABLES or (hobler_table not in HOBLER_FIXED and not fig and (
                     hobler_column not in ('f', 'a') or hobler_energy_unit not in ('eV', 'keV'))):
-                raise ValueError("stopping='%s': choose hobler_table ('imsil': boron, phosphorus; 'hobler1991' / 'hobler1991_const': boron, Hobler and Poetzl 1991; or "
+                raise ValueError("stopping='%s': choose hobler_table ('imsil': boron, phosphorus; 'hobler1991' / 'hobler1991_const': boron, Hobler and Poetzl 1991; "
+                                 "'hobler_murthy_fig': arsenic, INCOMPLETE, needs hobler_f / hobler_q / hobler_e_ref; or "
                                  "'wittmann' / 'hoessinger', UNVERIFIED, which also need hobler_column ('f' or 'a') "
                                  "and hobler_energy_unit ('eV' or 'keV')) explicitly; see MISSING.md" % stopping)
             emode = 1 if stopping == 'hobler' else 3
-            kse, a_scr, y_nl, q_nl, e_unit = hobler_setup(z1, m1, z2, hobler_column, hobler_energy_unit, hobler_table)
+            if fig:
+                # values read off Figs. 1 and 3 of Hobler and Murthy; what the paper does not state must be given
+                if z1 not in HOBLER_MURTHY_FIG:
+                    raise KeyError('no figure reading for Z1 = %d' % z1)
+                if hobler_column is not None or hobler_energy_unit is not None:
+                    raise ValueError("hobler_table='hobler_murthy_fig' takes hobler_f, hobler_q, hobler_e_ref, not hobler_column / hobler_energy_unit")
+                if hobler_f not in ('point', 'eq6') or hobler_q is None or not (0.0 <= float(hobler_q) <= 1.0) or (
+                        float(hobler_q) != 0.0 and (hobler_e_ref is None or float(hobler_e_ref) <= 0.0)):
+                    raise ValueError("hobler_table='hobler_murthy_fig' (arsenic, read off the figures of Hobler and Murthy 2000) is an "
+                                     "INCOMPLETE set: the paper does not state the exponent q, the energy at which x_nl = 0.30 holds, "
+                                     "or which f goes with it.  Give hobler_q (0 to 1), hobler_e_ref (eV; needed unless q = 0) and "
+                                     "hobler_f ('point': 0.40 as plotted, or 'eq6': 1.37 / Z1^(1/3)) explicitly; see MISSING.md")
+                kk, f_pt, x1 = HOBLER_MURTHY_FIG[z1]
+                ff = f_pt if hobler_f == 'point' else 1.37 / z1 ** (1.0 / 3.0)
+                kse = kk * lindhard_k(z1, m1, z2); a_scr = ff * 0.8854 * 0.529 / (z1 ** 0.23 + z2 ** 0.23) / 0.3
+                q_nl = float(hobler_q); y_nl = x1 if q_nl == 0.0 else x1 / float(hobler_e_ref) ** q_nl; e_unit = 1.0
+                if stopping == 'hobler':
+                    # as for 'imsil': S_e = S_L only.  c is not measured for arsenic (Fig. 2: interpolated line near
+                    # 1.05); 0.8, the lower bound of the figure, gives the largest change and is used for the guard
+                    r = hobler_se_ratio(z1, m1, z2, energy_kev * 1000.0, kse, 0.8)
+                    if abs(r - 1.0) > 0.01:
+                        raise ValueError("stopping='hobler', table 'hobler_murthy_fig': at %g keV the Bethe-Bloch interpolation changes "
+                                         "S_e by %.1f %%; only S_e = S_L is coded (valid within 1 %%)" % (energy_kev, 100 * (r - 1)))
+            else:
+                kse, a_scr, y_nl, q_nl, e_unit = hobler_setup(z1, m1, z2, hobler_column, hobler_energy_unit, hobler_table)
             if hobler_table == 'hobler1991':
                 if stopping != 'hobler':
                     raise ValueError("hobler_table='hobler1991' (energy-dependent screening length) is coded for stopping='hobler' only")
@@ -331,6 +367,8 @@ class Setup(object):
                 if abs(r - 1.0) > 0.01:
                     raise ValueError("stopping='hobler', table 'imsil': at %g keV the Bethe-Bloch interpolation changes "
                                      "S_e by %.1f %%; only S_e = S_L is coded (valid within 1 %%)" % (energy_kev, 100 * (r - 1)))
+        elif hobler_f is not None or hobler_q is not None or hobler_e_ref is not None:
+            raise ValueError("hobler_f, hobler_q and hobler_e_ref belong to hobler_table='hobler_murthy_fig' (stopping='hobler') only")
         elif stopping == 'density':
             emode = 2
             EDEN = density_setup(z1, m1, density_correction, density_charge, density_bracket, density_rs0, density_table)

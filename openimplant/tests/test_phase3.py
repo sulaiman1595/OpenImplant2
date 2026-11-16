@@ -422,3 +422,23 @@ def test_presets_phosphorus_arsenic():
     # without damage the arsenic preset changes nothing (it has no stopping of its own)
     s0 = C.simulate_si('As', 50, n_ions=400, thickness=6000.0); s1 = C.simulate_si('As', 50, n_ions=400, thickness=6000.0, preset='arsenic_weak')
     assert np.array_equal(s0.FIN, s1.FIN)
+
+
+def test_hobler_murthy_fig_refuses_incomplete():
+    """Phase 5ao: the arsenic values read off the figures of Hobler and Murthy 2000 are an incomplete set:
+    it runs only with the unstated inputs given explicitly, and only for arsenic"""
+    kw = dict(stopping='hobler', hobler_table='hobler_murthy_fig')
+    for extra in ({}, dict(hobler_q=0.0), dict(hobler_f='eq6'), dict(hobler_f='eq6', hobler_q=0.05), dict(hobler_f='x', hobler_q=0.0),
+                  dict(hobler_f='eq6', hobler_q=0.0, hobler_column='f')):
+        with pytest.raises(ValueError):
+            C.Setup('As', 50, 3000.0, **kw, **extra)
+    with pytest.raises(KeyError):
+        C.Setup('P', 50, 3000.0, hobler_f='eq6', hobler_q=0.0, **kw)
+    with pytest.raises(ValueError):
+        C.Setup('B', 35, 3000.0, stopping='hobler', hobler_table='imsil', hobler_q=0.0)          # inputs of the other table
+    with pytest.raises(ValueError):
+        C.Setup('As', 50, 3000.0, hobler_q=0.0)
+    a = C.simulate_si('As', 50, 0.0, 0.0, 400, thickness=6000.0, **kw, hobler_f='eq6', hobler_q=0.0)
+    b = C.simulate_si('As', 50, 0.0, 0.0, 400, thickness=6000.0, **kw, hobler_f='eq6', hobler_q=0.11, hobler_e_ref=1e5)
+    c = C.simulate_si('As', 50, 0.0, 0.0, 400, thickness=6000.0, **kw, hobler_f='point', hobler_q=0.0)
+    assert not np.array_equal(a.FIN, b.FIN) and not np.array_equal(a.FIN, c.FIN)
