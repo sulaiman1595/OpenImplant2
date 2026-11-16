@@ -792,11 +792,12 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 
 ### Correction (2026-11-16): package error estimates
 - The errors of percentiles and of the KADM amorphous-layer depth were examined when the gates were first run on the PC
-  (validation/pc_run/error_check*.log): right on average (median ratio 0.94), single values off by up to a factor of about 3.
+  (validation/pc_run/error_check_orderstat.log, the estimators the gates use: median ratio 0.99, range 0.45-1.54;
+  error_check_amorph.log: single values of the amorphous-depth error off by up to a factor of about 3).
   Earlier statements here and in VALIDATION.md that they were "not examined" were wrong.
 
 ### Phase 5be - cone model for the beam divergence (opt-in; branch phase5be-cone-divergence)
 - New option divergence_model='cone' (half angle; uniform in solid angle), default unchanged; pytest 87; gate4 and four
   cached runs reproduced exactly.
-- Cone 0.5 deg against the Gaussian stand-in (sd 0.25 deg) on the ten Klein boron curves: at most 1.05 % apart, no state
-  changes: the stand-in used in Phases 5ax-5bd was adequate.
+- Cone 0.5 deg against the Gaussian stand-in (sd 0.25 deg): about 1 % apart at most on the ten Klein boron curves (no state
+  changes) and under 2 % on arsenic 180 keV at tilt 0 and 2 (addition): adequate where tested (not tested: BF2, high-dose boron).

@@ -141,17 +141,19 @@ After these: close the validation phase (README settings page), as planned in DE
 
 ## VALIDATION PHASE CLOSED (2026-11-16)
 Everything planned is done (Phases 5aw-5bb in the block above). README.md ("Recommended settings": state at the close),
-SCORECARD.md ("What this adds up to") and VALIDATION.md ("Close of the validation phase") hold the result. pytest 86 passed.
+SCORECARD.md ("What this adds up to") and VALIDATION.md ("Close of the validation phase") hold the result. pytest 86 passed (87 since Phase 5be).
 THE USER'S ANSWER (2026-11-16): "pick what makes more sense". Chosen and DONE: the boron dose series (Phase 5bd): boron
 15 keV on axis at 1e13 / 5e14 / 2e15 / 8e15 (Klein 1991 Fig. 3a): preset + default rule with 10 A oxide (inferred) fits three of
 four (both new curves, 5e14 and 2e15); 8e15 is 9-13 % too shallow (fits bare); the weak rule is 8-27 % too deep at 2e15 / 8e15:
 at 15 keV the default rule is far closer (consistent with his decision 2), though Posselt's 35 keV on-axis curve goes the
 other way. The 1e13 and 8e15 curves are the data of Klein 1990 and Tian Fig. 9a again; the oxide is not stated. With the same freedom, the order that makes
-sense next: d turned out to be ALREADY DONE (validation/pc_run/error_check*.log: estimate / seed scatter median 0.94, range
-0.37-1.67; percentiles use an order-statistic error, not the jackknife); see the correction at the end of VALIDATION.md.
+sense next: d turned out to be ALREADY DONE (validation/pc_run/error_check_orderstat.log, the estimators the gates use: estimate / seed
+scatter median 0.99, range 0.45-1.54; percentiles use an order-statistic error, not the jackknife); see the correction at the end of VALIDATION.md.
 Phase 5be (DONE, chosen with the same freedom; the user also said "speed it up"): opt-in cone model of the beam divergence
 (divergence_model='cone'; default unchanged, pytest 87, regression exact). Cone 0.5 deg against the Gaussian stand-in of
-Phases 5ax-5bd: at most 1.05 % apart on the ten Klein boron curves, no state changes: the stand-in was adequate.
+Phases 5ax-5bd: about 1 % apart at most on the ten Klein boron curves (no state changes), under 2 % on arsenic 180 keV at
+tilt 0 and 2: adequate where tested (not tested: BF2, high-dose boron). The option is in the crystal functions,
+engine.simulate and the crystal command line (summary.json records it); tcad.Implant / tcad.run do not take it.
 NEXT, in the order that makes sense: (i) command-line access to implant sequences (prior_damage) and to `seed`; (ii) Yang
 Figs. 3, 4 and Gupta Figs. 1, 2 only if a question needs them; (iii) a (111) / (110) wafer option is a larger piece: ask
 him before starting it. Keep phases short.
@@ -239,7 +241,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   (Phase 5ak; same depth and oxide in both calls; give the second call another seed). No preset, no
   default, no command-line form.
 - Command line for the crystal engine: `python -m openimplant crystal ION KEV DOSE --depth A ...`
-  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 86.
+  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 87 (since Phase 5be).
 - Speed on this PC (BENCHMARKS.md): amorphous engine x520-x804 lunasrim on 16 threads (2026-11-14);
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 

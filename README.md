@@ -129,7 +129,8 @@ State at the close of the validation phase (2026-11-16, Phases 5a-5bb; one page:
 
 - BEAM DIVERGENCE: `divergence=` is by default the standard deviation of a Gaussian spread (degrees). If the implanter's
   half-angle divergence is known, use `divergence=half_angle, divergence_model='cone'` (Phase 5be; `--divergence-model cone`
-  on the command line). For boron at 15-35 keV the cone of 0.5 deg and a Gaussian of 0.25 deg agree within 1 %.
+  on the command line; available in the crystal functions and engine.simulate, not in tcad.run). Where tested (boron 15-35 keV,
+  arsenic 180 keV near the axis) the cone of 0.5 deg and a Gaussian of 0.25 deg agree within about 1-2 %.
 
 Defaults are unchanged; each line below is an opt-in preset, a CALIBRATION valid for its ion only.
 | ion | use | what it sets |

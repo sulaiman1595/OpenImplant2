@@ -63,7 +63,7 @@ def _crystal(a):
         notes.append('de-channeling option in use: not an adopted default (VALIDATION.md, Phases 5r-5x)')
     summ = {'engine': 'openimplant crystal ((100) Si, statistical dose model)',
             'ion': a.ion, 'energy_keV': a.kev, 'dose_cm2': a.dose, 'tilt_deg': a.tilt, 'twist_deg': a.twist, 'oxide_A': a.oxide,
-            'crystal_depth_A': a.depth, 'divergence_deg': a.divergence, 'damage': not a.no_damage, 'dose_steps': a.steps,
+            'crystal_depth_A': a.depth, 'divergence_deg': a.divergence, 'divergence_model': a.divergence_model, 'damage': not a.no_damage, 'dose_steps': a.steps,
             'options': {k: (v if not isinstance(v, float) else float(v)) for k, v in kw.items()},
             'ions': int(len(F)), 'seconds': float(r.seconds),
             'fraction_stopped': float(stopped.mean()), 'fraction_backscattered': float((F[:, 4] == 1).mean()),
