@@ -712,3 +712,5 @@ Total files listed below: 589
 | `validation/phase5x/compare_cai_as.py` (+ log, json) | the comparison (runs cached, not in git) |
 | `validation/phase5y/sensitivity.py` (+ log) | addition: thickness against the criterion (0.1-0.4 N_Si), lower arsenic doses, boron, weak rule on axis |
 | `validation/phase5y/METRIC.md`, `layers.py` (+ log, json) | Phase 5y: amorphous-layer thickness of the dose model against Posselt's 280 nm and Tian's arsenic values |
+| `data/tian1998/fig3_thickness_points.csv` | Tian Fig. 3: 13 measured arsenic thickness points, read on the page image (positions and calibration in the file) |
+| `validation/phase5z/METRIC.md`, `thickness.py` (+ thickness.log, check_points.log, json) | Phase 5z: dose-model layer thickness against those points for criteria 0.2 / 0.3 / 0.4 N_Si |

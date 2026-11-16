@@ -418,3 +418,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - The de-channeling rule changes the thickness by under 1 % off axis and by 6 % on axis.
 - Against Tian's RBS edges by his extrapolation measure (unstated normalisation) the model is 14-41 %
   too thick, as found for KADM in Phases 5c / 5d.
+
+### Phase 5z - arsenic amorphous-layer thickness against Tian's measured points (branch phase5z-thickness-points)
+- 13 measured points of Tian Fig. 3 (RBS, differential reflectometry; 15-180 keV, 1e14-8e15).
+- Code criterion (0.2 of the atom density): 11-17 % too thick against RBS at 5e14-8e15, 65 % at 1e14
+  (0 of 6 RBS points within 10 %); a criterion of 0.4 fits 5 of 6 RBS points. Reflectometry and RBS
+  disagree with each other; against reflectometry the model's growth with dose is about a third too
+  slow and it is too thin at 2e15-8e15. Nothing adopted.

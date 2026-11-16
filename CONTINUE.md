@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5y.
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5z.
 
 ## DECISIONS WAITING FOR THE USER (ask once when he is back; do not decide for him)
 1. A named phosphorus setting? Candidate: IMSIL stopping (stopping='hobler', hobler_table='imsil') +
@@ -18,6 +18,9 @@ Last updated: 2026-11-15 (local date; git commit dates are the reference), after
    results (R6). Note: amorphous_layers() uses the same density as its criterion, and the interstitial
    mode has no criterion; a weaker default would silently change or empty the amorphous layers unless
    the criterion is separated from the rule first (Phase 5y).
+3. The amorphisation criterion itself (rho_V + rho_I >= 2e22, i.e. 0.2 of the atom density): for
+   arsenic the RBS thicknesses of Tian Fig. 3 want about 0.4 (Phase 5z; reflectometry disagrees with
+   RBS). Only matters for amorphous_layers(); tied to decision 2 in the code today.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -26,8 +29,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5y, pushed with its phase
-  branches (latest: `phase5y-amorphous-layers`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5z, pushed with its phase
+  branches (latest: `phase5z-thickness-points`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources
@@ -60,11 +63,11 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 - 'tian1997' damage model: worse than the default with 50 or 400 steps (Phases 5e, 5t). Not adopted.
 
 ## Next steps (start at the top)
-1. Tian 1998 Fig. 3(b): arsenic amorphous thickness against dose (1e14-8e15; RBS and differential-
-   reflectometry points) and Fig. 3(a) / Fig. 6 (As, P thickness against energy): digitise the
-   measured points (page images in validation/phase5a/pages), then compare the dose model's layer
-   with thresholds 0.2 (default) and others: the near-threshold test that Phase 5y lacks, without
-   the normalisation problem of the RBS profiles. Fix the metric first.
+1. DONE (Phase 5z): Tian Fig. 3 measured arsenic thickness points (data/tian1998/
+   fig3_thickness_points.csv). Code criterion 0.2 N_Si: 11-17 % too thick against RBS at 5e14-8e15,
+   65 % at 1e14; 0.4 fits 5 of 6 RBS points; RBS and reflectometry disagree with each other; the
+   model's growth with dose above 5e14 is about a third too slow. Nothing adopted. (Fig. 6,
+   phosphorus: triangles not assignable to the four conditions, not used.)
 2. Cai Fig. 8 (As 5 keV, oxide 3 A stated) and Fig. 7 (As 180 keV into AMORPHOUS Si: a check of the
    amorphous engine and the srim stopping against SIMS), page 11 of the PDF: extract as
    validation/phase5x/extract_cai_p10.py does; same quantities.

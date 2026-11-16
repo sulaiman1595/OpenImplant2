@@ -1,0 +1,392 @@
+[
+ {
+  "energy": "50",
+  "dose": "1e14",
+  "technique": "RBS",
+  "measured": 29.0,
+  "f": 0.2,
+  "model": 47.92158643746833,
+  "err": 0.0465700620216241,
+  "fitted": false
+ },
+ {
+  "energy": "50",
+  "dose": "1e14",
+  "technique": "RBS",
+  "measured": 29.0,
+  "f": 0.3,
+  "model": 41.60390223818949,
+  "err": 0.05865044560637401,
+  "fitted": false
+ },
+ {
+  "energy": "50",
+  "dose": "1e14",
+  "technique": "RBS",
+  "measured": 29.0,
+  "f": 0.4,
+  "model": 35.43092184928659,
+  "err": 0.1913127275626006,
+  "fitted": false
+ },
+ {
+  "energy": "50",
+  "dose": "1e14",
+  "technique": "DR",
+  "measured": 17.0,
+  "f": 0.2,
+  "model": 47.92158643746833,
+  "err": 0.0465700620216241,
+  "fitted": false
+ },
+ {
+  "energy": "50",
+  "dose": "1e14",
+  "technique": "DR",
+  "measured": 17.0,
+  "f": 0.3,
+  "model": 41.60390223818949,
+  "err": 0.05865044560637401,
+  "fitted": false
+ },
+ {
+  "energy": "50",
+  "dose": "1e14",
+  "technique": "DR",
+  "measured": 17.0,
+  "f": 0.4,
+  "model": 35.43092184928659,
+  "err": 0.1913127275626006,
+  "fitted": false
+ },
+ {
+  "energy": "50",
+  "dose": "5e14",
+  "technique": "RBS",
+  "measured": 57.0,
+  "f": 0.2,
+  "model": 64.07873202376003,
+  "err": 0.05211011409911113,
+  "fitted": false
+ },
+ {
+  "energy": "50",
+  "dose": "5e14",
+  "technique": "RBS",
+  "measured": 57.0,
+  "f": 0.3,
+  "model": 59.87171658632834,
+  "err": 0.11091071286598343,
+  "fitted": true
+ },
+ {
+  "energy": "50",
+  "dose": "5e14",
+  "technique": "RBS",
+  "measured": 57.0,
+  "f": 0.4,
+  "model": 56.61353878818711,
+  "err": 0.15256775375738899,
+  "fitted": true
+ },
+ {
+  "energy": "50",
+  "dose": "5e14",
+  "technique": "DR",
+  "measured": 62.0,
+  "f": 0.2,
+  "model": 64.07873202376003,
+  "err": 0.05211011409911113,
+  "fitted": true
+ },
+ {
+  "energy": "50",
+  "dose": "5e14",
+  "technique": "DR",
+  "measured": 62.0,
+  "f": 0.3,
+  "model": 59.87171658632834,
+  "err": 0.11091071286598343,
+  "fitted": true
+ },
+ {
+  "energy": "50",
+  "dose": "5e14",
+  "technique": "DR",
+  "measured": 62.0,
+  "f": 0.4,
+  "model": 56.61353878818711,
+  "err": 0.15256775375738899,
+  "fitted": true
+ },
+ {
+  "energy": "50",
+  "dose": "2e15",
+  "technique": "DR",
+  "measured": 84.0,
+  "f": 0.2,
+  "model": 74.77367668588435,
+  "err": 0.3277502799615406,
+  "fitted": false
+ },
+ {
+  "energy": "50",
+  "dose": "2e15",
+  "technique": "DR",
+  "measured": 84.0,
+  "f": 0.3,
+  "model": 71.53779420434451,
+  "err": 0.22194725338870552,
+  "fitted": false
+ },
+ {
+  "energy": "50",
+  "dose": "2e15",
+  "technique": "DR",
+  "measured": 84.0,
+  "f": 0.4,
+  "model": 68.70701444382081,
+  "err": 0.18804620277003856,
+  "fitted": false
+ },
+ {
+  "energy": "50",
+  "dose": "8e15",
+  "technique": "DR",
+  "measured": 96.0,
+  "f": 0.2,
+  "model": 83.68622021424045,
+  "err": 0.8226228082637038,
+  "fitted": false
+ },
+ {
+  "energy": "50",
+  "dose": "8e15",
+  "technique": "DR",
+  "measured": 96.0,
+  "f": 0.3,
+  "model": 80.99443241584824,
+  "err": 0.5508078437917683,
+  "fitted": false
+ },
+ {
+  "energy": "50",
+  "dose": "8e15",
+  "technique": "DR",
+  "measured": 96.0,
+  "f": 0.4,
+  "model": 78.57143041403542,
+  "err": 0.3014662646209943,
+  "fitted": false
+ },
+ {
+  "energy": "180",
+  "dose": "5e14",
+  "technique": "RBS",
+  "measured": 165.0,
+  "f": 0.2,
+  "model": 193.6010584543774,
+  "err": 0.10691256547949063,
+  "fitted": false
+ },
+ {
+  "energy": "180",
+  "dose": "5e14",
+  "technique": "RBS",
+  "measured": 165.0,
+  "f": 0.3,
+  "model": 183.15166908529307,
+  "err": 0.4407361701276996,
+  "fitted": false
+ },
+ {
+  "energy": "180",
+  "dose": "5e14",
+  "technique": "RBS",
+  "measured": 165.0,
+  "f": 0.4,
+  "model": 174.23702062045308,
+  "err": 0.5924711077837306,
+  "fitted": true
+ },
+ {
+  "energy": "180",
+  "dose": "5e14",
+  "technique": "DR",
+  "measured": 210.0,
+  "f": 0.2,
+  "model": 193.6010584543774,
+  "err": 0.10691256547949063,
+  "fitted": true
+ },
+ {
+  "energy": "180",
+  "dose": "5e14",
+  "technique": "DR",
+  "measured": 210.0,
+  "f": 0.3,
+  "model": 183.15166908529307,
+  "err": 0.4407361701276996,
+  "fitted": false
+ },
+ {
+  "energy": "180",
+  "dose": "5e14",
+  "technique": "DR",
+  "measured": 210.0,
+  "f": 0.4,
+  "model": 174.23702062045308,
+  "err": 0.5924711077837306,
+  "fitted": false
+ },
+ {
+  "energy": "180",
+  "dose": "8e15",
+  "technique": "RBS",
+  "measured": 215.0,
+  "f": 0.2,
+  "model": 239.86920203054163,
+  "err": 1.684538775972628,
+  "fitted": false
+ },
+ {
+  "energy": "180",
+  "dose": "8e15",
+  "technique": "RBS",
+  "measured": 215.0,
+  "f": 0.3,
+  "model": 233.20918944326374,
+  "err": 1.433742986247543,
+  "fitted": true
+ },
+ {
+  "energy": "180",
+  "dose": "8e15",
+  "technique": "RBS",
+  "measured": 215.0,
+  "f": 0.4,
+  "model": 227.6391897077086,
+  "err": 0.5293060064480998,
+  "fitted": true
+ },
+ {
+  "energy": "15",
+  "dose": "5e14",
+  "technique": "RBS",
+  "measured": 22.0,
+  "f": 0.2,
+  "model": 25.031292344856336,
+  "err": 0.12907092935898484,
+  "fitted": false
+ },
+ {
+  "energy": "15",
+  "dose": "5e14",
+  "technique": "RBS",
+  "measured": 22.0,
+  "f": 0.3,
+  "model": 23.163596073528172,
+  "err": 0.025443974622776155,
+  "fitted": true
+ },
+ {
+  "energy": "15",
+  "dose": "5e14",
+  "technique": "RBS",
+  "measured": 22.0,
+  "f": 0.4,
+  "model": 21.52144356430104,
+  "err": 0.026103088303629812,
+  "fitted": true
+ },
+ {
+  "energy": "15",
+  "dose": "5e14",
+  "technique": "DR",
+  "measured": 28.0,
+  "f": 0.2,
+  "model": 25.031292344856336,
+  "err": 0.12907092935898484,
+  "fitted": false
+ },
+ {
+  "energy": "15",
+  "dose": "5e14",
+  "technique": "DR",
+  "measured": 28.0,
+  "f": 0.3,
+  "model": 23.163596073528172,
+  "err": 0.025443974622776155,
+  "fitted": false
+ },
+ {
+  "energy": "15",
+  "dose": "5e14",
+  "technique": "DR",
+  "measured": 28.0,
+  "f": 0.4,
+  "model": 21.52144356430104,
+  "err": 0.026103088303629812,
+  "fitted": false
+ },
+ {
+  "energy": "15",
+  "dose": "8e15",
+  "technique": "DR",
+  "measured": 47.0,
+  "f": 0.2,
+  "model": 34.13362804031488,
+  "err": 0.5704732609884519,
+  "fitted": false
+ },
+ {
+  "energy": "15",
+  "dose": "8e15",
+  "technique": "DR",
+  "measured": 47.0,
+  "f": 0.3,
+  "model": 32.79438359733717,
+  "err": 0.5374068878276075,
+  "fitted": false
+ },
+ {
+  "energy": "15",
+  "dose": "8e15",
+  "technique": "DR",
+  "measured": 47.0,
+  "f": 0.4,
+  "model": 31.633105969493656,
+  "err": 0.445323281586223,
+  "fitted": false
+ },
+ {
+  "energy": "100",
+  "dose": "5e14",
+  "technique": "RBS",
+  "measured": 104.0,
+  "f": 0.2,
+  "model": 115.23377687264701,
+  "err": 0.4981516743927731,
+  "fitted": false
+ },
+ {
+  "energy": "100",
+  "dose": "5e14",
+  "technique": "RBS",
+  "measured": 104.0,
+  "f": 0.3,
+  "model": 108.607108184724,
+  "err": 0.2861988964346404,
+  "fitted": true
+ },
+ {
+  "energy": "100",
+  "dose": "5e14",
+  "technique": "RBS",
+  "measured": 104.0,
+  "f": 0.4,
+  "model": 103.0115770063835,
+  "err": 0.19171085992602285,
+  "fitted": true
+ }
+]

@@ -1602,3 +1602,46 @@ What that does and does not show (sensitivity.py, an addition after the result w
   and 14 % too thick; those edges would need a threshold of about 0.40-0.43 N_Si. At 5e14 the
   reflectometry value (650 A) and that RBS edge (562 A) are two measurements of the same layer, 15 %
   apart; the model sits on the former.
+
+# VALIDATION - Phase 5z (arsenic amorphous-layer thickness against Tian's measured points), 2026-11-15
+
+No code change. Data: Tian et al. 1998, Fig. 3: 13 measured thickness points for arsenic (6 RBS, 7
+differential reflectometry), read on the 300 dpi page image (data/tian1998/fig3_thickness_points.csv;
+check_points.log: every symbol re-found within 1.7 nm of the listed position). METRIC.md committed
+before the runs. thickness.py (log, json): As, 7/30, srim, default dose model and rule, 25,600 ions,
+400 dose steps, 3 seeds; thickness at C >= f N_Si.
+| E (keV) | dose | technique | measured (nm) | f = 0.2 (code) | f = 0.3 | f = 0.4 |
+|---|---|---|---|---|---|---|
+| 50 | 1e14 | RBS | 29 | 47.9 (+65 %) | 41.6 (+43 %) | 35.4 (+22 %) |
+| 50 | 1e14 | reflectometry | 17 | 47.9 (+182 %) | 41.6 | 35.4 (+108 %) |
+| 50 | 5e14 | RBS | 57 | 64.1 (+12 %) | 59.9 (+5 %) F | 56.6 (-1 %) F |
+| 50 | 5e14 | reflectometry | 62 | 64.1 (+3 %) F | 59.9 (-3 %) F | 56.6 (-9 %) F |
+| 50 | 2e15 | reflectometry | 84 | 74.8 (-11 %) | 71.5 (-15 %) | 68.7 (-18 %) |
+| 50 | 8e15 | reflectometry | 96 | 83.7 (-13 %) | 81.0 (-16 %) | 78.6 (-18 %) |
+| 180 | 5e14 | RBS | 165 | 193.6 (+17 %) | 183.2 (+11 %) | 174.2 (+6 %) F |
+| 180 | 5e14 | reflectometry | 210 | 193.6 (-8 %) F | 183.2 (-13 %) | 174.2 (-17 %) |
+| 180 | 8e15 | RBS | 215 | 239.9 (+12 %) | 233.2 (+8 %) F | 227.6 (+6 %) F |
+| 15 | 5e14 | RBS | 22 | 25.0 (+14 %) | 23.2 (+5 %) F | 21.5 (-2 %) F |
+| 15 | 5e14 | reflectometry | 28 | 25.0 (-11 %) | 23.2 (-17 %) | 21.5 (-23 %) |
+| 15 | 8e15 | reflectometry | 47 | 34.1 (-27 %) | 32.8 (-30 %) | 31.6 (-33 %) |
+| 100 | 5e14 | RBS | 104 | 115.2 (+11 %) | 108.6 (+4 %) F | 103.0 (-1 %) F |
+(seed scatter of the model 0.0-1.7 nm; F = fitted: within 10 % or the reading uncertainty)
+Counts fixed beforehand: f = 0.2: RBS 0 of 6, reflectometry 2 of 7; f = 0.3: RBS 4 of 6, reflectometry
+1 of 7; f = 0.4: RBS 5 of 6, reflectometry 1 of 7. No criterion is adopted.
+What the numbers show:
+- Against RBS the code's criterion (0.2 of the atom density) is 11-17 % too thick at 5e14-8e15 for
+  every energy from 15 to 180 keV, and 65 % too thick at 1e14; a criterion of 0.4 is within 6 % at
+  five of the six RBS points (15, 50, 100, 180 keV) and still 22 % too thick at 1e14. This repeats,
+  with thicknesses stated by the authors, what Phase 5y saw on the digitised RBS edges.
+- The two techniques do not agree with each other: reflectometry gives a thinner layer than RBS at
+  1e14 (17 against 29 nm) and a thicker one at 5e14 (62 against 57 nm at 50 keV; 210 against 165 nm
+  at 180 keV). No single criterion can fit both sets.
+- Dose dependence above 5e14: the measured (reflectometry) layer grows from 62 to 96 nm between
+  5e14 and 8e15 at 50 keV; the model's from 64 to 84 nm (f = 0.2). The model's growth is too slow by
+  about a third, for any criterion, and at 15 keV, 8e15 it is 27-33 % too thin. The dose model has
+  no mechanism that moves the amorphous / crystalline interface other than the damage profile
+  itself reaching the criterion deeper down.
+- Near threshold (1e14) the model is too thick for every criterion tested and both techniques:
+  damage builds up too early in dose (the same direction as the de-channeling findings of Phase 5x
+  for arsenic at 1e13).
+Limits: one species; srim stopping (right off axis at 1e13, Phase 5x); no oxide; points read by eye.
