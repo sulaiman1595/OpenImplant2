@@ -1,0 +1,7 @@
+Phase 5bb ADDITION (after the result): T = mean log10 R at tilt <= 2.5 deg minus log10 R at the lowest judged contour, model A
+   BF2 35 keV at 1500 A (1.0 x depth): rotation  0: T = +0.40 (+0.35 ... +0.43 over the reading uncertainty; factor 2.51) | rotation 45: T = +0.33 (+0.26 ... +0.42 over the reading uncertainty; factor 2.16)
+   BF2 35 keV at 1350 A (0.9 x depth): rotation  0: T = +0.17 (+0.13 ... +0.20 over the reading uncertainty; factor 1.47) | rotation 45: T = +0.21 (+0.13 ... +0.30 over the reading uncertainty; factor 1.64)
+   BF2 35 keV at 1650 A (1.1 x depth): rotation  0: T = +0.56 (+0.50 ... +0.62 over the reading uncertainty; factor 3.63) | rotation 45: T = +0.40 (+0.29 ... +0.47 over the reading uncertainty; factor 2.48)
+   BF2 65 keV at 2000 A (1.0 x depth): rotation  0: T = +0.06 (+0.02 ... +0.09 over the reading uncertainty; factor 1.14) | rotation 45: T = +0.29 (+0.19 ... +0.39 over the reading uncertainty; factor 1.95)
+   BF2 65 keV at 1800 A (0.9 x depth): rotation  0: T = -0.23 (-0.26 ... -0.20 over the reading uncertainty; factor 0.59) | rotation 45: T = +0.15 (+0.06 ... +0.23 over the reading uncertainty; factor 1.40)
+   BF2 65 keV at 2200 A (1.1 x depth): rotation  0: T = +0.48 (+0.43 ... +0.52 over the reading uncertainty; factor 3.00) | rotation 45: T = +0.44 (+0.31 ... +0.56 over the reading uncertainty; factor 2.77)

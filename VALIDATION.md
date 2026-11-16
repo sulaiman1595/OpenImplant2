@@ -3319,20 +3319,33 @@ R = simulated / contour concentration at the read tilt (range over the +-0.2-0.3
 | contour 20 / 25, rotation 45 (5.9 / 5.3 deg) | 0.49: within the depth scale | 0.71: consistent |
 | not judged: 10 at rot 0; 10 and 5 (35 keV), 15 and 10 (65 keV) at rot 45 | 0.47; 0.52, 0.88 | 0.84, 0.68 |
 Judged points: 35 keV 3 consistent, 4 within the depth scale, 0 outside; 65 keV 6 consistent, 0, 1 outside.
-THE VERDICT (trend, model A): T = +0.34 +- 0.02 at 35 keV (the simulation is higher on axis and lower beyond 5 deg by a
-factor 2.2 between the two ends), T = +0.16 +- 0.01 at 65 keV (factor 1.45, under the threshold of 1.5): MIXED by the
-rule. Boron alone: +0.37 and +0.18: "exaggerates the fall with tilt" at both (it is higher on axis: R = 1.53 and 1.75).
-Seen as tilt: the simulation reaches each contour value at a smaller tilt than read, by 0.5-2.7 deg at 35 keV (100 at 1.8
-instead of 2.3; 50 at 2.9 instead of 4.35; 20 at 4.8 instead of 7.5 deg at rotation 0) and by 0.1-0.9 deg at 65 keV.
-Rotation: at 65 keV and rotation 0 the simulated concentration stops falling beyond 6 deg (2.6-2.9e16 from 7 to 10 deg, the
-{110} planes), which is what the map shows: its contour 25 meets rotation 0 at 7.9 deg and the contours 15 and 10 never
-reach it; at rotation 45 the simulation falls to 6e15 at 9-10 deg (map: 10 at 8.3 deg). At 35 keV the map's difference between
-the rotations (20 at 7.5 against 5.9 deg) is larger than the simulated one (4.8 against 4.5 deg).
+THE VERDICT (trend, model A): T = +0.34 at 35 keV (the simulation is higher on axis and lower beyond 5 deg by a factor
+2.2 between the two ends), T = +0.16 at 65 keV (factor 1.45, under the threshold of 1.5): MIXED by the rule. The errors
++-0.02 / +-0.01 are statistics only; over the reading uncertainty of the tilts the 65 keV value spans about 0.08-0.23,
+which straddles the threshold: "mixed or exaggerates". Boron alone: +0.37 and +0.18 (it is higher on axis: R = 1.53, 1.75).
+Seen as tilt (last column of the log): at 35 keV the simulation reaches every contour value at a smaller tilt than read,
+by 0.15 to 2.7 deg (rotation 0: 100 at 1.8 instead of 2.3; 50 at 2.9 instead of 4.35; 20 at 4.8 instead of 7.5 deg). At
+65 keV it is not one-sided: contour 100 is reached LATER (2.5 against 2.26 deg at rotation 0; 2.4 against 2.0 at rotation
+45), contour 25 at rotation 0 is never reached inside 10 deg (read 7.85), the other three earlier by 0.65-0.9 deg.
+Rotation 0 at 65 keV: the simulated concentration stops falling beyond 6 deg (2.6-2.9e16 from 7 to 10 deg, the {110}
+planes); the map's contour 25 meets rotation 0 at 7.9 deg and its contours 15 and 10 never reach it: consistent within the
+concentration accuracy (the simulation stays just above 25 where the map goes just below). At rotation 45 the simulation
+falls to 6e15 at 9-10 deg (map: 10 at 8.3 deg). At 35 keV the map's difference between the rotations (20 at 7.5 against
+5.9 deg) is larger than the simulated one (4.8 against 4.5 deg).
 Sensitivity (fixed beforehand): tilt 0.5 instead of 0: R on axis 1.17 and 1.39.
-What this shows: in sign and size it agrees with Phase 5ay (35 keV: on axis a little high, off axis low): at 7.9 keV the
-simulated channeling fades faster with tilt than the map; at 14.6 keV much less so, and the planar plateau at rotation 0
-is reproduced. What it does not show: at 35 keV every miss is "within the depth scale": a 10 % error of the paper's depth
-scale changes the off-axis concentration by a factor of about 2.4 and the on-axis one by about 1.5 (Phase 5ay runs), i.e.
-T by about 0.2, so the 35 keV trend alone is not conclusive; the map is not independent of Phase 5ay (same implants) and
-is the authors' interpolation; SIMS beam mixing (not modelled) raises measured tails on steep off-axis profiles.
+ADDITION after the result (addition.py; no new runs): T by rotation, and at 0.9 / 1.1 times the depth:
+| | rotation 0 | rotation 45 |
+|---|---|---|
+| 35 keV at 1500 A | +0.40 (0.35-0.43 over the reading uncertainty) | +0.33 (0.26-0.42) |
+| 35 keV at 1350 / 1650 A | +0.17 / +0.56 | +0.21 / +0.40 |
+| 65 keV at 2000 A | +0.06 (0.02-0.09) | +0.29 (0.19-0.39) |
+| 65 keV at 1800 / 2200 A | -0.23 / +0.48 | +0.15 / +0.44 |
+So at the nominal depth the fall with tilt is exaggerated by about a factor 2 along rotation 45 at BOTH energies and
+along rotation 0 at 35 keV; the 65 keV average is low only because of the planar plateau at rotation 0. But a 10 % change
+of the depth moves T by 0.1 to 0.4: with the depth 10 % smaller every value is at or under the threshold (one is
+negative). The map cannot decide the question within the paper's stated depth accuracy.
+What this shows: the sign agrees with Phase 5ay (on axis a little high, off axis low) and with the Surrey wafers (Phase
+5av) for boron below 15 keV. What it does not show: whether that is the simulation or the 10 % depth scale; the map is not
+independent of Phase 5ay (same implants) and is the authors' interpolation; SIMS beam mixing (not modelled) raises
+measured tails on steep off-axis profiles.
 Nothing adopted or changed; no code change; no other value tried.

@@ -771,7 +771,8 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 ### Phase 5bb - boron from BF2 at 1e13: concentration at fixed depth against tilt (Gupta 1992, Fig. 4; branch phase5bb-gupta-contours)
 - 19 contour readings; simulation on a half-degree tilt grid at rotations 0 and 45; 409,600 ions per run.
 - 35 keV (boron at 7.9 keV): on axis 1.2 times the map, beyond 4 deg 0.37-0.55 times: the simulated concentration falls
-  faster with tilt (factor 2.2 end to end). Every such miss is within the paper's 10 % depth scale, so not conclusive alone.
-- 65 keV (14.6 keV): six of seven judged points within a factor 1.5 (one at 0.56); factor 1.45 end to end; the planar
-  plateau at rotation 0 beyond 6 deg is reproduced.
+  faster with tilt (factor 2.2 end to end). Every such miss is within the paper's 10 % depth scale.
+- 65 keV (14.6 keV): six of seven judged points within a factor 1.5 (one at 0.56); along rotation 45 the fall is also about
+  twice too fast, along rotation 0 not (planar plateau beyond 6 deg, consistent with the map).
+- A 10 % change of the depth moves the trend by 0.1-0.4 in log10: the map cannot decide the question.
 - Verdict by the rule fixed beforehand: mixed. Same sign as Phase 5ay. No code change; nothing adopted.

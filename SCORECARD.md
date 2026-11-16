@@ -86,7 +86,7 @@ Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of
 | the same | boron alone (no fluorine damage) | 1e14 at 8 / 30 fits (addition); the other three 14-59 % too deep | Phase 5ay |
 | the same, errors redone (Phase 5az) | model A + boron_imsil | 1e14 at 8 / 30 and 8e15 on axis fitted; 8e15 at 8 / 30 on the line (-9.6 %); 1e14 on axis 9-15 % too deep; harm on no curve | Phase 5az |
 | BF2 35 keV, 1e13 (boron at 7.9 keV, low dose), 0 / 0 and 8 / 30 (Gupta) | model A + boron_imsil | 8 / 30 fitted (5-7 % shallow); 0 / 0 12-15 % too deep | Phase 5ay |
-| BF2 35 and 65 keV, 1e13: boron concentration at 1500 / 2000 A against tilt 0-10 deg at rotations 0 and 45 (Gupta Fig. 4, contour map; concentration good to 50 %, depth to 10 %) | model A + boron_imsil | 35 keV: on axis 1.2 times the map, beyond 4 deg 0.4-0.55 times (all within the depth-scale error); 65 keV: six of seven points within a factor 1.5, the plateau at rotation 0 reproduced. Trend verdict: mixed | Phase 5bb |
+| BF2 35 and 65 keV, 1e13: boron concentration at 1500 / 2000 A against tilt 0-10 deg at rotations 0 and 45 (Gupta Fig. 4, contour map; concentration good to 50 %, depth to 10 %) | model A + boron_imsil | 35 keV: on axis 1.2 times the map, beyond 4 deg 0.4-0.55 times (all within the depth-scale error); 65 keV: six of seven points within a factor 1.5; plateau at rotation 0 consistent. Trend verdict: mixed; at the nominal depth the fall with tilt is about twice too fast along rotation 45 at both energies, but a 10 % depth change removes it | Phase 5bb |
 
 ## Tilt angle, amorphous silicon (Claudio 2004; Phase 5aq)
 | Data | Setting | Result | Where |
@@ -157,13 +157,18 @@ Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of
 ## What this adds up to
 - Usable now, with stated limits: amorphous targets; boron at 15-150 keV on and off the <100> axis
   with the preset (<111> checked by emulation only: there is no (111) wafer option), low and high dose (statistical dose model); at 5 keV only if the surface oxide
-  was about 16 A (not stated for that data set).
+  was about 16 A (not stated for that data set). BF2 with the opt-in damage numbers: within about 15 % at 35-65 keV from
+  1e14 to 8e15 (Phases 5ar, 5ay). Arsenic with the preset off axis at 50 and 180 keV, 1e14 (Phase 5ba).
 - Close, awaiting a decision: phosphorus with the IMSIL stopping and the weak rule (needs a thin
   oxide; never a complete pass).
-- Not solved: arsenic on axis (the channel stopping found in Phase 5ao repairs the tail but leaves the
-  top of low-dose profiles 11-13 % shallow; no setting fits all curves); boron along <110> (a factor sqrt 2 against the
+- Not solved: arsenic on axis (the optional channel stopping repairs the tail at 50 and 180 keV, Phase 5ba, but leaves the
+  top of low-dose profiles 11-13 % shallow, Phase 5ao; no setting fits all curves); arsenic at 15 keV, 1e14 (no fit; the one
+  data set is not clean) and at 30 deg tilt; boron below about 15 keV off axis (two data sets lean towards "fades too
+  fast with tilt", one fits; none decides: Phases 5ap, 5av, 5ay, 5bb); boron along <110> (a factor sqrt 2 against the
   one data set: geometry question); KADM for boron; the right
   strength of the de-channeling rule as ONE number for all species (boron wants the default,
   phosphorus and arsenic want less); the amorphisation criterion near threshold.
+- Errors (Phase 5az): the statistical error of a level depth is 0.3-2.3 % of the depth; the error printed for a single
+  run in the older logs is unreliable one by one. Six borderline verdicts re-run with 16 times the ions did not change.
 - Blocked on papers: Hobler, J. Appl. Phys. 77, 3697 (1995); Simionescu et al., NIM B 100, 483 and
   B 106, 47 (1995); Tian's thesis.

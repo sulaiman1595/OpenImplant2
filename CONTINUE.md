@@ -108,11 +108,17 @@ and divergence are STATED for those very wafers. Use the conversion of Phase 5ax
    distance of a 10 % line: individual levels NOT re-run (their verdicts were already mixed). The subset estimate itself
    tends to come out low (0.62-1.45 of the true scatter): use two honest errors, or seeds, for anything close.
 3. DONE through Fig. 4 (Phase 5bb): boron concentration at 1500 A (35 keV) / 2000 A (65 keV) against tilt 0-10 deg at rotations
-   0 and 45, 1e13. 35 keV: on axis 1.2 times the map, beyond 4 deg 0.37-0.55 times (the simulation falls faster with tilt,
-   factor 2.2 end to end; every miss within the paper's 10 % depth scale). 65 keV: six of seven points within a factor 1.5,
-   planar plateau at rotation 0 reproduced. Verdict by the fixed rule: mixed. Leans the same way as the Surrey wafers
-   (Phase 5av) for boron below 10 keV, within the depth error: the low-energy off-axis question stays OPEN.
+   0 and 45, 1e13. 35 keV: on axis 1.2 times the map, beyond 4 deg 0.37-0.55 times. 65 keV: six of seven points within a factor
+   1.5. Verdict by the fixed rule: mixed. At the nominal depth the fall with tilt is about twice too fast along rotation 45
+   at both energies (along rotation 0 only at 35 keV), but a 10 % change of the depth (the paper's accuracy) removes it:
+   the map cannot decide. Leans the same way as the Surrey wafers (Phase 5av): the question of boron below about 15 keV
+   off axis stays OPEN.
    ALL FOUR planned comparisons are done: NEXT = close the validation phase (README settings page; see DECISIONS).
+   For the closing page: the package's own error estimates (openimplant/tcad.py, openimplant/validation/compare.py) use
+   the delete-one-group jackknife for moments, means, standard deviations and percentiles (smooth statistics: not the
+   case found erratic in Phase 5az) and for the amorphous-layer depth of the KADM gate (a crossing depth: the same kind
+   of statistic as the level depths; NOT examined). The erratic level-depth errors live in the validation scripts
+   (validation/phase5a/compare.py and the per-phase scripts), not in the package.
 4. DONE for Fig. 1 (Phase 5ba): arsenic 15 / 50 / 180 keV, 1e14, tilt 0 / 2 / 10 at rotations 0 / 22 / 45. Verdict as fixed, preset
    arsenic_weak: 5 of 12 fitted, 1 undecided, 3 missed within 20 %, 3 missed. Read by energy: off axis at 50 and 180 keV it
    holds and reproduces the rotation effect; on axis there 9-20 % too shallow below 1e17, repaired by the optional channel
