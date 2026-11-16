@@ -1,0 +1,23 @@
+W = old rule with rho_a = 2 N_Si against J1 = interstitial mode, vacant sites removed (same f_rec, N_sat, stopping; 400 steps)
+curve                                     | RMS depth error against SIMS: W, J1 | mean: W, J1 | largest difference W - J1 over the levels
+fig10b_sims_1e13   B  80 keV 1e+13 0/0   |   3.0 %,   3.0 % |  +1.7 %,  +1.6 % | k3: +0.1 +- 0.2 %
+fig10a_sims_5e14   B  15 keV 5e+14 7/30  |   3.1 %,   2.8 % |  -3.1 %,  -2.8 % | k1: -0.3 +- 1.0 %
+fig10a_sims_2e15   B  15 keV 2e+15 7/30  |   0.1 %,   1.0 % |  -0.1 %,  +1.0 % | k1: -1.1 +- 0.7 %
+fig10a_sims_8e15   B  15 keV 8e+15 7/30  |   0.6 %,   0.5 % |  -0.6 %,  -0.3 % | k1: -0.8 +- 1.0 %
+fig1a_sims_7_30    As 50 keV 1e+14 7/30  |   3.1 %,   4.2 % |  -1.7 %,  -4.0 % | k5: +3.6 +- 10.9 %
+fig2a_sims_1e14    As 50 keV 1e+14 7/30  |   2.4 %,   3.5 % |  -1.3 %,  -2.2 % | k5: +3.6 +- 10.9 %
+fig4a_sims_7_30    P  80 keV 5e+14 7/30  |   8.8 %,   1.9 % |  +3.2 %,  -1.6 % | k5: +19.5 +- 35.4 %
+fig1a_sims_1_0     As 50 keV 1e+14 1/0   |  20.7 %,  20.9 % | +19.3 %, +19.2 % | k4: -1.6 +- 3.9 %
+fig2a_sims_5e14    As 50 keV 5e+14 7/30  |   8.4 %,   8.5 % |  -8.3 %,  -8.4 % | k2: +0.9 +- 0.5 %
+fig4a_sims_0_0     P  80 keV 5e+14 0/0   |  34.7 %,  35.0 % | +32.2 %, +32.2 % | k1: +1.6 +- 1.1 %
+fig9a_sims_15keV   B  15 keV 8e+15 1/0   |  31.0 %,  30.2 % | +30.6 %, +29.8 % | k1: +2.1 +- 0.8 %
+fig9a_sims_35keV   B  35 keV 8e+15 1/0   |  25.4 %,  24.4 % | +25.2 %, +24.1 % | k2: +1.5 +- 1.0 %
+fig9a_sims_80keV   B  80 keV 8e+15 1/0   |  15.5 %,  14.8 % | +15.2 %, +14.4 % | k2: +1.0 +- 2.5 %
+
+J2, dose steps 400 / 800 / 1600 on the two boron curves where 400 and 800 differ
+   fig9a_sims_35keV   400 steps: k1   2473 +- 16 (+15.0%) k2   2828 +- 9  (+15.3%) k3   3307 +- 11 (+18.5%) k4   3865 +- 19 (+17.7%)   mean +16.6 %
+   fig9a_sims_35keV   800 steps: k1   2478 +- 11 (+15.2%) k2   2825 +- 17 (+15.2%) k3   3268 +- 18 (+17.1%) k4   3677 +- 44 (+12.0%)   mean +14.9 %
+   fig9a_sims_35keV  1600 steps: k1   2472 +- 14 (+15.0%) k2   2834 +- 13 (+15.6%) k3   3301 +- 15 (+18.3%) k4   3756 +- 104(+14.4%)   mean +15.8 %
+   fig9a_sims_80keV   400 steps: k1   4223 +- 13 ( +7.0%) k2   4679 +- 17 ( +7.4%) k3   5204 +- 75 ( +9.0%) k4   6140 +- 17 (+14.3%)   mean +9.4 %
+   fig9a_sims_80keV   800 steps: k1   4223 +- 9  ( +7.0%) k2   4663 +- 15 ( +7.1%) k3   5246 +- 17 ( +9.9%) k4   5841 +- 12 ( +8.7%)   mean +8.2 %
+   fig9a_sims_80keV  1600 steps: k1   4234 +- 15 ( +7.3%) k2   4668 +- 33 ( +7.2%) k3   5179 +- 42 ( +8.5%) k4   5845 +- 10 ( +8.8%)   mean +7.9 %

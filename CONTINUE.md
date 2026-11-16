@@ -4,7 +4,7 @@ Purpose: lets a NEW session pick up the work without replaying the old conversat
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next.
 
-Last updated: 2026-11-15, Phases 5r-5v done; default dose steps raised to 400 (merged and pushed). Next: (c), (d) or (b3).
+Last updated: 2026-11-15, Phases 5r-5v done; default dose steps raised to 400 (merged and pushed). Next: (b3), Posselt 2003.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
@@ -83,12 +83,16 @@ Run things with `.venv/Scripts/python.exe` from the repository root.
        passes; 'remove' with 10 A oxide fits 15 of 18 ratios, misses 10.0-12.8 % (inside the
        uncertainties), without the unstated rho_a; 'keep' is worse at 1e15.
    (b2) DONE (Phase 5v): on the Tian curves the interstitial mode is better off axis for B, P, As
-       (As 1e14: 25 % -> 4 %) but 9-37 % too deep near axis at high dose on a bare surface (7-13 %
-       with 16 A oxide, unstated in the paper); the default rule does the opposite. Not adopted.
-   (b3) IDEAS, none started: (1) both rules bracket the near-axis data: check whether the near-axis
-       excess of the interstitial mode is the oxide (Herzog's on-axis panel c fits with 10 A) by
-       running the Cai / Park cases that state their oxide at higher dose, if any exist in the data
-       held; (2) the Tian RBS amorphous-layer data (d) as a second observable for the mode.
+       (As 1e14: 25 % -> 4 %) but 9-37 % too deep near axis at high dose on a bare surface (-8 to
+       +13 % with 16 A oxide, unstated in the paper); the default rule does the opposite. The old rule
+       with rho_dechannel = 2 N_Si gives the same numbers: the mode is the old rule five times
+       weaker (density from atom conservation), nothing more. Not adopted.
+   (b3) NEXT, FIRST: the near-axis question needs high-dose channeling data with a STATED surface
+       condition. Posselt et al., APL 83, 545 (2003) (held; notes in refs/CAI1999_POSSELT2003_NOTES.md):
+       P 140 keV on axis, two doses, two temperatures, native oxide 1.5 nm stated, SIMS accuracy 5-10 %.
+       Digitise its figures (data/posselt2003), fix a metric, run REF (default rule), W / the
+       interstitial mode, with the IMSIL P stopping (140 keV is outside its 25 keV calibration: say
+       so) and srim. Also tests the vibration model (two temperatures).
    (c) low-energy shallowness of boron at 15-17 keV (-6 to -14 %);
    (d) digitise Tian's RBS panel 9(b) and Fig. 11 (boron amorphous thickness), see Phase 5q.
    For new metrics: count ions per candidate; the default is now 400 dose steps (n_ions must be a

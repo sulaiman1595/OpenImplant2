@@ -1364,16 +1364,17 @@ RMS depth error against the SIMS and the verdict fixed beforehand (1 point):
 Counts (BETTER / EQUAL / WORSE): boron J1 1 / 3 / 3, J2 1 / 3 / 3; phosphorus 1 / 0 / 1 both; arsenic J1
 4 / 0 / 0, J2 3 / 1 / 0.
 Convergence (J2, near-axis curves, 400 against 800 steps): three curves agree; on the 35 and 80 keV
-boron curves the deepest level is 4.9 % shallower at 800 steps (outside the criterion); the means
-above would move by about 1 point, the verdicts not.
+boron curves the deepest level is 4.9 % shallower at 800 steps (outside the criterion). 1600 steps
+added (weak_rule.log): mean depth error at 400 / 800 / 1600 steps +16.6 / +14.9 / +15.8 % (35 keV) and
++9.4 / +8.2 / +7.9 % (80 keV); the deepest level scatters by a few per cent, the means by about 1 point.
 
 What the numbers show:
-- Off axis (7/30) the interstitial mode is as good as or better than the default rule on every
-  curve, and much better for arsenic at 1e14 (25 / 18 % -> 4 %), phosphorus at 5e14 (10 % -> 2 %)
+- Off axis (7/30) the interstitial mode (and equally the weak old rule W, below) is as good as or
+  better than the default rule on every curve, and much better for arsenic at 1e14 (25 / 18 % -> 4 %), phosphorus at 5e14 (10 % -> 2 %)
   and boron at 8e15 (5 % -> 0.5 %). With arsenic this is with the plain srim stopping: the default
   rule's large off-axis deficit there was a de-channeling effect, not (only) a stopping deficit.
-- Near a channel at high dose (1/0, 0/0) it is 9-37 % too deep on a bare surface: it de-channels
-  too little there, where the default rule is within 0-11 % for B and P.
+- Near a channel at high dose (1/0, 0/0) it is 9-37 % too deep on a bare surface, where the default
+  rule is within 0-11 % for B and P and 32 % too shallow for As (srim stopping).
 - Those near-axis numbers depend on a surface oxide the paper does not state. Sensitivity row added
   after the result was seen (oxide_row.py, NOT part of the metric): with the 16 A oxide that Cai et
   al. state for the UT Austin boron samples, mean depth error REF / J2: As 1/0 -41 / -8 %; P 0/0
@@ -1383,8 +1384,18 @@ What the numbers show:
 - Parameters: J1 against J2 differ little except for near-axis boron, where the larger f_rec of J2
   (0.3 against 0.139) helps; none of these numbers was calibrated for this mechanism at these
   energies except phosphorus at 25 keV.
-Conclusion: the interstitial mode is not a drop-in replacement. It repairs the off-axis profiles
-(scattering INTO channels and the shoulder) for all three species, and it under-de-channels ions that
-start in a channel; the default rule does the opposite. The missing piece is the same as before:
-how IMSIL / UT-MARLOWE let defects act on a well-channelled ion, and the surface oxide of these
-samples (MISSING.md). No explanation is offered here for the near-axis excess.
+- The same pattern is already in Phase 5u: on a bare surface I2 is 15-31 % too deep in absolute
+  depth on Herzog's on-axis panel at 1.5e14 and fits with 10 A oxide.
+Mechanism or only strength? (second addition after the result was seen, weak_rule.py.) With vacant
+sites removed the mode drops a lattice partner with probability C / N_Si and adds random atoms at
+density C: in expectation the OLD rule with rho_a = 2 N_Si. Run W = old rule with
+rho_dechannel = 2 N_Si and the same f_rec / N_sat as J1: on all 13 curves W and J1 agree in mean
+depth error within 1.1 points, except As 1e14 at 7/30 (-1.7 against -4.0 %) and P 80 keV at 7/30
+(+3.2 against -1.6 %, RMS 8.8 against 1.9 %, from deepest levels whose difference is +20 +- 35 %);
+near axis W is +19 / +32 / +31 / +25 / +15 % where J1 is +19 / +32 / +30 / +24 / +14 %.
+Conclusion: the interstitial mode behaves like the old rule made five times weaker. It removes the
+need for an unstated density (rho_a follows from atom conservation), and adds no new behaviour. A
+weaker rule repairs the off-axis profiles of all three species and overshoots for ions that start in
+a channel on a bare surface; the default strength does the opposite. What decides between them near
+axis is the surface oxide of these samples, which is not stated (MISSING.md), and possibly the
+stopping; this phase cannot separate them.

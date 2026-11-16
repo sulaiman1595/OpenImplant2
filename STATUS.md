@@ -371,5 +371,8 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 ### Phase 5v - the interstitial mode on the Tian 1998 curves (branch phase5v-interstitial-tian)
 - Off axis (7/30) the mode is as good as or better than the default rule on every curve (As 1e14:
   25 / 18 % -> 4 %; P 5e14: 10 -> 2 %; B 8e15: 5 -> 0.5 %). Near axis at high dose it is 9-37 % too
-  deep on a bare surface (7-13 % with a 16 A oxide, which the paper does not state), where the default
-  rule is within 0-11 % (bare) or 4-41 % too shallow (with oxide). Not a drop-in replacement; not adopted.
+  deep on a bare surface (-8 to +13 % with a 16 A oxide, which the paper does not state), where the
+  default rule is within 0-11 % for B and P (As -32 %) bare, or 4-41 % too shallow with that oxide.
+- The old rule with rho_a = 2 N_Si gives the same results as the mode on all 13 curves (within about
+  1 point): the mode is the old rule made five times weaker, with the density fixed by atom
+  conservation; no new behaviour. Not adopted.

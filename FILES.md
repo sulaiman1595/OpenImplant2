@@ -698,4 +698,5 @@ Total files listed below: 589
 | `validation/phase5u/compare_inter.py` (+ steps.log, compare_inter.log, json) | dose-step precondition and the Herzog comparison for I1 / I2 (runs cached in validation/phase5r/runs) |
 | `validation/phase5u/regress.sh`, `pytest.log`, `regress_*.log`, `stopping_regress.log` | tests and default-path regression after the kernel change |
 | `validation/phase5v/METRIC.md`, `tian_inter.py` (+ log, json) | Phase 5v: interstitial mode (J1, J2) against the default rule on the 13 Tian curves (runs cached, not in git) |
+| `validation/phase5v/weak_rule.py` (+ log) | addition: old rule with rho_a = 2 N_Si against the mode (same behaviour); 1600-step check |
 | `validation/phase5v/oxide_row.py` (+ log) | addition: near-axis high-dose curves with a 16 A oxide (sensitivity row) |
