@@ -1,0 +1,9 @@
+As  50 keV fully damaged: mean depth, every partner at random 391.5 +- 1.3 A | random atoms of density N_Si, no lattice 390.8 +- 1.3 A | difference -0.2 +- 0.5 %; straggling 146.5 / 147.3 A; stopped 12800 / 12800
+   no damage: new mode with N_I = 0, PV = 0 identical to the default path, ion for ion: True
+   added interstitials met per A of path: 0.8735; N_Si pi pmax^2 = 0.8666 (ratio 1.008; path counted inside the crystal only)
+P   25 keV fully damaged: mean depth, every partner at random 372.3 +- 1.5 A | random atoms of density N_Si, no lattice 371.1 +- 1.5 A | difference -0.3 +- 0.6 %; straggling 167.9 / 170.0 A; stopped 12769 / 12766
+   no damage: new mode with N_I = 0, PV = 0 identical to the default path, ion for ion: True
+   added interstitials met per A of path: 0.8724; N_Si pi pmax^2 = 0.8666 (ratio 1.007; path counted inside the crystal only)
+B   15 keV fully damaged: mean depth, every partner at random 602.1 +- 2.3 A | random atoms of density N_Si, no lattice 596.8 +- 2.3 A | difference -0.9 +- 0.5 %; straggling 258.6 / 257.8 A; stopped 12502 / 12474
+   no damage: new mode with N_I = 0, PV = 0 identical to the default path, ion for ion: True
+   added interstitials met per A of path: 0.8699; N_Si pi pmax^2 = 0.8666 (ratio 1.004; path counted inside the crystal only)

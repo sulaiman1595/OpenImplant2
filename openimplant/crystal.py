@@ -322,7 +322,7 @@ class Setup(object):
                      'hobler': (kse, a_scr, y_nl, q_nl, e_unit), 'damage_constants': damage_constants,
                      'cascades': bool(cascades), 'e_disp_eV': e_disp, 'preset': preset}
 
-    def run(self, dirs_sim, energies, seed_state, first_ion, PD=None, threads=None, chunk=64):
+    def run(self, dirs_sim, energies, seed_state, first_ion, PD=None, threads=None, chunk=64, PV=None):
         """dirs_sim[n,3]: directions in the simulation frame; energies[n] (eV, <= 0: ion skipped).
         first_ion: index of the first ion in the whole run (selects its random stream).
         -> FIN (crystal frame converted to simulation frame), T[chunks,3,100], S[chunks,:]"""
@@ -346,8 +346,15 @@ class Setup(object):
         FIN = np.zeros((n, 5))
         if PD is None:
             PD = np.zeros(100)
+        # PV given: PD is the density of added random interstitials (A^-3) and PV the probability
+        # that a lattice site is vacant (kernel dmode 1, Phase 5u); otherwise PD is the probability
+        # that a lattice partner is placed at random (dmode 0, the default rule)
+        dmode = 0 if PV is None else 1
+        if PV is None:
+            PV = np.zeros(100)
         CK.run_crystal_chunks(nchunk, chunk, n, seeds, j1, j2, np.ascontiguousarray(DC),
                               np.ascontiguousarray(energies, dtype=np.float64), np.ascontiguousarray(PD),
+                              dmode, np.ascontiguousarray(PV, dtype=np.float64),
                               self.ga, self.gb, *self.args, *self.kadm_args, T, S, FIN)
         yc, zc = FIN[:, 1].copy(), FIN[:, 2].copy()
         FIN[:, 1] = r2 * (yc - zc)
@@ -445,7 +452,8 @@ class ImplantSiResult(object):
 
 def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=None, oxide=0.0,
                damage=True, f_rec=None, n_sat=None, n_batches=400, threads=None, chunk=64, seed=(0, 0),
-               divergence=0.0, damage_model='mcimpl', amorphous_at=None, rho_dechannel=None, **kw):
+               divergence=0.0, damage_model='mcimpl', amorphous_at=None, rho_dechannel=None,
+               dechanneling='partner', vacancy_sites=None, **kw):
     """Implant `dose` (cm^-2) into (100) silicon, optionally through an amorphous SiO2 layer
     of thickness `oxide` (A), with damage accumulation (see RECOMB_SI above).
 
@@ -469,6 +477,14 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     RHO_AMORPH = 2e22 (Hoessinger).  For parameter sets fitted with another code (e.g. IMSIL's
     f_rec = 0.8, N_sat = N_Si for phosphorus, Herzog et al. 1995, where interstitials sit at
     random positions and no such density is stated) the value is a choice of the user.
+    dechanneling (damage_model='mcimpl' only): 'partner' (default; the rule above) or 'interstitial'
+    (Phase 5u): the stable interstitials (density N_I = N_V = the Frenkel-pair density of the depth
+    bin) are ADDED collision partners at random positions, as Herzog et al. 1995 describe IMSIL
+    ("interstitials are located at random positions in the lattice"); no rho_a is needed.  What
+    happens to the vacated lattice sites is not stated in the paper, so vacancy_sites is a REQUIRED
+    input then: 'keep' (the lattice stays complete) or 'remove' (a lattice partner is absent with
+    probability N_V / N_Si, which conserves the atom density).  amorphous_layers() is empty in this
+    mode (no amorphisation criterion is involved).
     """
     n = int(n_ions)
     if n % n_batches:
@@ -506,6 +522,18 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     if damage_model not in ('mcimpl', 'tian1997'):
         raise ValueError(damage_model)
     tian = damage and damage_model == 'tian1997'
+    if dechanneling not in ('partner', 'interstitial'):
+        raise ValueError(dechanneling)
+    inter = damage and dechanneling == 'interstitial'
+    if dechanneling == 'interstitial':
+        if damage_model != 'mcimpl' or rho_dechannel is not None:
+            raise ValueError("dechanneling='interstitial': with damage_model='mcimpl' and without rho_dechannel")
+        if vacancy_sites not in ('keep', 'remove'):
+            raise ValueError("dechanneling='interstitial': give vacancy_sites='keep' or 'remove' (not stated in "
+                             "Herzog et al. 1995; MISSING.md)")
+    elif vacancy_sites is not None:
+        raise ValueError("vacancy_sites belongs to dechanneling='interstitial'")
+    n_si = 8.0 / A_SI ** 3 * 1e24
     if rho_dechannel is None:
         rho_d = RHO_AMORPH
     else:
@@ -537,11 +565,15 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     Ts, Ss = [], []
     for b in range(n_batches):
         sl = slice(b * nb, (b + 1) * nb)
-        if tian:
+        PV = None
+        if inter:
+            PD = C * 1e-24                                   # interstitials per A^3
+            PV = np.minimum(C / n_si, 1.0) if vacancy_sites == 'remove' else np.zeros(100)
+        elif tian:
             PD = np.where(C >= amorphous_at * n_sat, 1.0, TIAN97_GAMMA * C / n_sat)
         else:
             PD = np.minimum(2 * C / rho_d, 1.0) if damage else np.zeros(100)
-        FIN, T, S = st.run(D[sl], E[sl], s, b * nb, PD=PD, threads=threads, chunk=chunk)
+        FIN, T, S = st.run(D[sl], E[sl], s, b * nb, PD=PD, threads=threads, chunk=chunk, PV=PV)
         Ts.append(T)
         Ss.append(S)
         ent = FIN[:, 4] != 9
@@ -560,7 +592,8 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
                            oxide=float(oxide), binw=binw, depth_grid=oxide + binw * (np.arange(100) + 0.5),
                            frenkel=C, generated=gen, history=hist, info=st.info, f_rec=f_rec, n_sat=n_sat,
                            seconds=time.perf_counter() - t0, entered=int((~pre).sum()), damage_model=damage_model,
-                           amorphous_pairs=(amorphous_at * n_sat if tian else rho_d / 2))
+                           amorphous_pairs=(np.inf if inter else amorphous_at * n_sat if tian else rho_d / 2),
+                           dechanneling=dechanneling, vacancy_sites=vacancy_sites)
 
 
 # ---------------------------------------------------------------------------

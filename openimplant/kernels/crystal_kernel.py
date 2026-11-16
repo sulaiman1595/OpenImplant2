@@ -37,7 +37,8 @@ from . import kadm as KD
  C_PHON, C_NVACF, C_NINTF, C_NREPL, C_NRECOUT, C_QOVF, C_NRECOIL) = range(25)
 C_KADM = 25           # then the KD.NK counters of the damage model, then 3 final counts
 C_KFIN_I, C_KFIN_V, C_KDEFPART = C_KADM + KD.NK, C_KADM + KD.NK + 1, C_KADM + KD.NK + 2
-NCS = C_KADM + KD.NK + 3
+C_NADDI = C_KADM + KD.NK + 3          # Phase 5u: added random interstitials met
+NCS = C_KADM + KD.NK + 4
 QCAP = 65536       # recoils waiting to be followed, per ion
 MAXC = 512         # candidate partners per step
 
@@ -184,7 +185,7 @@ def ed_loss(e, px, py, pz, dx, dy, dz, l, a_lat, BASIS, thickness, EDEN):
 
 
 @njit(cache=True)
-def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_lat, BASIS, thickness,
+def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e_stop, a_lat, BASIS, thickness,
                      lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
                      STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
                      emode, kse, a_scr, y_nl, q_nl, e_unit, ndens, EDEN,
@@ -471,6 +472,56 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_la
                 if px > thickness:
                     status = 2
                     break
+                if dmode == 1 and PD[ib] > 0.0:
+                    # Phase 5u (OFF by default): the stored defects act as ADDED atoms at random positions
+                    # ("interstitials are located at random positions in the lattice", Herzog et al.,
+                    # ESSDERC 95): over this free flight the cylinder of radius pmax holds on average
+                    # N_I pi pmax^2 l interstitials (PD = N_I in A^-3 here); their number is Poisson
+                    # distributed, each is placed uniformly in the cylinder and becomes one more
+                    # collision partner of this step (a choice of this code: how IMSIL selects them is
+                    # not stated)
+                    mean_i = PD[ib] * 3.141592653589793 * pmax2 * l_used
+                    ui = rnd(rs)
+                    pk = np.exp(-mean_i)
+                    ck = pk
+                    n_add = 0
+                    while ui > ck and n_add < 64:
+                        n_add += 1
+                        pk *= mean_i / n_add
+                        ck += pk
+                    if n_add > 0:
+                        if abs(dx) < 0.9:
+                            b1x = 0.0
+                            b1y = -dz
+                            b1z = dy
+                        else:
+                            b1x = dz
+                            b1y = 0.0
+                            b1z = -dx
+                        bn = np.sqrt(b1x * b1x + b1y * b1y + b1z * b1z)
+                        b1x /= bn
+                        b1y /= bn
+                        b1z /= bn
+                        b2x = dy * b1z - dz * b1y
+                        b2y = dz * b1x - dx * b1z
+                        b2z = dx * b1y - dy * b1x
+                        for iadd in range(n_add):
+                            li = l_used * rnd(rs)
+                            pr = pmax * np.sqrt(rnd(rs))
+                            pha = 6.283185307179586 * rnd(rs)
+                            if nc < MAXC and na < MAXC:
+                                cl[nc] = li
+                                cs[nc, 0] = ox + li * dx + pr * (np.cos(pha) * b1x + np.sin(pha) * b2x)
+                                cs[nc, 1] = oy + li * dy + pr * (np.cos(pha) * b1y + np.sin(pha) * b2y)
+                                cs[nc, 2] = oz + li * dz + pr * (np.cos(pha) * b1z + np.sin(pha) * b2z)
+                                cid[nc, 0] = 0
+                                cid[nc, 1] = 0
+                                cid[nc, 2] = 0
+                                cid[nc, 3] = -2
+                                acc[na] = nc
+                                na += 1
+                                nc += 1
+                                S[C_NADDI] += 1
                 if na == 0:
                     small_angle = False
                     nprev = 0
@@ -500,7 +551,9 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_la
                 mz = se * dz
                 tsum = 0.0
                 eloc = 0.0
-                pdv = PD[ib]
+                pdv = PD[ib] if dmode == 0 else 0.0
+                pvv = PV[ib] if dmode == 1 else 0.0
+                nskip = 0
                 ndisp = 0
                 ia_last = 0
                 iv_last = -1
@@ -508,6 +561,15 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_la
                 phon_step = 0.0
                 for j in range(na):
                     k = acc[j]
+                    if pvv > 0.0 and cid[k, 3] >= 0 and rnd(rs) < pvv:
+                        # Phase 5u, vacancy_sites='remove': this lattice site is vacant with
+                        # probability N_V / N_Si (no collision; the site counts as visited)
+                        prev[j, 0] = cid[k, 0]
+                        prev[j, 1] = cid[k, 1]
+                        prev[j, 2] = cid[k, 2]
+                        prev[j, 3] = cid[k, 3]
+                        nskip += 1
+                        continue
                     lattice_site = True
                     defect_atom = cid[k, 3] < 0
                     in_amorphous = False
@@ -640,8 +702,8 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_la
                     prev[j, 2] = cid[k, 2]
                     prev[j, 3] = cid[k, 3]
                 nprev = na
-                S[C_NCOLL] += na
-                if na > 1:
+                S[C_NCOLL] += na - nskip
+                if na - nskip > 1:
                     S[C_NSIMUL] += 1
                 mn = np.sqrt(mx * mx + my * my + mz * mz)
                 if tsum > e:
@@ -777,7 +839,7 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_la
 
 
 @njit(cache=True, parallel=True)
-def run_crystal_chunks(nchunk, chunk, n_total, seeds, jump1, jump2, DIR, E0A, PD, ga, gb, e0, e_stop, a_lat, BASIS, thickness,
+def run_crystal_chunks(nchunk, chunk, n_total, seeds, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e_stop, a_lat, BASIS, thickness,
                        lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
                        STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
                        emode, kse, a_scr, y_nl, q_nl, e_unit, ndens, EDEN,
@@ -786,7 +848,7 @@ def run_crystal_chunks(nchunk, chunk, n_total, seeds, jump1, jump2, DIR, E0A, PD
         i0 = c * chunk
         n = min(chunk, n_total - i0)
         rs = seeds[c].copy()
-        run_crystal_ions(n, rs, jump1, jump2, DIR[i0:i0 + n], E0A[i0:i0 + n], PD, ga, gb, e0, e_stop, a_lat, BASIS, thickness,
+        run_crystal_ions(n, rs, jump1, jump2, DIR[i0:i0 + n], E0A[i0:i0 + n], PD, dmode, PV, ga, gb, e0, e_stop, a_lat, BASIS, thickness,
                          lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
                          STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
                          emode, kse, a_scr, y_nl, q_nl, e_unit, ndens, EDEN,

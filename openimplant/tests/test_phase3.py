@@ -239,3 +239,34 @@ def test_default_dose_steps():
     assert np.array_equal(a.FIN, b.FIN) and len(a.history) == 400
     with pytest.raises(ValueError):
         C.implant_si('P', 25, 1.5e15, tilt=0, twist=0, n_ions=1000, depth=4000)
+
+
+def test_dechanneling_interstitial():
+    # Phase 5u: defects as added random interstitials (OFF by default); vacancy_sites must be stated
+    kw = dict(tilt=0, twist=0, n_ions=800, depth=4000, n_batches=10)
+    n_si = 8 / C.A_SI ** 3 * 1e24
+    with pytest.raises(ValueError):
+        C.implant_si('P', 25, 1.5e15, dechanneling='interstitial', **kw)
+    with pytest.raises(ValueError):
+        C.implant_si('P', 25, 1.5e15, vacancy_sites='keep', **kw)
+    with pytest.raises(ValueError):
+        C.implant_si('P', 25, 1.5e15, dechanneling='interstitial', vacancy_sites='keep', rho_dechannel=5e22, **kw)
+    a = C.implant_si('P', 25, 1.5e15, **kw)
+    assert a.S[:, C.CK.C_NADDI].sum() == 0
+    k = C.implant_si('P', 25, 1.5e15, dechanneling='interstitial', vacancy_sites='keep', **kw)
+    r = C.implant_si('P', 25, 1.5e15, dechanneling='interstitial', vacancy_sites='remove', **kw)
+    assert k.S[:, C.CK.C_NADDI].sum() > 0 and r.amorphous_layers() == []
+    assert not np.array_equal(k.FIN, r.FIN) and not np.array_equal(k.FIN, a.FIN)
+    # the first dose step sees no damage in either mode: identical ions
+    assert np.array_equal(k.FIN[:80], a.FIN[:80])
+    # kernel limits: no damage = default path; fully damaged without lattice = every partner at random (statistically)
+    st = C.Setup('As', 50, 4000)
+    from openimplant import rng
+    from openimplant.engine import beam_directions
+    s = rng.default_seeds(0, 0); D = beam_directions(3200, 7, 30)[:, :3]; E = np.full(3200, st.e0)
+    F0 = st.run(D, E, s, 0)[0]
+    F1 = st.run(D, E, s, 0, PD=np.zeros(100), PV=np.zeros(100))[0]
+    assert np.array_equal(F0, F1)
+    Fa = st.run(D, E, s, 0, PD=np.ones(100))[0]
+    Fb = st.run(D, E, s, 0, PD=np.full(100, n_si * 1e-24), PV=np.ones(100))[0]
+    assert abs(Fb[Fb[:, 4] == 0, 0].mean() / Fa[Fa[:, 4] == 0, 0].mean() - 1) < 0.03
