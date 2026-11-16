@@ -3058,3 +3058,9 @@ ADDITIONS after the result (Phase 5aw, addition.py; review points):
   is the curve, the oxide row there is -11 % and "all twelve within 8 %" becomes eleven.
 - Correction of a sentence above: Bohmayr's 10 keV curve is met within 6 % at the level compared in Phase 5av, but its
   upper levels are 13-30 % too deep (Phase 5ap); it is not "met within 6-14 % or better".
+
+### Phase 5aw, note of 2026-11-16 (after the push): the overlays were inspected
+runs/overlay_fig3.png and overlay_fig4.png viewed: all 36 crossings sit on the SIMS curves of their panel, and the one cell
+that was uncertain (Fig. 4(b), tilt 4 deg, 1e16) is on the 4 deg curve at 376 nm, as tabulated. The table above stands.
+Conditions found afterwards in the journal version (IEEE TED 39, 1614): beam divergence 0.5 deg stated; oxide thickness
+still not stated for these wafers (about 1 nm for the same implanter's arsenic and BF2 wafers). No result is re-judged.

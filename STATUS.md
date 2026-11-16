@@ -706,3 +706,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Phase 5aw additions: with a 15 A oxide the on-axis curves fit too (within 5 %): all twelve within 8 %, one cell
   uncertain; with 0.5 deg divergence 6 of 8 bare; the oxide is not stated, so this is a sensitivity, not a verdict.
   The overlay of the crossings was not inspected (context limit of the session): do it first in a new session.
+
+### Sources read on 2026-11-16 (sixteen files supplied by the user)
+- Six papers read in full, two dissertations in part, four held unread, three second copies, one abstracts page:
+  refs/IEEE_PAPERS_NOTES.md (last section), SOURCES.md.
+- New for Phase 5aw: divergence 0.5 deg stated; rotation reference agrees with twist; oxide of the boron wafers still open.
+- Phase 5aw overlays inspected: all 36 points on the curves.
+- New validation data, not yet used: arsenic against tilt 0-10 deg (Yang 1992); BF2 against tilt, rotation and dose (Gupta 1992).

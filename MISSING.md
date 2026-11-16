@@ -558,3 +558,13 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   not in git, NOT READ: the file names carry a download-site tag; the user is asked how they were obtained,
   as the project rule requires). Among them, by title: Yang et al. (arsenic against tilt and rotation), Gupta
   et al. (BF2 against tilt and rotation), Klein et al. (boron Monte Carlo; cumulative damage; stopping model).
+
+## Papers read on 2026-11-16 (refs/IEEE_PAPERS_NOTES.md, last section)
+- RESOLVED for the boron wafers of Klein, Park, Tasch (Phase 5aw): beam divergence 0.5 deg (IEEE TED 39, 1614); rotation
+  reference (rotation 0 = {110} planes = this code's twist; stated in the arsenic and BF2 papers of the same group).
+- STILL MISSING: the native-oxide thickness of the boron wafers (about 1 nm is stated for the arsenic and BF2 wafers of
+  the same implanter, not for these); which of the two divergence models (cone / Gaussian, three sigma) their figures
+  used; where on the wafer the SIMS was taken (the tilt varies by +-2.5 deg across a 125 mm wafer with this implanter).
+- The J. Electrochem. Soc. 138, 2102 and 2107 (1991) papers (the full boron tilt / rotation study) are still not held.
+- Read only in part: the two dissertations (Li 2002, Chen 2001). Held but not read: four papers on two-dimensional and
+  dual-Pearson models.

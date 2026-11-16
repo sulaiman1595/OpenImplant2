@@ -63,35 +63,32 @@ own figures of the quantity being coded BEFORE fixing the metric. Decision 3 (de
    Distributions Implanted into <100> Silicon", J. Electrochem. Soc. 138, 2102-2107 (1991), doi 10.1149/1.2085933; and
    C. Park, K. M. Klein, A. F. Tasch, J. F. Ziegler, "Critical Angles for Channeling of Boron Ions Implanted into Single-Crystal
    Silicon", J. Electrochem. Soc. 138, 2107-2115 (1991), doi 10.1149/1.2085934.
-4. Same group, arsenic and BF2 against tilt and rotation: S. Yang et al., "Dependence of Profiles of Arsenic Implanted into Silicon
+4. (NOW HELD AND READ, 2026-11-16) Same group, arsenic and BF2 against tilt and rotation: S. Yang et al., "Dependence of Profiles of Arsenic Implanted into Silicon
    on Tilt and Rotation Angles", MRS Proc. 235, 197 (1991), doi 10.1557/PROC-235-197; P. Gupta et al., "The Detailed Variation of
    Boron and Fluorine Profiles with Tilt and Rotation Angles for BF2+ Ion Implantation in (100) Silicon", MRS Proc. 235, 203 (1991),
    doi 10.1557/PROC-235-203.
 No measurement of boron at exactly 10 keV and 10-15 deg tilt with stated geometry was found.
 
-## Phase 5aw and the papers supplied on 2026-11-16
-Klein, Park, Tasch (IEDM 1990) Figs. 3, 4 compared (the user asked): preset fits 4 of 8 off-axis boron curves bare, 8 of 8 with
-a 15 A oxide; no shortfall like the Surrey thesis's. Fourteen more papers of the same laboratory are in
-refs/uploaded_2026-11-16 (not in git), NOT READ until the user says how they were obtained (file names carry a
-download-site tag; project rule). If cleared, the first to use: Yang et al. (arsenic against tilt and rotation: the
-tilted-arsenic question of Phase 5ap) and Gupta et al. (BF2 against tilt and rotation: tests the BF2 option of Phase 5ar).
-
-FIRST THING in a new session (left undone at the context limit, 2026-11-16): open validation/phase5aw/runs/overlay_fig3.png and
-overlay_fig4.png (re-create with python validation/phase5aw/addition.py) and check the 36 crossings by eye, above all Fig. 4(b),
-tilt 4, 1e16 (376 or 401 nm). Then ask the user about the fourteen uploaded papers (above).
-
-Two more files supplied by the user at the very end of the session of 2026-11-16, filed in refs/uploaded_2026-11-16 and NOT
-OPENED (context limit): Yang_Chen_Dissertation__806068a8.pdf (0.5 MB) and content__bafbaa28.pdf (2.1 MB; title unknown).
-Identify them first (title page), ask the user what he wants from them, then read.
-
-## USER ANSWER (2026-11-16, end of session): the sixteen files in refs/uploaded_2026-11-16 are LEGITIMATE copies
-The user states he holds them legitimately: treat them as normal sources (do not ask again). His instruction for the new
-session: READ them and file them in refs with proper names and SOURCES.md rows. Order: (1) identify the two untitled ones
-(Yang_Chen_Dissertation, content); (2) Yang et al., arsenic against tilt and rotation (the open tilted-arsenic question,
-Phases 5ap-5aq); (3) Gupta et al., BF2 against tilt and rotation (tests the BF2 option, Phase 5ar); (4) the Klein / Park / Tasch
-papers (the journal versions may state the oxide and beam divergence that Phase 5aw lacks); (5) the rest. Notes go to
-refs/IEEE_PAPERS_NOTES.md in the usual form (what was read, in full or which section). Before that, the unfinished check of
-Phase 5aw (overlay of the digitised points), as noted above.
+## Phase 5aw and the sixteen files supplied on 2026-11-16 (READ and filed)
+Klein, Park, Tasch (IEDM 1990) Figs. 3, 4 compared: preset fits 4 of 8 off-axis boron curves bare, 8 of 8 with a 15 A oxide
+(sensitivity); no shortfall like the Surrey thesis's. The overlays were inspected afterwards: all 36 points on the curves.
+The sixteen files (the user: legitimate copies) are in refs/uploaded_2026-11-16 under clear names, not in git; notes in
+refs/IEEE_PAPERS_NOTES.md (last section) say what was read: six papers in full, the two dissertations in part (Li 2002: PDF
+pages 11-29; Chen 2001: pages 60-74), four papers held unread, three second copies, one abstracts page.
+What they give:
+- Stated for the boron wafers (IEEE TED 39, 1614): beam divergence 0.5 deg, room temperature. Stated for the arsenic and BF2
+  wafers of the same implanter: native oxide about 1 nm, half-angle divergence about 0.5 deg. Rotation 0 = {110} planes = twist.
+  The oxide of the boron wafers themselves is still not stated.
+- Two new data sets, figures readable but NOT yet digitised: Yang et al. 1992 (arsenic 15 / 50 / 180 keV, 1e14, tilt 0-10 deg;
+  does not reach the 30 deg question of Phase 5ap) and Gupta et al. 1992 (BF2 15 / 35 / 65 keV: tilt series at 1e13, dose series
+  at 35 keV; wafers at -20 C; depth within 10 %).
+Possible next phases (each with METRIC.md first; none started):
+1. Klein curves again at the stated conditions (10 A oxide AND the stated divergence together). Disclose in the METRIC that
+   the 15 A and the 0.5 deg results are known. `divergence` in this code is a Gaussian standard deviation; the papers give a
+   half angle: decide and state the conversion before running.
+2. Gupta Fig. 3 (BF2 35 keV dose series): third test of the option `bf2_damage='bohmayr'` (Phase 5ar).
+3. Gupta Fig. 1 (boron at 3.4-14.6 keV from BF2, 1e13, tilt 0-10 deg): low-energy boron off axis (the question of Phase 5av).
+4. Yang Figs. 1, 3, 4: arsenic against tilt and rotation with the preset `arsenic_weak` and the optional channel stopping.
 
 ## How to resume
 Open a new session in `C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2` and say:
