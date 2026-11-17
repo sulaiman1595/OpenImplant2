@@ -948,3 +948,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Finding: lunasrim 1.0.0 from PyPI differs from third_party/LunaSRIM-main in three files of lunasrim's own web page
   (not used); all 29 code and data files are identical.
 - Next: Phase 8b, the standalone Windows program (a short trial first).
+
+### Phase 8b - packaging, part 2: the portable folder (branch phase8b-portable, 2026-11-17)
+- dist/OpenImplant2-portable.zip (108 MB; 313 MB unzipped): Python's official embeddable package 3.13.17 + the pinned
+  packages + the program + start_openimplant.bat + PORTABLE.txt. Unzip and double-click; no Python install, no internet.
+- On this PC: byte-identical outputs to the repository, also after moving the folder and with the PC's own Python hidden.
+- Requirement found: Microsoft's Visual C++ Redistributable (numba names msvcp140.dll); both start-up scripts check it.
+- Not tried: any other PC. Nothing published. Licence and audience: still the user's to decide.

@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-17 (git commit dates are the reference), after Phase 8a; before that Phases 7e, 7d, 7c, 7b, 7; before that Phases 6b, 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-17 (git commit dates are the reference), after Phase 8b; before that Phases 8a, 7e, 7d, 7c, 7b, 7; before that Phases 6b, 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -279,9 +279,13 @@ ASKED HIM 2026-11-17 before starting 8b (it needs a download, which is his to al
 official 'Windows embeddable package' python-3.13.17-embed-amd64.zip + the pinned packages + the program + a start .bat: real Python,
 so 'same numbers' can be proven as in 8a and numba's compile cache works; or (2) PyInstaller (pip install pyinstaller): one .exe folder,
 but numba's cache needs the .py files on disk and may not work frozen (not tried).
-HIS ANSWER 2026-11-17: "Yes, portable folder". IN PROGRESS: Phase 8b (branch phase8b-portable; validation/phase8b/METRIC.md committed
+HIS ANSWER 2026-11-17: "Yes, portable folder". DONE: Phase 8b (branch phase8b-portable; validation/phase8b/METRIC.md committed
 first). The embeddable zip was downloaded once (sha256 = python.org's; in METRIC.md) into the session's scratch folder: if it is
-lost, that same file may be fetched again (his yes covers this one file), nothing else. A trial worked (self-check: same numbers).
+lost, that same file may be fetched again (his yes covers this one file), nothing else.
+RESULT of 8b: dist/OpenImplant2-portable.zip (108 MB) gives the repository's outputs byte for byte on this PC, also moved and with
+the PC's Python hidden. FINDING: numba needs Microsoft's Visual C++ Redistributable (msvcp140.dll is not in the folder): a
+requirement of ALL install ways; both .bat files check it. Never tried on another PC. PACKAGING IS DONE in the scope he asked for.
+STILL HIS: who it is for; a licence; any publishing; whether to try it on a second PC (the one test that is missing).
 Candidate left after packaging that needs no decision: Schmidt's adaptive splitting rule (larger, own gate). Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
 word (above) was to keep working, so take the next candidate of the list above that needs no decision of his, one

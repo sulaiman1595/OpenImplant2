@@ -686,3 +686,9 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 - third_party/LunaSRIM-main is not byte-identical to lunasrim 1.0.0 on PyPI: three files of lunasrim's own web page
   differ (lunasrim/web/static/app.js, index.html, style.css). Which of the two is "the" 1.0.0 was not looked into; all
   Python code and SRIM data files are identical, and CLAUDE.md's sdist hash is PyPI's. No effect on any result.
+
+## Phase 8b (portable folder)
+- A start on a PC without Microsoft's Visual C++ Redistributable, without Python, on Windows 10, or on another
+  processor: never seen. The requirement was found by reading the import tables of the program files, not by a failure.
+- Whether msvcp140.dll may be put INTO the folder (Microsoft's terms for redistributing it) was not looked into; it is
+  not included.

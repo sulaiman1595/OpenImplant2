@@ -1,0 +1,136 @@
+(paths: WORK = the empty folder given to the script, outside the repository)
+===== 1. the zip: OpenImplant2-portable.zip built from commit fb0e573c3329a94117b3403f6a53a9832ad1a9ee: 3486 files, 107792926 bytes zipped, 312839431 bytes unzipped, sha256 e60193bf440e653cc7955f2b8f98cce5c87c8588520bcffb6ca204937ce25447
+embeddable Python: python-3.13.17-embed-amd64.zip sha256 9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38 (= python.org)
+wheels from PyPI, installed whole (without the folder bin of launchers):
+   266a6a29be71c3e3a22960ddcedf66b4e0388e5abb6cc4991cc093d6df402ad7  llvmlite-0.50.0-cp313-cp313-win_amd64.whl
+   7ac6d755bacbabff234a14f0857447fc8223c0118a1e101276d5d2c63541c6ea  lunasrim-1.0.0-py3-none-any.whl
+   dc3f29d540be5fc60699dbac53fc04f246cbf503a4e2e8315f04b70fcd9f1ec7  numba-0.68.1-cp313-cp313-win_amd64.whl
+   71cad2b2a7451ab79d8f5e71b453485b6775963d5cf794179144a7463fe6e8ec  numpy-2.5.3-cp313-cp313-win_amd64.whl
+   559ed65f60c1af5a03f3912605a1b5114f522c7c32fb23c3376ae8f03219fe28  scipy-1.18.1-cp313-cp313-win_amd64.whl
+files in the folder, by top-level part:
+        1 files         4084 bytes  PORTABLE.txt
+        1 files        31248 bytes  README.md
+        1 files        24271 bytes  SCORECARD.md
+       28 files       401951 bytes  openimplant
+       34 files     22640822 bytes  python (the embeddable package)
+     3420 files    289735377 bytes  python/Lib/site-packages
+        1 files         1678 bytes  start_openimplant.bat
+3486 files in the zip, folder OpenImplant2-portable
+compiled caches, runs, an environment, the tests, third_party, pip launchers: none
+files that contain this PC's user name or the project folder's name (searched as bytes, any case): none
+program and text files: 32, different from the repository: none
+python313._pth: ['python313.zip', '.', 'Lib\\site-packages', '..']
+packages (dist-info folders): ['llvmlite-0.50.0', 'lunasrim-1.0.0', 'numba-0.68.1', 'numpy-2.5.3', 'scipy-1.18.1']
+174 .exe / .dll / .pyd files; DLLs they name that are neither in the folder nor a part of Windows itself:
+   msvcp140.dll  (named by 5 files, e.g. python/Lib/site-packages/numba/_dispatcher.cp313-win_amd64.pyd)
+   tbb12.dll  (named by 1 files, e.g. python/Lib/site-packages/numba/np/ufunc/tbbpool.cp313-win_amd64.pyd)
+   vcomp140.dll  (named by 1 files, e.g. python/Lib/site-packages/numba/np/ufunc/omppool.cp313-win_amd64.pyd)
+Microsoft C / C++ runtime files inside the folder: ['msvcp140-8f141b4454fa78db34bc1f28c571b4da.dll', 'msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll', 'vcruntime140.dll', 'vcruntime140_1.dll']
+
+===== 2. unzipped into a new folder with a space in its path; first use
+--- self-check (first start: compiles)
+python    3.13     as validated
+numpy     2.5.3    as validated
+numba     0.68.1   as validated
+scipy     1.18.1   as validated
+lunasrim  1.0.0    as validated
+lunasrim files: 29 of the 32 files of lunasrim 1.0.0 have the hashes of the frozen reference
+   3 files of lunasrim's own web page are as PyPI delivers them (they differ from the frozen copy; this program does not use them): app.js, index.html, style.css
+two short runs (the first start compiles the program: this takes a minute or two) ...
+  amorphous: B 15 keV, 100 A SiO2 on Si, 7 degrees, 2000 ions: same numbers as the reference PC (every ion end position)
+  crystal: B 15 keV along the <100> channel of silicon, 640 ions: same numbers as the reference PC (every ion end position)
+RESULT: everything as on the reference PC
+exit code 0; 41 s
+--- self-check (second start)
+RESULT: everything as on the reference PC
+3 s
+--- the same runs as in the repository, with the folder's own Python
+ "executable": "WORK\first place\\OpenImplant2-portable\\python\\python.exe",
+ "openimplant": "WORK\first place\\OpenImplant2-portable\\openimplant",
+ "python": "3.13.17",
+ "numpy": "2.5.3",
+ "numba": "0.68.1",
+ "scipy": "1.18.1",
+ "lunasrim": "WORK\first place\\OpenImplant2-portable\\python\\Lib\\site-packages\\lunasrim",
+ "density_table": "WORK\first place\\OpenImplant2-portable\\openimplant\\data\\silicon_density\\si_hfs_latter_superposition.csv"
+amorphous:         same list of 3 files; all identical
+amorphous.txt:     printed text identical
+crystal:           same list of 4 files; all identical
+crystal.txt:       printed text identical
+crystal_as:        same list of 8 files; all identical
+crystal_as.txt:    printed text identical
+density_FIN.npy:   identical
+mask.txt:          printed text identical
+run:               same list of 3 files; all identical
+run.txt:           printed text identical
+A: Python program (not recorded)
+A: openimplant from C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2\openimplant | Python 3.13.17, numpy 2.5.3, numba 0.68.1, scipy 1.18.1 | lunasrim from C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2\.venv\Lib\site-packages\lunasrim
+B: Python program WORK\first place\OpenImplant2-portable\python\python.exe
+B: openimplant from WORK\first place\OpenImplant2-portable\openimplant | Python 3.13.17, numpy 2.5.3, numba 0.68.1, scipy 1.18.1 | lunasrim from WORK\first place\OpenImplant2-portable\python\Lib\site-packages\lunasrim
+ALL IDENTICAL
+--- the page of this copy
+copy of the program: WORK\first place\OpenImplant2-portable\openimplant
+in a project folder (start_openimplant.bat next to the package): True
+folder of the runs: WORK\first place\OpenImplant2-portable\ui_runs
+working folder of the runs: WORK\first place\OpenImplant2-portable
+run started through the page: 20261117_165838_B_15keV -> done
+page run = terminal run (profile.csv, damage.csv byte for byte; summary.json but for the time): True
+the run folder is inside the folder of the runs and holds: ['command.txt', 'damage.csv', 'profile.csv', 'progress.log', 'run.log', 'summary.json']
+
+===== 3. isolation: PATH cut down to Windows' own folders, PYTHONPATH pointing at the repository
+validation/phase8b/check_portable.sh: line 34: cygpath: command not found
+Python program: WORK\first place\OpenImplant2-portable\python\python.exe
+openimplant from WORK\first place\OpenImplant2-portable\openimplant\__init__.py
+numpy from WORK\first place\OpenImplant2-portable\python\Lib\site-packages\numpy\__init__.py
+numba from WORK\first place\OpenImplant2-portable\python\Lib\site-packages\numba\__init__.py
+scipy from WORK\first place\OpenImplant2-portable\python\Lib\site-packages\scipy\__init__.py
+lunasrim from WORK\first place\OpenImplant2-portable\python\Lib\site-packages\lunasrim\__init__.py
+validation/phase8b/check_portable.sh: line 35: cygpath: command not found
+RESULT: everything as on the reference PC
+
+===== 4. the start file
+--- start_openimplant.bat crystal ... (arguments passed on)
+written to out_bat (summary.json, profile.csv, damage.csv)
+profile.csv: identical to the repository's
+damage.csv: identical to the repository's
+--- start_openimplant.bat ui --no-browser --port 8791 (started, asked for the page, stopped)
+the page answered: 1 (1 = yes); 42528 bytes
+listening: python.exe inside the folder: True
+after the stop: no answer on the port
+processes still running from the folder: 0
+--- the start file alone in an empty folder (no python folder next to it)
+The folder "python" is missing next to this file, so the program cannot start.
+Unzip OpenImplant2-portable.zip again, whole, and start from the unzipped folder.
+exit code: 1
+--- the start file told that the Windows folder is an empty one (as if msvcp140.dll were missing)
+This PC lacks a part of Windows that the program needs: Microsoft's "Visual C++ Redistributable"
+(the file msvcp140.dll was not found). Get "Visual C++ Redistributable for Visual Studio 2015-2022, x64"
+from Microsoft: https://aka.ms/vs/17/release/vc_redist.x64.exe , install it, and start again.
+exit code: 1
+
+===== 5. the folder moved to another place after its first use
+RESULT: everything as on the reference PC
+ "executable": "WORK\second place\\moved folder\\python\\python.exe",
+ "openimplant": "WORK\second place\\moved folder\\openimplant",
+ "python": "3.13.17",
+ "numpy": "2.5.3",
+ "numba": "0.68.1",
+ "scipy": "1.18.1",
+ "lunasrim": "WORK\second place\\moved folder\\python\\Lib\\site-packages\\lunasrim",
+ "density_table": "WORK\second place\\moved folder\\openimplant\\data\\silicon_density\\si_hfs_latter_superposition.csv"
+amorphous:         same list of 3 files; all identical
+amorphous.txt:     printed text identical
+crystal:           same list of 4 files; all identical
+crystal.txt:       printed text identical
+crystal_as:        same list of 8 files; all identical
+crystal_as.txt:    printed text identical
+density_FIN.npy:   identical
+mask.txt:          printed text identical
+run:               same list of 3 files; all identical
+run.txt:           printed text identical
+A: Python program (not recorded)
+A: openimplant from C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2\openimplant | Python 3.13.17, numpy 2.5.3, numba 0.68.1, scipy 1.18.1 | lunasrim from C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2\.venv\Lib\site-packages\lunasrim
+B: Python program WORK\second place\moved folder\python\python.exe
+B: openimplant from WORK\second place\moved folder\openimplant | Python 3.13.17, numpy 2.5.3, numba 0.68.1, scipy 1.18.1 | lunasrim from WORK\second place\moved folder\python\Lib\site-packages\lunasrim
+ALL IDENTICAL
+size of the folder after use: 310M

@@ -4124,3 +4124,27 @@ g. Because INSTALL.txt, install_openimplant.bat and one test changed after the f
    from the last commit: its files are byte-identical to the tested zip except INSTALL.txt and install_openimplant.bat
    (only the wording of the message for a missing Python; that branch was run again by hand: exit code 1, no .venv;
    same log). The wheel: same package files.
+
+## Phase 8b - packaging, part 2: the portable folder (2026-11-17, branch phase8b-portable)
+Criteria: validation/phase8b/METRIC.md (committed before building; it records the user's "Yes, portable folder" and the
+one download he allowed: python-3.13.17-embed-amd64.zip from python.org, sha256 equal to the site's). No physics; no
+file of the package changed. Built by tools/make_portable.py into dist/OpenImplant2-portable.zip (not in git; nothing
+published): 3,486 files, 108 MB zipped, 313 MB unzipped.
+| # | criterion | result |
+|---|---|---|
+| 1 | the repository is not changed in what it computes | PASS: no file under openimplant/ changed in this phase; pytest 172 passed |
+| 2 | what is inside (read from the zip before anything ran) | PASS: packages exactly numpy 2.5.3, numba 0.68.1, llvmlite 0.50.0, scipy 1.18.1, lunasrim 1.0.0 (wheel names and sha256 in the log); the 32 program and text files byte-identical to the repository; no compiled cache, run, environment, test, third_party, pip launcher; no file holds this PC's user name or the project folder's name |
+| 3 | same numbers (unzipped into "first place", a new folder outside the repository) | PASS: the same set of runs as in Phase 8a = the repository's (ALL IDENTICAL); self-check "everything as on the reference PC" (41 s on the first start, compiling; seconds afterwards); a run through the page's server = the terminal run, kept in the folder's ui_runs |
+| 4 | the folder's own Python and program | PASS: python\python.exe of the folder and the folder's copies of openimplant, numpy, numba, scipy, lunasrim ran; the same with PATH cut down to Windows' own folders and PYTHONPATH pointing at the repository |
+| 5 | it can be moved | PASS: moved to another folder after its first use: self-check and the set of runs the same again |
+| 6 | Windows runtime files | A FINDING, not a pass: 174 program files were read. Three DLLs are named that are neither in the folder nor part of Windows itself: msvcp140.dll (by 5 files of numba), vcomp140.dll and tbb12.dll (by one optional threading part of numba each). msvcp140.dll and vcomp140.dll belong to Microsoft's Visual C++ Redistributable, which this PC has; tbb12.dll is not on this PC either and is not needed (numba uses its "omp" method here). So the Redistributable IS A REQUIREMENT of the portable folder (and of the install-script way of Phase 8a, which uses the same numba). Both start-up scripts now look for msvcp140.dll and say in a plain sentence what to install, with Microsoft's address; PORTABLE.txt and INSTALL.txt say it. A start WITHOUT the Redistributable was never seen: this PC has it |
+| 7 | the start file | PASS: `start_openimplant.bat crystal ...` gives the repository's profile.csv and damage.csv; `start_openimplant.bat ui --no-browser --port 8791` answered with the page, the listening program was the folder's python.exe, after stopping it nothing answered and no process from the folder was left; alone in an empty folder it refuses (exit code 1); told that the Windows folder is an empty one it prints the sentence about the Redistributable (exit code 1) |
+| 8 | nothing hidden | PORTABLE.txt: what is inside and under which terms (Python: PSF licence; the packages: their own; lunasrim MIT; SRIM's data non-commercial; this program: no licence chosen); one PC only; what was not tried |
+| 9 | not known, and said so | a PC without Python or without the Redistributable; another processor; Windows 10; what Windows' protection says about a python.exe from a zip |
+Also measured: the numbers do not depend on numba's threading method (self-check with "omp" and with "workqueue": the
+same), which matters because a PC with another set of runtime files may use another method.
+Because install_openimplant.bat changed (the check for the Redistributable), the small zip of Phase 8a was rebuilt and
+its install script run again in a new folder: finished, self-check "everything as on the reference PC"
+(small_zip_again.log; two "exit code" lines in that log are those of a text filter, the true ones are in its last lines).
+What went wrong on the way: the first PORTABLE.txt said "nothing has to be installed": false, as criterion 6 showed;
+corrected before any zip was handed over. A garbled paragraph in the same file was found on re-reading and removed.

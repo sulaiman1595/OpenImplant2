@@ -1,0 +1,19 @@
+(the small zip of Phase 8a, rebuilt because its install script got the check for Microsoft's runtime)
+== install_openimplant.bat of the rebuilt small zip (with the check for Microsoft's runtime), in a new folder
+lunasrim  1.0.0    as validated
+lunasrim files: 29 of the 32 files of lunasrim 1.0.0 have the hashes of the frozen reference
+   3 files of lunasrim's own web page are as PyPI delivers them (they differ from the frozen copy; this program does not use them): app.js, index.html, style.css
+two short runs (the first start compiles the program: this takes a minute or two) ...
+  amorphous: B 15 keV, 100 A SiO2 on Si, 7 degrees, 2000 ions: same numbers as the reference PC (every ion end position)
+  crystal: B 15 keV along the <100> channel of silicon, 640 ions: same numbers as the reference PC (every ion end position)
+RESULT: everything as on the reference PC
+
+Finished. To use the program, double-click start_openimplant.bat in this folder.
+exit code: 0
+== the same script told that the Windows folder is an empty one
+This PC lacks a part of Windows that the program needs: Microsoft's "Visual C++ Redistributable"
+(the file msvcp140.dll was not found). Get "Visual C++ Redistributable for Visual Studio 2015-2022, x64"
+from Microsoft: https://aka.ms/vs/17/release/vc_redist.x64.exe , install it, and run this file again.
+exit code: 0
+true exit code of the install script when msvcp140.dll is not found: 1
+true exit code of the install script run again in the installed folder (the two 'exit code' lines above are those of the text filter, not of the script): 0

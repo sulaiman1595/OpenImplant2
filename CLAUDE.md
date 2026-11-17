@@ -92,6 +92,7 @@ refs/                   PDFs and notes we hold (Tian 1998 full text, Crystal-TRI
                         Mori 2013 abstract, SRIM document contradictions)
 third_party/            LunaSRIM-main (frozen reference), mytrim (INL, not read, not used)
 pyproject.toml, requirements.txt, install_openimplant.bat, start_openimplant.bat, INSTALL.txt, tools/make_zip.py   packaging (Phase 8a); dist/ is not in git
+tools/make_portable.py, tools/portable/ (start_openimplant.bat and PORTABLE.txt of the portable folder)   Phase 8b
 ```
 
 ## Environment used
@@ -104,6 +105,8 @@ Phases 0-4 were developed on a 2-core Linux cloud machine (Intel); Phase 5 runs 
 ```
 pip install -r requirements.txt        # numpy 2.5.3, numba 0.68.1, scipy 1.18.1, lunasrim 1.0.0; Python 3.13
 ```
+Portable folder (Phase 8b): `python tools/make_portable.py PATH/python-3.13.17-embed-amd64.zip` builds
+dist/OpenImplant2-portable.zip (the embeddable Python is given as a file and checked by sha256; no download inside).
 Packaging (Phase 8a): `python tools/make_zip.py --wheel` builds dist/OpenImplant2.zip (with install_openimplant.bat,
 start_openimplant.bat, INSTALL.txt) and the wheel; nothing is uploaded. `python -m openimplant.selfcheck` checks a copy.
 (or `pip install ./third_party/LunaSRIM-main`; do not edit it). Run everything from the
@@ -213,6 +216,7 @@ bash validation/phase7c/unchanged.sh DIR; python validation/phase7c/binding_ener
 bash validation/phase7d/unchanged.sh DIR; python -m pytest openimplant/tests/test_phase7d.py openimplant/tests/test_phase7d_page.py -q   # Phase 7d (progress of a run in the page; DIR: see the script), about 3 min
 python -m pytest openimplant/tests/test_phase7e_page.py -q   # Phase 7e (a TRIM.IN file run from the page), about 20 s; python validation/phase7e/overlay_check.py TRIMIN_RUN AMORPHOUS_RUN compares two runs of the page
 python tools/make_zip.py --wheel; bash validation/phase8a/fresh_install.sh WORK BEFORE > validation/phase8a/fresh_install.log 2>&1   # Phase 8a (packaging): fresh installs of the zip and the wheel in the empty folder WORK against BEFORE = python validation/phase8a/outputs.py BEFORE TRIM.IN from the repository; about 10 min, needs the internet
+python tools/make_portable.py EMBED_ZIP; python validation/phase8b/inspect_portable.py dist/OpenImplant2-portable.zip; bash validation/phase8b/check_portable.sh WORK BEFORE   # Phase 8b (portable folder): WORK empty, BEFORE as in Phase 8a; about 10 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

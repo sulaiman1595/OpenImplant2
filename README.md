@@ -11,11 +11,16 @@ measurements, and how well, is in VALIDATION.md; what is still missing in MISSIN
 
 Install (Phase 8a). The program needs Python 3.13 and exactly these versions, the ones it was developed and
 validated with: numpy 2.5.3, numba 0.68.1, scipy 1.18.1, lunasrim 1.0.0 (requirements.txt, pyproject.toml).
-Three ways, all giving the same numbers as the repository on the PC they were tried on (VALIDATION.md, Phase 8a):
+Four ways, all giving the same numbers as the repository on the PC they were tried on (VALIDATION.md, Phases 8a, 8b).
+All need Microsoft's Visual C++ Redistributable (2015-2022, x64) on the PC, because numba uses it; many PCs have it,
+and the two .bat files say so if it is missing:
 
 - Without knowing Python (Windows): unzip OpenImplant2.zip, double-click `install_openimplant.bat` (once; it needs
   the internet), then `start_openimplant.bat`. INSTALL.txt has the steps. The zip is built by
   `python tools/make_zip.py --wheel` into dist/ (not in git; nothing is uploaded anywhere).
+- Without installing anything but one Microsoft component (Windows; Phase 8b): unzip OpenImplant2-portable.zip (108 MB)
+  and double-click `start_openimplant.bat`. The folder holds its own Python 3.13.17 and the packages; PORTABLE.txt in
+  it has the steps and the licences. Built by `python tools/make_portable.py EMBED_ZIP` into dist/.
 - With pip: `pip install openimplant-2.0.0-py3-none-any.whl` (or `pip install .` in the repository), then the
   command `openimplant` is the same as `python -m openimplant`. The page then keeps its runs in the folder
   "OpenImplant runs" in your home folder (in the repository and in the unzipped folder: in `ui_runs` there). The
