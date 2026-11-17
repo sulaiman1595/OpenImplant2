@@ -205,6 +205,8 @@ paper; ask him (decisions: BF2 model B; amorphisation criterion; papers: MISSING
 DECIDED BY THE USER 2026-11-17 ("Do as recommended"): (b) the high-dose boron rule STAYS AS IT IS: no new preset, default
 rho_dechannel unchanged (reason: Phase 5bl, a preset would be a fit to one data set). Do not raise it again without new data.
 (a) ALSO DECIDED 2026-11-17 ("Skip it"): the stopping set of Hobler et al. 1995 is NOT added as a table. Both questions closed.
+ALSO 2026-11-17 ("Let's leave as it is now"): decision 3 (amorphisation criterion stays 0.2 N_Si) and BF2 model B (not built)
+are LEFT AS THEY ARE for now. Not urgent; do not re-ask unless new data or a new need comes up. NOTHING is waiting on him.
 EARLIER: the user said "stop here" (2026-11-16, after Phase 5bj); that stop was lifted for Phase 5bk only. In a new session: do not start
 work on your own; ask him what he wants. Waiting on him: decision 3
 (amorphisation criterion), BF2 model B.
