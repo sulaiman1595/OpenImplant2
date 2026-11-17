@@ -1,0 +1,11 @@
+run:                       same list of files; ions.csv identical; profiles.csv identical; summary.json identical; printed text identical
+crystal, damage, oxide:    same list of files; damage.csv identical; damage.npz identical; profile.csv identical; summary.json identical; printed text identical
+crystal, second implant:   same list of files; damage.csv identical; damage.npz identical; profile.csv identical; summary.json identical; printed text identical
+crystal, no damage:        same list of files; damage.csv identical; profile.csv identical; summary.json identical; printed text identical
+amorphous BF2:             same list of files; profile.csv identical; summary.json identical; vacancies.csv identical; printed text identical
+crystal --help:            identical
+run --help:                identical
+top-level help:            identical
+amorphous --help:          identical
+ALL IDENTICAL
+(summary.json: compared but for every key 'seconds', the run times)

@@ -31,6 +31,8 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
+from . import progress
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # form field -> (command-line flag, kind).  kinds: num (finite number), pos (number > 0), nonneg (number >= 0),
@@ -224,6 +226,9 @@ def amorphous_defaults():
     return {k: a[k] for k in ('tilt', 'twist', 'calc', 'ions', 'bins', 'seed')}
 
 
+PROGRESS_FILE = 'progress.log'
+
+
 class Jobs(object):
     """one run at a time, as a separate process"""
 
@@ -253,6 +258,7 @@ class Jobs(object):
                 fh.write('python -m openimplant ' + ' '.join('"%s"' % a if ' ' in a else a for a in args + ['-o', out]) + '\n')
             log = open(os.path.join(out, 'run.log'), 'w')
             env = dict(os.environ, NO_COLOR='1', PYTHON_COLORS='0', PYTHONUNBUFFERED='1')     # plain text in run.log
+            env[progress.ENV] = os.path.join(out, PROGRESS_FILE)     # Phase 7d: the run notes its dose steps / stages there
             self.proc = subprocess.Popen(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=env)     # same console as this server: closing its window stops the run too
             log.close()
             self.current = name
@@ -282,6 +288,7 @@ class Jobs(object):
             lines = [q for q in log.splitlines() if q.strip()]
             # a refusal of the program ends its output: the last line is its own sentence, shown as it is
             return {'name': name, 'state': st, 'seconds': time.time() - self.started[name] if st == 'running' else None, 'log': log,
+                    'progress': progress.read(os.path.join(out, PROGRESS_FILE)) if st == 'running' else None,
                     'message': lines[-1] if st == 'failed' and lines else ''}
 
     def cancel(self):
@@ -589,7 +596,7 @@ svg text { fill:var(--ink); font:12px system-ui, sans-serif; } .note { font-size
 <label>Threads</label><input id="a_threads" placeholder="all">
 </details>
 </div>
-<div style="margin-top:14px;display:flex;gap:10px;align-items:center"><button id="run">Run</button><button id="cancel" class="plain" disabled>Cancel</button><span id="clock" class="hint"></span></div>
+<div style="margin-top:14px;display:flex;gap:10px;align-items:center"><button id="run">Run</button><button id="cancel" class="plain" disabled>Cancel</button><progress id="bar" max="1" value="0" style="display:none;width:160px"></progress><span id="clock" class="hint"></span></div>
 <div id="msg"></div>
 </form>
 <div class="card"><h2>Finished runs</h2><div class="hint">Tick runs to draw them together.</div><div id="runs"></div><div class="hint" id="where"></div></div>
@@ -739,12 +746,21 @@ $('run').onclick = async () => {
   catch (e) { say(e.message, 'bad'); }
 };
 $('cancel').onclick = async () => { try { await api('/api/cancel', {}); } catch (e) { say(e.message, 'bad'); } };
+function dur(s) { return s < 90 ? Math.max(1, Math.round(s)) + ' s' : Math.round(s / 60) + ' min'; }
+function progressText(p) {
+  const bar = $('bar');
+  if (p && p.kind === 'steps') { bar.style.display = ''; bar.max = p.total; bar.value = p.done;
+    return ' - dose step ' + p.done + ' of ' + p.total + (p.seconds_left === null ? '' : ', about ' + dur(p.seconds_left) + ' left (an estimate)'); }
+  bar.style.display = 'none';
+  if (p && p.kind === 'stage') return ' - ' + (p.stage === 'pilot' ? 'short run that sizes the substrate' : 'main run') + ', atom ' + p.k + ' of ' + p.m + ' (' + p.symbol + '); how far it is inside this step is not known';
+  return ' - preparing (no step finished yet)';
+}
 async function poll() {
   clearTimeout(timer); if (!current) return;
   let s; try { s = await api('/api/status?name=' + encodeURIComponent(current)); } catch (e) { say(e.message, 'bad'); return; }
   $('log').textContent = s.log || '(nothing yet)';
-  if (s.state === 'running') { $('clock').textContent = 'running for ' + Math.round(s.seconds) + ' s'; timer = setTimeout(poll, 1000); return; }
-  $('clock').textContent = ''; $('run').disabled = false; $('cancel').disabled = true;
+  if (s.state === 'running') { $('clock').textContent = 'running for ' + Math.round(s.seconds) + ' s' + progressText(s.progress); timer = setTimeout(poll, 1000); return; }
+  $('clock').textContent = ''; $('bar').style.display = 'none'; $('run').disabled = false; $('cancel').disabled = true;
   if (s.state === 'done') { say('Finished: ' + current, 'ok'); shown = shown.filter(n => n !== current); shown.push(current); await listRuns(); draw(); }
   else if (s.state === 'cancelled') say('Cancelled.', 'bad');
   else say('The program stopped with this message:\n' + (s.message || '(no message)') + '\n(Everything it printed is in the box "What the program printed".)', 'bad');

@@ -28,6 +28,7 @@ from . import simulate, io
 
 def _crystal(a):
     from . import crystal as C
+    from . import progress as _progress
     kw = {}
     if a.preset:
         kw['preset'] = a.preset
@@ -75,7 +76,7 @@ def _crystal(a):
         n += a.steps - n % a.steps                      # n_ions must be a multiple of the dose steps
     r = C.implant_si(a.ion, a.kev, a.dose, tilt=a.tilt, twist=a.twist, n_ions=n, depth=a.depth, oxide=a.oxide,
                      damage=not a.no_damage, n_batches=a.steps, threads=a.threads, divergence=a.divergence, divergence_model=a.divergence_model,
-                     seed=tuple(a.seed), **kw)
+                     seed=tuple(a.seed), progress=_progress.step_writer(), **kw)
     F = r.FIN
     stopped = F[:, 4] == 0
     x = F[stopped, 0]

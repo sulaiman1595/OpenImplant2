@@ -713,7 +713,7 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
                damage=True, f_rec=None, n_sat=None, n_batches=400, threads=None, chunk=64, seed=(0, 0),
                divergence=0.0, damage_model='mcimpl', amorphous_at=None, rho_dechannel=None,
                dechanneling='partner', vacancy_sites=None, amorphous_density=None, prior_damage=None,
-               prior_rule=None, bf2_damage=None, divergence_model='gaussian', split_depths=None, split_factor=None, **kw):
+               prior_rule=None, bf2_damage=None, divergence_model='gaussian', split_depths=None, split_factor=None, progress=None, **kw):
     """Implant `dose` (cm^-2) into (100) silicon, optionally through an amorphous SiO2 layer
     of thickness `oxide` (A), with damage accumulation (see RECOMB_SI above).
 
@@ -1001,6 +1001,8 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
             else:
                 C = n_sat - (n_sat - C) * np.exp(-f_rec * g / n_sat)
             hist.append(C.copy())
+        if progress is not None:               # Phase 7d: progress(done, total) after every dose step; no physics
+            progress(b + 1, n_batches)
     extra = {}
     if C0 is not None:
         own = C - C0 if prior_rule == 'continue' else C

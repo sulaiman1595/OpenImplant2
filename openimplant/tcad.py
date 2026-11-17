@@ -230,11 +230,13 @@ class ImplantResult(object):
                 w.writerow(['%.6g' % q for q in r])
 
 
-def run(structure, implants, n_ions=20000, calc=1, width=None, threads=None, seed=(0, 0), chunk=64):
+def run(structure, implants, n_ions=20000, calc=1, width=None, threads=None, seed=(0, 0), chunk=64, progress=None):
     """structure: layers from the surface down, 'Si' or ('SiO2', thickness A);
     the last one is the substrate (thickness `width`, or sized by a pilot run
     so that all ions of every step stop inside it).  A screen oxide is just a
-    first layer.  implants: one Implant or a list (a sequence)."""
+    first layer.  implants: one Implant or a list (a sequence).
+    progress: None, or a function called as progress(stage, k, m, symbol) before each
+    pilot run ('pilot') and each run of a species ('species'), k = 1 .. m (Phase 7d; no physics)."""
     if isinstance(implants, Implant):
         implants = [implants]
     plan = []
@@ -244,7 +246,9 @@ def run(structure, implants, n_ions=20000, calc=1, width=None, threads=None, see
     fixed = sum(l[1] for l in structure if isinstance(l, tuple))
     if width is None:
         deep = 0.0
-        for imp, sym, atoms, kev in plan:
+        for k, (imp, sym, atoms, kev) in enumerate(plan):
+            if progress is not None:
+                progress('pilot', k + 1, len(plan), sym)
             ti = cases.trim_input(sym, kev, structure, 1, imp.tilt, 1.0e7)
             p = engine.simulate(ti, n_ions=2000, chunk=chunk, twist=imp.twist, divergence=imp.divergence)
             xs = p.FIN[p.FIN[:, 4] == 0][:, 0]
@@ -252,6 +256,8 @@ def run(structure, implants, n_ions=20000, calc=1, width=None, threads=None, see
         width = cases.nice_width(max(1.5 * deep - fixed, 50.0))
     comps = []
     for k, (imp, sym, atoms, kev) in enumerate(plan):
+        if progress is not None:
+            progress('species', k + 1, len(plan), sym)
         ti = cases.trim_input(sym, kev, structure, calc, imp.tilt, width)
         s = (int(seed[0]) + 7919 * k if seed[0] else 16381 + 7919 * k, int(seed[1]) if seed[1] else 12345)
         r = engine.simulate(ti, n_ions=n_ions, threads=threads, chunk=chunk, seed=s,

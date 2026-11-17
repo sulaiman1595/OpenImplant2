@@ -49,7 +49,8 @@ def amorphous(a):
     except (ValueError, KeyError) as e:
         raise SystemExit('amorphous: %s' % (e.args[0] if e.args else e))
     imp = tcad.Implant(a.ion, a.kev, a.dose, tilt=a.tilt, twist=a.twist, divergence=a.divergence)
-    r = tcad.run(st, imp, n_ions=a.ions, calc=a.calc, width=a.width, threads=a.threads, seed=tuple(a.seed))
+    from . import progress as _progress
+    r = tcad.run(st, imp, n_ions=a.ions, calc=a.calc, width=a.width, threads=a.threads, seed=tuple(a.seed), progress=_progress.stage_writer())
     ti = r.components[0].result.target.ti                 # the target description that was actually used
     edges = r.edges(a.bins)
     notes = ['amorphous target, TRIM / SRIM-2013 physics: no channeling and no dose (damage build-up) effect; in crystalline silicon real '

@@ -253,6 +253,9 @@ IN PROGRESS: Phase 7d (branch phase7d-progress; validation/phase7d/METRIC.md com
 (crystal: dose step k of N and an estimate of the time left; amorphous: the stage only). Design: named argument progress=None in
 crystal.implant_si and tcad.run; the page's server sets the environment variable OPENIMPLANT_PROGRESS; command line unchanged.
 Saved 'before' outputs are in the session's scratch folder (lost with it: re-make them on 3ee1ead if needed).
+BUILT AND TESTED (commit 'Phase 7d: progress of a run'): openimplant/progress.py, the two arguments, the server's `progress` key, the bar
+in the page; unchanged.log ALL IDENTICAL, Gate 2 output identical, pytest 152. LEFT: look at it in a browser during a run
+(screenshot into validation/phase7d), documents (VALIDATION, STATUS, FILES, README: the variable, CLAUDE: 152 tests), review, merge, push.
 Candidates left that need no decision: a progress display in the page; `run TRIM.IN` in the page; Schmidt's adaptive
 splitting rule (larger, own gate); packaging. Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
