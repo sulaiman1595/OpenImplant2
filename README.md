@@ -9,9 +9,27 @@ the untouched reference (third_party/LunaSRIM-main), and a (100) silicon crystal
 channeling, thermal vibrations, a surface oxide and dose effects. What has been checked against
 measurements, and how well, is in VALIDATION.md; what is still missing in MISSING.md.
 
-Install (Python 3.10+):
+Install (Phase 8a). The program needs Python 3.13 and exactly these versions, the ones it was developed and
+validated with: numpy 2.5.3, numba 0.68.1, scipy 1.18.1, lunasrim 1.0.0 (requirements.txt, pyproject.toml).
+Three ways, all giving the same numbers as the repository on the PC they were tried on (VALIDATION.md, Phase 8a):
 
-    pip install numpy numba scipy lunasrim==1.0.0
+- Without knowing Python (Windows): unzip OpenImplant2.zip, double-click `install_openimplant.bat` (once; it needs
+  the internet), then `start_openimplant.bat`. INSTALL.txt has the steps. The zip is built by
+  `python tools/make_zip.py --wheel` into dist/ (not in git; nothing is uploaded anywhere).
+- With pip: `pip install openimplant-2.0.0-py3-none-any.whl` (or `pip install .` in the repository), then the
+  command `openimplant` is the same as `python -m openimplant`. The page then keeps its runs in the folder
+  "OpenImplant runs" in your home folder (in the repository and in the unzipped folder: in `ui_runs` there). The
+  tests are not installed (they need third_party/).
+- In the repository, as before: `pip install -r requirements.txt` and run everything from the repository root.
+
+`python -m openimplant.selfcheck` checks an installed copy: the versions, the files of lunasrim against the hashes
+of the frozen reference, and one short run of each engine against the numbers of the reference PC. It says so if
+anything differs. "Same numbers" has been shown on ONE PC (Windows 11, Ryzen 7 7700); another processor was never
+tried, so run the check there.
+
+Licence: none has been chosen for this code yet, so it is not free to pass on until its owner says so. lunasrim is
+under the MIT licence; the SRIM data files it contains are for personal, non-commercial use only (terms of the SRIM
+authors).
 
 Run a TRIM.IN file:
 

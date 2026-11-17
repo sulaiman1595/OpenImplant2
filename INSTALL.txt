@@ -1,7 +1,7 @@
 OpenImplant 2 - how to put it on a Windows PC
 ==============================================
 
-You need: Windows 10 or 11 (64-bit), an internet connection for the set-up, about 1 GB of free disk space.
+You need: Windows 10 or 11 (64-bit), an internet connection for the set-up, about 500 MB of free disk space.
 You do not need to know Python.
 
 1. Get Python 3.13 (once per PC)

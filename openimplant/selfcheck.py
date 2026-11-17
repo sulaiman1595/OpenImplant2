@@ -19,6 +19,14 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REFERENCE = os.path.join(HERE, 'data', 'selfcheck.json')
 LUNASRIM_LIST = os.path.join(HERE, 'data', 'lunasrim-1.0.0.files.sha256')
+# Found in Phase 8a: three files of lunasrim's OWN web page differ between the frozen copy of this project
+# (third_party/LunaSRIM-main, whose hashes are in the list) and lunasrim 1.0.0 as PyPI delivers it (sdist sha256
+# 9b2ac99b...afed).  This program does not use lunasrim's web page.  Here are the hashes of those three files in the
+# PyPI sdist: a copy with exactly these is reported as 'lunasrim from PyPI', not as a difference.  The other 29
+# files (all Python code and all SRIM data, i.e. everything the physics uses) must have the hashes of the list.
+PYPI_WEB = {'lunasrim/web/static/app.js': '2036fc5bfd88a4459d812356bac38251fb8e7751e277b20f828e445cafb8978b',
+            'lunasrim/web/static/index.html': '21a21bc6c9008eb7f1f53beb6342cb855cac548057078a5e2d35745bb954ddf5',
+            'lunasrim/web/static/style.css': '5f36580e5a204d89469f0b1db5bded6f5e6647a95d6968f7aaa8a2ebf39dd6cb'}
 VERSIONS = {'python': '3.13', 'numpy': '2.5.3', 'numba': '0.68.1', 'scipy': '1.18.1', 'lunasrim': '1.0.0'}
 
 
@@ -32,10 +40,10 @@ def versions():
 
 
 def lunasrim_files():
-    """-> (number of files listed, files that differ, files that are not there)"""
+    """-> (number of files listed, files that differ, files that are not there, web-page files as PyPI delivers them)"""
     import lunasrim
     base = os.path.dirname(os.path.dirname(os.path.abspath(lunasrim.__file__)))
-    n, bad, missing = 0, [], []
+    n, bad, missing, pypi = 0, [], [], []
     for line in open(LUNASRIM_LIST):
         h, name = line.split(None, 1)
         name = name.strip().lstrip('*')
@@ -45,9 +53,13 @@ def lunasrim_files():
         f = os.path.join(base, *name.split('/'))
         if not os.path.exists(f):
             missing.append(name)
-        elif hashlib.sha256(open(f, 'rb').read()).hexdigest() != h:
+            continue
+        got = hashlib.sha256(open(f, 'rb').read()).hexdigest()
+        if got == PYPI_WEB.get(name):
+            pypi.append(name)
+        elif got != h:
             bad.append(name)
-    return n, bad, missing
+    return n, bad, missing, pypi
 
 
 def runs():
@@ -80,16 +92,13 @@ def main(argv=None):
         ok = v[k] == want
         differs |= not ok
         print('%-9s %-8s %s' % (k, v[k], 'as validated' if ok else 'DIFFERENT from the validated %s' % want))
-    n, bad, missing = lunasrim_files()
-    # Found in Phase 8a: installed from PyPI, lunasrim comes without the three files of its own web page
-    # (lunasrim/web/static/...), which this program does not use.  Their absence is said, and is not a difference;
-    # any other missing file, and any file with another content, is.
-    needed = [q for q in missing if not q.startswith('lunasrim/web/')]
-    differs |= bool(bad) or bool(needed) or n == 0
-    print('lunasrim files: %d of the %d files of lunasrim 1.0.0 are here and have the hashes of the reference: %s'
-          % (n - len(bad) - len(missing), n, 'all the same' if not bad and not needed and n else 'DIFFERENT: %s; MISSING: %s' % (', '.join(bad) or 'none', ', '.join(needed) or 'none')))
-    if missing and not needed:
-        print('   not installed (files of lunasrim\'s own web page, not used by this program): ' + ', '.join(missing))
+    n, bad, missing, pypi = lunasrim_files()
+    differs |= bool(bad) or bool(missing) or n == 0
+    print('lunasrim files: %d of the %d files of lunasrim 1.0.0 have the hashes of the frozen reference%s'
+          % (n - len(bad) - len(missing) - len(pypi), n, '' if not bad and not missing else '; DIFFERENT: %s; MISSING: %s' % (', '.join(bad) or 'none', ', '.join(missing) or 'none')))
+    if pypi:
+        print('   %d files of lunasrim\'s own web page are as PyPI delivers them (they differ from the frozen copy; this program does not use them): %s'
+              % (len(pypi), ', '.join(q.rsplit('/', 1)[1] for q in pypi)))
     ref = json.load(open(REFERENCE))['runs']
     print('two short runs (the first start compiles the program: this takes a minute or two) ...')
     got = runs()
