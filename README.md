@@ -51,6 +51,18 @@ Phase 2 (dose, cm^-3, moments, Pearson, tilt/twist, molecules, sequences):
 
 See examples/phase2_demo.py. Targets are amorphous: no channeling tail, no dose dependence yet.
 
+The same for one implant from the command line (Phase 7c), without writing Python or a TRIM.IN file:
+
+    python -m openimplant amorphous B 15 1e13 --substrate Si --layer SiO2,100 --tilt 7 --twist 30 -o out_a
+    python -m openimplant amorphous BF2 65 1e15 --substrate Si --layer SiO2,20 --tilt 7 -n 100000 -o out_bf2
+
+`--layer MATERIAL,THICKNESS` (A) is repeated from the surface down; `--substrate` is the bottom layer (its thickness is
+chosen by the program unless `--width` is given). Written: summary.json (moments with errors, every value in use),
+profile.csv (cm^-3 with errors, per atomic species), vacancies.csv. Compared with the reference in Gate 1: Si, Ge, SiO2,
+Si3N4, W; other materials run the same code uncompared (the output says so). The binding energies of the target atoms
+are lunasrim.api's, not SRIM's own per-element table: ion profiles do not depend on them, full-cascade damage by 2.5 %,
+sputtering by about 40 % (VALIDATION.md, Phase 7c): do not take sputtering yields from this command.
+
 Phase 3a (perfect (100) silicon crystal, channeling; no damage, no oxide yet):
 
     from openimplant import crystal
@@ -139,7 +151,10 @@ the page; close it to stop (a run that is still going is stopped with it).
 - Map at a mask edge (Phase 7b): tick "Keep the ion positions" before the run; afterwards choose the run in the card
   "Two-dimensional map at a mask edge", fill in the open region, the angle of the edge, the mask thickness and the
   size of the picture (nothing is pre-filled), and press "Draw the map". Its limits are those of the section below.
-- Not in the page (Python or command line only): amorphous targets, trajectory splitting, the kinetic damage model.
+- Amorphous layers (Phase 7c): choose "amorphous layers" under Target, give ion, energy, dose, the substrate and any
+  layers on top. The profile is drawn in the same chart, so a crystal run and an amorphous run of the same implant can
+  be laid over each other (tick both under "Finished runs").
+- Not in the page (Python or command line only): running a TRIM.IN file, trajectory splitting, the kinetic damage model.
   There is no progress bar, only the elapsed time.
 
 ### Two-dimensional profile at a mask edge (Phase 6b; command line since Phase 7b)

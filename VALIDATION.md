@@ -3930,3 +3930,47 @@ Honest notes:
 - Single coloured cells far from the rest of a map are single simulated ions (about 2e14 cm^-3 each in the test).
 - Before this phase, `start_openimplant.bat` was started from a command prompt in another folder (not by mouse): the
   page answered on port 8765 and no process was left after ending it. The double-click itself is still untried. (That check opened a browser tab on the PC, which now points at a server that is no longer running.)
+
+## Phase 7c - amorphous (SRIM-type) implants from the command line and in the page (2026-11-17, branch phase7c-amorphous-page)
+The user: "Let's make [sure] we update continue md as we go. Do whatever is recommended by you". Criteria fixed and
+committed before building (validation/phase7c/METRIC.md). NO physics added: the new command is a thin wrapper around
+openimplant.tcad.run (Phase 2); tcad.py, engine.py and the kernels are not changed.
+Built: `python -m openimplant amorphous ION KEV DOSE --substrate M [--layer M,A ...] [--width A] [--tilt --twist
+--divergence --calc -n --seed --bins -t -o]` (openimplant/cli_amorphous.py; writes summary.json, profile.csv in cm^-3
+with errors, vacancies.csv); in the page a choice "Target: silicon crystal / amorphous layers", the amorphous fields,
+and both kinds of run drawn in the same chart.
+| criterion | result |
+|---|---|
+| 1 `run` and `crystal` unchanged (unchanged.sh on output saved before the change; unchanged.log) | all files, printed text, `run --help`, `crystal --help`: identical; top-level help: the new sub-command (lines re-wrapped) |
+| 2 command = tcad.run in Python, exactly (boron through SiO2 on Si with tilt and twist; BF2, two species; arsenic with full cascades, given width, divergence, 50 bins) | PASS: every moment and its error ==; profile.csv and vacancies.csv equal the Python arrays written with the same format |
+| 3 defaults are tcad's (read from the signatures of tcad.Implant, tcad.run, ImplantResult.edges); the page's pre-filled amorphous values are the parser's | PASS |
+| 4 nothing hidden: energies per target atom, densities, substrate width and how it was chosen, "amorphous: no channeling", materials outside Gate 1 named | PASS (the reported values are read from the target description that was used) |
+| 5 refusals in plain sentences (material without density, unknown material / ion, layer without thickness, thickness <= 0, width 0, fewer than 20 ions); more than 0.1 % of the ions through the back: a WARNING | PASS |
+| 6 an amorphous run removes the crystal files of an earlier run in its folder | PASS |
+| 7 the page: page run = terminal run; 17 wrong or hostile inputs refused; listed as amorphous; no map from it (own sentence); Phase 7 and 7b page tests untouched | PASS, after one correction: my first version changed what cli_defaults() returns and the untouched Phase 7 test failed; the amorphous defaults got their own function |
+| 8 seen in the built-in browser (page_amorphous_over_crystal.jpg) | B 15 keV 1e13, tilt 7 / twist 30, 10 nm SiO2: the crystal run (preset boron_imsil, no damage, 102,400 ions) and the amorphous run (100,000 ions, 0.27 s) drawn together: same maximum region, the crystal profile continues in a channeled tail to about 300 nm where the amorphous one ends near 150 nm; the refused material SiO3 shown with the program's sentence ("give the density (g/cm3) of SiO3") |
+| 9 pytest | 140 passed (128 + 12 new; validation/phase7c/pytest.log) |
+FINDING (not caused by this phase; it has been so since Gate 1 / Phase 2): the targets built by validation/cases.py take
+lattice binding 3 eV for every atom and surface binding = heat of sublimation, which is 0 eV for oxygen (the values of
+lunasrim.api). SRIM's own example file third_party/LunaSRIM-main/tests/reference/ColFC2Lay/TRIM.IN has silicon 2 eV
+lattice binding and oxygen 2 eV surface binding. Measured (validation/phase7c/binding_energies.py, .log; same seed,
+boron 15 keV and arsenic 50 keV through 100 A SiO2 into Si):
+| quantity | quick (Kinchin-Pease) | full cascades |
+|---|---|---|
+| ion end positions | identical | identical |
+| range, straggling | identical | identical |
+| vacancies per ion | identical | +2.5 % with SRIM's example values |
+| sputtered atoms per ion | 0 in both | +41 % (B), +44 % (As) with SRIM's example values |
+So ion profiles and the Phase 2 concentrations do not depend on it; full-cascade damage by 2.5 %; sputtering yields of
+oxide targets from this path are NOT to be trusted. Nothing was changed (it would change Gate 1 / Phase 2 numbers); the
+command states the energies in use in every run and warns in sputtering mode. `run TRIM.IN` is not affected: it takes
+the energies from the file. Recorded in MISSING.md.
+Honest notes:
+- One commit of this phase (eeabe2d) was made with 6 of 7 tests failing: a quote inside a note I had just edited broke
+  the module, and the commit was chained after the patch. Corrected in the next commit (ee5a93a). The same slip as
+  the lesson of Phase 5bg.
+- In the browser the fields were set by a script and the real buttons pressed; the choice of target was made in the
+  page's own list. NOT looked at: dark colours, phone width, other browsers; a BF2 run (two curves) in the browser
+  (tested through the server only).
+- The page offers damage calculations 1 and 2 only (3 is for sputtering: command line), three layers on top of the
+  substrate (the command line: any number), no beam divergence for amorphous runs.

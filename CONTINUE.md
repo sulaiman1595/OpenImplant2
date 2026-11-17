@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-17 (git commit dates are the reference), after Phase 7b; before that Phase 7; before that Phases 6b, 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-17 (git commit dates are the reference), after Phase 7c; before that Phases 7b, 7; before that Phases 6b, 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -240,17 +240,14 @@ double-click is still for him to try. Candidates left that need no decision: amo
 progress display; Schmidt's adaptive splitting rule; packaging. Full 2-D shapes: he chose against them for now.
 THE USER 2026-11-17 (after Phase 7b): "Let's make [sure] we update continue md as we go. Do whatever is recommended by you".
 So: update THIS FILE after every commit of a phase, not only at its end; and take the recommended candidate without asking.
-IN PROGRESS: Phase 7c (branch phase7c-amorphous-page; validation/phase7c/METRIC.md committed first): amorphous (SRIM-type)
-implants as a command `amorphous ION KEV DOSE --substrate M [--layer M,A ...]` = a thin wrapper around tcad.run (Phase 2,
-no new physics), and the same in the page (choice crystal / amorphous; both drawn in one chart). STATE: the COMMAND is built and tested (openimplant/cli_amorphous.py, tests/test_phase7c.py: 7 passed; command = tcad.run exactly;
-`run` and `crystal` unchanged, validation/phase7c/unchanged.log). FINDING: the target atom energies of validation/cases.py
-(lattice 3 eV for all, surface = heat of sublimation, 0 for oxygen) differ from SRIM's example file (Si lattice 2, O surface 2):
-ion end positions identical, full-cascade vacancies +2.5 %, sputtering +41-44 % (binding_energies.log); stated in the
-command's notes; NOT changed (it would change Gate 1 / Phase 2 results: his decision if ever). THE PAGE is built too (webui.py: choice Target, fields a_*, build_amorphous_args, amorphous_defaults; tests/test_phase7c_page.py:
-5 passed, Phase 7 / 7b page tests untouched and passing). NEXT: look at it in the browser (criterion 8: amorphous run laid over
-the crystal run of the same implant; a refused material), full pytest, documents (VALIDATION, STATUS, README, FILES, CLAUDE,
-PROVENANCE, MISSING: the binding-energy finding), merge to master, push. Saved before the change (scratch folder, may be gone): outputs of `run` and `crystal`; if gone, make
-them again from master (commit 06c5b24) for criterion 1.
+DONE: Phase 7c (branch phase7c-amorphous-page; validation/phase7c/METRIC.md): command `amorphous ION KEV DOSE --substrate M
+[--layer M,A ...]` = a thin wrapper around tcad.run (openimplant/cli_amorphous.py; no new physics; command = Python exactly;
+`run` and `crystal` unchanged), and amorphous runs in the page (choice Target; both kinds drawn in one chart). pytest 140.
+FINDING to remember: validation/cases.py targets use lattice binding 3 eV for all atoms and surface binding 0 for oxygen
+(lunasrim.api's values), SRIM's example file has Si 2 / O 2: no effect on ion profiles, 2.5 % on full-cascade vacancies,
+41-44 % on sputtering (MISSING.md). NOT changed: changing it alters Gate 1 / Phase 2 numbers, so it is HIS decision; told him.
+Candidates left that need no decision: a progress display in the page; `run TRIM.IN` in the page; Schmidt's adaptive
+splitting rule (larger, own gate); packaging. Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
 word (above) was to keep working, so take the next candidate of the list above that needs no decision of his, one
 short phase at a time; anything that is his to decide (defaults, presets, sources, scope such as full 2-D shapes): ask.
