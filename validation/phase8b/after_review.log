@@ -1,0 +1,33 @@
+== facts read from the final portable zip
+files: 3486; longest path inside the zip: 127 characters: OpenImplant2-portable/python/Lib/site-packages/scipy/stats/tests/test_generation/reference_distribution_infrastructure_tests.py
+so the folder it is unzipped into may have at most 131 characters for every path to stay below 260
+numpy     ['numpy-2.5.3.dist-info']: licence files: ['numpy-2.5.3.dist-info/licenses/LICENSE.txt', 'numpy-2.5.3.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt', 'numpy-2.5.3.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING', 'numpy-2.5.3.dist-info/licenses/numpy/_core/src/highway/LICENSE', 'numpy-2.5.3.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt', 'numpy-2.5.3.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md']
+scipy     ['scipy-1.18.1.dist-info']: licence files: ['scipy-1.18.1.dist-info/LICENSE.txt']
+numba     ['numba-0.68.1.dist-info']: licence files: ['numba-0.68.1.dist-info/licenses/LICENSE', 'numba-0.68.1.dist-info/licenses/LICENSES.third-party']
+llvmlite  ['llvmlite-0.50.0.dist-info']: licence files: ['llvmlite-0.50.0.dist-info/licenses/LICENSE', 'llvmlite-0.50.0.dist-info/licenses/LICENSE.thirdparty']
+lunasrim  ['lunasrim-1.0.0.dist-info']: licence files: ['lunasrim-1.0.0.dist-info/licenses/LICENSE']
+python/LICENSE.txt in the zip: True
+
+== the builder given another file: "requirements.txt is not python-3.13.17-embed-amd64.zip as python.org delivers it (sha256 differs): refused", exit code 1, no build folder, zip in dist/ untouched
+
+== final zips against the tested ones
+OpenImplant2-portable.zip | same list of files: True (3486) | files that differ from the tested zip: ['PORTABLE.txt', 'README.md', 'python/Lib/site-packages/lunasrim-1.0.0.dist-info/RECORD', 'python/Lib/site-packages/numpy-2.5.3.dist-info/RECORD']
+OpenImplant2.zip | same list of files: True (35) | files that differ from the tested zip: ['README.md']
+
+== inspect_portable.py on the final portable zip
+3486 files in the zip, folder OpenImplant2-portable
+compiled caches, runs, an environment, the tests, third_party, pip launchers: none
+files that contain this PC's user name or the project folder's name (searched as bytes, any case): none
+program and text files: 32, different from the repository: none
+python313._pth: ['python313.zip', '.', 'Lib\\site-packages', '..']
+packages (dist-info folders): ['llvmlite-0.50.0', 'lunasrim-1.0.0', 'numba-0.68.1', 'numpy-2.5.3', 'scipy-1.18.1']
+174 .exe / .dll / .pyd files; DLLs they name that are neither in the folder nor a part of Windows itself:
+   msvcp140.dll  (named by 5 files, e.g. python/Lib/site-packages/numba/_dispatcher.cp313-win_amd64.pyd)
+   tbb12.dll  (named by 1 files, e.g. python/Lib/site-packages/numba/np/ufunc/tbbpool.cp313-win_amd64.pyd)
+   vcomp140.dll  (named by 1 files, e.g. python/Lib/site-packages/numba/np/ufunc/omppool.cp313-win_amd64.pyd)
+Microsoft C / C++ runtime files inside the folder: ['msvcp140-8f141b4454fa78db34bc1f28c571b4da.dll', 'msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll', 'vcruntime140.dll', 'vcruntime140_1.dll']
+
+== unzipped with Windows' own tool (Expand-Archive) into a short folder
+files after Expand-Archive: 3486
+RESULT: everything as on the reference PC
+(the test folder C:\oi_unzip_test was removed again)
