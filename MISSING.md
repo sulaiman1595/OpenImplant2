@@ -694,3 +694,11 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   not included.
 - Update 2026-11-17: the user reports that the portable folder works on a second PC (his words only). Still missing:
   the self-check lines from that PC (same numbers or not), and what that PC has installed (Python, the Redistributable).
+
+## Phase 9a (adaptive splitting)
+- Schmidt et al., FZR-212 pp. 26-29 do not state: the number of daughters per splitting point (implied: two), the
+  cell size, what is done before any trajectory is registered, how the damage of daughters is counted. In the code each
+  is a labelled choice (validation/phase9a/METRIC.md; openimplant/splitting.py).
+- The full paper: B. Schmidt, M. Posselt, T. Feudel, N. Strecker, Comp. Mat. Sci. ("to be published" in 1997; ref. 8 of
+  the article): NOT held. It would settle these points and whether the factor 2 of eq. 2 is as meant.
+- Built on depth slabs with one depth per level; the published rule tests every cell a particle enters. Not built.

@@ -1,0 +1,51 @@
+   run B15_8e15_axis_adaptive_n51200_s9_10.npz: 22 s
+   run B15_8e15_axis_tally_n51200_s9_10.npz: 6 s
+   run B15_8e15_axis_adaptive_n51200_s10_11.npz: 22 s
+   run B15_8e15_axis_tally_n51200_s10_11.npz: 6 s
+   run B15_8e15_axis_adaptive_n51200_s11_12.npz: 21 s
+   run B15_8e15_axis_tally_n51200_s11_12.npz: 6 s
+   run B15_8e15_axis_adaptive_n51200_s12_13.npz: 20 s
+   run B15_8e15_axis_tally_n51200_s12_13.npz: 4 s
+   run B15_8e15_axis_adaptive_n51200_s13_14.npz: 18 s
+   run B15_8e15_axis_tally_n51200_s13_14.npz: 4 s
+   run B15_8e15_axis_adaptive_n51200_s14_15.npz: 17 s
+   run B15_8e15_axis_tally_n51200_s14_15.npz: 4 s
+   run B15_8e15_axis_adaptive_n51200_s15_16.npz: 19 s
+   run B15_8e15_axis_tally_n51200_s15_16.npz: 6 s
+   run B15_8e15_axis_adaptive_n51200_s16_17.npz: 24 s
+   run B15_8e15_axis_tally_n51200_s16_17.npz: 6 s
+   run B15_8e15_axis_adaptive_n51200_s17_18.npz: 21 s
+   run B15_8e15_axis_tally_n51200_s17_18.npz: 6 s
+   run B15_8e15_axis_adaptive_n51200_s18_19.npz: 21 s
+   run B15_8e15_axis_tally_n51200_s18_19.npz: 6 s
+   run B15_8e15_axis_adaptive_n51200_s19_20.npz: 21 s
+   run B15_8e15_axis_tally_n51200_s19_20.npz: 6 s
+   run B15_8e15_axis_adaptive_n51200_s20_21.npz: 20 s
+   run B15_8e15_axis_tally_n51200_s20_21.npz: 6 s
+   run B15_8e15_axis_adaptive_n51200_s21_22.npz: 21 s
+   run B15_8e15_axis_tally_n51200_s21_22.npz: 4 s
+   run B15_8e15_axis_adaptive_n51200_s22_23.npz: 20 s
+   run B15_8e15_axis_tally_n51200_s22_23.npz: 6 s
+   run B15_8e15_axis_adaptive_n51200_s23_24.npz: 20 s
+   run B15_8e15_axis_tally_n51200_s23_24.npz: 6 s
+   run B15_8e15_axis_adaptive_n51200_s24_25.npz: 21 s
+   run B15_8e15_axis_tally_n51200_s24_25.npz: 6 s
+B15_8e15_axis, 51,200 ions per run; adaptive (N = 10) / unsplit - 1, in per cent; t = mean / (standard deviation / sqrt(number of seeds))
+seeds 1-8 (the gate)
+   total path length                       -0.0840 %   t = -3.31
+   total of generated defects              +0.0587 %   t = +2.34
+   maximum of the Frenkel-pair profile     +0.0066 %   t = +1.61
+   mean depth of the stopped ions          -0.0479 %   t = -0.63
+   number of stopped ions                  -0.0072 %   t = -0.32
+seeds 9-24 (new)
+   total path length                       -0.0656 %   t = -1.69
+   total of generated defects              +0.0513 %   t = +1.62
+   maximum of the Frenkel-pair profile     +0.0023 %   t = +0.48
+   mean depth of the stopped ions          -0.0993 %   t = -1.49
+   number of stopped ions                  -0.0105 %   t = -0.74
+all 24
+   total path length                       -0.0718 %   t = -2.67
+   total of generated defects              +0.0538 %   t = +2.40
+   maximum of the Frenkel-pair profile     +0.0037 %   t = +1.09
+   mean depth of the stopped ions          -0.0822 %   t = -1.62
+   number of stopped ions                  -0.0094 %   t = -0.80

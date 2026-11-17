@@ -4173,3 +4173,41 @@ h. SECOND PC (the user's report, 2026-11-17): he tried the portable zip on anoth
    its Windows version and processor, and whether the self-check there says "everything as on the reference PC" (the
    lines of python\python.exe -m openimplant.selfcheck were asked for and are not in hand). So: the folder starts and
    runs on a second PC; "same numbers on another PC" is still not shown.
+
+## Phase 9a - adaptive trajectory splitting: Schmidt's criterion on depth slabs (2026-11-17, branch phase9a-adaptive-splitting)
+Criteria: validation/phase9a/METRIC.md (committed before building). Source: Schmidt, Posselt, Strecker, Feudel, FZR-212
+(Annual Report 1997), pp. 26-29, read in full (eq. 1: weighted trajectory length per cell; eq. 2: split if
+s_K / s_s < 2 w; weights 1 / 2^L; maximum level N the only input). Built: implant_si(split_adaptive=N), OFF by default,
+Python only. It is NOT the rule as published: depth slabs for cells, the profile frozen per dose step, one depth per
+level (METRIC.md lists the six choices). No physical parameter. One kernel addition: the ion's path length per depth
+slab, tallied into a new array only when a switch is on.
+| part | result |
+|---|---|
+| default path after the kernel change (regress.sh, run before anything was built on it) | pytest 172 passed; determinism, gate 3, gate 4: logs identical to the kept ones; cascades and kadm gates: every number identical, the differing lines are run times (read by hand; the kadm series file is byte-identical to Phase 6a's); four cached unsplit runs bit for bit; the Phase 6a split run bit for bit |
+| the same after the change of implant_si (recheck.py) | four cached runs and the Phase 6a split run bit for bit; the Phase 8a set of outputs ALL IDENTICAL; pytest 177 (172 + 5 new) |
+| rule function | known answers pass (halving profile, empty, empty surface slab, flat, twice the surface density, two non-monotone profiles worked by hand, a tail at the far edge, N = 0, N = 1) |
+| UNBIASED (three cases, 102,400 primary ions, N = 10, against the cached references of 819,200 / 819,200 / 409,600 ions) | PASS: 25 quantities (stopped fraction, mean, standard deviation, half-decade levels), no \|z\| above 3 (largest 2.31); no repeat needed |
+| e. damage (case 1, 8 seeds, 51,200 ions, adaptive against unsplit) | PASS: generated defects +0.059 %, t = +2.34; maximum of the Frenkel-pair profile +0.007 %, t = +1.61 |
+| f. path length per slab, adaptive against unsplit (same runs) | PASS: chi-square 38.4 over 59 slabs, probability 0.98 |
+| determinism (12,800 ions; 1, 4, 16 threads) | PASS: depths, weights, parents, damage, the depths chosen in every dose step, the path-length profile identical |
+A number that was no criterion stood out and was followed up (addition.py; addition.log, addition64.log): the TOTAL path
+length, adaptive against unsplit, was -0.084 % with t = -3.31 over the 8 seeds of the gate. 16 more seeds gave the same
+sign (-0.066 %, t = -1.69), 40 more gave nothing (+0.006 %, t = +0.26); all 64 seeds: -0.023 %, t = -1.24; generated
+defects +0.011 %, t = +0.72; mean depth -0.022 %, t = -0.72. So: chance; no difference shown at the 0.03 % level. The
+code was read for a cause before the last 40 seeds were in (random streams do not overlap; the restart carries the
+flags of the last step); none was found, and none is needed.
+GAIN (no pass mark; one run of each kind on this PC, the three kinds made one after the other; "gain" = how much less
+computer time for the same error of a level depth; fixed = Phase 6a's three hand-chosen depths x 10 copies):
+| case | time unsplit / fixed / adaptive (s) | gain of adaptive against unsplit, by level | against fixed depths |
+|---|---|---|---|
+| B 15 keV 8e15, on axis, damage | 11 / 21 / 41 | 0.5, 3.7, 2.0, 1.6, 1.9, 12.0 (levels 1-6) | 0.7, 1.3, 0.4, 0.2, 0.2, 1.7 |
+| As 180 keV 1e14, 2 degrees | 16 / 44 / 89 | 0.3, 1.0, 0.8, 6.2, 0.1 (levels 1-5) | 3.2, 2.4, 1.2, 0.2, 0.0 |
+| B 15 keV 1e13, 4 degrees | 11 / 21 / 88 | 1.1, 1.4, 1.8, 1.9, 3.1 (levels 1-5) | 5.4, 0.7, 0.8, 0.4, 1.0 |
+Reading: the adaptive rule costs 4 to 8 times the time of an unsplit run at N = 10 (11 engine calls per dose step, and it
+splits already in the second slab, as eq. 2 says when read as printed). Against an unsplit run it gains by a factor of
+about 1 to 4 at most levels, with single values from 0.1 to 12 (the errors of these errors are large: 8 subsets). Against
+depths chosen by hand with knowledge of the profile it is mostly NOT better (below 1 at 9 of 16 levels). What it offers is
+that no depths have to be chosen: one number, N. The factors 5-10 that the Crystal-TRIM manual names for its own
+procedure are not reached here; that procedure tests every cell and is not what was built.
+Not done / not known: other values of N (only 10 was run); the rule per cell as published; whether the full paper (ref. 8
+of the article, Comp. Mat. Sci., not held) differs from the report; the command line, the page, tcad, kadm (Python only).

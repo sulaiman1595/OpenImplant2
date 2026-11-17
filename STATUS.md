@@ -955,3 +955,11 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - On this PC: byte-identical outputs to the repository, also after moving the folder and with the PC's own Python hidden.
 - Requirement found: Microsoft's Visual C++ Redistributable (numba names msvcp140.dll); both start-up scripts check it.
 - Not tried: any other PC. Nothing published. Licence and audience: still the user's to decide.
+
+### Phase 9a - adaptive trajectory splitting (branch phase9a-adaptive-splitting, 2026-11-17)
+- implant_si(split_adaptive=N): Schmidt's criterion (FZR-212 pp. 26-29, read) applied to depth slabs and frozen per dose
+  step; opt-in, Python only; openimplant/splitting.py holds the rule. One kernel addition (path-length tally behind a
+  switch); default path and Phase 6a splitting bit for bit; all earlier gates unchanged. pytest 177.
+- Gate: unbiased (25 quantities, largest |z| 2.31), damage and path length pass, same on 1 / 4 / 16 threads.
+- Gain at N = 10: about 1-4 against unsplit at most levels (0.1 to 12), mostly not better than hand-chosen fixed depths.
+  Its use is that only N has to be given. Not the rule as published (per cell): see METRIC.md.

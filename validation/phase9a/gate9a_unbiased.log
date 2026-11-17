@@ -1,0 +1,47 @@
+Phase 9a gate: adaptive trajectory splitting (Schmidt et al., FZR-212, on depth slabs); criteria in METRIC.md
+
+=== B15_8e15_axis: split_adaptive = 10; reference 819200 ions; adaptive, fixed (Phase 6a: [1030.0, 1520.0, 2270.0] A x 10) and unsplit: 102400 primary ions each
+   time: unsplit 11 s, fixed 21 s, adaptive 41 s; entries: adaptive 639836, fixed 370918
+   engine calls per dose step (adaptive): mean 11.0, largest 11; depths of the last dose step (A): [60, 560, 810, 960, 1060, 1160, 1260, 1460, 1660, 1860]
+   quantity            reference          adaptive           difference    z     | entries: unsplit, fixed, adaptive | gain at equal time against unsplit, against fixed
+   stopped fraction       0.9833 +- 0.0001      0.9837 +- 0.0002    +0.04 %  +1.30 | 
+   mean depth (A)       670.9362 +- 0.2698    669.7346 +- 0.7530    -0.18 %  -1.50 | 
+   sd of depth (A)      298.8882 +- 0.2954    297.8388 +- 0.6435    -0.35 %  -1.48 | 
+   level 1 (A)         1077.0149 +- 1.0043   1075.3127 +- 1.9583    -0.16 %  -0.77 |   2233  22566  36441 |    0.5    0.7
+   level 2 (A)         1249.1693 +- 0.8652   1247.8724 +- 1.4090    -0.10 %  -0.78 |    600   8373  22851 |    3.7    1.3
+   level 3 (A)         1423.8581 +- 1.7579   1432.0870 +- 4.5345    +0.58 %  +1.69 |    251   2435   6900 |    2.0    0.4
+   level 4 (A)         1747.0724 +- 14.9946  1757.6230 +- 15.1972   +0.60 %  +0.49 |     61   6689   2044 |    1.6    0.2
+   level 5 (A)         2251.6487 +- 22.7517  2214.0359 +- 21.1859   -1.67 %  -1.21 |     31   2708   1634 |    1.9    0.2
+   level 6 (A)         2550.0288 +- 16.6627  2508.9403 +- 6.1170    -1.61 %  -2.31 |      8   7693   3561 |   12.0    1.7
+   deepest level that all runs reach with an error: level 6 (A): gain 12.0 against unsplit, 1.7 against fixed depths
+
+=== As180_1e14_t2: split_adaptive = 10; reference 819200 ions; adaptive, fixed (Phase 6a: [2060.0, 3670.0, 6650.0] A x 10) and unsplit: 102400 primary ions each
+   time: unsplit 16 s, fixed 44 s, adaptive 89 s; entries: adaptive 884095, fixed 376450
+   engine calls per dose step (adaptive): mean 11.0, largest 11; depths of the last dose step (A): [170, 650, 1450, 1770, 2090, 2250, 2730, 3210, 4010, 4810]
+   quantity            reference          adaptive           difference    z     | entries: unsplit, fixed, adaptive | gain at equal time against unsplit, against fixed
+   stopped fraction       1.0000 +- 0.0000      1.0000 +- 0.0000    +0.00 %  +0.00 | equal to 1e-9 
+   mean depth (A)      1405.9842 +- 0.7952   1405.8290 +- 0.8178    -0.01 %  -0.14 | 
+   sd of depth (A)      636.3065 +- 1.7023    636.5576 +- 0.9324    +0.04 %  +0.13 | 
+   level 1 (A)         2023.3929 +- 3.8212   2030.1098 +- 4.0214    +0.33 %  +1.21 |   1373   1371  17560 |    0.3    3.2
+   level 2 (A)         2443.1735 +- 7.0756   2443.3549 +- 3.5666    +0.01 %  +0.02 |    392   4294  11585 |    1.0    2.4
+   level 3 (A)         2924.4472 +- 14.3419  2930.5751 +- 11.0381   +0.21 %  +0.34 |    152   1396   4838 |    0.8    1.2
+   level 4 (A)         3705.6817 +- 31.8180  3725.8678 +- 29.4821   +0.54 %  +0.47 |     42   4377   2224 |    6.2    0.2
+   level 5 (A)         5014.2234 +- 65.5739  4999.2474 +- 167.1744   -0.30 %  -0.08 |     16   1404   1418 |    0.1    0.0
+   deepest level that all runs reach with an error: level 5 (A): gain 0.1 against unsplit (NO USE HERE), 0.0 against fixed depths (fixed depths are better here)
+
+=== B15_1e13_t4: split_adaptive = 10; reference 409600 ions; adaptive, fixed (Phase 6a: [1240.0, 1960.0, 2380.0] A x 10) and unsplit: 102400 primary ions each
+   time: unsplit 11 s, fixed 21 s, adaptive 88 s; entries: adaptive 1786393, fixed 394151
+   engine calls per dose step (adaptive): mean 11.0, largest 11; depths of the last dose step (A): [60, 460, 810, 1010, 1260, 1460, 1660, 1860, 2010, 2160]
+   quantity            reference          adaptive           difference    z     | entries: unsplit, fixed, adaptive | gain at equal time against unsplit, against fixed
+   stopped fraction       0.9841 +- 0.0002      0.9840 +- 0.0003    -0.01 %  -0.35 | 
+   mean depth (A)       737.7456 +- 0.7539    737.6009 +- 0.6286    -0.02 %  -0.15 | 
+   sd of depth (A)      389.4187 +- 0.7139    388.7612 +- 0.8343    -0.17 %  -0.60 | 
+   level 1 (A)         1156.9997 +- 2.9817   1157.5987 +- 1.5203    +0.05 %  +0.18 |   1818   2416  29397 |    1.1    5.4
+   level 2 (A)         1566.4255 +- 3.8578   1575.0524 +- 4.8597    +0.55 %  +1.39 |    614   5875  38716 |    1.4    0.7
+   level 3 (A)         1977.5605 +- 13.4891  1976.6365 +- 4.4038    -0.05 %  -0.07 |    184  17479  51002 |    1.8    0.8
+   level 4 (A)         2268.3827 +- 15.4441  2278.9125 +- 4.9163    +0.46 %  +0.65 |     63   6499  62670 |    1.9    0.4
+   level 5 (A)         2495.3363 +- 15.1285  2491.3646 +- 4.1222    -0.16 %  -0.25 |     16  16462  21841 |    3.1    1.0
+   deepest level that all runs reach with an error: level 5 (A): gain 3.1 against unsplit, 1.0 against fixed depths (fixed depths are better here)
+
+UNBIASED: 25 quantities; |z| > 3: 0 []; |z| > 4: 0
+   -> PASS

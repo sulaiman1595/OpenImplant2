@@ -184,6 +184,11 @@ the page; close it to stop (a run that is still going is stopped with it).
   ions or fewer no error can be formed and the page says so. If the file sets a plot window (Xmin, Xmax), the curve
   covers only that depth range, and the page says so.
 - Not in the page (Python or command line only): `run --sequential`, trajectory splitting, the kinetic damage model.
+  Trajectory splitting (Python only, both opt-in): `implant_si(..., split_depths=[...], split_factor=m)` with depths
+  you choose (Phase 6a), or `implant_si(..., split_adaptive=N)` where the program chooses the depths itself from
+  the trajectories of the earlier dose steps (Phase 9a; Schmidt's criterion on depth slabs; N = 10 was tested). Both
+  leave the result unchanged within the errors; the adaptive one needs no depths but is mostly not faster than
+  well-chosen fixed depths (VALIDATION.md).
 - Progress (Phase 7d): during a crystal run the page shows "dose step k of N" with a bar and an estimate of the time left
   (from the steps done so far, the first one left out; it is an estimate). During an amorphous run only the stage is
   shown (the short run that sizes the substrate, then atom k of m): how far the program is inside a stage is not known.

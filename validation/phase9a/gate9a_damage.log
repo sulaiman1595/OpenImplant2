@@ -1,0 +1,11 @@
+Phase 9a gate: adaptive trajectory splitting (Schmidt et al., FZR-212, on depth slabs); criteria in METRIC.md
+
+DAMAGE (B15_8e15_axis, 8 seeds, 51,200 ions each; adaptive / unsplit - 1; the unsplit runs are split_adaptive = 0):
+   total of generated defects: mean +0.0587 %, t = +2.34
+   maximum of the Frenkel-pair profile: mean +0.0066 %, t = +1.61
+   -> PASS
+
+PATH LENGTH (the same 16 runs): weighted path length of the ion per slab, adaptive against unsplit
+   total over all slabs: adaptive / unsplit - 1 = -0.0840 %, t over the 8 seeds = -3.31
+   chi-square over 59 slabs (errors from the 8 seeds): 38.4, probability 0.983; largest |difference| / error in a slab: 1.78
+   -> PASS

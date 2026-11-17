@@ -1,0 +1,3 @@
+Phase 9a gate: adaptive trajectory splitting (Schmidt et al., FZR-212, on depth slabs); criteria in METRIC.md
+
+DETERMINISM (B15_1e13_t4, 12,800 ions; 1, 4, 16 threads): depths, weights, parents, damage, the depths chosen in every dose step and the path-length profile identical: True -> PASS

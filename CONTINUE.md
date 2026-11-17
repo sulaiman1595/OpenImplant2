@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-17 (git commit dates are the reference), after Phase 8b; before that Phases 8a, 7e, 7d, 7c, 7b, 7; before that Phases 6b, 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-17 (git commit dates are the reference), after Phase 9a; before that Phases 8b, 8a, 7e, 7d, 7c, 7b, 7; before that Phases 6b, 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -289,13 +289,17 @@ STILL HIS: who it is for; a licence; any publishing.
 THE USER 2026-11-17: tried the portable zip on a second PC: "it works on that PC" (his words; nothing more known). Asked him for
 the lines of the self-check from that PC and what it has installed; not needed to go on. All deliverables and the test steps are in
 dist/ (TRY_ON_SECOND_PC.txt; not in git). PACKAGING IS DONE. Nothing is waiting on him.
-THE USER 2026-11-17, asked whether to start Schmidt's splitting rule: "Yes, start it". IN PROGRESS: Phase 9a (branch
+THE USER 2026-11-17, asked whether to start Schmidt's splitting rule: "Yes, start it". DONE: Phase 9a (branch
 phase9a-adaptive-splitting; validation/phase9a/METRIC.md committed first): implant_si(split_adaptive=N), Schmidt's criterion
 (FZR-212 pp. 26-29, read) on depth slabs, frozen per dose step; needs ONE kernel addition (path-length tally behind a switch), so
 the self-check and the regression of the default path come first. The zips in dist/ are from before this phase.
 BUILT (commit 'Phase 9a: the build'): kernel tally behind a switch (regress.out: every earlier gate and four cached runs unchanged,
 old splitting bit for bit), openimplant/splitting.py (the rule, pure), implant_si(split_adaptive=N), test_phase9a.py; pytest 177.
-LEFT: python validation/phase9a/gate9a.py unbiased; ... damage; ... determinism (logs gate9a_*.log), then documents, review, merge.
+GATE: unbiased PASS (25 quantities, largest |z| 2.31), damage and path length PASS, threads PASS. A number outside the criteria
+(total path length, t = -3.31 over 8 seeds) was followed up over 64 seeds: chance (t = -1.24). GAIN at N = 10: about 1-4 against
+unsplit, mostly NOT better than hand-chosen fixed depths; its use is that only N is given. Not the rule as published (per cell).
+THE LIST OF CANDIDATES THAT NEED NO DECISION IS NOW EMPTY. In a new session: ask him what he wants. Open on his side: licence and
+audience; the self-check lines from the second PC; the full Schmidt paper (Comp. Mat. Sci., not held) if he wants the rule per cell.
 Candidate left after packaging that needs no decision: Schmidt's adaptive splitting rule (larger, own gate). Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
 word (above) was to keep working, so take the next candidate of the list above that needs no decision of his, one

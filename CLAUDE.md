@@ -62,6 +62,7 @@ openimplant/            the simulator (package)
   cli_amorphous.py      Phase 7c: the command `amorphous` (amorphous layers with a dose; a wrapper around tcad.run)
   selfcheck.py          Phase 8a: python -m openimplant.selfcheck (versions, lunasrim file hashes, two short runs against the reference PC)
   data/                 Phase 8a: silicon_density/ (tables, moved here from data/), selfcheck.json, lunasrim-1.0.0.files.sha256 (copy of third_party's list)
+  splitting.py          Phase 9a: where to split trajectories (Schmidt's criterion on depth slabs; a pure function)
   progress.py           Phase 7d: progress of a run for the page (one line per dose step / stage; only when OPENIMPLANT_PROGRESS is set)
   webui.py              Phase 7: local page in the browser for the crystal command (standard library only, 127.0.0.1)
   engine.py             amorphous (TRIM) engine wrapper: Target (arrays from lunasrim's
@@ -84,7 +85,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (172 tests)
+  tests/                pytest suite (177 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -130,7 +131,7 @@ Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
 
 ## Tests and gates
 ```
-python -m pytest openimplant/tests -q                    # 172 tests; 5.5 min measured on the PC (Phase 8a)
+python -m pytest openimplant/tests -q                    # 177 tests; 5.5 min measured on the PC (Phase 9a)
 python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
 python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
 python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
@@ -217,6 +218,7 @@ bash validation/phase7d/unchanged.sh DIR; python -m pytest openimplant/tests/tes
 python -m pytest openimplant/tests/test_phase7e_page.py -q   # Phase 7e (a TRIM.IN file run from the page), about 20 s; python validation/phase7e/overlay_check.py TRIMIN_RUN AMORPHOUS_RUN compares two runs of the page
 python tools/make_zip.py --wheel; bash validation/phase8a/fresh_install.sh WORK BEFORE > validation/phase8a/fresh_install.log 2>&1   # Phase 8a (packaging): fresh installs of the zip and the wheel in the empty folder WORK against BEFORE = python validation/phase8a/outputs.py BEFORE TRIM.IN from the repository; about 10 min, needs the internet
 python tools/make_portable.py EMBED_ZIP; python validation/phase8b/inspect_portable.py dist/OpenImplant2-portable.zip; bash validation/phase8b/check_portable.sh WORK BEFORE   # Phase 8b (portable folder): WORK empty, BEFORE as in Phase 8a; about 10 min
+bash validation/phase9a/regress.sh; python validation/phase9a/recheck.py; python validation/phase9a/gate9a.py unbiased; python validation/phase9a/gate9a.py damage; python validation/phase9a/gate9a.py determinism; python validation/phase9a/addition.py 64   # Phase 9a (adaptive trajectory splitting, opt-in), about 30 min + 10 min + 15 min + 20 min + 1 min + 60 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.
