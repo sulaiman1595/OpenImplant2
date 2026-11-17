@@ -547,3 +547,42 @@ def test_command_line_seed_and_sequence(tmp_path):
     assert not os.path.exists(a + '/damage.npz')         # a run without damage removes the file of the earlier run
     with pytest.raises(SystemExit):                      # ... so a later sequence cannot pick up stale damage
         main(['crystal', 'As', '50', '1e13', '--depth', '6000', '--oxide', '5', '--prior-damage', a, '--prior-rule', 'sum', '-o', b])
+
+
+def test_wafer_orientation():
+    """Phase 5bh: other wafer orientations (rotated lattice in the kernel); the default is untouched."""
+    from openimplant.crystal import wafer_rotation
+    (rot, R), info = wafer_rotation(None, None)
+    assert rot == 0 and np.array_equal(R, np.eye(3)) and not info['rotated']
+    (rot, R), info = wafer_rotation('110', (0, 0, 1))
+    assert rot == 1 and np.allclose(R @ R.T, np.eye(3)) and abs(np.linalg.det(R) - 1) < 1e-12
+    assert np.allclose(R[:, 0], np.array([1, 1, 0]) / np.sqrt(2)) and np.allclose(R[:, 2], [0, 0, 1])
+    (rot, R), _ = wafer_rotation((1, 0, 0), (0, 1, 1))          # the (100) wafer through the rotated path: the axes of the default
+    assert np.allclose(R[:, 1], np.array([0, 1, -1]) / np.sqrt(2))
+    for bad in (dict(wafer='111'), dict(wafer='110', flat=(1, 1, 0)), dict(flat=(0, 1, 1))):
+        with pytest.raises(ValueError):
+            wafer_rotation(bad.get('wafer'), bad.get('flat'))
+    kw = dict(tilt=0, twist=0, n_ions=1024, thickness=20000, preset='boron_imsil')
+    d100 = C.simulate_si('B', 15, **kw).FIN
+    d110 = C.simulate_si('B', 15, wafer='110', flat=(0, 0, 1), **kw).FIN
+    drot = C.simulate_si('B', 15, wafer=(1, 0, 0), flat=(0, 1, 1), **kw).FIN
+    m = lambda F: F[F[:, 4] == 0, 0].mean()
+    assert m(d110) > 1.5 * m(d100)                               # the open <110> channel
+    assert abs(m(drot) / m(d100) - 1) < 0.08                     # same wafer, other code path (statistical)
+    # dose model and oxide on a rotated wafer: runs, every ion accounted for, damage present
+    r = C.implant_si('As', 50, 5e14, tilt=7, twist=0, n_ions=800, n_batches=10, depth=3000, oxide=10, wafer='111', flat=(1, -1, 0))
+    assert len(r.FIN) == 800 and set(np.unique(r.FIN[:, 4])) <= {0.0, 1.0, 2.0} and r.frenkel.max() > 1e21 and r.info['wafer']['rotated']
+    with pytest.raises(ValueError):
+        C.implant_kadm('B', 15, 1e13, n_windows=2, depth=2000, wafer='110', flat=(0, 0, 1))
+
+
+def test_command_line_wafer(tmp_path):
+    import json
+    from openimplant.__main__ import main
+    out = str(tmp_path / 'w')
+    main(['crystal', 'B', '15', '1e13', '--depth', '20000', '--tilt', '0', '--twist', '0', '--no-damage', '-n', '400', '--steps', '10',
+          '--wafer', '110', '--flat', '0,0,1', '-o', out])
+    s = json.load(open(out + '/summary.json'))
+    assert s['wafer']['rotated'] and s['wafer']['normal'] == [1.0, 1.0, 0.0]
+    with pytest.raises(SystemExit):
+        main(['crystal', 'B', '15', '1e13', '--depth', '20000', '--wafer', '110', '-o', out])

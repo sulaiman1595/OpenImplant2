@@ -144,7 +144,7 @@ def ed_shape(dens, EDEN):
 
 
 @njit(cache=True)
-def ed_path_factor(px, py, pz, dx, dy, dz, l, a_lat, BASIS, thickness, EDEN):
+def ed_path_factor(px, py, pz, dx, dy, dz, l, a_lat, BASIS, thickness, EDEN, rot, ROT):
     """charge mode 'srim': mean over the flight of the local proton-stopping shape divided by its
     average over the unit cell (EDEN[6]); 1 for a path that samples the cell uniformly.  Outside the
     crystal the factor is 1 (the default treatment)."""
@@ -158,12 +158,17 @@ def ed_path_factor(px, py, pz, dx, dy, dz, l, a_lat, BASIS, thickness, EDEN):
             acc += EDEN[6]
             continue
         fx = x / a_lat; fy = (py + s * dy) / a_lat; fz = (pz + s * dz) / a_lat
+        if rot == 1:            # other wafer orientation (Phase 5bh): cubic coordinates of the point
+            wy = py + s * dy; wz = pz + s * dz
+            fx = (ROT[0, 0] * x + ROT[0, 1] * wy + ROT[0, 2] * wz) / a_lat
+            fy = (ROT[1, 0] * x + ROT[1, 1] * wy + ROT[1, 2] * wz) / a_lat
+            fz = (ROT[2, 0] * x + ROT[2, 1] * wy + ROT[2, 2] * wz) / a_lat
         acc += ed_shape(ed_density(fx - np.floor(fx), fy - np.floor(fy), fz - np.floor(fz), a_lat, BASIS, EDEN), EDEN)
     return acc / (ns * EDEN[6])
 
 
 @njit(cache=True)
-def ed_loss(e, px, py, pz, dx, dy, dz, l, a_lat, BASIS, thickness, EDEN):
+def ed_loss(e, px, py, pz, dx, dy, dz, l, a_lat, BASIS, thickness, EDEN, rot, ROT):
     """energy lost (eV) along the straight flight of length l (A) from (px, py, pz): midpoint rule in
     steps of at most 0.1 A, the energy lowered step by step; no loss outside the crystal"""
     ns = int(l / 0.1) + 1
@@ -177,6 +182,10 @@ def ed_loss(e, px, py, pz, dx, dy, dz, l, a_lat, BASIS, thickness, EDEN):
         y = py + s * dy
         z = pz + s * dz
         fx = x / a_lat; fy = y / a_lat; fz = z / a_lat
+        if rot == 1:
+            fx = (ROT[0, 0] * x + ROT[0, 1] * y + ROT[0, 2] * z) / a_lat
+            fy = (ROT[1, 0] * x + ROT[1, 1] * y + ROT[1, 2] * z) / a_lat
+            fz = (ROT[2, 0] * x + ROT[2, 1] * y + ROT[2, 2] * z) / a_lat
         dens = ed_density(fx - np.floor(fx), fy - np.floor(fy), fz - np.floor(fz), a_lat, BASIS, EDEN)
         e -= ed_stopping(e, dens, EDEN) * h
         if e <= 0.0:
@@ -189,7 +198,7 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e
                      lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
                      STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
                      emode, kse, a_scr, y_nl, q_nl, e_unit, f_var, ndens, EDEN,
-                     c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, T, S, FIN):
+                     c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, rot, ROT, T, S, FIN):
     reach = np.sqrt(lmax * lmax + pmax * pmax)
     pmax2 = pmax * pmax
     dmin2 = dmin * dmin
@@ -239,6 +248,8 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e
             continue
         px = x_start
         lat0 = wk if kadm == 1 else a_lat     # ion enters anywhere in the implant window
+        if rot == 1:
+            lat0 = 1024.0 * a_lat             # the surface cell of a rotated lattice is not a_lat x a_lat: a wide window instead
         py = lat0 * rnd(rs)
         pz = lat0 * rnd(rs)
         y0 = py
@@ -264,23 +275,38 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e
                     break
                 # ---------------- candidate lattice sites (Hoessinger 4.4.1.2)
                 nc = 0
-                ix0 = int(np.floor((px - reach) / a_lat))
-                ix1 = int(np.floor((px + reach) / a_lat))
-                iy0 = int(np.floor((py - reach) / a_lat))
-                iy1 = int(np.floor((py + reach) / a_lat))
-                iz0 = int(np.floor((pz - reach) / a_lat))
-                iz1 = int(np.floor((pz + reach) / a_lat))
-                if ix0 < 0:
+                qx = px; qy = py; qz = pz
+                if rot == 1:    # other wafer orientation (Phase 5bh): the ion's position in cubic lattice coordinates, q = ROT p
+                    qx = ROT[0, 0] * px + ROT[0, 1] * py + ROT[0, 2] * pz
+                    qy = ROT[1, 0] * px + ROT[1, 1] * py + ROT[1, 2] * pz
+                    qz = ROT[2, 0] * px + ROT[2, 1] * py + ROT[2, 2] * pz
+                ix0 = int(np.floor((qx - reach) / a_lat))
+                ix1 = int(np.floor((qx + reach) / a_lat))
+                iy0 = int(np.floor((qy - reach) / a_lat))
+                iy1 = int(np.floor((qy + reach) / a_lat))
+                iz0 = int(np.floor((qz - reach) / a_lat))
+                iz1 = int(np.floor((qz + reach) / a_lat))
+                if ix0 < 0 and rot == 0:
                     ix0 = 0
                 for ix in range(ix0, ix1 + 1):
                     for iy in range(iy0, iy1 + 1):
                         for iz in range(iz0, iz1 + 1):
                             for b in range(8):
                                 sx = ix * a_lat + BASIS[b, 0]
-                                if sx > thickness:
-                                    continue
-                                sy = iy * a_lat + BASIS[b, 1]
-                                sz = iz * a_lat + BASIS[b, 2]
+                                if rot == 0:
+                                    if sx > thickness:
+                                        continue
+                                    sy = iy * a_lat + BASIS[b, 1]
+                                    sz = iz * a_lat + BASIS[b, 2]
+                                else:           # site in cubic coordinates -> wafer frame, p = ROT^T q; the crystal fills 0 <= x <= thickness
+                                    cy = iy * a_lat + BASIS[b, 1]
+                                    cz = iz * a_lat + BASIS[b, 2]
+                                    cx = sx
+                                    sx = ROT[0, 0] * cx + ROT[1, 0] * cy + ROT[2, 0] * cz
+                                    if sx < -1e-9 or sx > thickness:
+                                        continue
+                                    sy = ROT[0, 1] * cx + ROT[1, 1] * cy + ROT[2, 1] * cz
+                                    sz = ROT[0, 2] * cx + ROT[1, 2] * cy + ROT[2, 2] * cz
                                 rx = sx - px
                                 ry = sy - py
                                 rz = sz - pz
@@ -427,10 +453,10 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e
                     e, de, strag = eloss(spc, e, l_used, 0, STOP, EA, LAY, M1000, grid_g, grid_eg, rs)
                 elif emode == 2 and EDEN[4] == 2.0:
                     # SRIM stopping (table, straggling) over the flight, weighted by the local electron density
-                    gfac = ed_path_factor(px, py, pz, dx, dy, dz, l_used, a_lat, BASIS, thickness, EDEN)
+                    gfac = ed_path_factor(px, py, pz, dx, dy, dz, l_used, a_lat, BASIS, thickness, EDEN, rot, ROT)
                     e, de, strag = eloss(spc, e, l_used * gfac, 0, STOP, EA, LAY, M1000, grid_g, grid_eg, rs)
                 elif emode == 2:
-                    de = ed_loss(e, px, py, pz, dx, dy, dz, l_used, a_lat, BASIS, thickness, EDEN)
+                    de = ed_loss(e, px, py, pz, dx, dy, dz, l_used, a_lat, BASIS, thickness, EDEN, rot, ROT)
                     if de > e:
                         de = e
                 elif emode == 3:
@@ -856,7 +882,7 @@ def run_crystal_chunks(nchunk, chunk, n_total, seeds, jump1, jump2, DIR, E0A, PD
                        lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
                        STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
                        emode, kse, a_scr, y_nl, q_nl, e_unit, f_var, ndens, EDEN,
-                       c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, T, S, FIN):
+                       c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, rot, ROT, T, S, FIN):
     for c in prange(nchunk):
         i0 = c * chunk
         n = min(chunk, n_total - i0)
@@ -865,4 +891,4 @@ def run_crystal_chunks(nchunk, chunk, n_total, seeds, jump1, jump2, DIR, E0A, PD
                          lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
                          STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
                          emode, kse, a_scr, y_nl, q_nl, e_unit, f_var, ndens, EDEN,
-                         c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, T[c], S[c], FIN[i0:i0 + n])
+                         c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, rot, ROT, T[c], S[c], FIN[i0:i0 + n])

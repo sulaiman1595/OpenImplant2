@@ -282,6 +282,35 @@ TIAN97_GAMMA = 0.1
 TIAN97_NALPHA = 0.10 * 8.0 / A_SI ** 3 * 1e24          # cm^-3
 
 
+def wafer_rotation(wafer, flat):
+    """Wafer orientation for Setup (Phase 5bh; default None = the (100) wafer of every earlier phase, unchanged).
+    wafer: None / '100', or '110', '111', or a surface normal (h, k, l) in cubic crystal axes.
+    flat:  direction PARALLEL to the primary flat, (u, v, w) in cubic axes, perpendicular to the normal.  For any wafer
+           other than the default it MUST be given: no source read by this project fixes the flat of (110) or (111)
+           wafers (R4), and twist is measured from it (twist 0 tilts the beam in the plane through the normal that is
+           perpendicular to the flat, as for the (100) wafer, whose flat is along [011]).
+    -> ((rot, ROT) for the kernel, description).  ROT columns: normal, in-surface axis perpendicular to the flat, flat
+    direction, in cubic axes (lattice coordinates = ROT @ wafer coordinates)."""
+    if wafer is None or (isinstance(wafer, str) and wafer.strip() == '100' and flat is None):
+        if flat is not None:
+            raise ValueError("flat belongs to wafer (the default (100) wafer has its flat along [011])")
+        return (0, np.eye(3)), dict(normal=[1, 0, 0], flat=[0, 1, 1], rotated=False)
+    named = {'100': (1, 0, 0), '110': (1, 1, 0), '111': (1, 1, 1)}
+    nv = np.array(named[wafer.strip()] if isinstance(wafer, str) else wafer, dtype=float)
+    if flat is None:
+        raise ValueError("wafer=%r: give flat=(u, v, w), the direction parallel to the primary flat in cubic axes (perpendicular "
+                         "to the normal), e.g. flat=(0, 0, 1) or (1, -1, 0) for a (110) wafer, (1, -1, 0) or (1, 1, -2) for a (111) "
+                         "wafer; no source read here fixes it, and twist is measured from it" % (wafer,))
+    fv = np.array(flat, dtype=float)
+    if nv.shape != (3,) or fv.shape != (3,) or not np.any(nv) or not np.any(fv):
+        raise ValueError('wafer normal and flat: three numbers each, not all zero')
+    n = nv / np.linalg.norm(nv); z = fv / np.linalg.norm(fv)
+    if abs(float(n @ z)) > 1e-9:
+        raise ValueError('flat must be perpendicular to the wafer normal')
+    y = np.cross(z, n)
+    return (1, np.ascontiguousarray(np.column_stack([n, y, z]))), dict(normal=[float(q) for q in nv], flat=[float(q) for q in fv], rotated=True)
+
+
 class Setup(object):
     """everything that does not change from ion to ion"""
 
@@ -289,8 +318,9 @@ class Setup(object):
                  e_stop=15.0, rules='once', stopping='srim', hobler_column=None, hobler_energy_unit=None,
                  hobler_table=None, hobler_f=None, hobler_q=None, hobler_e_ref=None, sigma_vib=None, damage_constants='trim', cascades=False, e_disp=15.0,
                  density_correction=None, density_charge=None, density_bracket=None, density_rs0=None,
-                 density_table=None, preset=None):
+                 density_table=None, preset=None, wafer=None, flat=None):
         z1, m1 = lunasrim.resolve_ion(ion)
+        self.rot_args, self.wafer = wafer_rotation(wafer, flat)
         if preset is not None:
             if preset not in PRESETS:
                 raise ValueError('unknown preset %r; available: %s' % (preset, sorted(PRESETS)))
@@ -408,7 +438,7 @@ class Setup(object):
                      'stopping': stopping, 'atom_density_per_A3': ndens, 'lattice_constant_A': a,
                      'temperature_K': temperature, 'srim_Se_eV_per_A_at_E0': float(STOP[0, 0, 998]),
                      'hobler': (kse, a_scr, y_nl, q_nl, e_unit), 'hobler_f_var': f_var, 'damage_constants': damage_constants,
-                     'cascades': bool(cascades), 'e_disp_eV': e_disp, 'preset': preset}
+                     'cascades': bool(cascades), 'e_disp_eV': e_disp, 'preset': preset, 'wafer': self.wafer}
 
     def run(self, dirs_sim, energies, seed_state, first_ion, PD=None, threads=None, chunk=64, PV=None):
         """dirs_sim[n,3]: directions in the simulation frame; energies[n] (eV, <= 0: ion skipped).
@@ -419,6 +449,9 @@ class Setup(object):
         ysim = np.array([0.0, r2, -r2])
         zsim = np.array([0.0, r2, r2])
         DC = dirs_sim[:, :1] * np.array([1.0, 0.0, 0.0]) + dirs_sim[:, 1:2] * ysim + dirs_sim[:, 2:3] * zsim
+        rot = self.rot_args[0] == 1
+        if rot:                 # other wafer orientation: the kernel works in the wafer frame itself (x normal, y, z in the surface)
+            DC = np.array(dirs_sim[:, :3], dtype=float)
         if threads is not None:
             numba.set_num_threads(int(threads))
         if first_ion % chunk:
@@ -443,7 +476,9 @@ class Setup(object):
         CK.run_crystal_chunks(nchunk, chunk, n, seeds, j1, j2, np.ascontiguousarray(DC),
                               np.ascontiguousarray(energies, dtype=np.float64), np.ascontiguousarray(PD),
                               dmode, np.ascontiguousarray(PV, dtype=np.float64),
-                              self.ga, self.gb, *self.args, *self.kadm_args, T, S, FIN)
+                              self.ga, self.gb, *self.args, *self.kadm_args, *self.rot_args, T, S, FIN)
+        if rot:
+            return FIN, T, S
         yc, zc = FIN[:, 1].copy(), FIN[:, 2].copy()
         FIN[:, 1] = r2 * (yc - zc)
         FIN[:, 2] = r2 * (yc + zc)
@@ -938,6 +973,8 @@ def implant_kadm(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_windows=32, dept
     G = KD.geometry(A_SI, depth, window_cells=window_cells, r0=0.4, pa=pa, temperature=temperature,
                     amorph_cell=amorph_cell, amorphous_is_si=amorphous_is_si)
     dt = 1.0 / (6.25e18 * flux * area)
+    if st.rot_args[0]:
+        raise ValueError('implant_kadm: only the default (100) wafer (the defect lattice of the kinetic model is not rotated)')
     st.kadm_args = (1, G, int(kcap), float(r_c) * A_SI, float(dt), int(maxhops))
     n = nper * n_windows
     s = _rng.default_seeds(*seed)

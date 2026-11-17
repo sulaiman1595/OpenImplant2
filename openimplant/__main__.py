@@ -35,6 +35,14 @@ def _crystal(a):
         kw['dechanneling'] = a.dechanneling
     if a.bf2_damage:
         kw['bf2_damage'] = a.bf2_damage
+    if a.wafer or a.flat:
+        if not (a.wafer and a.flat):
+            raise SystemExit('--wafer and --flat belong together (e.g. --wafer 110 --flat 0,0,1)')
+        try:
+            kw['wafer'] = a.wafer if a.wafer in ('100', '110', '111') else tuple(float(q) for q in a.wafer.split(','))
+            kw['flat'] = tuple(float(q) for q in a.flat.split(','))
+        except ValueError:
+            raise SystemExit('--wafer: 100, 110, 111 or h,k,l; --flat: u,v,w (numbers separated by commas)')
     prior = None
     if a.prior_damage:                                   # an earlier run of this command: its damage.npz (Phase 5bf)
         import types
@@ -83,9 +91,9 @@ def _crystal(a):
                      'sequences (README.md, Phases 5ak, 5an); the two runs should have different --seed' % (a.prior_damage, a.prior_rule))
     if a.dechanneling != 'partner' or a.rho_dechannel is not None:
         notes.append('de-channeling option in use: not an adopted default (VALIDATION.md, Phases 5r-5x)')
-    summ = {'engine': 'openimplant crystal ((100) Si, statistical dose model)',
+    summ = {'engine': 'openimplant crystal (silicon, statistical dose model)',
             'ion': a.ion, 'energy_keV': a.kev, 'dose_cm2': a.dose, 'tilt_deg': a.tilt, 'twist_deg': a.twist, 'oxide_A': a.oxide,
-            'crystal_depth_A': a.depth, 'divergence_deg': a.divergence, 'divergence_model': a.divergence_model, 'damage': not a.no_damage, 'dose_steps': a.steps,
+            'crystal_depth_A': a.depth, 'wafer': r.info.get('wafer'), 'divergence_deg': a.divergence, 'divergence_model': a.divergence_model, 'damage': not a.no_damage, 'dose_steps': a.steps,
             'seed': [int(a.seed[0]), int(a.seed[1])], 'prior_damage': a.prior_damage, 'prior_rule': a.prior_rule,
             'prior_implant': prior_of if prior is not None else None,
             'options': {k: (v if not isinstance(v, float) else float(v)) for k, v in kw.items() if k != 'prior_damage'},
@@ -165,6 +173,8 @@ def main(argv=None):
     c.add_argument('--seed', type=int, nargs=2, default=[0, 0], metavar=('A', 'B'), help='random seed, two integers (default 0 0); use another one for a second implant')
     c.add_argument('--prior-damage', dest='prior_damage', default=None, help='output folder of an EARLIER crystal run into the same wafer (same --depth and --oxide): this implant starts from its damage (Phase 5ak; experimental)')
     c.add_argument('--prior-rule', dest='prior_rule', default=None, choices=('continue', 'sum'), help='how the earlier damage and the new damage combine; required with --prior-damage')
+    c.add_argument('--wafer', default=None, help="wafer orientation other than the default (100): 110, 111 or a normal h,k,l (Phase 5bh); needs --flat")
+    c.add_argument('--flat', default=None, help='direction parallel to the primary flat in cubic axes, u,v,w, perpendicular to the wafer normal (e.g. 0,0,1); twist is measured from it')
     c.add_argument('--amorphous-density', dest='amorphous_density', type=float, default=None, help='cm^-3: criterion for the amorphous layers')
     a = p.parse_args(argv)
     if a.cmd == 'crystal':
