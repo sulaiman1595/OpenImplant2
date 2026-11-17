@@ -21,7 +21,8 @@ set "PY=python"
 if errorlevel 1 (
   echo.
   echo Python 3.13 was not found on this PC, and the program needs exactly this version.
-  echo Get "Python 3.13" from https://www.python.org/downloads/ ^(Windows installer, 64-bit^), install it,
+  echo Open https://www.python.org/downloads/windows/ , find "Python 3.13.17" ^(or a later 3.13^), take its
+  echo "Windows installer (64-bit)", install it ^(not the newest Python offered on the front page^),
   echo and then double-click install_openimplant.bat again. Nothing was changed.
   goto failed
 )

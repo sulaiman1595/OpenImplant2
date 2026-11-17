@@ -5,8 +5,12 @@ You need: Windows 10 or 11 (64-bit), an internet connection for the set-up, abou
 You do not need to know Python.
 
 1. Get Python 3.13 (once per PC)
-   Open https://www.python.org/downloads/ and download "Python 3.13" (Windows installer, 64-bit). Run it and press
-   "Install Now". It must be version 3.13: the program was validated with it and refuses other versions.
+   It must be version 3.13: the program was validated with it and refuses other versions. The big yellow button on
+   python.org offers a NEWER version: do not take that one. Instead open
+       https://www.python.org/downloads/windows/
+   look for the line "Python 3.13.17" (or a later 3.13.x) and click "Windows installer (64-bit)" under it. Run the
+   downloaded file and press "Install Now". (Seen on 2026-11-17: 3.13.17 is offered there. Having a newer Python on
+   the PC as well does no harm.)
 
 2. Unzip
    Unzip OpenImplant2.zip to a folder of your choice, for example Documents\OpenImplant2.
@@ -35,7 +39,8 @@ For people who use Python already
    openimplant ui                                       (the page; runs go to "OpenImplant runs" in your home folder)
    openimplant crystal B 35 1e13 --depth 20000 --no-damage --preset boron_imsil -o out
    python -m openimplant.selfcheck                      (the same check as in step 3)
-README.md has the commands and what each setting was checked against.
+README.md has the commands and what each setting was checked against. It also names files of the development
+folder (CLAUDE.md, VALIDATION.md and others) that are not in this zip; SCORECARD.md, the one-page summary, is.
 
 What you should know
 --------------------

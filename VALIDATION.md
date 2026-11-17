@@ -4101,3 +4101,26 @@ Not done / not known: another PC or another processor (never tried: "same number
 the double-click on the two .bat files by a person; a PC without the `py` launcher (the script then tries `python`;
 not tried); Windows 10; Linux / macOS (no script; the wheel is plain Python, untested there); an install without
 internet; the name "openimplant" on PyPI was not looked up (nothing is published).
+AFTER REVIEW (Phase 8a, same day): additions and corrections.
+a. The self-check had only run with 16 threads, and another PC has another number of cores. Run in the fresh pip
+   environment with 1 and with 4 threads: "everything as on the reference PC" both times (checks_after_review.log).
+b. The command `openimplant` itself (not python -m) had only printed its help. Run on the crystal case: profile.csv and
+   damage.csv identical to the repository's (same log). The comparison of the four help texts is now in
+   same_repository.log.
+c. One new test demanded the lunasrim of the project's own environment (all 32 files as in the frozen list). In an
+   environment made with pip install -r requirements.txt it would have failed, because PyPI's three web-page files
+   differ. It now accepts both cases and nothing else.
+d. CORRECTION of a sentence in METRIC.md ("lunasrim in the project's environment was installed from a local copy of the
+   PyPI sdist"): that cannot be right. All 32 files of the project's lunasrim have the hashes of the frozen list, and
+   PyPI's sdist does not (3 web-page files). So the project's environment holds the frozen copy
+   (third_party/LunaSRIM-main), not PyPI's. Both have identical Python code and SRIM data; results cannot differ, and
+   the fresh installs (PyPI's) gave byte-identical outputs.
+e. INSTALL.txt step 1 sent a beginner to python.org's front page, which offers a newer Python (3.15) that the program
+   refuses. Looked at https://www.python.org/downloads/windows/ on 2026-11-17: "Python 3.13.17" with a "Windows
+   installer (64-bit)" is offered there; the instructions and the install script's message now say exactly that.
+f. tools/make_zip.py now removes a build/ folder left by an earlier wheel build. INSTALL.txt says that README.md names
+   files that are not in the zip.
+g. Because INSTALL.txt, install_openimplant.bat and one test changed after the fresh installs, the zip was rebuilt
+   from the last commit: its files are byte-identical to the tested zip except INSTALL.txt and install_openimplant.bat
+   (only the wording of the message for a missing Python; that branch was run again by hand: exit code 1, no .venv;
+   same log). The wheel: same package files.

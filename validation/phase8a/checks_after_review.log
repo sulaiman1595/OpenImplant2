@@ -1,0 +1,8 @@
+
+== install_openimplant.bat (final wording) without Python 3.13
+
+Python 3.13 was not found on this PC, and the program needs exactly this version.
+Open https://www.python.org/downloads/windows/ , find "Python 3.13.17" (or a later 3.13), take its
+"Windows installer (64-bit)", install it (not the newest Python offered on the front page),
+and then double-click install_openimplant.bat again. Nothing was changed.
+exit code: 1; .venv made: no

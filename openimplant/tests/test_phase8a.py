@@ -31,7 +31,9 @@ def test_lunasrim_list_is_the_frozen_one_and_the_installed_files_match():
     a = open(selfcheck.LUNASRIM_LIST, 'rb').read()
     assert a == open(os.path.join(ROOT, 'third_party', 'lunasrim-1.0.0.files.sha256'), 'rb').read()
     n, bad, missing, pypi = selfcheck.lunasrim_files()
-    assert n == 32 and bad == [] and missing == [] and pypi == []      # the project's environment was installed from the frozen source folder
+    # the project's own environment was installed from the frozen source folder (pypi == []); an environment made with
+    # pip install -r requirements.txt has PyPI's lunasrim, whose three web-page files differ (pypi = those three)
+    assert n == 32 and bad == [] and missing == [] and sorted(pypi) in ([], sorted(selfcheck.PYPI_WEB))
     assert sorted(selfcheck.PYPI_WEB) == ['lunasrim/web/static/app.js', 'lunasrim/web/static/index.html', 'lunasrim/web/static/style.css']
     import openimplant
     src = ''.join(open(os.path.join(os.path.dirname(openimplant.__file__), d, f)).read() for d in ('', 'kernels', 'validation')

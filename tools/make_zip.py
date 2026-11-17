@@ -48,6 +48,8 @@ def main():
             fh.write('%8d  %s\n' % (os.path.getsize(os.path.join(ROOT, f)), f))
     print('%s: %d files, %.0f kB' % (z, len(fl), size / 1000))
     if '--wheel' in sys.argv:
+        import shutil
+        shutil.rmtree(os.path.join(ROOT, 'build'), ignore_errors=True)       # left by an earlier build: it could hand deleted files to the new wheel
         subprocess.run([sys.executable, '-m', 'pip', 'wheel', '--no-deps', '--disable-pip-version-check', '-w', os.path.join(ROOT, 'dist'), ROOT], check=True)
 
 
