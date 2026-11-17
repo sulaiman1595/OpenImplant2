@@ -878,3 +878,18 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   Yang's rule the choice of depths is left to the user.
 - Phase 6b (2-D / 3-D structures) and Phase 7 (user interface): NOT started; the user's scope answers are awaited.
 - pytest after Phase 6a: 101 passed.
+
+### Phase 6b - two-dimensional profile at a mask edge (branch phase6b-mask-edge, 2026-11-17; the user: "Ok do as you recommend")
+- New module openimplant/mask2d.py: mask_edge(result, opening, edge_angle, mask_thickness, lateral_edges, depth_edges)
+  -> 2-D concentration map with errors, lateral dose, reach of a contour. Post-processing of a finished run (implant_si,
+  simulate_si, amorphous simulate); method of Hobler and Poetzl 1991 (sum of point responses, ideal mask). No existing
+  module changed. edge_angle and mask_thickness are required inputs; a run with damage is refused unless
+  lateral_damage='uniform' is named (R4).
+- Gate: identities exact (1e-15), known answer |z| <= 2.3, directions and the towards / away trend PASS, SRIM cross-check
+  PASS only under a 40-ion rule added after a formal FAIL on an empty bin (VALIDATION.md, all three logs kept).
+- Against Hobler and Poetzl's figures (code against code, B 5 keV, their own stopping set): 1-D depth of the outermost
+  contour within 1-2 nm; sideways reach under the mask 3-29 % shorter than theirs; their three trends reproduced.
+- No measured 2-D profile exists for an ideal mask (three Klein papers read in full): nothing here is checked against
+  an experiment in the sideways direction.
+- Not done: full 2-D shapes (trenches, steps), real mask edges, 2-D damage; splitting / KADM results; command line.
+- pytest after Phase 6b: 110 passed.

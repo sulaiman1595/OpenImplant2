@@ -476,6 +476,16 @@ Austin group (Tasch) whose data and models are already used in this project.
    - Ch. 5: UT-MARLOWE had separate, validated models for B, BF2, As, P, In, Sb, Ge; other species by scaling the scattering
      tables with the ZBL universal potential (reduced radius x, eqs. 5.6-5.13). Nothing used by this code.
 
+### The three Klein 2-D papers: READ IN FULL 2026-11-17 (text layer; the file names still say NOT_READ) - Phase 6b
+(They are listed again in the block below, which is kept as it was written.) Content: a semi-empirical 2-D model for
+boron, N(x, z) = r f_d(z) f_l(x) + (1 - r) g_d(z) g_l(x) (dual Pearson in depth, two more Pearson functions sideways), the
+lateral functions fitted to UT-MARLOWE 2-D maps at 1e13 cm^-2 "where the effect of cumulative damage may be neglected".
+The maps: 50,000 ions into an area five lattice constants square, the positions repeated over the open window and
+projected on the cross-section; mask impenetrable, vertical edge; shadow of a thick mask "easily accounted for" (IEDM) /
+neglected in the examples (NIM B). All three say that no method existed to measure 2-D profiles at the needed
+resolution (about 100 A). Figures: iso-concentration contours only (15 and 80 keV, tilt 0 / 7, rotation 0 / 30 / 180,
+windows of 200-300 nm), no numbers printed. Used: the construction and the towards / away trend of IEDM Fig. 4.
+
 ### Held, NOT READ (first lines and a keyword search only; they are not sources until read)
 - K. M. Klein, C. Park, S. Morris, S.-H. Yang, A. F. Tasch, "A two-dimensional B implantation model for semiconductor process
   simulation environments", Nucl. Instr. Meth. B 79, 651-654 (1993).

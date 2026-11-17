@@ -1,0 +1,34 @@
+Phase 6b gate: two-dimensional profile at a mask edge (sum of point responses; Hobler and Poetzl 1991); criteria in METRIC.md
+
+E. CODE AGAINST CODE (no pass mark): Hobler and Poetzl 1991, Figs. 2, 3, 4, 6; B 5 keV, no damage, 3200000 ions, bins 100 A x 100 A
+   reach under the mask (nm) of the contours log10(C / dose [cm^-1]) = 4, 3, 2, 1; the paper is read for contour 1 only
+
+   stopping: hobler1991
+   figure                                  | sense   | contour 4     | contour 3     | contour 2     | contour 1     | paper, contour 1 | ours / paper | 1-D depth of contour 1: ours, paper (nm)
+   fig2 7 / 45, edge along [001]           | towards |  21.7 +- 0.0  |  36.4 +- 0.2  |  65.7 +- 0.4  | 118.7 +- 6.0  |              147 |  0.81 +- 0.04 | 166, 168
+   fig2 7 / 45, edge along [001]           | away    |  17.2 +- 0.0  |  30.2 +- 0.1  |  51.5 +- 0.6  |  90.3 +- 4.4  |              147 |  0.61 +- 0.03 | 166, 168
+   fig3 7 / 45, edge along [011]           | towards |  21.0 +- 0.0  |  35.7 +- 0.1  |  63.0 +- 0.9  | 102.4 +- 8.5  |              114 |  0.90 +- 0.07 | 166, 167
+   fig3 7 / 45, edge along [011]           | away    |  17.7 +- 0.0  |  31.6 +- 0.1  |  53.9 +- 1.0  |  85.8 +- 0.5  |              114 |  0.75 +- 0.00 | 166, 167
+   fig4 tilt 0, edge along [001]           | -       |  17.5 +- 0.0  |  31.3 +- 0.1  |  55.0 +- 0.4  |  98.0 +- 19.1 |              139 |  0.71 +- 0.14 | 165, 167
+   fig6 7 / 45, edge along [001], 11.6 nm oxide | towards |  24.0 +- 0.0  |  45.6 +- 0.1  |  99.1 +- 1.5  | 158.1 +- 0.5  |              162 |  0.97 +- 0.00 | 186, 167
+   fig6 7 / 45, edge along [001], 11.6 nm oxide | away    |  18.1 +- 0.0  |  34.1 +- 0.1  |  75.5 +- 0.7  | 136.2 +- 3.0  |              162 |  0.84 +- 0.02 | 186, 167
+   the three statements of their text, in our runs (difference of the reach in nm +- error, contours 4, 3, 2, 1; beam towards the mask):
+      edge along [001] reaches further than along [011] (Fig. 2 - Fig. 3)      +0.7 +- 0.1     +0.7 +- 0.2     +2.7 +- 1.0    +16.3 +- 10.5   | paper, contour 1: +33
+      tilt 7 reaches further than tilt 0 (Fig. 2 - Fig. 4)                     +4.2 +- 0.1     +5.2 +- 0.2    +10.7 +- 0.6    +20.7 +- 20.0   | paper, contour 1: +8
+      the 11.6 nm oxide increases the reach (Fig. 6 - Fig. 2)                  +2.3 +- 0.1     +9.2 +- 0.2    +33.4 +- 1.5    +39.4 +- 6.1    | paper, contour 1: +15
+
+   stopping: boron_imsil
+   figure                                  | sense   | contour 4     | contour 3     | contour 2     | contour 1     | paper, contour 1 | ours / paper | 1-D depth of contour 1: ours, paper (nm)
+   fig2 7 / 45, edge along [001]           | towards |  21.8 +- 0.0  |  36.3 +- 0.1  |  67.1 +- 0.8  | 125.2 +- 6.6  |              147 |  0.85 +- 0.04 | 157, 168
+   fig2 7 / 45, edge along [001]           | away    |  17.3 +- 0.0  |  30.3 +- 0.1  |  51.4 +- 0.9  |  94.1 +- 4.3  |              147 |  0.64 +- 0.03 | 157, 168
+   fig3 7 / 45, edge along [011]           | towards |  21.0 +- 0.0  |  35.7 +- 0.1  |  63.2 +- 0.8  |  96.4 +- 1.0  |              114 |  0.84 +- 0.01 | 157, 167
+   fig3 7 / 45, edge along [011]           | away    |  17.8 +- 0.0  |  31.6 +- 0.0  |  51.8 +- 0.9  |  81.3 +- 3.0  |              114 |  0.71 +- 0.03 | 157, 167
+   fig4 tilt 0, edge along [001]           | -       |  17.5 +- 0.0  |  31.1 +- 0.1  |  53.7 +- 0.6  | 105.1 +- 9.3  |              139 |  0.76 +- 0.07 | 158, 167
+   fig6 7 / 45, edge along [001], 11.6 nm oxide | towards |  24.0 +- 0.0  |  45.7 +- 0.1  | 102.2 +- 1.3  | 155.1 +- 1.4  |              162 |  0.96 +- 0.01 | 176, 167
+   fig6 7 / 45, edge along [001], 11.6 nm oxide | away    |  18.1 +- 0.0  |  34.4 +- 0.2  |  75.2 +- 0.4  | 128.9 +- 3.0  |              162 |  0.79 +- 0.02 | 176, 167
+   the three statements of their text, in our runs (difference of the reach in nm +- error, contours 4, 3, 2, 1; beam towards the mask):
+      edge along [001] reaches further than along [011] (Fig. 2 - Fig. 3)      +0.7 +- 0.0     +0.6 +- 0.1     +3.8 +- 1.1    +28.8 +- 6.6    | paper, contour 1: +33
+      tilt 7 reaches further than tilt 0 (Fig. 2 - Fig. 4)                     +4.3 +- 0.0     +5.2 +- 0.1    +13.4 +- 1.0    +20.1 +- 11.3   | paper, contour 1: +8
+      the 11.6 nm oxide increases the reach (Fig. 6 - Fig. 2)                  +2.2 +- 0.1     +9.4 +- 0.1    +35.1 +- 1.5    +29.9 +- 6.7    | paper, contour 1: +15
+
+VERDICTS: {}   (E has no pass mark)   543 s

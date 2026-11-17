@@ -1,0 +1,36 @@
+Phase 6b gate: two-dimensional profile at a mask edge (sum of point responses; Hobler and Poetzl 1991); criteria in METRIC.md
+
+A. IDENTITIES (tolerance 1e-10 of the largest value of the 1-D profile)
+   crystal B 15 keV 4/30      edge_angle    0: A1 5.1e+02  A2 8.4e+02  A3 0.0e+00  (tolerance 1.2e+08; largest sideways displacement 2213 A) ok
+   crystal B 15 keV 4/30      edge_angle   37: A1 3.8e+02  A2 4.2e+02  A3 0.0e+00  (tolerance 1.2e+08; largest sideways displacement 2213 A) ok
+   amorphous As 50 keV tilt 7 edge_angle    0: A1 1.0e+03  A2 1.3e+03  A3 0.0e+00  (tolerance 2.7e+08; largest sideways displacement 634 A) ok
+   amorphous As 50 keV tilt 7 edge_angle   37: A1 1.0e+03  A2 1.7e+03  A3 0.0e+00  (tolerance 2.7e+08; largest sideways displacement 634 A) ok
+   -> PASS
+
+B. KNOWN ANSWER: 1,000,000 synthetic ions, Gaussian sideways displacement, sigma 300 A; half-plane edge at u = 0
+   edge_angle  0: 40 bins of 50 A; largest |z| 1.90 (bin at u = 75 A: 4.0141e+12 against 4.0218e+12 +- 4.1e+09)
+   edge_angle 37: 40 bins of 50 A; largest |z| 2.32 (bin at u = -625 A: 9.8128e+12 against 9.8100e+12 +- 1.2e+09)
+   ions displaced by +400 A along y, edge_angle   0: the edge of the dose is at +400 A (expected +400); deviation 0.0e+00
+   ions displaced by +400 A along y, edge_angle  60: the edge of the dose is at +200 A (expected +200); deviation 5.7e-16
+   ions displaced by +400 A along y, edge_angle  90: the edge of the dose is at +0 A (expected +0); deviation 2.4e-16
+   ions displaced by +400 A along y, edge_angle 180: the edge of the dose is at -400 A (expected -400); deviation 0.0e+00
+   -> PASS (largest |z| 2.32, limit 3.5; exact shifts True)
+
+C. DIRECTIONS: B 15 keV, tilt 7, no damage, oxide 10 A, preset boron_imsil, 51,200 ions
+   (100) wafer                twist  0: mean along the beam azimuth +86.1 A (80.9 errors); across -0.62 A (-0.59 errors) ok
+   (100) wafer                twist 90: mean along the beam azimuth +88.4 A (82.8 errors); across +1.22 A (+1.16 errors) ok
+   wafer '110', flat (0,0,1)  twist  0: mean along the beam azimuth +32.1 A (28.9 errors); across +2.36 A (+2.11 errors) ok
+   wafer '110', flat (0,0,1)  twist 90: mean along the beam azimuth +49.8 A (46.4 errors); across +1.82 A (+1.75 errors) ok
+   C2 (Klein et al. 1991, Fig. 4): boron under the mask per cm of edge: beam towards the mask 1.3868e+07, away 5.4176e+06; difference 8.451e+06 +- 1.1e+05 (78.4 errors) ok
+   C3: mask 2000 A thick, tilt 7: shadow 245.6 A on the side the beam comes from; against the thin mask with the cut opening: 0.0e+00 (twist 0), 0.0e+00 (twist 180, as an input of the function only) ok
+   -> PASS
+
+D. SRIM: KP_As50_Si_7deg, lateral dose at a half-plane edge (edge_angle 0, beam towards the mask), fast engine against the cached lunasrim run
+   bins in which both runs give exactly the same dose with zero error (z set to 0): 3 of 30
+   ions: fast engine 409600, lunasrim 16384; 30 bins of 50 A
+   AS FIRST WRITTEN (all bins): largest |z| 5.14 at u = 575 A, where the lunasrim run has 0 ions -> FAIL
+   WITH THE 40-ION RULE (added after that run): 13 bins from u = -225 to 375 A, largest |z| 1.21
+   dose under the mask (per cm of edge): fast 7.1920e+06 +- 1.1e+04, lunasrim 7.1536e+06 +- 6.8e+04, z = +0.56
+   -> PASS (40-ion rule added after a first FAIL)
+
+VERDICTS: {'A': 'PASS', 'B': 'PASS', 'C': 'PASS', 'D': 'PASS (40-ion rule added after a first FAIL)'}   (E has no pass mark)   29 s

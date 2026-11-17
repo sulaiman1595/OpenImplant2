@@ -608,6 +608,16 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 - For Phase 6b: measured two-dimensional profiles are not held (the 2-D papers held show simulations and a few lateral
   SIMS results; the Klein 2-D papers are not read).
 
+## Phase 6b (2026-11-17)
+- Measured two-dimensional profiles for an ideal mask: none exists in what is held; Klein et al. (IEDM 1991; MRS 235;
+  NIM B 79, 651) state that no technique with the needed resolution existed. The lateral-SIMS method (von Criegern et al.,
+  J. Vac. Sci. Technol. B 12, 234 (1994): not held) measures a lateral dose at a real mask edge, where ions scattered out
+  of the mask wall dominate; comparing with it needs transport in the mask and the measured mask contour (not built).
+- Hobler and Poetzl 1991, for the code-against-code comparison: bin sizes, number of ions, Debye temperature /
+  vibration amplitude, the sense of the beam projection along [010], and the contouring method are not stated.
+- Not built: 2-D damage (lower damage under the mask at high dose), mask materials, side-wall scattering, trenches and
+  steps (Hobler and Selberherr 1989 and Obradovic et al. are the sources held for the geometry).
+
 ## At the close of the validation phase (2026-11-16)
 - Held and not compared: Klein, Park, Tasch, NIM B 59/60, 60 (1991), Fig. 3(b) and Fig. 2 (Fig. 3(a) was compared in Phase 5bd;
   3(b): four chains on top of each other; Fig. 2: three of the same curves in absolute units); Klein, Park, Tasch, APL 57, 2701 (1990), Figs. 1-3 (overlap with Cai's Figs. 1, 3 not

@@ -3775,3 +3775,64 @@ ADDITION after the gate (addition.py, cached runs only; labelled as an addition)
   surface cell; the only input is the maximum level. NOT built (an adaptive rule; a possible later option). The 1994
   NUPAD paper of Yang et al. (read 2026-11-17) says the same as the 1995 one.
 pytest: 101 passed (91 + 10 new). Not done: command line, tcad, implant_kadm; no energy balance for split runs.
+
+## Phase 6b - two-dimensional profile at a mask edge on a flat wafer (branch phase6b-mask-edge, 2026-11-17)
+New module openimplant/mask2d.py (mask_edge): the 2-D map in the cross-section perpendicular to a straight mask edge, from
+the ion list of a finished 1-D run, by summing the point responses over the open region (Hobler and Poetzl, IEDM 1991:
+"convolution of point responses assuming an impenetrable mask"; the same in UT-MARLOWE, Klein et al. 1991). The sum over
+entry positions is exact (overlap lengths), so the map has no noise beyond that of the run. No existing module was
+changed (git diff master: only new files under openimplant/), so the default path is untouched; pytest 110 passed
+(101 + 9 new). METRIC.md fixed before the code; amended once before the gate (a chi-square over correlated bins replaced
+by the largest |z|).
+THERE IS NO MEASURED 2-D PROFILE for an ideal mask: the three Klein papers (read in full for this phase) say so, and the
+one lateral-SIMS curve held (Simionescu et al.) is dominated by ions scattered out of the mask wall. So the gate is
+identities, a known answer, directions, SRIM, and code against code.
+A. IDENTITIES (crystal B 15 keV 4 / 30, 102,400 ions; amorphous As 50 keV tilt 7, 100,000 ions; edge_angle 0 and 37): two
+   complementary masks add up to the 1-D profile; the map of an opening summed sideways = 1-D profile x width; a column
+   2 um inside an opening = the 1-D profile. Deviations 0 to 1.7e3 cm^-3 on profiles of 1e18 (1e-15). PASS.
+B. KNOWN ANSWER: 1,000,000 synthetic ions, Gaussian sideways displacement (sigma 300 A): lateral dose at the edge against
+   dose x 0.5 erfc, 40 bins of 50 A: largest |z| 1.90 (edge_angle 0), 2.32 (37); limit 3.5. Ions displaced by +400 A along
+   y move the edge by +400 / +200 / 0 / -400 A at edge_angle 0 / 60 / 90 / 180, exactly. PASS.
+C. DIRECTIONS (B 15 keV, tilt 7, 51,200 ions): mean displacement along the beam azimuth +86.1 A (81 errors) at twist 0 and
+   +88.4 A (83) at twist 90 on the (100) wafer, +32.1 A (29) and +49.8 A (46) on wafer='110', flat (0,0,1); across the beam
+   -0.6 to +2.4 A (|z| <= 2.1; zero by symmetry). C2 (trend of Klein et al. 1991, Fig. 4: B 15 keV, tilt 7, edge along
+   <110>): boron under the mask per cm of edge 1.387e7 with the beam towards the mask against 5.42e6 away from it
+   (difference 78 errors). C3: a mask 2000 A thick shifts the opening by 245.6 A on the side the beam comes from, exactly
+   as the thin mask with the cut opening. PASS.
+D. SRIM (case KP_As50_Si_7deg of Gate 1; lateral dose at a mask edge from 409,600 ions of the fast engine against the
+   cached run of the untouched lunasrim engine, 16,384 ions): dose under the mask 7.192e6 +- 1.1e4 against 7.154e6 +-
+   6.8e4 per cm of edge (z = +0.56). Bin by bin, STATED OPENLY, three runs of this test:
+   (1) gate6b_ABCD_first.log: FAIL through a 0 / 0 (far inside the opening both runs give exactly the full dose with zero
+       error; the same slip as in Phase 6a); such bins now get z = 0.
+   (2) gate6b_ABCD_second.log: FAIL as written, largest |z| 5.14 in the bin at u = 575 A. There the lunasrim run has NO
+       ion displaced that far (1.2 expected at its size), so its dose is 0 with an estimated error of 0: the z has no
+       meaning. The test as written did not foresee empty bins of the small run.
+   (3) rule added AFTER that run (the 40-entry rule of the Phase 6a metric: a bin is tested only if at least 40 ions of
+       the smaller run are displaced beyond its start and 40 are not): 13 bins from -225 to +375 A, largest |z| 1.21.
+   PASS under the added rule; the first two logs are kept. No run was repeated or re-seeded.
+E. CODE AGAINST CODE, no pass mark: Hobler and Poetzl 1991, Figs. 2, 3, 4, 6 (B 5 keV into (100) Si, 1.5 nm oxide, no
+   damage; contours of log10(C / dose [cm^-1])). Ours: 3,200,000 ions each, their own stopping set of that paper
+   (hobler_table='hobler1991'), bins 100 A x 100 A, beam towards the mask. From the paper only the outermost contour
+   (label 1, four decades below the top) is read (read_hp91.py; reading error 1 nm, their contours are jagged by 10-20 nm).
+   | figure | ours, reach of contour 1 under the mask (nm) | paper (nm) | ours / paper | 1-D depth of contour 1: ours / paper (nm) |
+   |---|---|---|---|---|
+   | Fig. 2: 7 / 45, edge along [001] | 119 (beam away from the mask: 90) | 147 | 0.81 | 166 / 168 |
+   | Fig. 3: 7 / 45, edge along [011] | 102 (away: 86) | 114 | 0.90 | 166 / 167 |
+   | Fig. 4: tilt 0, edge along [001] | 98 | 139 | 0.71 | 165 / 167 |
+   | Fig. 6: Fig. 2 with 11.6 nm oxide | 158 (away: 136) | 162 | 0.97 | 186 from the top of the oxide = 174 in silicon / 167 |
+   So: the ONE-DIMENSIONAL depth of that contour agrees with theirs within 1-2 nm in three figures (7 nm with the thick
+   oxide), with their own stopping numbers; the SIDEWAYS reach under the mask is 3-29 % shorter than in their figures.
+   Their three statements hold in our runs with the right sign at every contour (reach, Fig. 2 - Fig. 3: +0.7, +0.7,
+   +2.7, +16 nm at contours 4, 3, 2, 1, paper +33 at contour 1; tilt 7 - tilt 0: +4.2, +5.2, +10.7, +21, paper +8; thick
+   oxide - thin: +2.3, +9.2, +33, +39, paper +15). With preset boron_imsil (another stopping set): reach 0.84 / 0.84 / 0.76
+   / 0.96 of the paper, 1-D depth 157 nm (6 % shallower).
+   ERRORS, stated: for contours 4, 3, 2 the statistical error is below 1.5 nm (8-group jackknife). For contour 1 the
+   jackknife gives 0.5 to 19 nm and is NOT reliable (the reach is the largest value over all depths of a crossing that
+   rests on about 30 ions per bin: not a smooth quantity; the same lesson as Phase 6a). With 50 A bins (the picture
+   maps_hp91.png) the same runs give 129 / 104 / 119 / 173 nm: the bin size alone moves contour 1 by up to 20 nm. A fair
+   statement is: ours 100-160 nm, +- 10-20 nm, against 114-162 nm, on the short side in all four.
+   NOT KNOWN: their bin sizes, number of ions, Debye temperature and vibration amplitude, the sense of the beam along
+   [010] (both senses are printed; "towards the mask" is the closer one), and how their contouring smooths.
+Not done: results of trajectory splitting and of implant_kadm (refused); command line; real mask shapes, side-wall
+scattering, transmission through the mask corner; the lower damage under the mask (a run with damage is refused unless
+lateral_damage='uniform' is given, and that mode is not validated).

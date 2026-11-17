@@ -48,8 +48,13 @@ def read(img, name, box):
     cols = np.nonzero(reg.any(axis=0))[0]
     xm = xe + 12 + int(cols.max()); ym = ys + 120 + int(np.nonzero(reg[:, cols.max()])[0].mean())
     nm = 100.0 * (xm - xe) / (bl - 1)
+    # the same contour far from the edge (the 1-D profile): lowest dark row, median over columns 100-300 px from the left of the frame
+    xl = int(np.nonzero(d[yf - 4:min(h, yf + 5)].any(axis=0))[0].min())
+    fl = d[ys + 20:yb - 90, xl + 100:xl + 300]
+    yflat = ys + 20 + float(np.median([np.nonzero(fl[:, c])[0].max() for c in range(fl.shape[1]) if fl[:, c].any()]))
     return dict(surface_y=int(ys), edge_x=int(xe), bar=(int(bs), int(yb), int(bl)), tip=(int(xm), int(ym)),
-                px_per_100nm=int(bl - 1), reach_nm=round(float(nm), 1), tip_depth_nm=round(100.0 * (ym - ys) / (bl - 1), 1))
+                px_per_100nm=int(bl - 1), reach_nm=round(float(nm), 1), tip_depth_nm=round(100.0 * (ym - ys) / (bl - 1), 1),
+                flat_depth_nm=round(100.0 * (yflat - ys) / (bl - 1), 1))
 
 if __name__ == '__main__':
     page = pdfium.PdfDocument(PDF)[2].render(scale=SC).to_pil()
@@ -61,6 +66,6 @@ if __name__ == '__main__':
         dr.line([(r['tip'][0], 0), (r['tip'][0], c.size[1])], fill=(0, 0, 255))
         dr.line([(r['bar'][0], r['bar'][1] + 6), (r['bar'][0] + r['bar'][2], r['bar'][1] + 6)], fill=(255, 0, 255), width=3)
         sheet.paste(c, ((i % 2) * 880, (i // 2) * 645))
-        print('%s: outermost contour reaches %.1f nm under the mask (at a depth of %.0f nm); %d px per 100 nm' % (name, r['reach_nm'], r['tip_depth_nm'], r['px_per_100nm']))
+        print('%s: outermost contour reaches %.1f nm under the mask (at a depth of %.0f nm); far from the edge it lies at a depth of %.0f nm; %d px per 100 nm' % (name, r['reach_nm'], r['tip_depth_nm'], r['flat_depth_nm'], r['px_per_100nm']))
     json.dump(out, open(os.path.join(here, 'hp91_reach.json'), 'w', newline='\n'), indent=1)
     sheet.save(os.path.join(here, 'hp91_panels.png'))

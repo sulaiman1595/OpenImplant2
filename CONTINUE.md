@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-17 (git commit dates are the reference), after Phase 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-17 (git commit dates are the reference), after Phase 6b; before that Phase 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -217,8 +217,14 @@ PASS; GAIN (corrected in an addition; the first "3-30x" is withdrawn): costs 2-3
 positions tested. Not done: command line, tcad, kadm; Schmidt's adaptive rule (FZR-212, read) not built. 6b and 7 need his
 scope answers first (which structure / which engine; what kind of interface): asked, build nothing of them before he answers.
 ANSWERED 2026-11-17 ("Ok do as you recommend"): Phase 6b = a mask edge on a flat wafer in 2-D (not full shapes);
-Phase 7 = a local page in his browser (fill in the implant, run, see the profile). 6b IN WORK on branch phase6b-mask-edge
-(validation/phase6b/METRIC.md; new module openimplant/mask2d.py, post-processing of the ion list, no kernel change).
+Phase 7 = a local page in his browser (fill in the implant, run, see the profile). 6b DONE (branch phase6b-mask-edge;
+validation/phase6b/METRIC.md): new module openimplant/mask2d.py, mask_edge(...) = 2-D map at a mask edge from the ion list
+of a finished run (sum of point responses, ideal mask; Hobler and Poetzl 1991), no existing module changed, pytest 110.
+Gate: identities exact, known answer, directions PASS; SRIM cross-check PASS only under a 40-ion rule added after a formal
+FAIL on an empty bin (three logs kept, VALIDATION.md). Code against code (Hobler-Poetzl Figs. 2, 3, 4, 6, B 5 keV): 1-D
+depth of the outermost contour within 1-2 nm, sideways reach 3-29 % shorter than theirs, their three trends reproduced.
+No measured 2-D profile exists for an ideal mask. Not done: full shapes (trenches), real masks, 2-D damage, command line.
+Phase 7 (local browser page) is NEXT: openimplant/webui.py, `python -m openimplant ui`.
 EARLIER: the user said "stop here" (2026-11-16, after Phase 5bj); that stop was lifted for Phase 5bk only. In a new session: do not start
 work on your own; ask him what he wants. Nothing is waiting on him (see above); earlier text: decision 3
 (amorphisation criterion), BF2 model B.

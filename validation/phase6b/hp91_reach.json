@@ -1,0 +1,70 @@
+{
+ "fig2": {
+  "surface_y": 100,
+  "edge_x": 442,
+  "bar": [
+   55,
+   595,
+   216
+  ],
+  "tip": [
+   759,
+   422
+  ],
+  "px_per_100nm": 215,
+  "reach_nm": 147.4,
+  "tip_depth_nm": 149.8,
+  "flat_depth_nm": 167.9
+ },
+ "fig3": {
+  "surface_y": 100,
+  "edge_x": 445,
+  "bar": [
+   58,
+   595,
+   217
+  ],
+  "tip": [
+   692,
+   424
+  ],
+  "px_per_100nm": 216,
+  "reach_nm": 114.4,
+  "tip_depth_nm": 150.0,
+  "flat_depth_nm": 166.7
+ },
+ "fig4": {
+  "surface_y": 94,
+  "edge_x": 439,
+  "bar": [
+   52,
+   588,
+   217
+  ],
+  "tip": [
+   739,
+   387
+  ],
+  "px_per_100nm": 216,
+  "reach_nm": 138.9,
+  "tip_depth_nm": 135.6,
+  "flat_depth_nm": 167.1
+ },
+ "fig6": {
+  "surface_y": 118,
+  "edge_x": 439,
+  "bar": [
+   54,
+   587,
+   216
+  ],
+  "tip": [
+   788,
+   471
+  ],
+  "px_per_100nm": 215,
+  "reach_nm": 162.3,
+  "tip_depth_nm": 164.2,
+  "flat_depth_nm": 167.4
+ }
+}

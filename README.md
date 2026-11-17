@@ -126,6 +126,28 @@ times. The setting tested (a choice of this project, not from the paper): depths
 the ions of a short trial run lie deeper, 10 copies. Python only (no command line yet). Checked with the default dose
 model, B and As; only run, not validated, together with interstitial mode, tian1997, cascades, prior_damage, BF2.
 
+### Two-dimensional profile at a mask edge (Phase 6b)
+```python
+import numpy as np
+from openimplant import crystal, mask2d
+r = crystal.implant_si('B', 15, 1e13, tilt=7, twist=0, n_ions=409600, depth=5000, oxide=10, preset='boron_imsil', damage=False)
+m = mask2d.mask_edge(r, opening=(-np.inf, 0),        # open for u <= 0, mask over u > 0 (A); a window: opening=(-1000, 1000)
+                     edge_angle=0,                   # angle between the mask edge and the primary flat (deg)
+                     mask_thickness=0,               # A; with a thickness also give tilt= and twist= (shadow of the beam)
+                     lateral_edges=np.arange(-3000, 3001, 100.), depth_edges=np.arange(0, 5011, 100.))
+m.conc, m.err          # atoms/cm^3 and its error, [lateral bin, depth bin]; m.u, m.x: bin centres (A)
+m.lateral_dose         # atoms/cm^2 against u (the map summed over depth)
+m.reach(1e16, edge=0)  # how far under the mask the concentration is still 1e16 cm^-3 (A), with an error
+```
+The map is built from the ions of a normal run: every ion is placed at every entry point of the open region (Hobler and
+Poetzl 1991). u is the sideways axis perpendicular to the mask edge; a beam with twist = edge_angle is tilted towards +u.
+On the (100) wafer edge_angle 0 is an edge along <110> and 45 an edge along <100>. LIMITS: the mask is ideal (every ion
+that meets it is removed: no scattering out of its wall, no ion through its corner), its walls are vertical; a run with
+damage build-up is refused unless `lateral_damage='uniform'` is given (the damage is then taken as if the mask were not
+there, which is wrong near the edge); results of trajectory splitting are not accepted. Checked: exact identities with
+the 1-D profile, SRIM for amorphous targets, and four published simulated maps (VALIDATION.md, Phase 6b: the sideways
+reach comes out 3-29 % shorter than in those figures). There is no measured 2-D profile to check against.
+
 ## Recommended settings for (100) silicon, and their known limits (2026-11-16)
 State at the close of the validation phase (2026-11-16, Phases 5a-5bb; one page: SCORECARD.md; every number: VALIDATION.md):
 - USABLE with the limits listed below: amorphous targets (the SRIM-2013 physics); boron with `boron_imsil` at 15-150 keV on
