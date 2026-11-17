@@ -4192,8 +4192,10 @@ slab, tallied into a new array only when a switch is on.
 | determinism (12,800 ions; 1, 4, 16 threads) | PASS: depths, weights, parents, damage, the depths chosen in every dose step, the path-length profile identical |
 A number that was no criterion stood out and was followed up (addition.py; addition.log, addition64.log): the TOTAL path
 length, adaptive against unsplit, was -0.084 % with t = -3.31 over the 8 seeds of the gate. 16 more seeds gave the same
-sign (-0.066 %, t = -1.69), 40 more gave nothing (+0.006 %, t = +0.26); all 64 seeds: -0.023 %, t = -1.24; generated
-defects +0.011 %, t = +0.72; mean depth -0.022 %, t = -0.72. So: chance; no difference shown at the 0.03 % level. The
+sign (-0.066 %, t = -1.69). The number of seeds was then fixed at 64 BEFORE the last 40 were run; those 40 gave nothing
+(+0.006 %, t = +0.26). All 64 seeds (mean +- its error): total path length -0.023 +- 0.019 %; generated defects
++0.011 +- 0.016 %; mean depth -0.022 +- 0.030 %. So: no difference is shown; one of up to about 0.06 % in the path
+length (two errors) cannot be excluded by these runs. The
 code was read for a cause before the last 40 seeds were in (random streams do not overlap; the restart carries the
 flags of the last step); none was found, and none is needed.
 GAIN (no pass mark; one run of each kind on this PC, the three kinds made one after the other; "gain" = how much less
@@ -4206,8 +4208,22 @@ computer time for the same error of a level depth; fixed = Phase 6a's three hand
 Reading: the adaptive rule costs 4 to 8 times the time of an unsplit run at N = 10 (11 engine calls per dose step, and it
 splits already in the second slab, as eq. 2 says when read as printed). Against an unsplit run it gains by a factor of
 about 1 to 4 at most levels, with single values from 0.1 to 12 (the errors of these errors are large: 8 subsets). Against
-depths chosen by hand with knowledge of the profile it is mostly NOT better (below 1 at 9 of 16 levels). What it offers is
+depths chosen by hand with knowledge of the profile it is mostly NOT better (below 1 at 10 of 16 levels, counted from the
+unrounded values; median 0.8; against unsplit: below 1 at 4 of 16, median 1.7). What it offers is
 that no depths have to be chosen: one number, N. The factors 5-10 that the Crystal-TRIM manual names for its own
 procedure are not reached here; that procedure tests every cell and is not what was built.
 Not done / not known: other values of N (only 10 was run); the rule per cell as published; whether the full paper (ref. 8
 of the article, Comp. Mat. Sci., not held) differs from the report; the command line, the page, tcad, kadm (Python only).
+AFTER REVIEW (Phase 9a, same day):
+a. NOT built as METRIC.md says, two points: (1) METRIC: "N >= 1". The code also takes N = 0 (nothing is split, only the
+   path-length tally is switched on; needed for the comparison runs) and refuses N above 30. (2) Criterion f: METRIC:
+   "an unsplit run of the same size, errors from 8 subsets". Done with the 8 pairs of runs of the damage test (51,200
+   ions, case 1 only), the 8 seeds standing for the 8 subsets, because the tally is a total per run.
+b. The sentence "the differing lines of the cascades and kadm logs are run times" rested on reading part of the lines.
+   Checked: with every run time and the seconds column of the kadm table removed from both files, 0 differing lines
+   (cascades: 14 lines, kadm: 24 lines).
+c. The count of levels where fixed depths are better was 9 in the first text; from the unrounded values it is 10 of 16.
+d. One more case tried (not a gate): damage=False, boron 15 keV on axis through 10 A oxide, 25,600 ions, N = 6: runs;
+   mean depth 1223.6 +- 3.9 A against 1220.0 +- 3.6 A unsplit; splitting in 399 of 400 dose steps.
+   NOT tried: adaptive splitting together with prior_damage, BF2, or another wafer orientation.
+e. The zips in dist/ were built before this phase and do not hold this option (it is Python only); they were not rebuilt.
