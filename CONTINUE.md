@@ -216,6 +216,9 @@ PASS; GAIN (corrected in an addition; the first "3-30x" is withdrawn): costs 2-3
 1.3-3x at the 0.1 % share, 4-17x at 1e-4, 10-37x at 3e-5: useful for the very deep tail only. pytest 101. Sideways
 positions tested. Not done: command line, tcad, kadm; Schmidt's adaptive rule (FZR-212, read) not built. 6b and 7 need his
 scope answers first (which structure / which engine; what kind of interface): asked, build nothing of them before he answers.
+ANSWERED 2026-11-17 ("Ok do as you recommend"): Phase 6b = a mask edge on a flat wafer in 2-D (not full shapes);
+Phase 7 = a local page in his browser (fill in the implant, run, see the profile). 6b IN WORK on branch phase6b-mask-edge
+(validation/phase6b/METRIC.md; new module openimplant/mask2d.py, post-processing of the ion list, no kernel change).
 EARLIER: the user said "stop here" (2026-11-16, after Phase 5bj); that stop was lifted for Phase 5bk only. In a new session: do not start
 work on your own; ask him what he wants. Nothing is waiting on him (see above); earlier text: decision 3
 (amorphisation criterion), BF2 model B.
