@@ -613,3 +613,8 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   0.05 N were all reported). RBS Figs. 1(b), 5(b), 7(b) are not digitised; Figs. 4(b), 9(b) were read by eye at one level.
 - How the RBS background enters inside the damaged layer is not stated (only: ignore the flat tails): the boron maxima are
   between 48 and 90 % depending on that. No source held reconciles this with a boron saturation of 0.08 N (the MCIMPL number).
+
+## Phase 5bh (2026-11-16)
+- The orientation of the primary flat of (110) and (111) wafers is not taken from any source read here: `flat=` is a
+  required input. The data sets on (110) wafers (Herzog 1995; Cai's <110> figure) do not state it either, as far as read.
+- Phases 5ac and 5ah used the emulation, now shown to lose shallow ions through the wrong face: not re-run.

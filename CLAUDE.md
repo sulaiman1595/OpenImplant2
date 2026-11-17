@@ -78,7 +78,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (88 tests)
+  tests/                pytest suite (90 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -107,6 +107,7 @@ python -m openimplant run path/to/TRIM.IN --sequential                 # random 
 python -m openimplant crystal B 35 1e13 --depth 20000 --tilt 0 --twist 0 --oxide 16 --no-damage --preset boron_imsil -o out   # crystal
 python -m openimplant crystal BF2 65 2e15 --depth 4000 --tilt 1 --twist 0 --preset boron_imsil --bf2-damage bohmayr -o out_bf2   # BF2 (boron atom only)
 python -m openimplant crystal As 50 1e13 --depth 12000 --tilt 0 --twist 0 --oxide 5 --preset arsenic_weak --seed 1 2 --prior-damage out --prior-rule continue -o out2   # second implant into the wafer of an earlier run (folder out)
+python -m openimplant crystal P 25 1e13 --depth 8000 --tilt 7 --twist 0 --oxide 10 --preset phosphorus_imsil --wafer 110 --flat 0,0,1 -o out_110   # other wafer orientation (the flat must be given)
 python examples/phase2_demo.py                                          # TCAD outputs demo
 ```
 Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
@@ -114,7 +115,7 @@ Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
 
 ## Tests and gates
 ```
-python -m pytest openimplant/tests -q                    # 88 tests, about 1.5-2 min on 2 cores
+python -m pytest openimplant/tests -q                    # 90 tests, about 1.5-2 min on 2 cores
 python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
 python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
 python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
@@ -186,6 +187,7 @@ python validation/phase5bb/read_fig4.py; python validation/phase5bb/compare_cont
 python validation/phase5bd/digitise_klein91.py; python validation/phase5bd/compare_klein91.py   # Phase 5bd (boron 15 keV on axis, dose series, Klein 1991), about 15 min; the digitiser needs the PDF in refs/uploaded_2026-11-16
 bash validation/phase5be/regress.sh; python validation/phase5be/compare_cone.py   # Phase 5be (cone model of the beam divergence, opt-in), about 15 min
 python validation/phase5bg/compare_rbs.py        # Phase 5bg (damage profile against RBS, Tian 1998); then python validation/phase5bg/overlay_rbs.py
+bash validation/phase5bh/regress.sh; python validation/phase5bh/verify_wafer.py; python validation/phase5bh/diagnose.py   # Phase 5bh (wafer orientation option), about 25 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

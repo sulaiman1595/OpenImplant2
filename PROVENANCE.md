@@ -168,3 +168,5 @@ No CALIBRATION parameters exist yet.
 | amorphous layers by deposited energy (Phase 5au), opt-in | Bohmayr, dissertation TU Wien 1995, chapter 5 (after Maszara and Rozgonyi; Morehead and Crowder) | crystal.amorphous_layers(criterion='energy'); choices of this code: damage energy from the Kinchin-Pease tally, placed where the ion transfers it (no recoil transport); e_d,max at the reference energies computed here in a randomised lattice; NOT recommended (Phase 5au: worse than the default) |
 
 Phase 5be (2026-11-16): beam divergence, cone model (opt-in, divergence_model='cone'): Klein, Park, Tasch, IEEE TED 39, 1614 (1992); the default Gaussian spread remains a definition of this code's input, not taken from a source.
+
+Phase 5bh (2026-11-16): wafer orientation (opt-in, wafer= / flat=): a rotation of the same diamond lattice in the kernel; no new physics and no new parameter. The primary flat of non-(100) wafers is a required user input (no source).

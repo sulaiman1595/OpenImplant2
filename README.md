@@ -127,6 +127,11 @@ State at the close of the validation phase (2026-11-16, Phases 5a-5bb; one page:
   that worked had about 40-160 ions per bin at that level, i.e. the level 40-160 times above dose / (ions x bin width)
   (example: 1.6 million ions and 25 A bins for 1e18 at a dose of 8e15: about 50 ions per bin).
 
+- WAFER ORIENTATION (Phase 5bh): the default is a (100) wafer. Others: `wafer='110'`, `'111'` or a normal `(h, k, l)` together with
+  `flat=(u, v, w)`, the direction parallel to the primary flat in cubic axes (required: it is not taken from any source,
+  and twist is measured from it); `--wafer 110 --flat 0,0,1` on the command line. The lattice is rotated, so oxide, dose
+  model and damage profile are those of that wafer. Checked against the default path and against beam-tilt emulations;
+  not yet compared with measurements, and the dose model on other wafers is unit-tested only. Not for implant_kadm.
 - BEAM DIVERGENCE: `divergence=` is by default the standard deviation of a Gaussian spread (degrees). If the implanter's
   half-angle divergence is known, use `divergence=half_angle, divergence_model='cone'` (Phase 5be; `--divergence-model cone`
   on the command line; available in the crystal functions and engine.simulate, not in tcad.run). Where tested (boron 15-35 keV,

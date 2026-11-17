@@ -3502,3 +3502,36 @@ lowering the criterion below 0.20 N makes every arsenic / phosphorus edge deeper
 Limits: readings by eye for five of seven curves; RBS percentages carry a background of 20-45 % (ignored, as the paper
 says); the paper's own normalisation is not stated; oxide not stated; coarse damage grid for boron (up to 140 A).
 Nothing adopted or changed; no code change.
+
+## Phase 5bh - wafer orientations other than (100) (opt-in) (2026-11-16)
+Branch phase5bh-wafer-orientation; the user said "Start". Code, tests, METRIC.md and check scripts committed before the
+regression and check runs (0e00b57); the diagnosis was fixed in an addendum and committed before it was run (e01a878, 5f83756).
+Option: `wafer=` ('110', '111' or a normal (h, k, l)) and `flat=` (direction parallel to the primary flat, cubic axes) in
+crystal.Setup / simulate_si / implant_si, `--wafer`, `--flat` on the command line. The lattice is rotated inside the kernel
+(crystal_kernel.run_crystal_ions: rot, ROT); the crystal still fills 0 <= x <= thickness along the wafer normal, so
+oxide, dose model, damage grid and back-scattering belong to the real wafer. No physics added. The flat MUST be given
+(no source read fixes it for (110) / (111) wafers: R4). implant_kadm refuses other wafers.
+Check 1, default path after the kernel change: pytest 90 passed (two new tests); determinism, gate3, gate4 identical to
+their reference logs; gate_cascades and gate_kadm identical except one timing figure each; four cached runs of earlier
+phases reproduced exactly (oxide + divergence; damage at 8e15; BF2 at 253 K; arsenic 180 keV with the preset).
+Checks 2-4 (boron 45 keV, perfect crystal, 4 seeds x 51,200 ions each way; mean and 50 / 90 / 99 % depths):
+| check | result |
+|---|---|
+| 2: (100) wafer through the rotated path against the default path (tilt 7 / twist 30 and tilt 0) | EQUIVALENT: all within 2.5 standard errors (largest 0.72 %) |
+| 3: (111) wafer, normal incidence, against the emulation of Phase 5ac | equivalent by the rule: mean -0.46 % (4.2 standard errors, inside the 0.5 % clause), the others within 0.21 % |
+| 4: (110) wafer, flat (0,0,1), tilt 7 / twist 0, against the emulation in the manner of Phase 5ah | NOT EQUIVALENT: mean -2.1 %, median -1.7 % (18 and 13 standard errors); 90 % and 99 % depths agree (0.4 %, 0.1 %) |
+By the rule fixed beforehand check 4 FAILED. Diagnosis (addendum; diagnose.py): the premise "the emulation differs only
+in the first few angstroms" was wrong. The emulated crystal ends at its (100) face; ions scattered sideways across that
+face are counted as back-scattered although that place is inside the real wafer:
+- D1, back-scattered fraction: emulation 4.93 % against 0.74 % on the (110) wafer; 0.70 % against 0.07 % on the (111) wafer.
+- D2, ions stopping deeper than d per INCIDENT ion: (110): +0.2 %, +2.6 %, +4.0 % at 1500 / 2500 / 3500 A (0.9, 1.9, 1.7
+  standard errors); (111): 0.0 %, 0.0 %, +0.7 % at 3000 / 4000 / 4500 A (under 1 standard error): holds at every depth.
+- D3: removing from the rotated-wafer sample the 3.8 % (0.65 %) of ions that rest in front of the emulated face
+  reproduces the emulation: mean +0.11 % and median -0.19 % for (110); +0.02 % and -0.02 % for (111).
+So the failure is the emulation's, not the option's: the option is merged, with the failure reported.
+CONSEQUENCE for earlier phases that used the emulation: Phase 5ah ((110) wafer, P 25 keV) and Phase 5ac ((111)) lost a few
+per cent of shallow ions and their stopped-ion statistics (mean, median, levels defined relative to the maximum) are
+biased deep by up to about 2 % at 7 deg off [110] and 0.5 % along [111] (measured here for boron 45 keV only); their
+deep edges are not affected (D2). Those phases were NOT re-run with the new option.
+Not checked: the dose model and oxide on a rotated wafer beyond a unit test (it runs, every ion is accounted for, damage
+appears); no comparison with measurements was made in this phase.

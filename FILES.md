@@ -763,4 +763,5 @@ Total files listed below: 589
 | `validation/phase5be/METRIC.md`, `regress.sh` (+ logs), `compare_cone.py` (+ log, json), `addition.py` (+ log) | Phase 5be: opt-in cone model of the beam divergence: regression of the default path; cone against the Gaussian stand-in on the Klein boron curves |
 | `validation/phase5bf/pytest.log` | Phase 5bf: command line `--seed`, `--prior-damage`, `--prior-rule`, damage.npz; test in openimplant/tests/test_phase3.py (88 passed) |
 | `validation/phase5bg/METRIC.md`, `compare_rbs.py` (+ log, json), `overlay_rbs.py`; `data/tian1998/rbs_edges_by_eye.csv` | Phase 5bg: damage profile of the dose model (and the kinetic model for boron) against RBS amorphisation edges of Tian 1998 |
+| `validation/phase5bh/METRIC.md`, `regress.sh` (+ logs), `verify_wafer.py` (+ log, json), `diagnose.py` (+ log) | Phase 5bh: opt-in wafer orientation (rotated lattice in the kernel): default-path regression, equivalence checks against the default path and the earlier emulations, diagnosis of the failed (110) check |
 | `data/klein1990/crossings.csv` | depths at which the SIMS curves of Klein 1990, Figs. 3, 4 fall through three levels |
