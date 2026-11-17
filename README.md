@@ -157,8 +157,9 @@ the page; close it to stop (a run that is still going is stopped with it).
 - A TRIM.IN file (Phase 7e): choose "a TRIM.IN file made by SRIM" under Target and pick the file. It is run as it is
   (calculation types 1, 2, 3), the same as `python -m openimplant run`. A TRIM.IN has no dose: the "dose for the
   chart" only scales the drawn curve (stopped ions per A and ion x dose x 1e8) and is not written into the run's
-  files; without it the numbers are shown and no curve. Give at least 1280 ions for errors from 20 groups; below 128
-  ions no error can be formed and the page says so.
+  files; without it the numbers are shown and no curve. Give at least 1280 ions for errors from 20 groups; with 64
+  ions or fewer no error can be formed and the page says so. If the file sets a plot window (Xmin, Xmax), the curve
+  covers only that depth range, and the page says so.
 - Not in the page (Python or command line only): `run --sequential`, trajectory splitting, the kinetic damage model.
 - Progress (Phase 7d): during a crystal run the page shows "dose step k of N" with a bar and an estimate of the time left
   (from the steps done so far, the first one left out; it is an estimate). During an amorphous run only the stage is

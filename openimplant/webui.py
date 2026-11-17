@@ -252,6 +252,19 @@ def trimin_curve(cols, dose):
             'stderr_cm3': [v * f for v in cols['range_ions_stderr']]}
 
 
+def trimin_window(path):
+    """the plot window of a TRIM.IN (the line after the one that starts with 'PlotType': type, Xmin, Xmax in A), or
+    None when it is '0 0' (= the full target) or cannot be read.  TRIM tallies its profiles inside this window only."""
+    try:
+        with open(path, errors='replace') as fh:
+            lines = fh.read().splitlines()
+        k = [i for i, q in enumerate(lines) if q.strip().startswith('PlotType')][0]
+        lo, hi = [float(v) for v in lines[k + 1].split()[1:3]]
+        return None if lo == 0 and hi == 0 else [lo, hi]
+    except (OSError, IndexError, ValueError):
+        return None
+
+
 def _kind(summ):
     return 'amorphous' if summ.get('kind') == 'amorphous' else 'trimin' if 'results' in summ and 'kind' not in summ else 'crystal'
 
@@ -418,7 +431,7 @@ class Jobs(object):
                 pass
             curve = trimin_curve(_csv(os.path.join(d, 'profiles.csv')), dose) if dose else None
             return _no_nan({'name': name, 'folder': d, 'kind': 'trimin', 'summary': summ, 'profile': curve, 'dose_cm2': dose,
-                            'groups': summ.get('batches_for_errors'), 'command': cmd})
+                            'groups': summ.get('batches_for_errors'), 'window_A': trimin_window(os.path.join(d, 'TRIM.IN')), 'command': cmd})
         cols = _csv(os.path.join(d, 'profile.csv'))         # crystal: one concentration column; amorphous: one pair per species
         return {'name': name, 'folder': d, 'summary': summ, 'profile': cols, 'command': cmd}
 
@@ -728,7 +741,7 @@ async function init() {
   for (const k of ['tilt','twist','oxide','divergence','ions','bin','steps']) $(k).value = d.defaults[k];
   $('divergence_model').value = d.defaults.divergence_model; $('seed1').value = d.defaults.seed[0]; $('seed2').value = d.defaults.seed[1];
   const A = d.amorphous_defaults; for (const k of ['tilt', 'twist', 'ions', 'bins', 'calc']) $('a_' + k).value = A[k]; $('a_seed1').value = A.seed[0]; $('a_seed2').value = A.seed[1];
-  $('where').textContent = 'Each run is kept as a folder in ' + d.runs_dir + ' (summary.json, profile.csv, and damage.csv or vacancies.csv).';
+  $('where').textContent = 'Each run is kept as a folder in ' + d.runs_dir + ' (summary.json, profile.csv, and damage.csv or vacancies.csv; for a TRIM.IN run: summary.json, profiles.csv, ions.csv).';
   await listRuns();
 }
 async function listRuns() {
@@ -868,6 +881,7 @@ function trimNumbers(d) {
   for (const k in m.results) { const q = m.results[k], u = q.unit === 'A' ? ' &Aring;' : q.unit === 'fraction' ? ' (fraction of the ions)' : q.unit === '/ion' ? ' per ion' : ' ' + esc(q.unit);
     rows.push([TRIM_NAMES[k] || esc(k), f(q.value) + (q.stderr === null ? '' : ' &plusmn; ' + Number(q.stderr).toPrecision(2)) + u]); }
   rows.push(['Dose for the chart', d.dose_cm2 ? f(d.dose_cm2) + ' per cm&sup2; (given in the page; it only scales the curve and is not in the files of the run)' : 'none given: no curve']);
+  if (d.window_A) rows.push(['Depth range of the profile', 'The file sets a plot window from ' + d.window_A[0] + ' to ' + d.window_A[1] + ' &Aring;: the curve and profiles.csv cover only this range; ions that stopped outside it are not in the curve.']);
   rows.push(['Errors', g >= 2 ? 'one standard error, from ' + g + ' groups of ions' + (g < 20 ? ' (fewer than the usual 20, because the run has fewer than 1280 ions: the errors themselves are uncertain)' : '') : '<span class="bad">none: the run is too small to form an error (fewer than 2 groups of 64 ions). Run more ions.</span>']);
   rows.push(['Files', esc(d.folder) + ' (summary.json, profiles.csv, ions.csv, and the TRIM.IN as it was given)']);
   if (m.results.transmitted && m.results.transmitted.value > 0.001) rows.push(['<span class="bad">Note</span>', '<span class="bad">' + (100 * m.results.transmitted.value).toFixed(2) + ' % of the ions left through the back of the target described in the file.</span>']);

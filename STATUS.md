@@ -935,4 +935,6 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Third choice under Target: a TRIM.IN file made by SRIM. The file goes unchanged into the run folder and the existing
   command `run` is started on it (webui.py only; no command or engine file changed). Page run = terminal run.
 - The dose asked in the page only scales the curve (range_ions x dose x 1e8 at bin centres); it is kept in page.json,
-  not in the run's files. Errors: from the run's own number of groups; none shown when the run is too small. pytest 162.
+  not in the run's files. Errors: from the run's own number of groups; none shown when the run is too small. The curve
+  counts per incident ion (checked on files where a quarter to nine tenths of the ions do not stop); a plot window set
+  in the file is reported. pytest 166.

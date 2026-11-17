@@ -259,7 +259,7 @@ in the page; unchanged.log ALL IDENTICAL, Gate 2 output identical, pytest 152. S
 THE USER 2026-11-17 (after the report of Phase 7d): "Ok". DONE: Phase 7e (branch phase7e-trimin-page; validation/phase7e/METRIC.md
 committed first): a TRIM.IN file run from the page (third choice under Target; webui.py only; the dose is asked for the chart only).
 BUILT AND TESTED (commit 'Phase 7e: a TRIM.IN file run from the page'): webui.py only (trimin_request, trimin_curve, _kind, _no_nan; third
-choice under Target); test_phase7e_page.py (10); pytest 162. Seen in a browser (alone, over an amorphous run, after a reload; the
+choice under Target; trimin_window); test_phase7e_page.py (14); pytest 166. Seen in a browser (alone, over an amorphous run, after a reload; the
 pane was only 335 pixels wide, so the agreement is also in numbers: validation/phase7e/overlay_check.log); documents written.
 Candidates left that need no decision: Schmidt's adaptive splitting rule (larger, own gate); packaging. Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last

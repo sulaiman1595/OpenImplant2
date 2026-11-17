@@ -1,0 +1,16 @@
+Phase 7e, criterion 1: files changed on branch phase7e-trimin-page against master (95fabe4), with this commit staged:
+ CLAUDE.md                                          |   5 +-
+ CONTINUE.md                                        |   9 +-
+ FILES.md                                           |   1 +
+ README.md                                          |   8 +-
+ STATUS.md                                          |   8 +
+ VALIDATION.md                                      |  47 +++++
+ openimplant/tests/test_phase7e_page.py             | 201 +++++++++++++++++++++
+ openimplant/webui.py                               | 151 ++++++++++++++--
+ validation/phase7e/METRIC.md                       |  52 ++++++
+ validation/phase7e/overlay_check.log               |   4 +
+ validation/phase7e/overlay_check.py                |  20 ++
+ .../page_trimin_over_amorphous_after_reload.png    | Bin 0 -> 71145 bytes
+ .../phase7e/page_trimin_over_amorphous_chart.jpg   | Bin 0 -> 18417 bytes
+ validation/phase7e/pytest.log                      |   4 +
+ 14 files changed, 492 insertions(+), 18 deletions(-)

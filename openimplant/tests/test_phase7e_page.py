@@ -110,6 +110,45 @@ def test_the_curve_is_the_range_profile_times_the_dose(server):
         srv2.shutdown()
 
 
+@pytest.mark.parametrize('case', ['HW', 'ArWLow', 'C02backscatonly'])
+def test_the_curve_counts_per_incident_ion(case, server):
+    """files where many ions do NOT stop (HW: a quarter scattered back, full cascades; ArWLow: the same, monolayer steps;
+    C02backscatonly: nine tenths leave through the back): the area under the curve is dose x STOPPED fraction"""
+    srv, token, url, runs = server
+    dose = 1.0e15
+    name, s = start(server, form(case, t_ions='6400', t_dose='%g' % dose))
+    assert s['state'] == 'done', s['log']
+    r = result(server, name)
+    assert r['window_A'] is None
+    fin = np.loadtxt(os.path.join(runs, name, 'ions.csv'), delimiter=',', skiprows=1)
+    stopped = float((fin[:, 4] == 0).mean())
+    assert 0.05 < stopped < 0.9, stopped
+    binw = r['profile']['depth_A'][1] - r['profile']['depth_A'][0]
+    integral = sum(r['profile']['concentration_cm3']) * binw * 1e-8
+    assert abs(integral / (dose * stopped) - 1) < 1e-4, (integral, dose * stopped)
+
+
+def test_a_plot_window_in_the_file_is_reported(server):
+    srv, token, url, runs = server
+    cases = [c for c in sorted(os.listdir(REF)) if os.path.exists(os.path.join(REF, c, 'TRIM.IN')) and webui.trimin_window(os.path.join(REF, c, 'TRIM.IN'))]
+    assert len(cases) == 2                                         # two of the 46 reference files set a window
+    assert webui.trimin_window(os.path.join(REF, 'ArSi', 'TRIM.IN')) is None and webui.trimin_window(os.path.join(REF, 'no_such')) is None
+    case = cases[0]
+    lo, hi = webui.trimin_window(os.path.join(REF, case, 'TRIM.IN'))
+    dose = 1.0e15
+    name, s = start(server, form(case, t_ions='3200', t_dose='%g' % dose))
+    assert s['state'] == 'done', s['log']
+    r = result(server, name)
+    assert r['window_A'] == [lo, hi]
+    p = r['profile']
+    binw = p['depth_A'][1] - p['depth_A'][0]
+    assert abs(p['depth_A'][0] - 0.5 * binw - lo) < 1e-6 * hi and abs(p['depth_A'][-1] + 0.5 * binw - hi) < 1e-6 * hi
+    fin = np.loadtxt(os.path.join(runs, name, 'ions.csv'), delimiter=',', skiprows=1)
+    inside = float(((fin[:, 4] == 0) & (fin[:, 0] >= lo) & (fin[:, 0] < hi)).mean())      # stopped inside the window, per incident ion
+    integral = sum(p['concentration_cm3']) * binw * 1e-8
+    assert inside > 0 and abs(integral / (dose * inside) - 1) < 2e-3, (integral, dose * inside)    # ions.csv has 6 digits: a few ions at a bin edge
+
+
 def test_no_dose_no_curve_and_few_ions_no_invented_errors(server):
     name, s = start(server, form('ArSi', t_ions='50'))
     assert s['state'] == 'done', s['log']
@@ -158,4 +197,5 @@ def test_page_words():
     assert '<option value="trimin">' in js and 'id="t_file"' in js and 'id="t_dose" placeholder' in js and 'id="t_dose" value' not in js
     assert 'a TRIM.IN run is one piece of work: there are no steps to report' in js
     assert 'it only scales the curve and is not in the files of the run' in js and "from ' + g + ' groups of ions'" in js
-    assert 'this is a run of a TRIM.IN file' in js
+    assert 'this is a run of a TRIM.IN file' in js and 'the file is probably not a TRIM.IN as SRIM writes it' in js
+    assert 'for a TRIM.IN run: summary.json, profiles.csv, ions.csv' in js and 'The file sets a plot window from' in js

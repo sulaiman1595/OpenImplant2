@@ -4054,3 +4054,25 @@ unchanged as TRIM.IN into the new run folder and starts the existing command `ru
 Not done / not looked at: --sequential in the page (it gives no errors); other columns of profiles.csv (damage, energy
 loss) are not drawn; the ion is shown by its atomic number, not its symbol; dark colours and phone width; a type 3
 file was not run from the page (types 1 and 2 were); a TRIM.IN with several layers was not run from the page.
+AFTER REVIEW (Phase 7e, same day): corrections and additions to the table above.
+a. Criterion 4 was tested too weakly: the ArSi file stops 99.97 % of its ions, so "per incident ion" and "per stopped
+   ion" could hardly be told apart. Added: HW (a quarter of the ions scattered back, full cascades), ArWLow (the same,
+   type 3 = monolayer steps), C02backscatonly (nine tenths leave through the back), 6,400 ions each: the area under the
+   curve = dose x stopped fraction to 1e-4 in all three. So the curve counts per incident ion, as the amorphous and
+   crystal runs do. (This also runs a type 3 file from the page, listed as not done above.)
+b. Found while checking: a TRIM.IN can set a plot window (Xmin, Xmax); TRIM's profiles then cover only that depth
+   range. 2 of the 46 reference files do. The reply now carries the window and the numbers card says that the curve
+   covers only this range. Tested on one of the two: first and last bin edges = the window; area under the curve =
+   dose x (fraction of the ions stopped inside the window), to 2e-3 (ions.csv has 6 digits; ions at a bin edge).
+c. Criterion 6 is NOT built as written: METRIC.md said a TRIM.IN run "is not offered for the map". It is listed in the
+   map card, marked "(TRIM.IN run)", and choosing it gives the sentence that maps are made from crystal runs only (the
+   same as for amorphous runs). Reported as: not built as written, no map can be started from it.
+d. Criterion 1 promised the list of changed files in a log: validation/phase7e/changed_files.log.
+e. README.md said "below 128 ions no error can be formed": wrong, corrected to "64 ions or fewer" (errors need two
+   groups of 64 ions; 65 ions already make two).
+f. The line of the page naming the files of a run now also names those of a TRIM.IN run; the hint for a file that is
+   not a TRIM.IN is checked in the test of the page's words (it was not seen in the browser).
+Still not looked at: the number of groups of a TRIM.IN run is shown only when it is the last run ticked (the hint under
+the chart says where to find it); no picture of a TRIM.IN run drawn alone was kept (it was seen); a file with a plot
+window was not looked at in the browser.
+pytest 166 passed (152 + 14), run on the final code (pytest.log).
