@@ -177,6 +177,9 @@ within 0.1-3.4 points; times cos 45: -7 to +10 %). Cause open (sample geometry o
 <110> boron data (Hobler, J. Appl. Phys. 77, 3697 (1995), or the NASECODE VII paper): BLOCKED on a paper.
 The wafer option's follow-ups are finished. What is left needs data, papers or the user's decisions (list in "VALIDATION
 PHASE CLOSED" below and in SCORECARD "What this adds up to"); ask him before starting anything larger.
+THE USER SAID "STOP HERE" (2026-11-16, after Phase 5bj). Nothing is running or pending. In a new session: do not start
+work on your own; ask him what he wants. Waiting on him: the Hobler 1995 paper (<110> boron data), decision 3
+(amorphisation criterion), BF2 model B.
 NEXT, in the order that makes sense: (i) DONE (Phase 5bf); (ii) Yang
 Figs. 3, 4 and Gupta Figs. 1, 2 only if a question needs them; (iii) a (111) / (110) wafer option is a larger piece: ask
 him before starting it. Keep phases short.
