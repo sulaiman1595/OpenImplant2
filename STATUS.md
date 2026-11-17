@@ -855,6 +855,7 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   1e16; the weak rule 1e23 comes closest, one level at +11.8 %); the paper's mechanism is 8-29 % too deep for Klein. The
   two sets do not overlap (Klein at most 4e22, Hobler at least 7e22). Not in the model: dose rate, implanter, wafer
   temperature. Nothing changed; a preset for "Hobler-like" implants would be a fit to one data set.
+  USER DECISION 2026-11-17: the rule stays as it is; no high-dose boron preset.
 - 5bm, arsenic on axis at high dose (Yang 1996 Fig. 7): the SIMS curves cannot be read; no comparison.
 - 5bn, BF2 layers at 5-20 keV: 1 of 3 new points fitted with the code's criterion (20 keV 1e15: -8 %). At 5e14 the
   simulated damage inside the measured layer lies at the threshold (median 0.17-0.23 N_Si at 5, 10, 35, 65 keV), so the

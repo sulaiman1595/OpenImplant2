@@ -202,10 +202,11 @@ the paper's mechanism is 8-29 % too deep for Klein: so a "high-dose boron preset
 comparison. 5bn: BF2 layers at 5-20 keV: 1 of 3 new points fitted (20 keV 1e15); at 5e14 the simulated damage lies at the
 amorphisation threshold, so the thickness depends strongly on the threshold. pytest 91 passed. Nothing adopted. NEXT: nothing recommended is left that needs no decision or
 paper; ask him (decisions: BF2 model B; amorphisation criterion; papers: MISSING.md).
-QUESTIONS PUT TO THE USER after Phase 5bk: (a) add the paper's own stopping set as an opt-in table? (b) what to do about
-the high-dose boron rule, on which the two groups of data disagree (keep the default; or a named opt-in preset).
+DECIDED BY THE USER 2026-11-17 ("Do as recommended"): (b) the high-dose boron rule STAYS AS IT IS: no new preset, default
+rho_dechannel unchanged (reason: Phase 5bl, a preset would be a fit to one data set). Do not raise it again without new data.
+STILL OPEN from the questions after Phase 5bk: (a) add the paper's own stopping set as an opt-in table? (recommendation given: no)
 EARLIER: the user said "stop here" (2026-11-16, after Phase 5bj); that stop was lifted for Phase 5bk only. In a new session: do not start
-work on your own; ask him what he wants. Waiting on him: the two questions after Phase 5bk; decision 3
+work on your own; ask him what he wants. Waiting on him: question (a) after Phase 5bk (stopping table); decision 3
 (amorphisation criterion), BF2 model B.
 NEXT, in the order that makes sense: (i) DONE (Phase 5bf); (ii) Yang
 Figs. 3, 4 and Gupta Figs. 1, 2 only if a question needs them; (iii) a (111) / (110) wafer option is a larger piece: ask
