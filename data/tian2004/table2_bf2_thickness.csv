@@ -1,0 +1,10 @@
+# S. Tian, Nucl. Instr. Meth. B 215, 403 (2004), Table 2: measured amorphous-layer thickness after BF2 implants (column "Experiments"),
+# as quoted there from [41] Tamura et al. (XTEM), [42] Walker et al. (XTEM), [43] Tian et al. 1998 (RBS); read from the text layer and
+# checked on the page image (2026-11-16). model_tian2004_nm = the column "This work" of that paper (another simulator).
+# is_new: 0 = the same condition is in data/tian1998/fig8_bf2_thickness_points.csv (Phase 5as: 35 keV 5e14 read as 40 nm, 65 keV 5e14 as 80 +- 3 nm)
+energy_keV,dose_cm2,tilt,rotation,thickness_nm,technique,ref,model_tian2004_nm,is_new
+5,5e14,4,30,7.8,XTEM,41,6.9,1
+10,5e14,4,30,9.2,XTEM,41,12.7,1
+20,1e15,0,0,30.0,XTEM,42,30.8,1
+35,5e14,0,0,40.0,RBS,43,42.0,0
+65,5e14,1,0,75.0,RBS,43,76.0,0
