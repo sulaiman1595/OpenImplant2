@@ -10,7 +10,7 @@ Checks against published numbers: mean ionisation potential in the local plasma 
 (lambda = 1): isolated atom 111.4 eV, first-order solid 123.5 eV (Ziegler, Handbook of Stopping
 Cross-Sections ..., Table 1); 0.798 electrons outside the muffin-tin and an interstitial density of
 0.119 e/A^3 as printed (Cai et al. 1999).
-usage: python validation/phase5g/silicon_density.py        -> log + data/silicon_density/*.csv
+usage: python validation/phase5g/silicon_density.py        -> log + openimplant/data/silicon_density/*.csv (until Phase 8a: data/silicon_density)
 """
 import os, sys
 import numpy as np
@@ -41,7 +41,7 @@ log('diamond silicon: a = 5.4307 A; volume per atom %.4f A^3; touching (muffin-t
     % (omega * B ** 3, r_touch * B, len(shells), shells[-1] * B))
 log('published: <I> isolated 111.4 eV, first-order solid 123.5 eV (Ziegler Table 1); 0.798 electrons outside, 0.119 e/A^3 (Cai et al.)')
 log('%-22s %-14s %10s %12s %14s %12s' % ('atom model', 'construction', '<I> atom', 'e outside', 'background', '<I> solid'))
-os.makedirs(os.path.join(root, 'data', 'silicon_density'), exist_ok=True)
+os.makedirs(os.path.join(root, 'openimplant', 'data', 'silicon_density'), exist_ok=True)
 for name, kw in (('hfs_latter', dict(xc='hfs', latter=True)), ('hfs', dict(xc='hfs', latter=False)), ('lda_vwn', dict(xc='lda'))):
     a = A.solve(n=16000, **kw); r, rho, w = a['r'], a['rho'], a['w']
     I_atom = A.mean_excitation_ev(r, rho, w, 14)
@@ -52,7 +52,7 @@ for name, kw in (('hfs_latter', dict(xc='hfs', latter=True)), ('hfs', dict(xc='h
         q = 14.0 - n_in; bg = q / (omega - 4 * np.pi * r_touch ** 3 / 3)
         lnI = (np.sum(dens_in * dv * np.log(np.sqrt(4 * np.pi * dens_in))) + q * np.log(np.sqrt(4 * np.pi * bg))) / 14.0
         log('%-22s %-14s %7.1f eV %12.3f %9.4f e/A^3 %9.1f eV' % (name, cons, I_atom, q, bg / B ** 3, np.exp(lnI) * A.HARTREE_EV))
-        f = os.path.join(root, 'data', 'silicon_density', 'si_%s_%s.csv' % (name, cons))
+        f = os.path.join(root, 'openimplant', 'data', 'silicon_density', 'si_%s_%s.csv' % (name, cons))
         g = np.linspace(0.0, r_touch, 401)[1:]
         with open(f, 'w', newline='\n') as fh:
             fh.write('# crystalline Si, %s atom, %s, muffin-tin radius %.5f A, interstitial background %.6f e/A^3 (%.4f electrons per atom); validation/phase5g/silicon_density.py\n'

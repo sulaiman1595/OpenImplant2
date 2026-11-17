@@ -1,0 +1,45 @@
+OpenImplant 2 - how to put it on a Windows PC
+==============================================
+
+You need: Windows 10 or 11 (64-bit), an internet connection for the set-up, about 1 GB of free disk space.
+You do not need to know Python.
+
+1. Get Python 3.13 (once per PC)
+   Open https://www.python.org/downloads/ and download "Python 3.13" (Windows installer, 64-bit). Run it and press
+   "Install Now". It must be version 3.13: the program was validated with it and refuses other versions.
+
+2. Unzip
+   Unzip OpenImplant2.zip to a folder of your choice, for example Documents\OpenImplant2.
+   (Not inside "Program Files": the program writes its runs into its own folder.)
+
+3. Set up (once)
+   Double-click  install_openimplant.bat  in that folder. A black window opens; it downloads four packages
+   (numpy, numba, scipy, lunasrim), which takes a few minutes, and then checks the program with two short runs
+   (another minute or two). At the end it should say:
+       RESULT: everything as on the reference PC
+   If it says that something DIFFERS, read the lines above it and keep them: the program works, but its numbers
+   on your PC may not be exactly the validated ones.
+   If Windows asks whether you really want to run the file: it is a plain text script; you can open it with
+   Notepad to read what it does.
+
+4. Use
+   Double-click  start_openimplant.bat . Your browser opens a page: fill in the implant, press Run.
+   Leave the black window open while you use the page; closing it stops the program.
+   The page runs on your PC only; nothing is sent anywhere. Your runs are kept in the folder ui_runs.
+
+To remove the program: delete the folder. Nothing else on the PC was changed (Python itself stays installed).
+
+For people who use Python already
+---------------------------------
+   pip install openimplant-2.0.0-py3-none-any.whl      (the wheel, if you were given it; Python 3.13 only)
+   openimplant ui                                       (the page; runs go to "OpenImplant runs" in your home folder)
+   openimplant crystal B 35 1e13 --depth 20000 --no-damage --preset boron_imsil -o out
+   python -m openimplant.selfcheck                      (the same check as in step 3)
+README.md has the commands and what each setting was checked against.
+
+What you should know
+--------------------
+- No licence has been chosen for this program yet: ask the person who gave it to you before passing it on.
+- It uses lunasrim (MIT licence), which contains data files of SRIM. Those are for personal, non-commercial use
+  only (terms of the SRIM authors).
+- "Same numbers as the reference PC" has been shown on one PC only. The set-up check tells you what your PC gives.

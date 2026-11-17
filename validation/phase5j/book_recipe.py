@@ -61,7 +61,7 @@ def vf_of(n_e_A3):
 cases = [('SRIM silicon VF', VF), ('channel background 0.1193 e/A^3', vf_of(0.1193)), ("Cai's 0.060 e/A^3 reading", vf_of(0.0604)),
          ('muffin-tin edge (table, last point)', None)]
 import csv
-tab = np.loadtxt(os.path.join(here, '..', '..', 'data', 'silicon_density', 'si_hfs_latter_superposition.csv'), delimiter=',', skiprows=2)
+tab = np.loadtxt(os.path.join(here, '..', '..', 'openimplant', 'data', 'silicon_density', 'si_hfs_latter_superposition.csv'), delimiter=',', skiprows=2)
 cases[-1] = ('muffin-tin edge %.3f e/A^3' % tab[-1, 1], vf_of(tab[-1, 1]))
 VF0 = VF
 log('%-38s %6s ' % ('electron gas', 'VF') + ' '.join('%8s' % ('%g keV' % k) for k in (15, 35, 80)))

@@ -1,0 +1,32 @@
+# Phase 8a.  Installs the program with pip:  pip install .   (or the wheel built by tools/make_zip.py)
+# The versions are pinned to those the program was developed and validated with (see README.md); "same numbers" is
+# only known for these.  No licence has been chosen for this code yet (README.md); lunasrim is MIT, and the SRIM data
+# files it contains are for personal, non-commercial use only.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openimplant"
+version = "2.0.0"
+description = "Ion-implantation simulator: SRIM-2013 / TRIM physics for amorphous targets, and silicon crystal with channeling and dose effects"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "numpy==2.5.3",
+    "numba==0.68.1",
+    "scipy==1.18.1",
+    "lunasrim==1.0.0",
+]
+
+[project.scripts]
+openimplant = "openimplant.__main__:entry"
+
+[tool.setuptools]
+# named one by one: the repository has many other folders.  The tests are not installed: they read the reference
+# files in third_party/, which an installed copy does not have (run them from the repository).
+packages = ["openimplant", "openimplant.kernels", "openimplant.validation"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+openimplant = ["data/silicon_density/*.csv", "data/selfcheck.json", "data/lunasrim-1.0.0.files.sha256"]

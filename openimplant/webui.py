@@ -34,6 +34,20 @@ from urllib.parse import urlparse, parse_qs
 from . import progress
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Phase 8a.  In the project folder (the repository, or the unzipped folder: both hold start_openimplant.bat next to the
+# package) everything is as before: runs in ROOT/ui_runs, started with ROOT as the working folder.  Installed with pip
+# ROOT is Python's site-packages: then (a choice of this code) the runs go to 'OpenImplant runs' in the user's home
+# folder and are started there.
+IN_PROJECT = os.path.exists(os.path.join(ROOT, 'start_openimplant.bat'))
+
+
+def default_runs_dir():
+    return os.path.join(ROOT, 'ui_runs') if IN_PROJECT else os.path.join(os.path.expanduser('~'), 'OpenImplant runs')
+
+
+def program(args):
+    """the command line that runs this program with `args` (one place, for every run the page starts)"""
+    return [sys.executable, '-m', 'openimplant'] + list(args)
 
 # form field -> (command-line flag, kind).  kinds: num (finite number), pos (number > 0), nonneg (number >= 0),
 # int (integer > 0), or a tuple of allowed words
@@ -301,6 +315,7 @@ class Jobs(object):
 
     def __init__(self, runs_dir):
         self.runs_dir = runs_dir
+        self.cwd = ROOT if IN_PROJECT else runs_dir          # working folder of the runs (Phase 8a)
         self.lock = threading.Lock()
         self.proc = None
         self.current = None
@@ -330,13 +345,13 @@ class Jobs(object):
                 with open(os.path.join(out, PAGE_FILE), 'w', newline='\n') as fh:
                     json.dump({'dose_for_the_chart_cm2': dose}, fh)
                 args = ['run', os.path.join(out, 'TRIM.IN')] + targs
-            cmd = [sys.executable, '-m', 'openimplant'] + args + ['-o', out]
+            cmd = program(args + ['-o', out])
             with open(os.path.join(out, 'command.txt'), 'w', newline='\n') as fh:
                 fh.write('python -m openimplant ' + ' '.join('"%s"' % a if ' ' in a else a for a in args + ['-o', out]) + '\n')
             log = open(os.path.join(out, 'run.log'), 'w')
             env = dict(os.environ, NO_COLOR='1', PYTHON_COLORS='0', PYTHONUNBUFFERED='1')     # plain text in run.log
             env[progress.ENV] = os.path.join(out, PROGRESS_FILE)     # Phase 7d: the run notes its dose steps / stages there
-            self.proc = subprocess.Popen(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=env)     # same console as this server: closing its window stops the run too
+            self.proc = subprocess.Popen(cmd, cwd=self.cwd, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=env)     # same console as this server: closing its window stops the run too
             log.close()
             self.current = name
             self.state[name] = 'running'
@@ -385,7 +400,7 @@ class Jobs(object):
         args = build_map_args(form, self.runs_dir)
         d = args[1]
         env = dict(os.environ, NO_COLOR='1', PYTHON_COLORS='0')
-        p = subprocess.run([sys.executable, '-m', 'openimplant'] + args, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        p = subprocess.run(program(args), cwd=self.cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                            stdin=subprocess.DEVNULL, env=env, timeout=600)
         text = p.stdout.decode('utf-8', errors='replace')
         if p.returncode != 0:                         # a refusal of the program: its own last line, as it is
@@ -519,7 +534,7 @@ def make_handler(jobs, token, port_holder):
 
 def serve(port=8765, runs_dir=None, open_browser=True, token=None):
     """start the server; returns (server, token, thread).  port 0 = any free port."""
-    runs_dir = os.path.abspath(runs_dir or os.path.join(ROOT, 'ui_runs'))
+    runs_dir = os.path.abspath(runs_dir or default_runs_dir())
     token = token or secrets.token_urlsafe(24)
     jobs = Jobs(runs_dir)
     holder = [port]

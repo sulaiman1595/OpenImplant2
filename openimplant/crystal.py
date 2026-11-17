@@ -199,7 +199,7 @@ def hobler_setup(z1, m1, z2, column_is, energy_unit, table='wittmann'):
 #                                    (validation/phase5g/random_stopping.log).
 #   Choices of this code: the density follows the ideal lattice sites (no thermal displacement, no
 #   change with damage); silicon recoils keep the SRIM stopping; midpoint integration in 0.1 A steps.
-DENSITY_TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'silicon_density',
+DENSITY_TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'silicon_density',      # inside the package since Phase 8a
                              'si_hfs_latter_superposition.csv')
 
 

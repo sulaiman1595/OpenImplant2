@@ -62,3 +62,6 @@ validation/phase5bj/runs/
 validation/phase6b/runs/
 ui_runs/
 validation/phase6b/hp91_panels.png
+dist/
+build/
+*.egg-info/

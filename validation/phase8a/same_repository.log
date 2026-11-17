@@ -1,0 +1,14 @@
+== the repository after the change against the repository before it (master ccd0c9a)
+amorphous:         same list of 3 files; all identical
+amorphous.txt:     printed text identical
+crystal:           same list of 4 files; all identical
+crystal.txt:       printed text identical
+crystal_as:        same list of 8 files; all identical
+crystal_as.txt:    printed text identical
+density_FIN.npy:   identical
+mask.txt:          printed text identical
+run:               same list of 3 files; all identical
+run.txt:           printed text identical
+A: openimplant from C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2\openimplant | Python 3.13.17, numpy 2.5.3, numba 0.68.1, scipy 1.18.1 | lunasrim from C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2\.venv\Lib\site-packages\lunasrim
+B: openimplant from C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2\openimplant | Python 3.13.17, numpy 2.5.3, numba 0.68.1, scipy 1.18.1 | lunasrim from C:\work\claude code handoff\OpenImplant2-handoff\OpenImplant2\.venv\Lib\site-packages\lunasrim
+ALL IDENTICAL

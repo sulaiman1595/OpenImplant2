@@ -366,5 +366,10 @@ def main(argv=None):
     print('written to', a.out)
 
 
+def entry():
+    """the command `openimplant` of an installed copy (pyproject.toml): the same as python -m openimplant"""
+    main()
+
+
 if __name__ == '__main__':
     main()
