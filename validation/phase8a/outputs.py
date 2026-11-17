@@ -35,7 +35,7 @@ np.save(os.path.join(out, 'density_FIN.npy'), r.FIN)
 import lunasrim                                     # noqa: E402
 import numba                                        # noqa: E402
 import scipy                                        # noqa: E402
-json.dump({'openimplant': os.path.dirname(os.path.abspath(openimplant.__file__)), 'python': sys.version.split()[0], 'numpy': np.__version__, 'numba': numba.__version__,
+json.dump({'executable': sys.executable, 'openimplant': os.path.dirname(os.path.abspath(openimplant.__file__)), 'python': sys.version.split()[0], 'numpy': np.__version__, 'numba': numba.__version__,
            'scipy': scipy.__version__, 'lunasrim': os.path.dirname(os.path.abspath(lunasrim.__file__)), 'density_table': os.path.abspath(C.DENSITY_TABLE)},
           open(os.path.join(out, 'where.json'), 'w'), indent=1)
 print(open(os.path.join(out, 'where.json')).read())

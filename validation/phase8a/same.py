@@ -54,5 +54,6 @@ for d in sorted(os.listdir(A)):
     print('%-18s %s' % (d + ':', '; '.join(res)))
 for name, f in (('A', A), ('B', B)):
     w = json.load(open(os.path.join(f, 'where.json')))
+    print('%s: Python program %s' % (name, w.get('executable', '(not recorded)')))
     print('%s: openimplant from %s | Python %s, numpy %s, numba %s, scipy %s | lunasrim from %s' % (name, w['openimplant'], w['python'], w['numpy'], w['numba'], w['scipy'], w['lunasrim']))
 print('ALL IDENTICAL' if not bad else '%d DIFFERENCES' % bad)
