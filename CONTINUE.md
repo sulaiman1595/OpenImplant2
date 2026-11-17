@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5bf (2026-11-16; the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5bg (2026-11-16; the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -155,6 +155,11 @@ Phases 5ax-5bd: about 1 % apart at most on the ten Klein boron curves (no state 
 tilt 0 and 2: adequate where tested (not tested: BF2, high-dose boron). The option is in the crystal functions,
 engine.simulate and the crystal command line (summary.json records it); tcad.Implant / tcad.run do not take it.
 Phase 5bf (DONE): command line `--seed A B`, `--prior-damage DIR --prior-rule continue|sum`, damage.npz; pytest 88.
+Phase 5bg (DONE; the user chose it: "1."): damage profile against RBS amorphisation edges (Tian 1998): presets with the code's
+criterion fit 2 of 7 edges (As, P at 5e14 off axis within 3 %); As 1e14 34 % too deep; BORON not reproducible: the dose model
+caps boron damage at N_sat = 0.08 N = 40 % of the criterion (RBS 85-90 % at 8e15); KADM over-amorphises boron. Bears on
+decision 3: the criterion cannot fix boron; the saturation number would have to change (a published MCIMPL value: his call).
+LESSON: never chain a run after a patch step in one command: the patch failed and the run started before the commit.
 NEXT, in the order that makes sense: (i) DONE (Phase 5bf); (ii) Yang
 Figs. 3, 4 and Gupta Figs. 1, 2 only if a question needs them; (iii) a (111) / (110) wafer option is a larger piece: ask
 him before starting it. Keep phases short.
@@ -179,8 +184,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5bf, pushed with its phase
-  branches (latest: `phase5bf-cli-sequence`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5bg, pushed with its phase
+  branches (latest: `phase5bg-damage-rbs`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources

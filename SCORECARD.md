@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5bd; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
+default unless it says so. Last updated 2026-11-16 (after Phase 5bg; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
 Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of the depth; a result within about 4 % of the 10 % line is not decided. No dependence on the ion number was found (bounded at about 2 %); six borderline results re-run with 16 times the ions kept their state.
 
 ## How to read the settings
@@ -147,6 +147,13 @@ Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of
 | 15 keV, all four curves | preset, and with channel stopping | no fit (15-23 % too deep at the upper levels off axis; channel stopping worse); NOT CLEAN: that panel holds at most 75 % of the stated dose | Phase 5ba |
 
 ## Amorphous layers (dose model)
+| Data | Setting | Result | Where |
+|---|---|---|---|
+| RBS damage edge (75 %), As 50 keV and P 80 keV at 5e14, 7 / 30 (Tian Figs. 2b, 4b) | presets, the code's criterion | within 3 % (default: 3-6 %) | Phase 5bg |
+| the same, P 80 keV near axis (1 / 0) | preset / default | 13 % too deep / 1 % | Phase 5bg |
+| RBS damage edge, As 50 keV 1e14 | any | 34-37 % too deep (amorphises too early in dose) | Phase 5bg |
+| RBS damage profiles, B 15 / 35 / 80 keV at 8e15 (Tian Fig. 9b: 85-90 % damaged) | any | NOT reproduced: the model's boron damage saturates at 40 % of the criterion; kinetic model: 100 %, edges 21-61 % too deep | Phase 5bg |
+
 | Data | Setting | Result | Where |
 |---|---|---|---|
 | P 140 keV, 5e15: 280 nm by RBS/C (Posselt) | default criterion | 284-304 nm | Phase 5y |

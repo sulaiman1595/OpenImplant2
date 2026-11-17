@@ -182,6 +182,10 @@ What each was checked against (run with exactly these options unless a note says
   dose use enough ions for the lowest level wanted (1.6 million for 1e18 at 8e15). Amorphous layers for BF2 come out mostly TOO THIN with the default criterion (Phase 5as: 25-49 % at 5e14,
   10-28 % at 15-35 keV; right only at 65 keV and 2e15-8e15); with `amorphous_density=1e22` (0.1 of the atom density in
   pairs, Tian's criterion) nine of eleven measured points are within 10 %. Do not rely on the default there.
+- **damage profile** (Phase 5bg; RBS of Tian 1998): `r.frenkel` on `r.depth_grid` (damage.csv on the command line). For arsenic
+  and phosphorus at 5e14 the depth of the heavily damaged zone is right within about 5 % off axis; at 1e14 arsenic it is 34 %
+  too deep. For BORON do not use it: the model's boron damage saturates at 40 % of the amorphisation criterion whatever
+  the dose, while RBS shows 85-90 % at 8e15; the kinetic model overshoots instead (fully amorphous, 21-61 % too deep).
 - **amorphous layers, optional energy criterion** (Phase 5au): `r.amorphous_layers(criterion='energy')` uses the published
   deposited-energy threshold (boron, silicon, phosphorus, arsenic; depends on wafer temperature). NOT recommended:
   against measured thicknesses it is 10-54 % too thin for arsenic and 24-29 % for phosphorus, worse than the default.

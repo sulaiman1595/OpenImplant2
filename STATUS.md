@@ -805,3 +805,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 ### Phase 5bf - command line: seed and implant sequences (branch phase5bf-cli-sequence)
 - `crystal ... --seed A B` and `--prior-damage DIR --prior-rule continue|sum`; damage.npz written by every run with damage.
 - pytest 88; the command-line sequence equals the Python calls exactly. No physics touched.
+
+### Phase 5bg - damage profile against RBS (Tian 1998; branch phase5bg-damage-rbs)
+- Verdict (presets, the code's criterion 0.20 N): 2 of 7 RBS edges fitted (As and P at 5e14 off axis, within 3 %); default 3 of 7.
+- As at 1e14: 34 % too deep (too early in dose). P near axis: preset 13 % too deep, default 1 %.
+- KNOWN ISSUE made precise: boron damage cannot exceed N_sat = 0.08 N in the dose model (40 % of the criterion) while RBS
+  shows 85-90 % at 8e15; the kinetic model over-amorphises boron (100 %, 21-61 % too deep).
+- The METRIC and script were committed after the run had started (a slip; files unchanged from before the run).

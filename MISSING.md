@@ -607,3 +607,8 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 ## Phase 5be (2026-11-16)
 - RESOLVED: the code now has the cone model of the beam divergence (opt-in). Still not known: which of the two models
   the published simulations used. "Uniform in solid angle" is this code's reading of "isotropically within a cone".
+
+## Phase 5bg (2026-11-16)
+- Tian 1998: the "amorphous concentration" used to normalise the RBS / simulated percentages is not stated (0.20, 0.10 and
+  0.05 N were all reported). RBS Figs. 1(b), 5(b), 7(b) are not digitised; Figs. 4(b), 9(b) were read by eye at one level.
+- No source held says how boron reaches 85-90 % RBS damage at 8e15 with a saturation of 0.08 N (the MCIMPL number for boron).

@@ -3453,3 +3453,37 @@ passes unchanged. No comparison with measurements was made in this phase (the se
 Guards: a run without damage removes a damage.npz left in its folder by an earlier run; --prior-damage without --prior-rule,
 with --no-damage, or on a folder without damage.npz stops with one line; summary.json of the second run names the first
 implant (ion, energy, dose). The README example pair was run once from the command line (800 ions).
+
+## Phase 5bg - the damage profile of the dose model against RBS amorphisation profiles (Tian et al. 1998) (2026-11-16)
+Branch phase5bg-damage-rbs; chosen by the user. ORDER: METRIC.md and compare_rbs.py were written before any run but, by
+a slip, committed only after the run had started (69a4433; both files unchanged from before the run; noted in the METRIC).
+Data: depth where the RBS falling edge passes 75 % (As: from the points of Phase 5c; P 80 keV and B 8e15: read by eye on
+gridded crops, +-60 to 100 A) and the height of the boron maxima. Simulation: implant_si, bare, 102,400 ions, two seeds;
+percentage = 100 x Frenkel pairs / (A N), capped; A = 0.20 is the criterion amorphous_layers() uses (THE VERDICT), 0.10 and
+0.05 are the two readings of the paper's own normalisation. Damage grid 20 A (As), 60 A (P), 50-140 A (B).
+Edge at 75 %, simulated (deviation from RBS); seed differences 0-6 A:
+| curve | RBS edge (A) | preset, A = 0.20 | default, A = 0.20 | preset, A = 0.10 | preset, A = 0.05 |
+|---|---|---|---|---|---|
+| As 50 keV 1e14, 7 / 30 | 375 +- 70 | 504 (+34 %) | 514 (+37 %) | 584 (+56 %) | 664 (+77 %) |
+| As 50 keV 5e14, 7 / 30 | 644 +- 24 | 665 (+3 %) FITTED | 666 (+3 %) FITTED | 727 (+13 %) | 795 (+24 %) |
+| P 80 keV 5e14, 7 / 30 | 1440 +- 60 | 1392 (-3 %) FITTED | 1526 (+6 %) FITTED | 1574 (+9 %) FITTED | 1727 (+20 %) |
+| P 80 keV 5e14, 1 / 0 | 1590 +- 60 | 1800 (+13 %) | 1611 (+1 %) FITTED | 2098 (+32 %) | 2397 (+51 %) |
+| B 15 keV 8e15, 1 / 0 | 480 +- 60; max about 85 % | NO LAYER, max 40 % | no layer, max 40 % | 818 (+71 %), max 80 % | 1089 (+127 %), max 100 % |
+| B 35 keV 8e15, 1 / 0 | 1380 +- 80; max about 90 % | NO LAYER, max 40 % | no layer, max 40 % | 1687 (+22 %), max 80 % | 2105 (+53 %) |
+| B 80 keV 8e15, 1 / 0 | 2600 +- 100; max about 90 % | NO LAYER, max 40 % | no layer, max 40 % | 3248 (+25 %), max 79 % | 3812 (+47 %) |
+THE VERDICT (presets, A = 0.20): 2 of 7 edges fitted. Default: 3 of 7 (it also fits P at 1 / 0). A = 0.10: 1 of 7; A = 0.05: none.
+- Arsenic and phosphorus at 5e14: the damage edge is right within 3-6 % off axis (with the criterion the code uses); near
+  the axis the phosphorus preset (weak rule, IMSIL stopping) puts it 13 % too deep, the default 1 %.
+- Arsenic at 1e14: 34 % too deep: the model amorphises too early in dose (as in Phases 5z, 5c).
+- Boron at 8e15: the model CANNOT reproduce the RBS: its damage saturates at N_sat = 4e21 pairs = 0.08 N for boron (the
+  published MCIMPL number in RECOMB_SI), i.e. 40 % of the criterion, at every energy, while the RBS shows 85-90 %. With
+  the paper's possible normalisation 0.10 N the height comes out right (80 %) but the damaged zone is 22-71 % too deep.
+- Kinetic model, boron 8e15 (8 windows): fully amorphous (100 % against 85-90 %), edges 771 / 1681 / 3143 A: 61, 22, 21 % too deep.
+What this shows: the damage PROFILE of the dose model is usable for arsenic and phosphorus well above threshold
+(edge within about 5 % off axis); it is not usable for boron (height fixed by the saturation number, extent too deep with
+any normalisation), and too early for arsenic at 1e14. For the user's decision 3: lowering the criterion below 0.20 N
+makes every arsenic / phosphorus edge worse (deeper); raising it would help As at 1e14 (Phase 5z: 0.4 N) but cannot help
+boron, whose limit is N_sat, not the criterion.
+Limits: readings by eye for five of seven curves; RBS percentages carry a background of 20-45 % (ignored, as the paper
+says); the paper's own normalisation is not stated; oxide not stated; coarse damage grid for boron (up to 140 A).
+Nothing adopted or changed; no code change.
