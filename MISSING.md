@@ -627,3 +627,15 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   1995; Tian's thesis; Hobler, Radiat. Eff. Def. Sol. 139, 21 (1996) (critical angles at low energy); Tian, J. Appl. Phys. 93,
   5893 (2003) (the Monte Carlo model behind the 2004 BF2 paper).
 - Yang 1996: the arsenic stopping rests on two private communications (Echenique; Joannopoulos): not reproducible.
+
+## Phase 5bk (2026-11-16)
+- RESOLVED: independent <110> boron data (Hobler et al. 1995, digitised: data/hobler1995). The preset fits them.
+- NEW, open: why Cai's Fig. 2 (<110>, 15-80 keV) is about a factor sqrt 2 shallower than Hobler's <110> data and than this
+  engine. Cai's paper does not state the wafer orientation of those samples; only its authors or the thesis could say.
+- NEW, open: the high-dose on-axis boron data disagree on the de-channeling rule: Hobler 1995 (20 keV, 1e15, 1e16; dose rate
+  below 0.1 uA/cm^2) wants the weak rule or the interstitial mechanism; Klein 1991 (15 keV) and Tian (1 / 0) the default.
+  No source read says which implant conditions decide this (dose rate is the obvious candidate; not stated by Klein).
+- Not stated in Hobler 1995: beam divergence; measured oxide thickness (10 A / 15 A are fitted); direction of the 1 deg
+  misalignment assumed for [211]; what happens to the vacated lattice sites.
+- The paper's own boron stopping set (q 0.12, y 0.16 eV^-0.12, f 0.6) is not in the code; adding it as an opt-in table is
+  the user's decision. (Today's IMSIL default, which the preset has, fits the same data.)

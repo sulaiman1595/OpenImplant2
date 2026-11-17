@@ -1,0 +1,59 @@
+Phase 5bk: boron 20 keV, Hobler et al. 1995, Figs. 3-7; 300 K; oxide 10 A on (110) wafers, 15 A on the (100) wafer (the authors' fitted values);
+   no beam divergence; depth k half-decades below the own maximum (50 A bins): simulated, deviation from SIMS +- honest error (8 subsets); ? = borderline
+
+=== fig3: [110] on a (110) wafer
+   1e13 | SIMS level depths (A): 1: 5418 2: 5739
+      srim, no damage    1: 3031 A -44.1 +- 0.0 % | 2: 3086 A -46.2 +- 0.0 % | share beyond 0.25 um: 0.542 (SIMS 0.561)   FAR
+      preset, no damage  1: 5485 A  +1.2 +- 0.1 % | 2: 5545 A  -3.4 +- 0.0 % | share beyond 0.25 um: 0.590 (SIMS 0.561)   FITTED
+      preset, damage     1: 5481 A  +1.2 +- 0.1 % | 2: 5538 A  -3.5 +- 0.0 % | share beyond 0.25 um: 0.582 (SIMS 0.561)   FITTED
+   1e14 | SIMS level depths (A): 1: 5292 2: 5663 3: 5861 4: 6010
+      preset, damage     1: 5397 A  +2.0 +- 0.1 % | 2: 5506 A  -2.8 +- 0.1 % | 3: too few ions | 4: too few ions | share beyond 0.25 um: 0.519 (SIMS 0.531)   UNDECIDED
+   1e15 | SIMS level depths (A): 2: 5400 3: 5687 4: 5894 5: 6046
+      preset, damage     2: 3070 A -43.1 +- 0.6 % | 3: 5283 A  -7.1 +- 0.2 % | 4: 5472 A  -7.2 +- 0.1 % | 5: 5535 A  -8.5 +- 0.1 % | share beyond 0.25 um: 0.155 (SIMS 0.369)   FAR
+
+=== fig4: [100] on a (100) wafer
+   1e13 | SIMS level depths (A): 1: 2708 2: 3162 3: 3387
+      srim, no damage    1: 2502 A  -7.6 +- 0.1 % | 2: 2619 A -17.2 +- 0.1 % | 3: 2691 A -20.6 +- 0.2 % | share beyond 0.20 um: 0.208 (SIMS 0.248)   MISSED
+      preset, no damage  1: 2776 A  +2.5 +- 0.4 % | 2: 3113 A  -1.5 +- 0.3 % | 3: 3272 A  -3.4 +- 0.2 % | share beyond 0.20 um: 0.265 (SIMS 0.248)   FITTED
+      preset, damage     1: 2741 A  +1.2 +- 0.5 % | 2: 3123 A  -1.2 +- 0.3 % | 3: 3257 A  -3.9 +- 0.2 % | share beyond 0.20 um: 0.259 (SIMS 0.248)   FITTED
+   1e14 | SIMS level depths (A): 1: 2668 2: 3210 3: 3411 4: 3558 5: 3694
+      preset, damage     1: 2504 A  -6.1 +- 0.6 % | 2: 2999 A  -6.6 +- 0.5 % | 3: 3193 A  -6.4 +- 0.2 % | 4: too few ions | 5: too few ions | share beyond 0.20 um: 0.233 (SIMS 0.264)   UNDECIDED
+   1e15 | SIMS level depths (A): 1: 2221 2: 2773 3: 3198 4: 3389 5: 3525
+      preset, damage     1: 1615 A -27.3 +- 0.2 % | 2: 2069 A -25.4 +- 0.5 % | 3: 2648 A -17.2 +- 0.3 % | 4: 3036 A -10.4 +- 0.5 %? | 5: 3208 A  -9.0 +- 0.4 % | share beyond 0.20 um: 0.049 (SIMS 0.154)   FAR
+
+=== fig5: (111) plane, (110) wafer tilted 10 deg
+   1e13 | SIMS level depths (A): 2: 3093 3: 3469
+      srim, no damage    2: 2481 A -19.8 +- 0.1 % | 3: 2646 A -23.7 +- 0.3 % | share beyond 0.20 um: 0.120 (SIMS 0.161)   MISSED
+      preset, no damage  2: 3288 A  +6.3 +- 0.3 % | 3: 3531 A  +1.8 +- 0.5 % | share beyond 0.20 um: 0.183 (SIMS 0.161)   FITTED
+      preset, damage     2: 3219 A  +4.1 +- 0.6 % | 3: 3527 A  +1.7 +- 0.3 % | share beyond 0.20 um: 0.175 (SIMS 0.161)   FITTED
+   1e14 | SIMS level depths (A): 2: 3032 3: 3417 4: 3725 5: 4155
+      preset, damage     2: 2859 A  -5.7 +- 0.8 % | 3: 3445 A  +0.8 +- 0.3 % | 4: 3627 A  -2.6 +- 0.4 % | 5: too few ions | share beyond 0.20 um: 0.133 (SIMS 0.149)   UNDECIDED
+   1e15 | SIMS level depths (A): 3: 3249 4: 3621 5: 3933
+      preset, damage     3: 2138 A -34.2 +- 0.6 % | 4: 3245 A -10.4 +- 0.5 %? | 5: 3595 A  -8.6 +- 0.3 % | share beyond 0.20 um: 0.032 (SIMS 0.084)   FAR
+
+=== fig6: [211], (110) wafer tilted 30 deg
+   1e13 | SIMS level depths (A): 2: 3559 3: 3785
+      srim, no damage    2: 2473 A -30.5 +- 0.1 % | 3: 2510 A -33.7 +- 0.1 % | share beyond 0.20 um: 0.259 (SIMS 0.275)   FAR
+      preset, no damage  2: 3621 A  +1.7 +- 0.2 % | 3: 3706 A  -2.1 +- 0.1 % | share beyond 0.20 um: 0.350 (SIMS 0.275)   FITTED
+      preset, damage     2: 3611 A  +1.5 +- 0.2 % | 3: 3708 A  -2.0 +- 0.2 % | share beyond 0.20 um: 0.339 (SIMS 0.275)   FITTED
+   1e14 | SIMS level depths (A): 2: 3400 3: 3653 4: 3819 5: 3973
+      preset, damage     2: 3498 A  +2.9 +- 0.2 % | 3: 3634 A  -0.5 +- 0.2 % | 4: too few ions | 5: too few ions | share beyond 0.20 um: 0.259 (SIMS 0.226)   UNDECIDED
+   1e15 | SIMS level depths (A): 3: 3522 4: 3731 5: 3881
+      preset, damage     3: 2830 A -19.6 +- 0.9 % | 4: 3446 A  -7.6 +- 0.3 % | 5: 3610 A  -7.0 +- 0.2 % | share beyond 0.20 um: 0.053 (SIMS 0.131)   MISSED
+
+=== fig7: [110] on a (110) wafer, 1e16
+   1e16 | SIMS level depths (A): 3: 4793 4: 5349 5: 5600
+      preset, damage     3: 1879 A -60.8 +- 0.2 % | 4: 2472 A -53.8 +- 0.9 % | 5: 5234 A  -6.5 +- 0.6 %   FAR
+
+=== sensitivity rows (no verdict)
+   fig3 1e13, preset, no damage, bare surface: 1: 5532 A  +2.1 +- 0.0 % | 2: 5583 A  -2.7 +- 0.0 % | share beyond 0.25 um: 0.754 (SIMS 0.561)   FITTED
+   fig3 1e13, preset, no damage, oxide 20 A: 1: 5196 A  -4.1 +- 0.8 % | 2: 5460 A  -4.9 +- 0.1 % | share beyond 0.25 um: 0.456 (SIMS 0.561)   FITTED
+   fig3 1e13, preset, no damage, divergence 0.5 deg (Gaussian sigma): 1: 5407 A  -0.2 +- 0.1 % | 2: 5500 A  -4.2 +- 0.1 % | share beyond 0.25 um: 0.563 (SIMS 0.561)   FITTED
+   fig6 1e13, preset, no damage, tilt 31 instead of 30 (1 deg off [211], towards larger tilt: a choice): 2: 3462 A  -2.7 +- 0.2 % | 3: 3595 A  -5.0 +- 0.2 % | share beyond 0.20 um: 0.281 (SIMS 0.275)   FITTED
+   fig3 1e15, preset, damage, the paper's damage numbers f_rec 1/8, N_sat 4e21 (explicit): 2: 3566 A -34.0 +- 0.3 % | 3: 5346 A  -6.0 +- 0.2 % | 4: 5483 A  -7.0 +- 0.1 % | 5: 5536 A  -8.4 +- 0.1 % | share beyond 0.25 um: 0.171 (SIMS 0.369)   FAR
+   fig7 1e16, preset, damage, the paper's damage numbers f_rec 1/8, N_sat 4e21 (explicit): 3: 1920 A -59.9 +- 0.1 % | 4: 2678 A -49.9 +- 2.3 % | 5: 5284 A  -5.6 +- 0.5 %   FAR
+
+=== statements of METRIC.md
+primary, [110] at 1e13, preset: +1.2 % -3.4 % -> THE EXCESS IS NOT CONFIRMED: the preset fits the independent <110> data
+control, [100] at 1e13, preset: +2.5 % -1.5 % -3.4 % -> FITTED
+dose series and other directions, preset with damage: 13 curves: fitted 4, undecided 4, missed 1, far 4

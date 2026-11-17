@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5bj and a second batch of papers (2026-11-16; the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5bk (2026-11-16; the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -188,9 +188,16 @@ saturation, and the 1995 values (1/8, 4e21) "if the dose dependence of [110] cha
 QUESTION PUT TO HIM (the six files carried a download-site tag): HE ANSWERED YES, they count as sources (2026-11-16). Also new: arsenic dose series on
 axis (Yang 1996 Fig. 7), BF2 amorphous thicknesses (Tian 2004 Table 2), and a published BF2 model with both atoms followed
 (Tian 2004: bears on his open decision "BF2 model B").
-THE USER THEN SAID YES TO THE HOBLER 1995 COMPARISON: Phase 5bk (branch phase5bk-hobler95, validation/phase5bk) is IN PROGRESS.
-EARLIER: the user said "stop here" (2026-11-16, after Phase 5bj); that stop is lifted for Phase 5bk only. In a new session: do not start
-work on your own; ask him what he wants. Waiting on him: whether to use the Hobler 1995 data now held; decision 3
+Phase 5bk (DONE, at the user's word): Hobler 1995 Figs. 3-7 digitised and run on real wafers. LOW DOSE: the preset fits the
+independent data in all four directions ([110] +1.2 / -3.4 %): the <110> excess is NOT confirmed; it is a disagreement
+with Cai's Fig. 2 only (cause unknown). 1e14: within 8.5 %. 1e15 / 1e16 on axis: NOT fitted with the default rule
+(channeled part 2.4-3 times too small); the weak rule and dechanneling='interstitial' (f_rec 1/8, N_sat 4e21) fit 16 of
+17 levels: the opposite of Klein's 15 keV series (Phase 5bd). Nothing adopted. Lessons: check every digitised curve on a
+close-up, not on a contact sheet (one curve had followed a dotted histogram; corrected openly after the result).
+QUESTIONS PUT TO THE USER after Phase 5bk: (a) add the paper's own stopping set as an opt-in table? (b) what to do about
+the high-dose boron rule, on which the two groups of data disagree (keep the default; or a named opt-in preset).
+EARLIER: the user said "stop here" (2026-11-16, after Phase 5bj); that stop was lifted for Phase 5bk only. In a new session: do not start
+work on your own; ask him what he wants. Waiting on him: the two questions after Phase 5bk; decision 3
 (amorphisation criterion), BF2 model B.
 NEXT, in the order that makes sense: (i) DONE (Phase 5bf); (ii) Yang
 Figs. 3, 4 and Gupta Figs. 1, 2 only if a question needs them; (iii) a (111) / (110) wafer option is a larger piece: ask

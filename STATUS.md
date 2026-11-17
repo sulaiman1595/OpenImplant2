@@ -836,3 +836,14 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   it is -7 to +10 %. Cause still open (sample geometry or a real <110> excess); needs independent <110> boron data.
 - Run as a (100) wafer tilted 45 deg (a real geometry): within 10 % at six of seven levels.
 - Speed of the default path after the Phase 5bh kernel change: 1-3 % slower (old and new kernel measured the same day).
+
+### Phase 5bk - boron 20 keV on real (110) and (100) wafers, Hobler et al. 1995 (branch phase5bk-hobler95)
+- Independent <110> boron data at last. Low dose: the preset fits in all four directions ([110] +1.2 / -3.4 %; [100];
+  a (111) plane; [211]: every level within 6.3 %); srim is 8-46 % too shallow. The <110> excess of Phases 5k-5bj is NOT
+  confirmed: it is a disagreement with Cai's Fig. 2 only (cause unknown; hypothesis: those samples were tilted (100) wafers).
+- 1e14: within 8.5 % at every level (819,200 ions).
+- 1e15 / 1e16 on axis: NOT fitted with the default rule (channeled part 2.4-3 times too small). The paper's mechanism
+  (dechanneling='interstitial', f_rec 1/8, N_sat 4e21) and the weak rule fit 16 of 17 levels within 10 %. This is the
+  opposite of Klein's 15 keV series (Phase 5bd): the high-dose on-axis boron data of the two groups do not agree on one
+  rule. Open; nothing changed.
+- One digitisation error found after the result and corrected openly (Fig. 4, 1e15).

@@ -190,6 +190,7 @@ python validation/phase5bg/compare_rbs.py        # Phase 5bg (damage profile aga
 bash validation/phase5bh/regress.sh; python validation/phase5bh/verify_wafer.py; python validation/phase5bh/diagnose.py; python validation/phase5bh/verify_more.py   # Phase 5bh (wafer orientation option), about 25 min
 python validation/phase5bi/rerun_wafers.py      # Phase 5bi (Phases 5ac and 5ah with the real wafer option), 16 min of runs
 python validation/phase5bj/cai_110.py           # Phase 5bj (boron along <110> on a real (110) wafer); then python validation/phase5bj/addition.py
+python validation/phase5bk/digitise_hobler95.py; python validation/phase5bk/compare_hobler95.py geometry; python validation/phase5bk/compare_hobler95.py; python validation/phase5bk/addition.py; python validation/phase5bk/plot_hobler95.py   # Phase 5bk (boron 20 keV on real (110) / (100) wafers, Hobler 1995), about 35 min; the digitiser needs the PDF in refs/uploaded_2026-11-16
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

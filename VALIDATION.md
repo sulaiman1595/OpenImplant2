@@ -3596,3 +3596,56 @@ This is a real geometry, not an emulation; it does not say which geometry the sa
 SPEED of the default path after the kernel change of Phase 5bh (bench_crystal.py, 16 threads, old and new kernel run one
 after the other on the same day): new / old = 0.993, 0.972, 0.990, 0.985, 0.967, 0.986, 0.994 over the seven cases: 1-3 %
 slower. (Both are 6-16 % below the figures of 2026-11-15 in BENCHMARKS.md: the machine, not the code.)
+
+## Phase 5bk - boron 20 keV on real (110) and (100) wafers: Hobler et al. 1995, Figs. 3-7 (2026-11-16)
+Branch phase5bk-hobler95; METRIC.md, the digitised SIMS lines (data/hobler1995), the digitiser with its seeds and overlays, the
+geometry check and the comparison script committed before any run (004d8bb). Second measurement of boron along <110>:
+real (110) wafers, the group whose stopping model the preset is. Oxide 10 A / 15 A = the authors' fitted values (not
+measured); no divergence (not stated); 300 K. Quantity: depth k half-decades below the own maximum, deviation from SIMS;
+errors from 8 subsets (all below 1 point unless given). Tolerance 10 % (the SIMS depth scale alone is +-5 %).
+LOW DOSE (1e13, no damage), every verdict level:
+| direction | preset boron_imsil | srim |
+|---|---|---|
+| [110], (110) wafer (PRIMARY) | +1.2, -3.4 %  FITTED | -44, -46 % |
+| [100], (100) wafer (CONTROL) | +2.5, -1.5, -3.4 %  FITTED | -8, -17, -21 % |
+| parallel to a (111) plane ((110) wafer tilted 10 deg) | +6.3, +1.8 %  FITTED | -20, -24 % |
+| [211] ((110) wafer tilted 30 deg) | +1.7, -2.1 %  FITTED | -31, -34 % |
+By the rule fixed beforehand: THE EXCESS IS NOT CONFIRMED: the preset fits the independent <110> data. The disagreement
+of Phases 5k / 5l / 5ab / 5ac / 5bj (+32 to +56 %) is therefore with Cai's Fig. 2 ONLY: this paper's 20 keV profile along
+[110] (edge at 5418 A) is deeper than Cai's 35 keV profile (4566 A). Why Cai's figure is shallower is NOT known (its
+depths are matched if the samples were (100) wafers tilted 45 deg, Phase 5bj; the caption says zero tilt): a hypothesis.
+Rows, no verdict, [110] at 1e13: bare surface +2.1 / -2.7 %; oxide 20 A -4.1 / -4.9 %; divergence 0.5 deg -0.2 / -4.2 %;
+[211] with tilt 31: -2.7 / -5.0 %: the edge depths do not hang on the oxide, the divergence or 1 deg of misalignment (as
+the paper says). The share of the profile behind the valley does hang on the oxide ([110]: 0.75 bare, 0.59 at 10 A,
+0.46 at 20 A; SIMS 0.56). The shape of the simulated [110] edge is steeper than measured (levels 3, 4 at 1e14: -5, -7 %;
+the authors report the same of their simulation, "not understood").
+DOSE SERIES, preset with the default damage numbers and de-channeling rule (13 curves with the 1e13 ones):
+- 1e13 (4 curves): FITTED, as without damage (within 0.7 point).
+- 1e14 (4 curves): every level with enough ions within 6.6 %; UNDECIDED as fixed (too few ions at the lowest levels).
+  ADDITION with 819,200 ions: all levels of all four curves within 8.5 %.
+- 1e15 and 1e16 (5 curves): NOT fitted: 3 FAR, 2 MISSED. The lowest levels stay within 10 % (the edge is where it should
+  be) but the upper levels are far too shallow ([110] 1e15: -43 % at level 2; 1e16: -61, -54 %; [100] 1e15: -21, -25,
+  -17 %): the channeled part of the simulated profile is 2.4 to 3 times too small (share behind the valley: [110] 0.155
+  against 0.369; [100] 0.049 against 0.134; (111) 0.032 against 0.084; [211] 0.053 against 0.131). The default rule shuts
+  the channels too strongly for these implants. The paper's own damage NUMBERS passed explicitly (f_rec 1/8, N_sat 4e21;
+  the code has 0.139, 4e21) change nothing (row: -34 % at level 2).
+ADDITIONS AFTER THE RESULT (addition.py; no verdict changes):
+- A2, the paper's damage MECHANISM as far as this code has it (dechanneling='interstitial': displaced atoms as added
+  collision partners at random positions, with f_rec 1/8 and N_sat 4e21; vacated sites 'keep' / 'remove' give the same
+  within 2 points): [110] 1e15 +1.8 to -7.4 %; [110] 1e16 +9.4 / +2.2 / -1.3 %; (111) +5.3 / -0.1 / -3.5 %; [211] +2.8 /
+  -0.9 / -2.7 %; [100] +14.8 / +5.4 / -1.4 / -3.5 % (level 1 outside 10 %). 16 of 17 levels
+  within 10 %. The channeled share is then somewhat too LARGE at 1e15 ([110] 0.485 against 0.369; [100] 0.176 against
+  0.134; [211] 0.225 against 0.131) and right at 1e16 (0.126 against 0.120).
+- A3, the weak rule (rho_dechannel = 2 N_Si): [110] 1e15 +1.3 to -7.6 %; [100] 1e15 +11.8 / +4.4 / -1.7 / -3.3 %: like A2.
+So for THESE high-dose on-axis boron implants (20 keV, dose rate below 0.1 uA/cm^2) the default rule is too strong and
+the weak rule / the interstitial mechanism fit; for Klein's 15 keV on-axis series (Phase 5bd) it was the other way round
+(default fitted 3 of 4, weak rule too deep), and Tian's 1 / 0 curves fit with the default (Phase 5p). The two groups of
+data do not agree on one rule; NOT explained (dose rate and implanter differ; not tested). Nothing adopted or changed.
+CORRECTION AFTER THE RESULT, stated openly: in Fig. 4 at 1e15 a stretch of the first reading (0.16-0.22 um) had followed
+the authors' dotted histogram instead of the SIMS line (seen on the comparison picture, confirmed on the overlay). Seed
+moved, curve re-read (first reading kept: fig4_1e15_first_reading.csv, compare_hobler95_first.log). Effect: SIMS level 1
+2221 -> 2039 A; that curve FAR -> MISSED (-27.3 -> -20.8 % at level 1); nothing else changed.
+Limits: the SIMS lines coincide with the authors' histograms over most of their length (reading of a maximum uncertain
+by about 0.03 decades there); the integral of Fig. 5 at 1e15 is 1.31 of the nominal dose (not explained; the quantity is
+relative to the own maximum); the paper's own stopping set (q 0.12, y 0.16, f 0.6) was NOT run (not in the code).
+Picture: validation/phase5bk/profiles.png.
