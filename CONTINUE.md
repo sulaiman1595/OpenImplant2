@@ -274,6 +274,11 @@ NEXT: Phase 8b, the standalone Windows program (PyInstaller or similar, in a SEP
 FIRST a short trial (does a frozen program compile the numba kernels and finish a crystal run, on a first and a second start?);
 if it does not, tell him instead of pushing on. It will contain SRIM's data files: its README must carry the non-commercial
 terms; build locally only. STILL HIS: who it is for; a licence; any publishing.
+8a is merged and pushed (master 7e69862 + this note); the zip and INSTALL.txt were handed to him in the chat (not published).
+ASKED HIM 2026-11-17 before starting 8b (it needs a download, which is his to allow): (1, recommended) a PORTABLE FOLDER = python.org's
+official 'Windows embeddable package' python-3.13.17-embed-amd64.zip + the pinned packages + the program + a start .bat: real Python,
+so 'same numbers' can be proven as in 8a and numba's compile cache works; or (2) PyInstaller (pip install pyinstaller): one .exe folder,
+but numba's cache needs the .py files on disk and may not work frozen (not tried). WAIT for his answer; do not download before it.
 Candidate left after packaging that needs no decision: Schmidt's adaptive splitting rule (larger, own gate). Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
 word (above) was to keep working, so take the next candidate of the list above that needs no decision of his, one
