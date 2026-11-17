@@ -238,6 +238,13 @@ the page (box "Keep the ion positions", card "Two-dimensional map at a mask edge
 unchanged; command = Python bit for bit; pytest 128. start_openimplant.bat was started from a command prompt (works); the
 double-click is still for him to try. Candidates left that need no decision: amorphous (TRIM.IN) runs in the page; a
 progress display; Schmidt's adaptive splitting rule; packaging. Full 2-D shapes: he chose against them for now.
+THE USER 2026-11-17 (after Phase 7b): "Let's make [sure] we update continue md as we go. Do whatever is recommended by you".
+So: update THIS FILE after every commit of a phase, not only at its end; and take the recommended candidate without asking.
+IN PROGRESS: Phase 7c (branch phase7c-amorphous-page; validation/phase7c/METRIC.md committed first): amorphous (SRIM-type)
+implants as a command `amorphous ION KEV DOSE --substrate M [--layer M,A ...]` = a thin wrapper around tcad.run (Phase 2,
+no new physics), and the same in the page (choice crystal / amorphous; both drawn in one chart). STATE: criteria written,
+nothing built yet. Saved before the change (scratch folder, may be gone): outputs of `run` and `crystal`; if gone, make
+them again from master (commit 06c5b24) for criterion 1.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
 word (above) was to keep working, so take the next candidate of the list above that needs no decision of his, one
 short phase at a time; anything that is his to decide (defaults, presets, sources, scope such as full 2-D shapes): ask.
