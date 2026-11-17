@@ -26,6 +26,15 @@ if errorlevel 1 (
   echo and then double-click install_openimplant.bat again. Nothing was changed.
   goto failed
 )
+set "RT=%SystemRoot%\System32"
+if not "%OPENIMPLANT_SYSTEM32%"=="" set "RT=%OPENIMPLANT_SYSTEM32%"
+if not exist "%RT%\msvcp140.dll" (
+  echo This PC lacks a part of Windows that the program needs: Microsoft's "Visual C++ Redistributable"
+  echo ^(the file msvcp140.dll was not found^). Get "Visual C++ Redistributable for Visual Studio 2015-2022, x64"
+  echo from Microsoft: https://aka.ms/vs/17/release/vc_redist.x64.exe , install it, and run this file again.
+  if "%OPENIMPLANT_NO_PAUSE%"=="" pause
+  exit /b 1
+)
 if not exist ".venv\Scripts\python.exe" (
   echo Making the folder .venv ...
   %PY% -m venv .venv

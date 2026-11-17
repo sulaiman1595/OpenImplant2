@@ -12,6 +12,9 @@ You do not need to know Python.
    downloaded file and press "Install Now". (Seen on 2026-11-17: 3.13.17 is offered there. Having a newer Python on
    the PC as well does no harm.)
 
+   The program also needs Microsoft's "Visual C++ Redistributable" (2015-2022, x64). Many PCs have it already;
+   if yours does not, the set-up in step 3 says so and names where to get it from Microsoft.
+
 2. Unzip
    Unzip OpenImplant2.zip to a folder of your choice, for example Documents\OpenImplant2.
    (Not inside "Program Files": the program writes its runs into its own folder.)

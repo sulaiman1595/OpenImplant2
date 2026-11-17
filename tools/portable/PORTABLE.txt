@@ -1,8 +1,10 @@
 OpenImplant 2 - portable folder (Windows, 64-bit)
 ==================================================
 
-Nothing has to be installed and no internet is needed: this folder holds its own Python and everything the
-program uses.
+No Python has to be installed and no internet is needed: this folder holds its own Python and the packages the
+program uses. ONE thing must be on the PC already: Microsoft's "Visual C++ Redistributable" (2015-2022, x64). Many
+PCs have it because other programs brought it. If yours does not, start_openimplant.bat says so and names where to
+get it from Microsoft (https://aka.ms/vs/17/release/vc_redist.x64.exe); install it once and start again.
 
 Use
 ---
@@ -48,7 +50,7 @@ What you should know
 --------------------
 - "Same numbers as the reference PC" has been shown on ONE PC only (Windows 11, Ryzen 7 7700). The check above
   tells you what your PC gives.
-- Not tried: a PC that never had Python or Microsoft's "Visual C++ Redistributable" installed; Windows 10; what
-  Windows' protection or an antivirus program says about a python.exe that came in a zip.
-  If the program does not start and names a missing file such as MSVCP140.dll, install Microsoft's
-  "Visual C++ Redistributable for Visual Studio 2015-2022 (x64)" and try again.
+- Why the Visual C++ Redistributable: the package numba names the file msvcp140.dll, which is not inside this
+  folder (found by reading the program files; the PC this was built on has it, so a start WITHOUT it was never seen).
+- Not tried: a PC that never had Python or the Visual C++ Redistributable installed; Windows 10; what Windows'
+  protection or an antivirus program says about a python.exe that came in a zip.
