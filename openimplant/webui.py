@@ -9,6 +9,10 @@ form is read from the command-line parser, and a run started here writes the sam
 in a terminal (tested: openimplant/tests/test_phase7.py).  Messages of the program (refusals, notes, warnings) are
 shown as they are.
 
+Phase 7b: a run made with the box "Keep the ion positions" (crystal --save-ions) can be turned into a map at a mask
+edge: the page starts `python -m openimplant mask-edge ...` the same way and draws its mask2d.csv.  The map form has
+no pre-filled value (validation/phase7b/METRIC.md; tests: test_phase7b_page.py).
+
 Safety: only the Python standard library; the server listens on 127.0.0.1 only; nothing is loaded from the
 internet; every request must carry the token of this server start and the right Host header (so that another web
 page open in the browser cannot start runs); the values of the form are checked and passed to the command as a
@@ -87,6 +91,8 @@ def build_args(form, runs_dir):
             args.append(flag + '=' + _number(name, v, kind))
     if form.get('no_damage'):
         args.append('--no-damage')
+    if form.get('save_ions'):
+        args.append('--save-ions')
     wafer, flat = str(form.get('wafer') or '').strip(), str(form.get('flat') or '').strip()
     if wafer:
         if wafer not in ('100', '110', '111') and not RE_VEC.match(wafer):
@@ -109,6 +115,56 @@ def build_args(form, runs_dir):
             raise FormError('earlier run: not found')
         args.append('--prior-damage=' + os.path.join(runs_dir, prior))
     return args
+
+
+RE_END = re.compile(r'^(-?inf|-?\d+(\.\d+)?([eE][-+]?\d+)?)$')        # one end of the open region: a number, -inf or inf
+MAP_CELLS = 20000                                                    # limit of the page (the picture), not of the command
+
+
+def build_map_args(form, runs_dir):
+    """checked form values -> argument list for `python -m openimplant mask-edge` (Phase 7b).  Nothing has a default here:
+    every value but the level must be given; tilt, twist and dose are not asked for (the command reads them from the run)."""
+    name = str(form.get('run') or '')
+    if not RE_RUN.match(name) or not os.path.exists(os.path.join(runs_dir, name, 'summary.json')):
+        raise FormError('run: not found')
+    ends = []
+    for key, label in (('open_from', 'open region, from'), ('open_to', 'open region, to')):
+        v = str(form.get(key) or '').strip()
+        if not RE_END.match(v):
+            raise FormError('%s: a number in A, or -inf / inf for no mask on that side' % label)
+        ends.append(v if 'inf' in v else _number(label, v, 'num'))
+    args = ['mask-edge', os.path.join(runs_dir, name), '--opening=' + ','.join(ends),
+            '--edge-angle=' + _number('edge angle', form.get('edge_angle'), 'num'),
+            '--mask-thickness=' + _number('mask thickness', form.get('mask_thickness'), 'nonneg')]
+    cells = 1
+    for flag, key, label in (('--lateral', 'lat', 'lateral'), ('--depth', 'dep', 'depth')):
+        lo, hi = _number(label + ' from', form.get(key + '_from'), 'num'), _number(label + ' to', form.get(key + '_to'), 'num')
+        step = _number(label + ' bin width', form.get(key + '_bin'), 'pos')
+        if not float(hi) > float(lo):
+            raise FormError('%s: "to" must be larger than "from"' % label)
+        cells *= (float(hi) - float(lo)) / float(step)
+        args.append('%s=%s,%s,%s' % (flag, lo, hi, step))
+    if cells > MAP_CELLS:
+        raise FormError('the map would have %d cells; the page draws at most %d (use wider bins; the command line takes more)' % (cells, MAP_CELLS))
+    ld = form.get('lateral_damage')
+    if ld not in (None, ''):
+        if ld != 'uniform':
+            raise FormError('lateral damage: not given, or uniform')
+        args.append('--lateral-damage=uniform')
+    lv = form.get('level')
+    if lv is not None and str(lv).strip() != '':
+        args.append('--level=' + _number('level', lv, 'pos'))
+    return args
+
+
+def _csv(path):
+    with open(path) as fh:
+        head = fh.readline().strip().split(',')
+        cols = {k: [] for k in head}
+        for line in fh:
+            for k, v in zip(head, line.strip().split(',')):
+                cols[k].append(float(v))
+    return cols
 
 
 def cli_defaults():
@@ -190,6 +246,22 @@ class Jobs(object):
                 return True
             return False
 
+    def map(self, form):
+        """the mask-edge command on a finished run, as a separate process (it takes seconds); -> what the page draws"""
+        args = build_map_args(form, self.runs_dir)
+        d = args[1]
+        env = dict(os.environ, NO_COLOR='1', PYTHON_COLORS='0')
+        p = subprocess.run([sys.executable, '-m', 'openimplant'] + args, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           stdin=subprocess.DEVNULL, env=env, timeout=600)
+        text = p.stdout.decode('utf-8', errors='replace')
+        if p.returncode != 0:                         # a refusal of the program: its own last line, as it is
+            lines = [q for q in text.splitlines() if q.strip()]
+            raise FormError(lines[-1] if lines else 'the program stopped without a message')
+        with open(os.path.join(d, 'mask2d.json')) as fh:
+            js = json.load(fh)
+        return {'info': js, 'map': _csv(os.path.join(d, 'mask2d.csv')), 'lateral': _csv(os.path.join(d, 'mask2d_lateral.csv')), 'printed': text,
+                'command': 'python -m openimplant ' + ' '.join('"%s"' % a if ' ' in a else a for a in args)}
+
     def runs(self):
         with self.lock:
             self._refresh()
@@ -198,7 +270,7 @@ class Jobs(object):
                 for name in sorted(os.listdir(self.runs_dir), reverse=True):
                     d = os.path.join(self.runs_dir, name)
                     if RE_RUN.match(name) and os.path.exists(os.path.join(d, 'summary.json')) and self.state.get(name, 'done') == 'done':
-                        out.append({'name': name, 'has_damage': os.path.exists(os.path.join(d, 'damage.npz'))})
+                        out.append({'name': name, 'has_damage': os.path.exists(os.path.join(d, 'damage.npz')), 'has_ions': os.path.exists(os.path.join(d, 'ions.npz'))})
             return out
 
     def result(self, name):
@@ -288,6 +360,8 @@ def make_handler(jobs, token, port_holder):
                 form = json.loads(self.rfile.read(n).decode('utf-8') or '{}')
                 if self.path == '/api/run':
                     return self._send(200, {'name': jobs.start(form)})
+                if self.path == '/api/map':
+                    return self._send(200, jobs.map(form))
                 if self.path == '/api/cancel':
                     return self._send(200, {'cancelled': jobs.cancel()})
             except FormError as e:
@@ -427,6 +501,7 @@ svg text { fill:var(--ink); font:12px system-ui, sans-serif; } .note { font-size
 <div id="bf2box" style="display:none"><label><b>BF2: source of the damage numbers</b></label><select id="bf2_damage"><option value="">not given</option><option value="bohmayr">bohmayr</option></select>
 <div class="hint">Only the boron atom of the molecule is followed; there is no fluorine profile.</div></div>
 <label style="margin-top:10px"><input type="checkbox" id="no_damage"> <b>No damage build-up</b> (perfect crystal for every ion; for low doses)</label>
+<label><input type="checkbox" id="save_ions"> <b>Keep the ion positions</b> (needed for the map at a mask edge; one more file, ions.npz)</label>
 <div class="row"><div><label><b>Number of simulated ions</b></label><input id="ions"></div><div><label><b>Bin width of the profile</b> (&Aring;)</label><input id="bin"></div></div>
 <details><summary>More options</summary>
 <div class="row"><div><label>Wafer orientation</label><select id="wafer"><option value="">(100), the default</option><option>110</option><option>111</option></select></div>
@@ -449,6 +524,25 @@ svg text { fill:var(--ink); font:12px system-ui, sans-serif; } .note { font-size
 <div><div class="card"><h2>Depth profile</h2><div id="chart"><div class="hint">No run shown yet.</div></div>
 <div class="hint">Concentration against depth, logarithmic scale. Vertical bars: statistical error (one standard error, from 20 groups of ions). Shaded: amorphous layer(s) of the last run shown.</div></div>
 <div class="card" id="numbers" style="display:none"><h2>Numbers of this run</h2><div id="tbl"></div><div id="notes"></div><div class="hint" id="cmd"></div></div>
+<div class="card"><h2>Two-dimensional map at a mask edge</h2>
+<div class="hint">Made from a finished run that kept its ion positions: the wafer is flat, a mask with a straight edge covers part of it, and the picture shows the dopant in the cross-section across that edge. Tilt, twist and dose are those of the run. Nothing is pre-filled: every value but the last is needed.</div>
+<label><b>Run</b></label><select id="map_run"><option value="">choose a finished run</option></select>
+<div id="map_none" class="hint"></div>
+<div id="map_form" style="display:none">
+<div class="row"><div><label><b>Open region (not covered by the mask), from</b> (&Aring;)</label><input id="m_open_from" placeholder="a number, or -inf for no mask on this side"></div>
+<div><label><b>Open region, to</b> (&Aring;)</label><input id="m_open_to" placeholder="a number, or inf for no mask on this side"></div></div>
+<div class="row"><div><label><b>Angle between the mask edge and the wafer flat</b> (degrees)</label><input id="m_edge_angle"></div>
+<div><label><b>Mask thickness</b> (&Aring;; 0 = no shadow)</label><input id="m_mask_thickness"></div></div>
+<div class="hint">(100) wafer: 0 = edge along &lt;110&gt;, 45 = along &lt;100&gt;. A beam whose twist equals this angle is tilted towards larger lateral positions.</div>
+<div class="row"><div><label><b>Picture: lateral position from</b> (&Aring;)</label><input id="m_lat_from"></div><div><label><b>Picture: lateral position to</b> (&Aring;)</label><input id="m_lat_to"></div></div>
+<div class="row"><div><label><b>Lateral bin width</b> (&Aring;)</label><input id="m_lat_bin"></div><div><label><b>Depth bin width</b> (&Aring;)</label><input id="m_dep_bin"></div></div>
+<div class="row"><div><label><b>Picture: depth from</b> (&Aring;)</label><input id="m_dep_from"></div><div><label><b>Picture: depth to</b> (&Aring;)</label><input id="m_dep_to"></div></div>
+<div class="row"><div><label>For a run with damage build-up</label><select id="m_lateral_damage"><option value="">not given (such a run is refused)</option><option value="uniform">uniform: its damage profile is taken to hold everywhere</option></select></div>
+<div><label>Concentration whose reach under the mask is reported (cm&#8315;&sup3;, optional)</label><input id="m_level"></div></div>
+<div style="margin-top:12px"><button id="map_go">Draw the map</button></div>
+</div>
+<div id="map_msg" class="hint" style="white-space:pre-wrap"></div>
+<div id="map"></div><div class="hint" id="map_hint" style="display:none">Colour = concentration on a logarithmic scale. Single dark cells far from the rest are single simulated ions, not a result. Lower picture: the dopant per cm&sup2; at each lateral position.</div><div id="map_tbl"></div><div id="map_notes"></div><div class="hint" id="map_cmd"></div></div>
 <div class="card"><h2>What the program printed</h2><pre id="log">(nothing yet)</pre></div></div>
 </main>
 <script>
@@ -482,9 +576,87 @@ async function listRuns() {
     if (run.has_damage) { const o = document.createElement('option'); o.textContent = run.name; sel.appendChild(o); }
   }
   sel.value = keep;
+  mapRuns = r.runs; const ms = $('map_run'), mk = ms.value; ms.innerHTML = '<option value="">choose a finished run</option>';
+  for (const run of r.runs) { const o = document.createElement('option'); o.value = run.name; o.textContent = run.name + (run.has_ions ? '' : '  (no ion positions kept)'); ms.appendChild(o); }
+  ms.value = mk; mapPick();
+}
+let mapRuns = [];
+function mapPick() {
+  const name = $('map_run').value, r = mapRuns.find(q => q.name === name);
+  $('map_form').style.display = r && r.has_ions ? '' : 'none';
+  $('map_none').textContent = name && !(r && r.has_ions) ? 'This run did not keep its ion positions, so no map can be made from it. Run the implant again with the box "Keep the ion positions" ticked.' : '';
+}
+$('map_run').onchange = mapPick;
+const MAPF = ['open_from', 'open_to', 'edge_angle', 'mask_thickness', 'lat_from', 'lat_to', 'lat_bin', 'dep_from', 'dep_to', 'dep_bin', 'lateral_damage', 'level'];
+$('map_go').onclick = async () => {
+  const form = {run: $('map_run').value}; for (const k of MAPF) form[k] = $('m_' + k).value;
+  $('map_msg').textContent = 'Working ...'; $('map_msg').className = 'hint'; $('map_go').disabled = true;
+  try { const r = await api('/api/map', form); $('map_msg').textContent = ''; drawMap(r); }
+  catch (e) { $('map_msg').textContent = e.message; $('map_msg').className = 'bad'; }
+  $('map_go').disabled = false;
+};
+const VIR = ['#440154', '#3b528b', '#21918c', '#5ec962', '#fde725'];
+function vir(t) {
+  t = Math.max(0, Math.min(1, t)) * 4; const i = Math.min(3, Math.floor(t)), f = t - i; let s = '#';
+  for (let k = 1; k < 7; k += 2) { const v = Math.round(parseInt(VIR[i].substr(k, 2), 16) * (1 - f) + parseInt(VIR[i + 1].substr(k, 2), 16) * f); s += (v < 16 ? '0' : '') + v.toString(16); }
+  return s;
+}
+function ticks(a, b) { const st = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].find(v => (b - a) / v <= 10) || 5000; const out = []; for (let v = Math.ceil(a / st - 1e-9) * st; v <= b + 1e-9; v += st) out.push(Math.round(v * 1000) / 1000); return out; }
+function drawMap(r) {
+  const I = r.info, M = r.map, D = r.lateral, lat = I.lateral.split(',').map(Number), dep = I.depth.split(',').map(Number);
+  const W = 900, H = 480, L = 70, R = 16, T = 40, B = 92, u0 = lat[0] / 10, u1 = lat[1] / 10, x0 = dep[0] / 10, x1 = dep[1] / 10, du = lat[2] / 10, dx = dep[2] / 10;
+  const X = v => L + (W - L - R) * (v - u0) / (u1 - u0), Y = v => T + (H - T - B) * (v - x0) / (x1 - x0), peak = I.peak_concentration_cm3;
+  const f = (v, p) => Number(v).toPrecision(p || 3), side = v => v === null ? 'no mask on this side' : (Math.round(v) / 10) + ' nm';
+  let s = '';
+  if (!(peak > 0)) s = '<div class="hint">The map is empty: no ion stopped inside the picture.</div>';
+  else {
+    const hi = Math.ceil(Math.log10(peak) + 0.02), lo = hi - 5, cw = ((W - L - R) * du / (u1 - u0) + 0.4).toFixed(1), ch = ((H - T - B) * dx / (x1 - x0) + 0.4).toFixed(1);
+    s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="map of the concentration at the mask edge"><defs><linearGradient id="virg">' + VIR.map((c, i) => '<stop offset="' + (i * 25) + '%" stop-color="' + c + '"/>').join('') + '</linearGradient></defs>';
+    s += '<rect x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="var(--bg)"/>';
+    for (let i = 0; i < M.concentration_cm3.length; i++) {
+      const c = M.concentration_cm3[i]; if (!(c > 0)) continue; const lg = Math.log10(c); if (lg < lo) continue;
+      s += '<rect x="' + X(M.lateral_A[i] / 10 - du / 2).toFixed(1) + '" y="' + Y(M.depth_A[i] / 10 - dx / 2).toFixed(1) + '" width="' + cw + '" height="' + ch + '" fill="' + vir((lg - lo) / (hi - lo)) + '"/>';
+    }
+    for (const v of ticks(u0, u1)) s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + (H - B) + '" y2="' + (H - B + 5) + '" stroke="var(--dim)"/><text x="' + X(v) + '" y="' + (H - B + 18) + '" text-anchor="middle">' + v + '</text>';
+    for (const v of ticks(x0, x1)) s += '<line x1="' + (L - 5) + '" x2="' + L + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--dim)"/><text x="' + (L - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '</text>';
+    const a = I.opening_A[0], b = I.opening_A[1], a2 = I.opening_after_shadow_A[0], b2 = I.opening_after_shadow_A[1];
+    const bar = (p, q) => { if (q > p) s += '<rect x="' + X(p) + '" y="' + (T - 18) + '" width="' + (X(q) - X(p)) + '" height="16" fill="var(--dim)"/><text x="' + ((X(p) + X(q)) / 2) + '" y="' + (T - 6) + '" text-anchor="middle" style="fill:var(--card)">' + (X(q) - X(p) > 50 ? 'mask' : '') + '</text>'; };
+    if (a !== null) bar(u0, Math.min(Math.max(a / 10, u0), u1)); if (b !== null) bar(Math.max(Math.min(b / 10, u1), u0), u1);
+    const p2 = Math.max(a2 === null ? u0 : a2 / 10, u0), q2 = Math.min(b2 === null ? u1 : b2 / 10, u1);
+    if (q2 > p2) s += '<line x1="' + X(p2) + '" x2="' + X(q2) + '" y1="' + (T - 1) + '" y2="' + (T - 1) + '" stroke="var(--accent)" stroke-width="3"/>';
+    s += '<text x="' + L + '" y="14">Grey bars: the mask. Blue line: where the beam reaches the wafer surface.</text>';
+    s += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - B + 36) + '" text-anchor="middle">lateral position (nm)</text><text transform="translate(16,' + ((T + H - B) / 2) + ') rotate(-90)" text-anchor="middle">depth below the surface (nm)</text>';
+    s += '<rect x="' + L + '" y="' + (H - 36) + '" width="300" height="10" fill="url(#virg)"/>';
+    for (let k = lo; k <= hi; k++) s += '<text x="' + (L + 300 * (k - lo) / (hi - lo)) + '" y="' + (H - 10) + '" text-anchor="middle">1e' + k + '</text>';
+    s += '<text x="' + (L + 322) + '" y="' + (H - 27) + '">atoms per cm&#179; (cells below 1e' + lo + ' are not coloured)</text>';
+    s += '<rect x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="none" stroke="var(--dim)"/></svg>';
+    const dmax = Math.max.apply(null, D.dose_cm2.map((d, i) => d + D.stderr_cm2[i])), H2 = 230, T2 = 14, B2 = 44, Y2 = v => T2 + (H2 - T2 - B2) * (1 - v / dmax);
+    if (dmax > 0) {
+      let path = '', bars = '';
+      D.dose_cm2.forEach((d, i) => { const x = X(D.lateral_A[i] / 10).toFixed(1); path += (i ? 'L' : 'M') + x + ' ' + Y2(d).toFixed(1); bars += 'M' + x + ' ' + Y2(d + D.stderr_cm2[i]).toFixed(1) + 'V' + Y2(Math.max(0, d - D.stderr_cm2[i])).toFixed(1); });
+      s += '<svg viewBox="0 0 ' + W + ' ' + H2 + '" width="100%" role="img" aria-label="dose against lateral position">';
+      for (const v of [0, 0.5, 1]) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y2(v * dmax) + '" y2="' + Y2(v * dmax) + '" stroke="var(--line)"/><text x="' + (L - 8) + '" y="' + (Y2(v * dmax) + 4) + '" text-anchor="end">' + (v ? (v * dmax).toExponential(1) : '0') + '</text>';
+      for (const v of ticks(u0, u1)) s += '<text x="' + X(v) + '" y="' + (H2 - B2 + 16) + '" text-anchor="middle">' + v + '</text>';
+      s += '<path d="' + bars + '" stroke="var(--accent)" stroke-opacity=".45" fill="none"/><path d="' + path + '" stroke="var(--accent)" stroke-width="1.8" fill="none"/>';
+      s += '<text x="' + ((L + W - R) / 2) + '" y="' + (H2 - 8) + '" text-anchor="middle">lateral position (nm): dopant per cm&#178; inside the depth range of the picture, with its statistical error</text>';
+      s += '<rect x="' + L + '" y="' + T2 + '" width="' + (W - L - R) + '" height="' + (H2 - T2 - B2) + '" fill="none" stroke="var(--dim)"/></svg>';
+    }
+  }
+  $('map').innerHTML = s; $('map_hint').style.display = '';
+  let rows = [['Run', esc(I.ion) + ', ' + I.energy_keV + ' keV, ' + f(I.dose_cm2) + ' per cm&sup2;, tilt ' + I.tilt_deg + '&deg;, twist ' + I.twist_deg + '&deg;, ' + I.ions + ' ions'],
+    ['Open region as given', side(I.opening_A[0]) + ' to ' + side(I.opening_A[1])], ['Open region after the shadow of the mask', side(I.opening_after_shadow_A[0]) + ' to ' + side(I.opening_after_shadow_A[1])],
+    ['Mask', (I.mask_thickness_A / 10) + ' nm thick, edge at ' + I.edge_angle_deg + '&deg; to the flat'], ['Highest concentration in the picture', f(peak) + ' per cm&sup3;'], ['Errors', esc(I.errors)]];
+  if (I.reach) {
+    for (const k of ['under_the_mask_below_A', 'under_the_mask_above_B']) { const q = I.reach[k]; if (!q) continue;
+      rows.push([f(I.reach.level_cm3) + ' per cm&sup3; reaches under the mask edge at ' + (q.mask_edge_A / 10) + ' nm', q.reach_A === null ? 'not reached there' : (q.reach_A / 10).toFixed(1) + ' nm' + (q.stderr_A === null ? ' (no error available)' : ' &plusmn; ' + (q.stderr_A / 10).toFixed(1) + ' nm')]); }
+    rows.push(['<span class="bad">Caution on the reach</span>', esc(I.reach.caution)]);
+  }
+  $('map_tbl').innerHTML = '<table>' + rows.map(q => '<tr><td>' + q[0] + '</td><td>' + q[1] + '</td></tr>').join('') + '</table>';
+  $('map_notes').innerHTML = (I.notes || []).map(t => '<div class="note">Note of the program: ' + esc(t) + '</div>').join('');
+  $('map_cmd').textContent = 'The same map from a terminal: ' + r.command + '   (files: mask2d.json, mask2d.csv, mask2d_lateral.csv, mask2d.npz in the folder of the run)';
 }
 $('run').onclick = async () => {
-  const form = {ion: $('ion').value === 'other' ? $('ion_other').value : $('ion').value, no_damage: $('no_damage').checked};
+  const form = {ion: $('ion').value === 'other' ? $('ion_other').value : $('ion').value, no_damage: $('no_damage').checked, save_ions: $('save_ions').checked};
   for (const k of FIELDS) form[k] = $(k).value;
   try { const r = await api('/api/run', form); current = r.name; say('Running: ' + r.name); $('run').disabled = true; $('cancel').disabled = false; poll(); }
   catch (e) { say(e.message, 'bad'); }

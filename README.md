@@ -136,10 +136,22 @@ the page; close it to stop (a run that is still going is stopped with it).
   writes; the page shows the matching command under the numbers. Tick several finished runs to draw them together.
 - The values already in the form are the program's own defaults; a field left empty is left to the program.
 - If the program refuses a combination, its own sentence is shown in red.
-- Not in the page (Python or command line only): amorphous targets, the 2-D mask-edge map, trajectory splitting, the
-  kinetic damage model. There is no progress bar, only the elapsed time.
+- Map at a mask edge (Phase 7b): tick "Keep the ion positions" before the run; afterwards choose the run in the card
+  "Two-dimensional map at a mask edge", fill in the open region, the angle of the edge, the mask thickness and the
+  size of the picture (nothing is pre-filled), and press "Draw the map". Its limits are those of the section below.
+- Not in the page (Python or command line only): amorphous targets, trajectory splitting, the kinetic damage model.
+  There is no progress bar, only the elapsed time.
 
-### Two-dimensional profile at a mask edge (Phase 6b)
+### Two-dimensional profile at a mask edge (Phase 6b; command line since Phase 7b)
+From the command line (or from the page, see above): keep the ion positions of a run, then make the map from its folder.
+```
+python -m openimplant crystal B 15 1e13 --depth 4000 --no-damage --preset boron_imsil --save-ions -o out_m
+python -m openimplant mask-edge out_m --opening=-500,500 --edge-angle 30 --mask-thickness 2000 --lateral=-1500,1500,50 --depth=0,3000,50 --level 1e16
+```
+`--opening=A,B` is the region NOT covered by the mask (A; `-inf` / `inf` for no mask on that side), `--lateral` and `--depth`
+are LO,HI,STEP of the picture (A). None of these has a default. Tilt, twist and dose are read from the run. Written:
+mask2d.csv (the map with its errors), mask2d_lateral.csv, mask2d.json (numbers and notes), mask2d.npz (full precision).
+Write values that start with a minus sign with `=` as above. In Python:
 ```python
 import numpy as np
 from openimplant import crystal, mask2d

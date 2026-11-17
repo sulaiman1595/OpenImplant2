@@ -58,7 +58,7 @@ BENCHMARKS.md           speed measurements (cloud machine and the PC; crystal en
 MISSING.md              sources and details still missing, per phase
 openimplant/            the simulator (package)
   __init__.py           exports simulate, Target, Result
-  __main__.py           command line: python -m openimplant run TRIM.IN ... | crystal ION KEV DOSE ... | ui
+  __main__.py           command line: python -m openimplant run TRIM.IN ... | crystal ION KEV DOSE ... | mask-edge RUN_DIR ... | ui
   webui.py              Phase 7: local page in the browser for the crystal command (standard library only, 127.0.0.1)
   engine.py             amorphous (TRIM) engine wrapper: Target (arrays from lunasrim's
                         TrimTarget), Result (tallies, errors), beam_directions (tilt,
@@ -80,7 +80,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (117 tests)
+  tests/                pytest suite (128 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -110,6 +110,7 @@ python -m openimplant crystal B 35 1e13 --depth 20000 --tilt 0 --twist 0 --oxide
 python -m openimplant crystal BF2 65 2e15 --depth 4000 --tilt 1 --twist 0 --preset boron_imsil --bf2-damage bohmayr -o out_bf2   # BF2 (boron atom only)
 python -m openimplant crystal As 50 1e13 --depth 12000 --tilt 0 --twist 0 --oxide 5 --preset arsenic_weak --seed 1 2 --prior-damage out --prior-rule continue -o out2   # second implant into the wafer of an earlier run (folder out)
 python -m openimplant crystal P 25 1e13 --depth 8000 --tilt 7 --twist 0 --oxide 10 --preset phosphorus_imsil --wafer 110 --flat 0,0,1 -o out_110   # other wafer orientation (the flat must be given)
+python -m openimplant crystal B 15 1e13 --depth 4000 --no-damage --preset boron_imsil --save-ions -o out_m; python -m openimplant mask-edge out_m --opening=-500,500 --edge-angle 30 --mask-thickness 2000 --lateral=-1500,1500,50 --depth=0,3000,50   # 2-D map at a mask edge (Phase 7b)
 python -m openimplant ui                                                # the page in the browser (or double-click start_openimplant.bat)
 python examples/phase2_demo.py                                          # TCAD outputs demo
 ```
@@ -118,7 +119,7 @@ Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
 
 ## Tests and gates
 ```
-python -m pytest openimplant/tests -q                    # 117 tests, about 1.5-2 min on 2 cores
+python -m pytest openimplant/tests -q                    # 128 tests, about 1.5-2 min on 2 cores
 python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
 python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
 python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
@@ -199,6 +200,7 @@ bash validation/phase6a/regress.sh; python validation/phase6a/gate6a.py; python 
 python validation/phase6b/read_hp91.py; python validation/phase6b/gate6b.py; python validation/phase6b/plot_maps.py   # Phase 6b (2-D profile at a mask edge), about 12 min; the reader needs the PDF in refs/IEEE
 bash validation/phase7/cli_unchanged.sh DIR   # Phase 7: command line unchanged (DIR holds the output saved before the change; see the script)
 powershell -File validation\phase7\stop_server.ps1   # Phase 7: a run in progress ends with the page's server (Windows)
+bash validation/phase7/cli_unchanged.sh DIR > validation/phase7b/cli_unchanged.log; python -m pytest openimplant/tests/test_phase7b.py openimplant/tests/test_phase7b_page.py -q   # Phase 7b (mask-edge command, map in the page), about 1.5 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

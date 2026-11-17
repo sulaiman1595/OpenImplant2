@@ -3897,3 +3897,36 @@ c. A RUN OUTLIVED THE PAGE'S SERVER: with the server ended (as the Task Manager 
 d. A second start while the page is running now prints one plain sentence (port in use) and opens the page that is
    already there, instead of a traceback. Not tested by a script.
 The page was run once more in the browser after these changes (B 15 keV, tilt -7: finished and drawn). pytest 117.
+
+## Phase 7b - the mask-edge map from the command line and in the page (2026-11-17, branch phase7b-mask-edge-cli)
+The user (following remotely, could not open the page): "Keep working on something else". Chosen: the two "not done"
+items of Phases 6b and 7 that belong together. NO physics added; openimplant/mask2d.py is not changed. Criteria fixed
+and committed before anything was built (validation/phase7b/METRIC.md).
+Built: `crystal ... --save-ions` (one more file, ions.npz; OFF by default); `python -m openimplant mask-edge RUN_DIR
+--opening=A,B --edge-angle D --mask-thickness T --lateral=LO,HI,STEP --depth=LO,HI,STEP [--lateral-damage uniform]
+[--level C] [-o DIR]` (writes mask2d.json, mask2d.csv, mask2d_lateral.csv, mask2d.npz); in the page a box "Keep the
+ion positions" (unticked) and a card "Two-dimensional map at a mask edge" (picture of the map, dose against lateral
+position, numbers, the program's notes).
+| criterion | result |
+|---|---|
+| 1 default unchanged (cli_unchanged.sh on output saved before the change; cli_unchanged.log) | profile.csv, damage.csv, damage.npz, summary.json (but for seconds), printed text: identical. `crystal --help`: the new option only. Top-level help: the new sub-command, AND its other lines are re-wrapped because the new name is longer (same words) |
+| 2 with --save-ions: other files identical, one file more, one printed line more | PASS (test) |
+| 3 same numbers as mask2d.mask_edge in Python, bit for bit ((100) wafer with a 2000 A mask and tilt 7 / twist 30 / edge angle 20; (110) wafer with flat 0,0,1) | PASS: conc, err, lateral dose and its error, edges, opening after the shadow: numpy.array_equal |
+| 4 exact copy (mask2d.npz) | PASS (it is what criterion 3 compares) |
+| 5 nothing assumed: five required inputs each refused when left out; tilt / twist / dose cannot be typed; run without ions.npz refused in a plain sentence; ions.npz of another run refused | PASS |
+| 6 a damaged run read from disk is still refused unless --lateral-damage uniform; with it the output carries a note "not validated" | PASS |
+| 7 a stale ions.npz is removed by a run without --save-ions | PASS |
+| 8 the page: box unticked; map form not pre-filled; request checked and passed as an argument list (15 hostile or wrong inputs refused); token and Host rules hold for the new request; map through the page = map from the command, bit for bit; reach shown with its caution and the "other simulations only" note (both come from the program) | PASS |
+| 9 seen in the built-in browser | a run with the box ticked (B 15 keV 1e13, 102,400 ions, 9.8 s), the map of a 100 nm window under a 200 nm mask drawn (page_map_drawn.jpg): shadow 24.6 nm on the side the beam comes from (2000 A x tan 7 deg: as expected), 1e16 reaches 36 / 73 nm under the two edges; a run without positions: the plain sentence, no form; a damaged run: the program's refusal in red (page_damaged_run_refused.jpg) |
+| 10 pytest | 128 passed (117 + 11 new; validation/phase7b/pytest.log) |
+Honest notes:
+- All criteria passed at the first run of the tests. Nothing was found wrong in the physics path (none was touched).
+- Found by looking at the page, corrected: the opening after the shadow was shown with 14 decimals; two fields were
+  labelled just "to"; a remark in the picture's legend ran out of the picture (moved below it).
+- In the browser the first map was made by filling the form field by field; for the two refusal cases and the final
+  picture the map fields were set by a script and the real buttons pressed.
+- NOT checked for the new card: dark colours, phone width, other browsers. The picture is limited to 20,000 cells
+  (the command line: 400,000); both are limits of the tools, not physics.
+- Single coloured cells far from the rest of a map are single simulated ions (about 2e14 cm^-3 each in the test).
+- Before this phase, `start_openimplant.bat` was started from a command prompt in another folder (not by mouse): the
+  page answered on port 8765 and no process was left after ending it. The double-click itself is still untried.

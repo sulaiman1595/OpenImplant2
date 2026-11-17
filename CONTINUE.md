@@ -230,6 +230,14 @@ crystal command as a process and draws its profile.csv; refusals shown as they a
 byte-identical before / after; page run = terminal run; pytest 117. Found and corrected: negative values refused; a run outliving the server (now a Windows job object, stop_server.ps1); run name ".." accepted; a broken
 string in the page's script. Not in the page: amorphous runs, 2-D map, splitting, KADM, tcad; no progress bar. Not
 verified: the .bat by double-click (ask him to try it), other browsers.
+THE USER 2026-11-17, following remotely (he cannot open the page on the PC from there): "I am controlling remotely. So cannot
+open up. Keep working on something else". Read as: go on with work that needs no decision of his. DONE since: Phase 7b
+(branch phase7b-mask-edge-cli; validation/phase7b/METRIC.md): `crystal --save-ions` (ions.npz, off by default), sub-command
+`mask-edge RUN_DIR --opening=A,B --edge-angle D --mask-thickness T --lateral=LO,HI,STEP --depth=LO,HI,STEP`, and the map in
+the page (box "Keep the ion positions", card "Two-dimensional map at a mask edge"). No physics added; default command line
+unchanged; command = Python bit for bit; pytest 128. start_openimplant.bat was started from a command prompt (works); the
+double-click is still for him to try. Candidates left that need no decision: amorphous (TRIM.IN) runs in the page; a
+progress display; Schmidt's adaptive splitting rule; packaging. Full 2-D shapes: he chose against them for now.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: do not
 start work on your own; ask him what he wants (candidates: the 2-D map and amorphous runs in the page; full 2-D shapes;
 Schmidt's adaptive splitting rule; packaging).

@@ -906,3 +906,11 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   page's server (now tied to it by a Windows job object, tested); the cancel test could not fail (rewritten).
 - Not in the page: amorphous runs, the 2-D mask-edge map, splitting, KADM, tcad; no progress bar. Not verified: the .bat
   by double-click, other browsers.
+
+### Phase 7b - mask-edge map from the command line and in the page (branch phase7b-mask-edge-cli, 2026-11-17; the user: "Keep working on something else")
+- `crystal --save-ions` (ions.npz, OFF by default), sub-command `mask-edge`, and in the page a box to keep the ion
+  positions and a card that draws the map. No physics added (mask2d.py unchanged). Default command line unchanged
+  (cli_unchanged.log); command = Python bit for bit on (100) and (110) wafers; the damage refusal survives the file;
+  nothing assumed (opening, edge angle, mask thickness, both grids required; tilt, twist, dose from the run). pytest 128.
+- Not done: the map for amorphous (TRIM.IN) runs, for splitting and KADM runs; full 2-D shapes; dark colours and phone
+  width of the new card not looked at.

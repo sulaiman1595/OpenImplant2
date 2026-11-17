@@ -9,6 +9,10 @@
   python -m openimplant crystal ION KEV DOSE --depth A [--tilt 7 --twist 30 --oxide A ...] [-o DIR]
       (100) silicon crystal with channeling and the statistical dose model (crystal.implant_si)
       a second implant into the same wafer: add --prior-damage DIR_OF_THE_FIRST --prior-rule continue|sum --seed 1 2
+      --save-ions keeps the end position of every ion (ions.npz), for the mask-edge command
+
+  python -m openimplant mask-edge RUN_DIR --opening=A,B --edge-angle D --mask-thickness T --lateral=LO,HI,STEP --depth=LO,HI,STEP
+      two-dimensional map at a straight mask edge from a finished crystal run that kept its ions (mask2d.mask_edge, Phase 6b)
 """
 import argparse
 import json
@@ -134,6 +138,126 @@ def _crystal(a):
     for t in notes:
         print('  note: ' + t)
     print('written to', a.out, '(summary.json, profile.csv, damage.csv)')
+    fi = os.path.join(a.out, 'ions.npz')
+    if a.save_ions:                                      # Phase 7b: what mask2d.mask_edge reads from a run, and enough to recognise the run
+        np.savez_compressed(fi, FIN=np.asarray(F, dtype=np.float64), dose=float(r.dose), generated=np.asarray(r.generated, dtype=np.float64),
+                            ion=a.ion, energy_keV=a.kev, dose_cm2=a.dose, seed=np.array(a.seed, dtype=np.int64), tilt_deg=a.tilt, twist_deg=a.twist)
+        print('ion positions written to', fi, '(for the mask-edge command)')
+    elif os.path.exists(fi):
+        os.remove(fi)                                    # left by an earlier run into this folder: it would not belong to this run
+
+
+def grid_edges(name, text):
+    '''"LO,HI,STEP" (A) -> bin edges LO, LO + STEP, ..., HI; refuses anything else'''
+    try:
+        lo, hi, step = [float(q) for q in text.split(',')]
+    except ValueError:
+        raise SystemExit('%s: three numbers LO,HI,STEP in A, e.g. %s=-1000,1000,50' % (name, name))
+    if not (np.isfinite(lo) and np.isfinite(hi) and np.isfinite(step)) or step <= 0 or hi <= lo:
+        raise SystemExit('%s: LO,HI,STEP with LO < HI and STEP > 0, all finite' % name)
+    n = (hi - lo) / step
+    if abs(n - round(n)) > 1e-9 * max(1.0, n):
+        raise SystemExit('%s: HI - LO must be a whole number of steps' % name)
+    return lo + step * np.arange(int(round(n)) + 1)
+
+
+MASK_NOTES = ['ideal mask: every ion that meets it is removed; none passes through it or is scattered out of its side wall; vertical walls; '
+              'a thick mask throws the geometric shadow of the beam axis (openimplant/mask2d.py)',
+              'the sideways spread of this code is checked against other simulations only (Hobler and Poetzl 1991: reach about 30 % shorter to '
+              '7 % longer than theirs, mostly shorter); no measured two-dimensional profile exists for an ideal mask (VALIDATION.md, Phase 6b)']
+REACH_CAUTION = ('the reach is a largest value over all depths; its error is trustworthy only where the bins at the contour hold hundreds of '
+                 'ions; at the edge of the statistics the value moved by 10-20 nm with the bin size (VALIDATION.md, Phase 6b)')
+MAX_CELLS = 400000        # limit of this command (memory: 20 groups of ions x cells), not physics
+
+
+def _mask_edge(a):
+    import types
+    from . import mask2d
+    fs, fi = os.path.join(a.run, 'summary.json'), os.path.join(a.run, 'ions.npz')
+    if not os.path.exists(fs):
+        raise SystemExit('mask-edge: no summary.json in %s (give the output folder of a crystal run)' % a.run)
+    if not os.path.exists(fi):
+        raise SystemExit('mask-edge: this run did not keep its ion positions (no ions.npz in %s): run the crystal command again with --save-ions' % a.run)
+    with open(fs) as fh:
+        s = json.load(fh)
+    z = np.load(fi)
+    same = (str(z['ion']) == s.get('ion') and float(z['energy_keV']) == s.get('energy_keV') and float(z['dose_cm2']) == s.get('dose_cm2')
+            and [int(q) for q in z['seed']] == s.get('seed') and len(z['FIN']) == s.get('ions')
+            and float(z['tilt_deg']) == s.get('tilt_deg') and float(z['twist_deg']) == s.get('twist_deg'))
+    if not same:
+        raise SystemExit('mask-edge: ions.npz and summary.json in %s are not from the same run' % a.run)
+    try:
+        op = [float(q) for q in a.opening.split(',')]
+    except ValueError:
+        op = []
+    if len(op) != 2 or np.isnan(op[0]) or np.isnan(op[1]):
+        raise SystemExit('--opening: two numbers A,B in A (the region NOT covered by the mask); -inf or inf for no mask on that side, e.g. --opening=-inf,0')
+    ue, xe = grid_edges('--lateral', a.lateral), grid_edges('--depth', a.depth)
+    if (len(ue) - 1) * (len(xe) - 1) > MAX_CELLS:
+        raise SystemExit('mask-edge: %d x %d bins; at most %d in all (a limit of this command)' % (len(ue) - 1, len(xe) - 1, MAX_CELLS))
+    if not (np.isfinite(a.edge_angle) and np.isfinite(a.mask_thickness)):
+        raise SystemExit('--edge-angle and --mask-thickness: finite numbers')
+    if a.level is not None and not (np.isfinite(a.level) and a.level > 0):
+        raise SystemExit('--level: a concentration in cm^-3, above 0')
+    res = types.SimpleNamespace(FIN=z['FIN'], dose=float(z['dose']), generated=z['generated'])
+    try:
+        m = mask2d.mask_edge(res, opening=(op[0], op[1]), edge_angle=a.edge_angle, mask_thickness=a.mask_thickness, lateral_edges=ue,
+                             depth_edges=xe, tilt=s['tilt_deg'], twist=s['twist_deg'], lateral_damage=a.lateral_damage)
+    except ValueError as e:
+        raise SystemExit(str(e))
+    out = a.out or a.run
+    os.makedirs(out, exist_ok=True)
+    fin = lambda v: None if not np.isfinite(v) else float(v)
+    notes = list(MASK_NOTES)
+    if m.lateral_damage == 'uniform':
+        notes.append("lateral_damage 'uniform' in use: the run accumulated damage and its 1-D damage profile is taken to hold everywhere, which "
+                     'over-states the damage near and under the mask edge; this mode is not validated (openimplant/mask2d.py)')
+    reach = None
+    if a.level is not None:
+        reach = {'level_cm3': a.level, 'caution': REACH_CAUTION}
+        for key, edge, side in (('under_the_mask_below_A', op[0], -1), ('under_the_mask_above_B', op[1], 1)):
+            if np.isfinite(edge):
+                v, e = m.reach(a.level, edge, side)
+                reach[key] = {'mask_edge_A': edge, 'reach_A': fin(v), 'stderr_A': fin(e)}
+    js = {'what': 'two-dimensional concentration in the cross-section perpendicular to a straight mask edge (openimplant.mask2d.mask_edge)',
+          'run': a.run, 'ion': s.get('ion'), 'energy_keV': s.get('energy_keV'), 'dose_cm2': float(m.dose), 'ions': int(m.n_ions),
+          'tilt_deg': s['tilt_deg'], 'twist_deg': s['twist_deg'], 'wafer': s.get('wafer'),
+          'opening_A': [fin(op[0]), fin(op[1])], 'opening_after_shadow_A': [fin(m.opening[0]), fin(m.opening[1])],
+          'opening_note': 'null = no mask on that side',
+          'edge_angle_deg': float(a.edge_angle), 'mask_thickness_A': float(a.mask_thickness), 'lateral_damage': m.lateral_damage,
+          'lateral': a.lateral, 'depth': a.depth, 'lateral_bins': len(ue) - 1, 'depth_bins': len(xe) - 1,
+          'peak_concentration_cm3': float(m.conc.max()), 'reach': reach,
+          'errors': 'standard errors from 20 interleaved groups of ions', 'notes': notes}
+    np.savez_compressed(os.path.join(out, 'mask2d.npz'), conc=m.conc, err=m.err, lateral_dose=m.lateral_dose, lateral_dose_err=m.lateral_dose_err,
+                        lateral_edges=m.lateral_edges, depth_edges=m.depth_edges, opening=np.array(m.opening, dtype=np.float64))
+    with open(os.path.join(out, 'mask2d.json'), 'w', newline='\n') as fh:
+        json.dump(js, fh, indent=1)
+    with open(os.path.join(out, 'mask2d.csv'), 'w', newline='\n') as fh:
+        fh.write('lateral_A,depth_A,concentration_cm3,stderr_cm3\n')
+        for i, u in enumerate(m.u):
+            for k, x in enumerate(m.x):
+                fh.write('%.1f,%.1f,%.6g,%.3g\n' % (u, x, m.conc[i, k], m.err[i, k]))
+    with open(os.path.join(out, 'mask2d_lateral.csv'), 'w', newline='\n') as fh:
+        fh.write('lateral_A,dose_cm2,stderr_cm2\n')
+        for u, d, e in zip(m.u, m.lateral_dose, m.lateral_dose_err):
+            fh.write('%.1f,%.6g,%.3g\n' % (u, d, e))
+    txt = lambda v: 'none' if v is None else '%.0f' % v
+    print('map of %d x %d bins from %d ions' % (len(ue) - 1, len(xe) - 1, m.n_ions))
+    print('  open region after the shadow of the mask (A): %s to %s' % (txt(fin(m.opening[0])), txt(fin(m.opening[1]))))
+    print('  peak concentration %.3g cm^-3' % m.conc.max())
+    if reach:
+        for key in ('under_the_mask_below_A', 'under_the_mask_above_B'):
+            if key in reach:
+                q = reach[key]
+                if q['reach_A'] is None:
+                    print('  %.3g cm^-3 is not reached beyond the mask edge at %.0f A' % (a.level, q['mask_edge_A']))
+                else:
+                    print('  %.3g cm^-3 reaches %.0f A beyond the mask edge at %.0f A (error %s A)'
+                          % (a.level, q['reach_A'], q['mask_edge_A'], 'not available' if q['stderr_A'] is None else '%.0f' % q['stderr_A']))
+        print('  caution: ' + REACH_CAUTION)
+    for t_ in notes:
+        print('  note: ' + t_)
+    print('written to', out, '(mask2d.json, mask2d.csv, mask2d_lateral.csv, mask2d.npz)')
 
 
 def build_parser():
@@ -180,6 +304,17 @@ def build_parser():
     c.add_argument('--wafer', default=None, help="wafer orientation other than the default (100): 110, 111 or a normal h,k,l (Phase 5bh); needs --flat")
     c.add_argument('--flat', default=None, help='direction parallel to the primary flat in cubic axes, u,v,w, perpendicular to the wafer normal (e.g. 0,0,1); twist is measured from it and its sign matters: at twist 0 the beam tilts towards flat x normal')
     c.add_argument('--amorphous-density', dest='amorphous_density', type=float, default=None, help='cm^-3: criterion for the amorphous layers')
+    c.add_argument('--save-ions', dest='save_ions', action='store_true', help='also write ions.npz (end position of every ion), for the mask-edge command')
+    m = sub.add_parser('mask-edge', help='two-dimensional map at a straight mask edge, from a crystal run made with --save-ions')
+    m.add_argument('run', help='output folder of the crystal run (tilt, twist and dose are taken from it)')
+    m.add_argument('--opening', required=True, help='A,B in A: the region NOT covered by the mask along the lateral axis; -inf / inf for no mask on that side (write --opening=-inf,0)')
+    m.add_argument('--edge-angle', dest='edge_angle', type=float, required=True, help='angle between the mask edge and the primary flat, degrees ((100) wafer: 0 = edge along <110>, 45 = along <100>); a beam with twist = this angle is tilted towards increasing lateral position')
+    m.add_argument('--mask-thickness', dest='mask_thickness', type=float, required=True, help='A; 0 = no shadow')
+    m.add_argument('--lateral', required=True, help='LO,HI,STEP in A: lateral bins of the map (write --lateral=-1000,1000,50)')
+    m.add_argument('--depth', required=True, help='LO,HI,STEP in A: depth bins of the map, from the top surface')
+    m.add_argument('--lateral-damage', dest='lateral_damage', default=None, choices=('uniform',), help='needed for a run with damage: its 1-D damage profile is taken to hold everywhere (over-states the damage at the edge; not validated)')
+    m.add_argument('--level', type=float, default=None, help='cm^-3: also report how far this concentration reaches under the mask')
+    m.add_argument('-o', '--out', default=None, help='folder for the map (default: the run folder)')
     u = sub.add_parser('ui', help='open the page in the browser (this computer only): fill in a crystal implant, run it, see the profile')
     u.add_argument('--port', type=int, default=8765)
     u.add_argument('--no-browser', dest='no_browser', action='store_true', help='do not open the browser; the address is printed')
@@ -191,6 +326,8 @@ def main(argv=None):
     a = build_parser().parse_args(argv)
     if a.cmd == 'crystal':
         return _crystal(a)
+    if a.cmd == 'mask-edge':
+        return _mask_edge(a)
     if a.cmd == 'ui':
         from . import webui
         return webui.main(port=a.port, runs_dir=a.runs, open_browser=not a.no_browser)
