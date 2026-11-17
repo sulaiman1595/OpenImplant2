@@ -1,0 +1,48 @@
+Phase 6a addition (after the gate): weights of each stage, and gains with errors; cached runs only
+
+=== B15_8e15_axis
+   share of the ions that stop beyond a split depth (weighted):   reference            split            z
+      beyond   1030 A: 0.095703 +- 0.000325   0.095493 +- 0.001042   -0.19   (entries of the split run: 271710)
+      beyond   1520 A: 0.009937 +- 0.000110   0.009452 +- 0.000219   -1.98   (entries of the split run: 180516)
+      beyond   2270 A: 0.000990 +- 0.000035   0.000881 +- 0.000038   -2.11   (entries of the split run: 90107)
+   level: error of the depth (A), 32-group jackknife: unsplit 102,400 from the reference | from the 102,400 run itself | split 102,400 | gain +- about 50 %  (time ratio unsplit / split 0.45)
+      level 1:     3.9 |     4.7 |     3.0 |   0.7
+      level 2:     3.9 |     5.3 |     2.7 |   0.9
+      level 3:     8.6 |     7.0 |     5.5 |   1.1
+      level 4:   216.1 |    14.9 |    15.8 |  83.4
+      level 5:    67.3 |    12.1 |    17.4 |   6.7
+      level 6:    26.9 |    31.7 |     9.6 |   3.5
+
+=== As180_1e14_t2
+   share of the ions that stop beyond a split depth (weighted):   reference            split            z
+      beyond   2060 A: 0.100573 +- 0.000332   0.098896 +- 0.000892   -1.76   (entries of the split run: 284060)
+      beyond   3670 A: 0.009963 +- 0.000110   0.009990 +- 0.000191   +0.12   (entries of the split run: 193125)
+      beyond   6650 A: 0.000999 +- 0.000035   0.000987 +- 0.000035   -0.23   (entries of the split run: 101025)
+   level: error of the depth (A), 32-group jackknife: unsplit 102,400 from the reference | from the 102,400 run itself | split 102,400 | gain +- about 50 %  (time ratio unsplit / split 0.29)
+      level 1:    12.8 |    11.0 |     9.4 |   0.5
+      level 2:    22.0 |     9.2 |     7.3 |   2.7
+      level 3:    60.9 |    10.4 |    14.8 |   5.0
+      level 4:    20.7 |    54.3 |    19.2 |   0.3
+      level 5:    50.8 |     9.3 |    12.3 |   5.0
+
+=== B15_1e13_t4
+   share of the ions that stop beyond a split depth (weighted):   reference            split            z
+      beyond   1240 A: 0.099438 +- 0.000468   0.100242 +- 0.001083   +0.68   (entries of the split run: 299793)
+      beyond   1960 A: 0.009683 +- 0.000153   0.009755 +- 0.000251   +0.25   (entries of the split run: 204101)
+      beyond   2380 A: 0.001042 +- 0.000050   0.001093 +- 0.000058   +0.66   (entries of the split run: 111686)
+   level: error of the depth (A), 32-group jackknife: unsplit 102,400 from the reference | from the 102,400 run itself | split 102,400 | gain +- about 50 %  (time ratio unsplit / split 0.44)
+      level 1:     7.5 |     5.4 |     5.7 |   0.8
+      level 2:    10.5 |    10.0 |     9.4 |   0.5
+      level 3:    23.0 |    19.4 |     7.3 |   4.4
+      level 4:    53.0 |    24.0 |     7.9 |  19.9
+      level 5:    14.2 |    14.6 |     8.0 |   1.4
+
+GAIN ON THE TAIL SHARE (exact unsplit error): depth beyond which the given share of the reference ions stops
+   B15_8e15_axis  gain at share 0.1: 0.4; 0.01: 0.9; 0.001: 2.9; 0.0001: 16.6; 3e-05: 37.1
+   As180_1e14_t2  gain at share 0.1: 0.3; 0.01: 0.8; 0.001: 2.3; 0.0001: 6.9; 3e-05: 13.2
+   B15_1e13_t4    gain at share 0.1: 0.3; 0.01: 0.6; 0.001: 1.3; 0.0001: 4.0; 3e-05: 9.8
+
+EXPLORATION (B15_1e13_t4 only, 102,400 primary ions, seed (3, 4); not part of the gate): other depths / numbers of copies
+   4 copies at 6 depths (940, 1410, 1840, 2160, 2390, 2560 A), 21 s, 561797 entries: gain at share 0.1: 0.5; 0.01: 0.7; 0.001: 1.7; 0.0001: 5.1; 3e-05: 11.3
+   2 copies at 12 depths (690, 940, 1170, 1410, 1640, 1840, 2010, 2160, 2290, 2390, 2480, 2560 A), 27 s, 719346 entries: gain at share 0.1: 0.4; 0.01: 0.8; 0.001: 1.7; 0.0001: 4.5; 3e-05: 8.3
+   10 copies at 3 depths (1650, 2200, 2530 A), 12 s, 190481 entries: gain at share 0.1: 0.4; 0.01: 0.8; 0.001: 1.5; 0.0001: 2.8; 3e-05: 6.4

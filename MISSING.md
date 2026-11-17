@@ -602,7 +602,9 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 ## Phase 6a (2026-11-17)
 - Yang et al. 1995 (trajectory splitting): how the depths are chosen, how many times an ion is restarted and how the damage
   of restarted ions is counted are not stated. In the code: depths and number of copies are required inputs; the damage
-  rule is a labelled choice. The Crystal-TRIM manual names its splitting procedure (B. Schmidt) without the algorithm.
+  rule is a labelled choice. The Crystal-TRIM manual names its splitting procedure (B. Schmidt) without the algorithm;
+  the algorithm is in FZR-212, pp. 26-29 (read: density criterion s_K / s_s < 2 w_m, copies in powers of two): NOT built.
+  Not stated there either: how the damage of the copies is counted, the cell size.
 - For Phase 6b: measured two-dimensional profiles are not held (the 2-D papers held show simulations and a few lateral
   SIMS results; the Klein 2-D papers are not read).
 

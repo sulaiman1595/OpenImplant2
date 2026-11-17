@@ -315,6 +315,11 @@ Not in git (IEEE Xplore downloads). sha256 prefixes in brackets.
    Schmidt, Posselt, Strecker, Feudel, "A new approach to full atomistic simulation of ion
    implantation within a commercial process simulator" (pp. 26-29): Crystal-TRIM inside DIOS,
    trajectory splitting criterion, lateral duplication. Phase 6 material. Rest not read.
+   [2026-11-17, eqs. 1-2 read on the page image: s_J = (1 / A_J) sum_i w_i l_i (weighted trajectory length per cell area),
+   w_i = 1 / 2^L_i; a splitting point is set when a particle enters a cell K with s_K / s_s < 2 w_m (s_s: the surface cell
+   entered by the original projectile); stored state: position, energy, direction and the positions of the neighbouring
+   target atoms, in particular the last collision partners; only input: the maximum splitting level. Not built (Phase 6a
+   uses Yang's fixed depths).]
 ## Hoessinger dissertation, sect. 3.3.3.3 (node44.html) - LaTeX source of the page read 2026-11-16
 Eqs. 3.126-3.138, complete in the HTML comments: dE = dE_nl + dE_loc; (3.127), (3.129) as coded;
 (3.134) S_e = (S_ep^-c + S_eb^-c)^c [exponent printed as c; Hobler and Murthy: -1/c];

@@ -3737,15 +3737,41 @@ level 3, +0.8 %); all level depths within 1.2 % of the reference. PASS.
 DAMAGE (B 15 keV 8e15 on axis, 8 seeds, 51,200 ions, split against unsplit with the same seed): total of generated
 defects -0.0002 % (t = -0.03), maximum of the Frenkel-pair profile -0.002 % (t = -1.6). PASS.
 DETERMINISM: 1, 4, 16 threads identical (depths, weights, parents, damage). PASS.
-GAIN at equal primaries, (error unsplit / error split)^2 x time ratio; errors from 8 subsets each, so a single gain is
-uncertain by about a factor 2:
-| case | time, split / unsplit | entries at the deepest level, unsplit -> split | gain, upper levels | gain, levels 4 and deeper |
-|---|---|---|---|---|
-| B 15 keV 8e15 on axis | 2.2 | 8 -> 7693 | 0.6, 2.2, 3.7 | 8.2, 6.3, 5.6 |
-| As 180 keV 1e14, 2 / 22 | 3.4 | 16 -> 1404 | 0.1, 0.4, 0.5 | 29.6, 8.9 |
-| B 15 keV 1e13, 4 / 30 | 2.3 | 16 -> 16462 | 0.2, 1.7, 2.0 | 3.8, 2.7 |
-So: the option costs 2-3.5 times the run time at equal primaries and does NOT help the top of the profile (gain below 1
-there: the time goes into the tail); from two decades below the maximum it gains 3-30 times, and levels that an unsplit
-run of the same size cannot resolve (fewer than 40 entries) have thousands of entries. Yang's 66x / 212x (another code,
-4 stages, tail only) were not a target and are not reached with these settings; other depths / factors were not tried.
-Not done: command line, tcad, implant_kadm; no energy balance for split runs.
+GAIN as fixed in METRIC.md (error of the level depths from 8 subsets): the numbers are in gate6a_unbiased.log (0.1 to
+30) but they are NOT USABLE: the error of a level depth from 8 subsets scatters by a factor of several (the deepest
+crossing is not a smooth quantity; with 32 groups one case gives values from 0.3 to 83, addition.log). A first version
+of this section read "3-30 times from two decades below the maximum" from them: WITHDRAWN.
+ADDITION after the gate (addition.py, cached runs only; labelled as an addition):
+- Weights of each stage: the weighted share of ions stopping beyond each split depth, split against reference
+  (binomial), 9 values: |z| <= 2.1 (B 15 keV 8e15: -0.2, -2.0, -2.1; As 180 keV: -1.8, +0.1, -0.2; B 15 keV 1e13: +0.7,
+  +0.2, +0.7). The third stage of the arsenic case lies below its deepest verdict level and is covered only by this.
+- Gain measured where the unsplit error is exact (share of the ions stopping beyond a depth: binomial), at equal
+  primaries, = variance ratio x time ratio; split variance from 32 groups of primary ions (known to about 25 %; the
+  last column rests on about 25 reference ions):
+  | case | time, split / unsplit | share 10 % | 1 % | 0.1 % | 1e-4 | 3e-5 |
+  |---|---|---|---|---|---|---|
+  | B 15 keV 8e15 on axis | 2.2 | 0.4 | 0.9 | 2.9 | 17 | 37 |
+  | As 180 keV 1e14, 2 / 22 | 3.4 | 0.3 | 0.8 | 2.3 | 6.9 | 13 |
+  | B 15 keV 1e13, 4 / 30 | 2.3 | 0.3 | 0.6 | 1.3 | 4.0 | 9.8 |
+  So: for the part of the profile that holds 99 % of the ions the option is a LOSS (it costs 2-3.5 times the run time);
+  at the 0.1 % share it gains 1.3-3; it pays only deeper (4-17 at 1e-4, 10-37 at 3e-5). The copies of one ion are
+  strongly correlated (whether an ion goes deep is largely decided by how it entered the channel), which is why
+  hundreds of thousands of entries do not give the gain their number suggests.
+- Exploration on one case (B 15 keV 1e13; not part of the gate): 4 copies at 6 depths, 2 copies at 12 depths, 10 copies
+  at 3 deeper depths: gains 0.4-0.8 down to the 1 % share, 1.5-1.7 at 0.1 %, 2.8-5.1 at 1e-4, 6-11 at 3e-5: no setting
+  tried is clearly better. Yang's 66x / 212x (another code; "time required to have the same number of ions enter the
+  tail region", which counts entries, not errors) are not comparable and not reached.
+- Sideways positions (not covered by the gate: the cached runs hold depths only): new tests, split against unsplit with
+  a 50 A oxide at tilt 20 / twist 30, on the (100) wafer and with wafer='110': weighted mean and spread of y and z agree
+  (means within 6 errors, spreads within 5 %), also for the deep entries alone.
+- Other options together with splitting are only RUN in the tests (weights conserved, damage present), NOT validated:
+  dechanneling='interstitial', damage_model='tian1997', cascades=True, prior_damage, BF2.
+- Default-path speed after the kernel change (bench_crystal.py 16, validation/phase6a/bench_crystal_16.out): 1-3 % below
+  the Phase 5bj numbers (e.g. B 15 keV perfect 11,907 -> 11,655 ions/s; As 50 keV dose model 28,394 -> 27,850).
+- Other splitting rules in sources held: Schmidt, Posselt, Strecker, Feudel (FZR-212, pp. 26-29; eqs. 1-2 read on the
+  page image 2026-11-17): the state stored includes "the positions of neighbouring target atoms, in particular those of
+  the last collision partners" (as here); copies in powers of two, w = 1 / 2^L; a split is made on entering a cell K
+  when s_K / s_s < 2 w_m, with s_J = (1 / A_J) sum w_i l_i the weighted trajectory density of cell J and s_s that of the
+  surface cell; the only input is the maximum level. NOT built (an adaptive rule; a possible later option). The 1994
+  NUPAD paper of Yang et al. (read 2026-11-17) says the same as the 1995 one.
+pytest: 101 passed (91 + 10 new). Not done: command line, tcad, implant_kadm; no energy balance for split runs.

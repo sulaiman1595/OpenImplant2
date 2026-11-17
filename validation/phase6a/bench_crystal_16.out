@@ -1,0 +1,9 @@
+machine: AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD | logical cores: 16 | numba 0.68.1 | python 3.13.17
+case                                             first call  16 threads: best (worst) ions/s
+B 15 keV, perfect crystal, 0/0, srim                  0.8 s      11655 (   11173)
+B 15 keV, perfect crystal, 0/0, preset                0.7 s      10673 (   10328)
+B 80 keV, perfect crystal, 7/30, srim                 1.4 s       5139 (    4997)
+As 50 keV 5e14 7/30, dose model (400 steps)           0.4 s      27850 (   27258)
+P 140 keV 5e15 0/0, dose model, IMSIL stopping        1.4 s       6802 (    6324)
+the same, interstitial mode                           1.6 s       6320 (    6220)
+B 15 keV 8e15 1/0, dose model, preset                 0.7 s      13325 (   12874)

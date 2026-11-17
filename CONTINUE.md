@@ -210,9 +210,11 @@ are LEFT AS THEY ARE for now. Not urgent; do not re-ask unless new data or a new
 NEW INSTRUCTION 2026-11-17: "Let's move to phase 6 and 7." Phase 6 of the original plan = (6a) rare-event enhancement /
 trajectory splitting, (6b) 2-D / 3-D structures; Phase 7 = user interface. 6a DONE (branch phase6a-splitting; source:
 Yang, Lim, Morris, Tasch, NIM B 102, 242 (1995), read in full 2026-11-17; validation/phase6a/METRIC.md): opt-in
-implant_si(split_depths=, split_factor=), SplitImplantResult (weighted, FIN refused); default bit for bit, pytest 95;
+implant_si(split_depths=, split_factor=), SplitImplantResult (weighted, FIN refused); default bit for bit;
 gate: unbiased (25 quantities, |z| <= 2.5; first run failed formally on a 0 / 0, VALIDATION.md), damage and threads
-PASS; gain 3-30x in the tail, none at the top, cost 2-3.5x time. Not done: command line, tcad, kadm. 6b and 7 need his
+PASS; GAIN (corrected in an addition; the first "3-30x" is withdrawn): costs 2-3.5x time, a loss for 99 % of the profile,
+1.3-3x at the 0.1 % share, 4-17x at 1e-4, 10-37x at 3e-5: useful for the very deep tail only. pytest 101. Sideways
+positions tested. Not done: command line, tcad, kadm; Schmidt's adaptive rule (FZR-212, read) not built. 6b and 7 need his
 scope answers first (which structure / which engine; what kind of interface): asked, build nothing of them before he answers.
 EARLIER: the user said "stop here" (2026-11-16, after Phase 5bj); that stop was lifted for Phase 5bk only. In a new session: do not start
 work on your own; ask him what he wants. Nothing is waiting on him (see above); earlier text: decision 3

@@ -83,3 +83,6 @@ The default path is 1-3 % slower. Both runs are 6-16 % below the table above (20
 
 Phase 6a (2026-11-17, 16 threads, 102,400 primary ions, 400 dose steps): unsplit -> split (10 copies at 3 depths):
 B 15 keV 8e15 on axis 7 s -> 15 s; As 180 keV 1e14 10 s -> 34 s; B 15 keV 1e13 4/30 7 s -> 15 s. Gain in the tail: VALIDATION.md.
+Default path after the Phase 6a kernel change (bench_crystal.py 16; validation/phase6a/bench_crystal_16.out), Phase 5bj -> now, ions/s:
+B 15 keV perfect srim 11,907 -> 11,655; preset 10,742 -> 10,673; B 80 keV 7/30 5,259 -> 5,139; As 50 keV 5e14 28,394 -> 27,850;
+P 140 keV 5e15 6,893 -> 6,802; interstitial mode 6,447 -> 6,320; B 15 keV 8e15 13,557 -> 13,325: 1-3 % lower (one run each day).

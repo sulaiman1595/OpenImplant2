@@ -119,9 +119,12 @@ depths, weights, parents = r.stopped_weighted()       # every entry carries a we
 conc, err, entries = r.concentration(edges)           # atoms/cm^3 with errors (groups of primary ions)
 ```
 An ion that reaches a split depth is restarted as `split_factor` copies of 1 / split_factor weight (Yang et al. 1995).
-The expected profile is unchanged (VALIDATION.md, Phase 6a); the run takes 2-3.5 times longer and the tail (from about
-two decades below the maximum) is 3-30 times better resolved; the top of the profile gains nothing. A workable choice
-of depths: where about 10 %, 1 % and 0.1 % of the ions of a short trial run lie deeper. Python only (no command line yet).
+The expected profile is unchanged (VALIDATION.md, Phase 6a). WHEN IT PAYS: only for the very deep tail. The run takes
+2-3.5 times longer; for the part of the profile that holds 99.9 % of the ions a plain run with more ions is as good or
+better; beyond the depth that only 1 ion in 10,000 reaches it is 4-17 times more efficient, at 3 in 100,000 10-37
+times. The setting tested (a choice of this project, not from the paper): depths where about 10 %, 1 % and 0.1 % of
+the ions of a short trial run lie deeper, 10 copies. Python only (no command line yet). Checked with the default dose
+model, B and As; only run, not validated, together with interstitial mode, tian1997, cascades, prior_damage, BF2.
 
 ## Recommended settings for (100) silicon, and their known limits (2026-11-16)
 State at the close of the validation phase (2026-11-16, Phases 5a-5bb; one page: SCORECARD.md; every number: VALIDATION.md):

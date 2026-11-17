@@ -865,10 +865,16 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 ### Phase 6a - trajectory splitting (branch phase6a-splitting, 2026-11-17; the user: "Let's move to phase 6 and 7")
 - New option, OFF by default: implant_si(split_depths=..., split_factor=...) (Yang et al. 1995, read in full; depths and
   number of copies are required inputs, no default). Result: SplitImplantResult with weighted entries; FIN refused.
-- Default path bit for bit (95 tests, gates of Phases 1, 3, 4, four cached runs).
+- Default path bit for bit (gates of Phases 1, 3, 4, four cached runs); tests 91 -> 101.
 - Gate: unbiased on three cases against cached runs of 409,600-819,200 ions (25 quantities, largest |z| 2.5; the first
   run failed formally on a 0 / 0, see VALIDATION.md); damage unchanged (8 seeds); 1 / 4 / 16 threads identical.
-- Gain: 3-30 times from two decades below the maximum, none at the top; cost 2-3.5 times the run time at equal primaries.
-- Not done: command line, tcad, implant_kadm; choice of depths is left to the user (no rule in the source).
+- Gain (addition, on the share of ions beyond a depth, where the unsplit error is exact): cost 2-3.5 times the run time;
+  a LOSS for the part holding 99 % of the ions (0.3-0.9), 1.3-3 at the 0.1 % share, 4-17 at 1e-4, 10-37 at 3e-5. The
+  first figures ("3-30 from two decades down", from level-depth errors of 8 subsets) are withdrawn. Other settings tried
+  on one case are not clearly better.
+- Sideways positions of split runs: tested (also wafer='110'). Run but NOT validated with splitting: interstitial mode,
+  tian1997, cascades, prior_damage, BF2. Default-path speed 1-3 % lower after the kernel change.
+- Not done: command line, tcad, implant_kadm; Schmidt's adaptive splitting rule (FZR-212, read) is not built; with
+  Yang's rule the choice of depths is left to the user.
 - Phase 6b (2-D / 3-D structures) and Phase 7 (user interface): NOT started; the user's scope answers are awaited.
-- pytest after Phase 6a: 95 passed.
+- pytest after Phase 6a: 101 passed.

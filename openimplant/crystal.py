@@ -786,7 +786,9 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     neither the depths nor the number of copies: both are REQUIRED inputs, there is no default.  Choices of this
     code: the state is taken at the end of a collision step; the damage of a copy is counted with its weight within the
     dose step of its ion; the copies use the random streams after those of the n_ions primaries.  The result is a
-    SplitImplantResult (weighted entries; no FIN).
+    SplitImplantResult (weighted entries; no FIN).  Validated (VALIDATION.md, Phase 6a) with the default dose model for B
+    and As; together with dechanneling='interstitial', damage_model='tian1997', cascades, prior_damage and BF2 it is only
+    run in the tests, not validated.  It pays only for the very deep tail (beyond the depth 1 ion in 10,000 reaches).
     """
     split = None
     if split_depths is not None or split_factor is not None:
