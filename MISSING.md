@@ -618,3 +618,12 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 - The orientation of the primary flat of (110) and (111) wafers is not taken from any source read here: `flat=` is a
   required input. The data sets on (110) wafers (Herzog 1995; Cai's <110> figure) do not state it either, as far as read.
 - Phases 5ac and 5ah used the emulation, now shown to lose shallow ions through the wrong face: re-run in Phase 5bi (verdicts stand).
+
+## Second batch of papers, 2026-11-16
+- NOW HELD AND READ: Hobler et al., J. Appl. Phys. 77, 3697 (1995). No longer missing. Its figures are not digitised yet.
+- In it, damaged in the text layer (check on the page before use): the accuracy of the SIMS depth and concentration scales.
+- Still not held: Simionescu et al., NIM B 100, 483 (1995) and B 106, 47 (1995); Hobler and Poetzl, MRS Proc. 279, 165 (1993)
+  (cited by the 1995 paper as the origin of the stopping set); J. Electrochem. Soc. 138, 2102 / 2107 (1991); Antony and Keenan
+  1995; Tian's thesis; Hobler, Radiat. Eff. Def. Sol. 139, 21 (1996) (critical angles at low energy); Tian, J. Appl. Phys. 93,
+  5893 (2003) (the Monte Carlo model behind the 2004 BF2 paper).
+- Yang 1996: the arsenic stopping rests on two private communications (Echenique; Joannopoulos): not reproducible.

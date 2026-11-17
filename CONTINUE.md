@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5bj (2026-11-16; the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5bj and a second batch of papers (2026-11-16; the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -177,8 +177,16 @@ within 0.1-3.4 points; times cos 45: -7 to +10 %). Cause open (sample geometry o
 <110> boron data (Hobler, J. Appl. Phys. 77, 3697 (1995), or the NASECODE VII paper): BLOCKED on a paper.
 The wafer option's follow-ups are finished. What is left needs data, papers or the user's decisions (list in "VALIDATION
 PHASE CLOSED" below and in SCORECARD "What this adds up to"); ask him before starting anything larger.
+SECOND BATCH OF PAPERS (2026-11-16, after the stop): six files supplied by the user, read and filed (refs/IEEE_PAPERS_NOTES.md,
+last section; SOURCES.md). The one that matters: Hobler et al., J. Appl. Phys. 77, 3697 (1995): boron 20 keV on REAL (110)
+wafers along [110], and [100], (111), [211], 1e13-1e16: the independent <110> data this project was blocked on, and the
+conditions the boron damage numbers were fitted for. NOT digitised, nothing run. Natural next phase IF HE SAYS SO:
+digitise its Figs. 3-7 and run them with the wafer option (oxide 10 A / 15 A are the authors' fitted values); a fourth
+published boron stopping set (q 0.12, y 0.16, f 0.6) could be added as an opt-in table. Also new: arsenic dose series on
+axis (Yang 1996 Fig. 7), BF2 amorphous thicknesses (Tian 2004 Table 2), and a published BF2 model with both atoms followed
+(Tian 2004: bears on his open decision "BF2 model B").
 THE USER SAID "STOP HERE" (2026-11-16, after Phase 5bj). Nothing is running or pending. In a new session: do not start
-work on your own; ask him what he wants. Waiting on him: the Hobler 1995 paper (<110> boron data), decision 3
+work on your own; ask him what he wants. Waiting on him: whether to use the Hobler 1995 data now held; decision 3
 (amorphisation criterion), BF2 model B.
 NEXT, in the order that makes sense: (i) DONE (Phase 5bf); (ii) Yang
 Figs. 3, 4 and Gupta Figs. 1, 2 only if a question needs them; (iii) a (111) / (110) wafer option is a larger piece: ask

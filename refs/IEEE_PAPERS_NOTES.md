@@ -495,3 +495,85 @@ Austin group (Tasch) whose data and models are already used in this project.
 - Phase 5aw ran a 15 A oxide and a 0.5 deg divergence separately (as sensitivities), never 10 A and the divergence together.
   This code's `divergence` is the standard deviation of a Gaussian in each of two directions; the papers give a half angle
   (cone, or three sigma of a Gaussian): 0.5 deg half angle corresponds to a smaller spread than `divergence=0.5`.
+
+## Six more files supplied by the user on 2026-11-16 (second batch; refs/uploaded_2026-11-16, not in git)
+The file names as supplied carry a download-site tag; the user has stated that the copies he uploads are legitimate.
+Read from the text layer; "in full" = every page of text; no figure was read for numbers. Equations are partly images.
+
+1. **G. Hobler, A. Simionescu, L. Palmetshofer, C. Tian, G. Stingeder, "Boron channeling implantations in silicon: Modeling of
+   electronic stopping and damage accumulation", J. Appl. Phys. 77, 3697-3703 (1995).** READ IN FULL. THE PAPER THIS PROJECT WAS
+   BLOCKED ON for independent <110> boron data.
+   - DATA (Figs. 3-7, SIMS, continuous lines): boron 20 keV, 1e13 / 1e14 / 1e15 cm^-2 (and 1e16 along [110]), room temperature,
+     dose rate below 0.1 uA/cm^2: along [110] on (110) wafers (tilt 0); along [100] on (100) wafers (tilt 0); parallel to a (111)
+     plane ((110) wafer tilted 10 deg about an axis parallel to [111]); along [211] ((110) wafer tilted 30 deg about the same
+     axis). Alignment 0.2 deg in tilt, about 1 deg in rotation; checked by backscattering. SIMS: O2+ 5.5 keV; depth scale
+     accuracy given as a few per cent (the text layer reads "=G 25% rel": the figure is damaged; check on the page), concentration
+     accuracy likewise damaged ("25 % rel." as extracted; probably +-5 %).
+   - Native oxide: "An optimum value of 10 A has been found for the (110) wafers and a value of 15 A for the (100) wafers" (fitted
+     by them, not measured). For [211] a misalignment of 1 deg was assumed in their simulations. "The difference in the shape
+     of the simulated and the measured trailing edges of the [110] channeling profiles (Fig. 3) is not understood at present."
+   - Electronic stopping (their eqs. 1-6): non-local part + impact-parameter part, x_nl = y_nl E^q, a = f a_I / 0.3, S_e = k sqrt(E)
+     with k = 1.5 k_L; pmax = 2.35 A; Debye temperature 490 K; B-Si ZBL potential. PARAMETERS STATED: q = 0.12,
+     y_nl = 0.16 eV^-q, f = 0.6. NOTE: this is NOT the set in this code's hobler_table='imsil' for boron (f 0.8, y 0.15, q 0.11,
+     from the later IMSIL literature) nor the two 1991 sets: it is a FOURTH published boron set (CALIBRATION, boron only).
+   - Range definition of their Fig. 1: depth where a low-dose profile falls to 0.3 of its peak (above 30 keV) or to
+     0.01 x E[keV] of it (below 30 keV).
+   - Damage model: modified Kinchin-Pease, displacement energy 15 eV; stable fraction f_rec = 1/8 (from tilted 35 keV data
+     of Tasch et al. 1989); recombination with earlier damage p_rec = N_V / (2 N_sat), net factor (1 - 2 p_rec) [their eqs. 7, 9];
+     saturation N_sat = 4e21 cm^-3; displaced atoms at RANDOM positions (tetrahedral sites fit worse); "room temperature
+     values"; accuracy of the two numbers about 20 %. This is the origin of the boron numbers this code uses (0.139, 4e21:
+     the MCIMPL values; the paper itself says 1/8 = 0.125).
+2. **S.-H. Yang, S. J. Morris, S. Tian, K. B. Parab, A. F. Tasch, "Monte Carlo simulation of arsenic ion implantation in (100)
+   single-crystal silicon", IEEE Trans. Semicond. Manuf. 9, 49-58 (1996).** READ IN FULL.
+   - Simulation conditions stated: 1.5 nm native oxide, Gaussian divergence with 0.5 deg as the THREE-SIGMA half angle, 300 K,
+     Debye temperature 500 K. (So for the arsenic wafers of Phase 5ba the authors' own choice was 15 A and sigma 0.167 deg.)
+   - Experiment: As 15 / 30 / 50 / 100 / 180 keV, 1e13 to 8e15, tilt 0-10, Eaton NV6200AV; beam current kept low (rise under 30 C);
+     crystal cut error under 0.2 deg; SIMS: above 50 keV Cs+ 14.5 keV on a Cameca IMS-3f, depth within 10 %; at and below 50 keV
+     Cs+ 6 keV at 60 deg on a Perkin Elmer 6600, "overall accuracy ... within 15 %". (This settles the Cs+ energy question of
+     Phase 5ba: 50 keV profiles were measured with 6 keV.) Tilt is about an axis parallel to the (110) wafer flat.
+   - Stopping: density-functional arsenic stopping (Echenique, private communication) with an ab initio electron
+     distribution (Joannopoulos, private communication): NOT reproducible from the paper (the fit constants A, B are given;
+     the electron distribution is not).
+   - Damage: point defects with recombination (capture radius 0.43 a), interstitials at tetrahedral sites, amorphous at
+     10 % displaced, "amorphous pocket" probability P_a = (P_vac + P_int) / (2 k), k semi-empirical (value in a figure). The
+     dose that shuts the channels is given as "as low as 3e13" for arsenic.
+   - Figures with SIMS: Fig. 1 (8 deg tilt, rotations), Fig. 4 (15 keV, 0 / 0), Fig. 5 (15 and 180 keV, tilt / rotation), Fig. 7 (dose
+     series at 15, 50, 180 keV on axis, 5e13 ... 8e15), Fig. 6 (180 keV, 1e13). The dose series are NEW data for this project.
+3. **S. Tian, "Accurate Monte Carlo simulation of fluorine and BF2 ion implantation into crystalline silicon", Nucl. Instr.
+   Meth. B 215, 403-412 (2004).** READ IN FULL.
+   - A BF2 model with BOTH atoms followed (the "model B" of this project's open decision): the molecule dissociates at the
+     surface, energies by mass, one fluorine trajectory with doubled weight (dose and damage), the atoms interact only
+     through the accumulated damage; the same parameters as for elemental B and F, no further fit.
+   - Model (Taurus Monte Carlo): damage n = kappa E_D / (2 E_d), kappa 0.8, E_d 15 eV; net increase n c (1 - C / N) [eq. 2];
+     switching to the amorphous model with probability C / N, full above x = 0.25 [eq. 3]; stopping: non-local + local with
+     x_nl = b eps^q (reduced energy), f = 1.45 / Z1^(2/5), an extended Lindhard-Scharff S_e with parameters a, d [eqs. 4-7; partly
+     garbled in the text layer]. Table 1: boron a 1.5, b 0.44, c 0.225; fluorine a 1.1, b 0.15, c 0.5; d = 1.425, q = 0.075.
+     Debye temperature 519 K. CALIBRATION of another simulator (R5); the stopping form differs from this code's.
+   - Table 2, measured amorphous-layer thickness for BF2 (XTEM / RBS, with references): 5 keV 5e14 (4 / 30): 7.8 nm; 10 keV
+     5e14: 9.2 nm; 20 keV 1e15 (0 / 0): 30.0 nm; 35 keV 5e14 (0 / 0): 40.0 nm; 65 keV 5e14 (1 / 0): 75.0 nm. NEW points for Phase 5as.
+   - Figures: Gupta's BF2 data again (35 keV: tilt / rotation at 1e13; dose series), fluorine profiles; statement that fluorine
+     channels much deeper than boron in BF2 implants.
+4. **G. Hobler et al., "Modeling of ultra-low energy boron implantation in silicon", IEDM 1997, pp. 489-492.** READ IN FULL.
+   - Boron 0.25-2 keV, 1e15 into (100) Si (HF dip), 2e15 into amorphous Si; SIMS with 1-2 keV O2+; tilt / twist 5 / 15 (text
+     layer "1.5", damaged) and 7 / 22. IMSIL profiles "somewhat deeper than the measured ones in the upper concentration range";
+     attributed to the ZBL potential. Low-energy channeling is dominated by <110>; critical angles quoted from Hobler 1996.
+     Below this code's validated range (5 keV and up); not used.
+5. **G. Otto, G. Hobler, P. Pongratz, L. Palmetshofer, "Is there an influence of ion-beam-induced interfacial amorphization on
+   the a/c-interface depth in silicon at common implantation energies?", Nucl. Instr. Meth. B 253, 227-231 (2006).** READ IN FULL.
+   - The growth of an existing amorphous layer under further implantation exists at room temperature for sub-MeV ions (one
+     experiment: 60 keV Si, 4e14: 89 -> 96 nm) and not at liquid-nitrogen temperature. States that critical densities for
+     amorphisation extracted from data "may vary by up to a factor of 10". Bears on the user's decision 3 (the amorphisation
+     criterion is not one number); this code has no such mechanism.
+6. **S.-H. Yang, D. Lim, S. J. Morris, A. F. Tasch, "Improved efficiency in Monte Carlo simulation of ion implanted impurity
+   profiles in single-crystal materials", Nucl. Instr. Meth. B 102, 242-246 (1995).** READ IN PART (abstract, introduction):
+   trajectory splitting at preset depths ("rare event"); a speed technique, not physics. Not used.
+
+### What this second batch changes
+- The <110> question is no longer blocked on a paper: Hobler 1995 has boron 20 keV on REAL (110) wafers along [110], plus
+  [100], a (111) plane and [211], at 1e13-1e16. With the wafer option of Phase 5bh these can be run as they were implanted.
+  The figures have to be digitised first (not attempted).
+- A fourth published boron stopping set (q 0.12, y 0.16, f 0.6) exists; this code does not have it.
+- The boron damage numbers are confirmed at their source (1/8, 4e21, room temperature, +-20 %).
+- For Phase 5ba: the authors' own simulations of those arsenic wafers used 15 A oxide and a Gaussian with sigma = 0.167 deg;
+  the 50 keV profiles were measured with 6 keV Cs+, and "overall accuracy within 15 %" applies at and below 50 keV.
+- New data not yet used: arsenic dose series on axis (Yang 1996 Fig. 7); BF2 amorphous thicknesses (Tian 2004 Table 2).
