@@ -4148,3 +4148,20 @@ its install script run again in a new folder: finished, self-check "everything a
 (small_zip_again.log; two "exit code" lines in that log are those of a text filter, the true ones are in its last lines).
 What went wrong on the way: the first PORTABLE.txt said "nothing has to be installed": false, as criterion 6 showed;
 corrected before any zip was handed over. A garbled paragraph in the same file was found on re-reading and removed.
+AFTER REVIEW (Phase 8b, same day): additions and corrections.
+a. Criterion 1 is NOT met as written: it allowed changes in tools/, validation/ and documents only, but
+   install_openimplant.bat, INSTALL.txt and README.md changed too (the requirement found in criterion 6 had to be said
+   there). Still true: no file under openimplant/ changed.
+b. Two sentences of PORTABLE.txt were unchecked. Checked from the zip: each of the five packages has its licence text
+   in its *.dist-info folder (numpy, numba, llvmlite, lunasrim under licenses/, scipy as LICENSE.txt), and
+   python\LICENSE.txt is there. "Whole" was not exact: pip's launcher programs (folder bin) are left out; now said.
+c. The builder's refusal had never been run: given another file it stops with "sha256 differs: refused", exit code 1,
+   builds nothing and leaves the zip in dist/ untouched.
+d. Unzipping was tested with Python, not the way a person does it. The longest path inside the zip has 127
+   characters, so with Windows' limit of 260 the folder it is unzipped into may have at most about 130; PORTABLE.txt
+   now tells to unzip into a short folder such as C:\OpenImplant. Unzipped once with Windows' own tool
+   (Expand-Archive) into a short folder: the number of files is in after_review.log.
+e. The portable start file was started with --no-browser only; the plain double-click, which opens the browser, was
+   not done. Nor was any double-click by a person.
+f. Both zips and the wheel were rebuilt from the last commit; what differs from the tested zips is in
+   after_review.log (text files only), and inspect_portable.py was run again on the final portable zip.

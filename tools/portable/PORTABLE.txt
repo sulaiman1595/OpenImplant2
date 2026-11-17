@@ -8,8 +8,10 @@ get it from Microsoft (https://aka.ms/vs/17/release/vc_redist.x64.exe); install 
 
 Use
 ---
-1. Unzip OpenImplant2-portable.zip to a folder of your choice, for example Documents\OpenImplant2-portable
-   (not inside "Program Files": the program writes its runs into its own folder). It needs about 320 MB.
+1. Unzip OpenImplant2-portable.zip to a folder with a SHORT name, for example C:\OpenImplant (right-click the zip,
+   "Extract All"). Short matters: Windows cannot handle file names of more than 260 characters in all, and the
+   longest one in this zip already has 127, so the folder you unzip into should have fewer than about 100.
+   Not inside "Program Files": the program writes its runs into its own folder. It needs about 320 MB.
 2. Double-click  start_openimplant.bat . A black window opens and your browser shows a page: fill in the implant,
    press Run. The very first run takes about half a minute longer (the program prepares itself once).
    Leave the black window open while you use the page; closing it stops the program.
@@ -40,7 +42,8 @@ What is inside, and under which terms
                      for the small text file python313._pth (it tells Python where the parts below are).
                      Licence: Python Software Foundation licence, python\LICENSE.txt.
 - python\Lib\site-packages\   numpy 2.5.3, scipy 1.18.1, numba 0.68.1, llvmlite, lunasrim 1.0.0, as downloaded from
-                     PyPI, whole. Each has its own licence text in its *.dist-info folder there.
+                     PyPI, whole but for the small launcher programs pip adds (folder bin), which are not
+                     needed. Each has its own licence text in its *.dist-info folder there.
                      lunasrim: MIT licence. The data files of SRIM that lunasrim contains (lunasrim\data) are by
                      J. F. Ziegler and are for personal, non-commercial use only (terms of the SRIM authors).
 - openimplant\       the program. No licence has been chosen for it yet: ask the person who gave it to you
