@@ -854,7 +854,7 @@ async function poll() {
   $('clock').textContent = ''; $('bar').style.display = 'none'; $('run').disabled = false; $('cancel').disabled = true;
   if (s.state === 'done') { say('Finished: ' + current, 'ok'); shown = shown.filter(n => n !== current); shown.push(current); await listRuns(); draw(); }
   else if (s.state === 'cancelled') say('Cancelled.', 'bad');
-  else say('The program stopped with this message:\n' + (s.message || '(no message)') + '\n(Everything it printed is in the box "What the program printed".)', 'bad');
+  else say('The program stopped with this message:\n' + (s.message || '(no message)') + '\n(Everything it printed is in the box "What the program printed".)' + (currentKind === 'trimin' ? '\nIf the message is about converting or reading a value, the file is probably not a TRIM.IN as SRIM writes it.' : ''), 'bad');
 }
 async function get(name) { if (!cache[name]) cache[name] = await api('/api/result?name=' + encodeURIComponent(name)); return cache[name]; }
 const COLORS = ['#1f77b4', '#d62728', '#2ca02c', '#9467bd', '#ff7f0e', '#17becf', '#8c564b'];
@@ -862,7 +862,7 @@ const TRIM_NAMES = {range: 'Mean depth of the stopped ions', straggling: 'Stragg
   vacancies: 'Vacancies', displacements: 'Displacements', replacements: 'Replacement collisions', interstitials: 'Interstitials', sputtered: 'Sputtered atoms', backscattered: 'Ions scattered back', transmitted: 'Ions that left through the back'};
 function trimNumbers(d) {
   const m = d.summary, f = v => Number(v).toPrecision(4), g = d.groups;
-  let rows = [['Run', esc(d.name)], ['Ion and energy, read from the file', 'atomic number ' + m.ion_z + ', mass ' + m.ion_mass + ' u, ' + m.energy_keV + ' keV, angle to the surface normal ' + m.angle_deg + '&deg;'],
+  let rows = [['Run', esc(d.name)], ['Ion and energy, read from the file', 'atomic number ' + m.ion_z + ', mass ' + Number(m.ion_mass).toPrecision(6) + ' u, ' + m.energy_keV + ' keV, angle to the surface normal ' + m.angle_deg + '&deg;'],
     ['Target', 'amorphous layers as described in the file: no channeling, no dose effect'],
     ['Simulated ions, time', m.ions + ', ' + f(m.seconds) + ' s'], ['Damage calculation', m.calculation_type === 1 ? 'quick estimate (Kinchin-Pease)' : m.calculation_type === 2 ? 'full cascades' : m.calculation_type === 3 ? 'monolayer steps' : 'type ' + m.calculation_type]];
   for (const k in m.results) { const q = m.results[k], u = q.unit === 'A' ? ' &Aring;' : q.unit === 'fraction' ? ' (fraction of the ions)' : q.unit === '/ion' ? ' per ion' : ' ' + esc(q.unit);

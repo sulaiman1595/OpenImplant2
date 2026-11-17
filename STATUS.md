@@ -930,3 +930,9 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   stage (pilot run / atom k of m), no percentage (not known). Engine: named argument progress=None in
   crystal.implant_si and tcad.run, used only when the page's server sets OPENIMPLANT_PROGRESS. Without it every command
   gives the same files and text as before; Gate 2 output identical. pytest 152.
+
+### Phase 7e - a TRIM.IN file run from the page (branch phase7e-trimin-page, 2026-11-17)
+- Third choice under Target: a TRIM.IN file made by SRIM. The file goes unchanged into the run folder and the existing
+  command `run` is started on it (webui.py only; no command or engine file changed). Page run = terminal run.
+- The dose asked in the page only scales the curve (range_ions x dose x 1e8 at bin centres); it is kept in page.json,
+  not in the run's files. Errors: from the run's own number of groups; none shown when the run is too small. pytest 162.

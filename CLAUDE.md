@@ -82,7 +82,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (152 tests)
+  tests/                pytest suite (162 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -122,7 +122,7 @@ Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
 
 ## Tests and gates
 ```
-python -m pytest openimplant/tests -q                    # 152 tests; 5 min measured on the PC (Phase 7d)
+python -m pytest openimplant/tests -q                    # 162 tests; 5 min measured on the PC (Phase 7e)
 python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
 python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
 python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
@@ -206,6 +206,7 @@ powershell -File validation\phase7\stop_server.ps1   # Phase 7: a run in progres
 bash validation/phase7/cli_unchanged.sh DIR > validation/phase7b/cli_unchanged.log; python -m pytest openimplant/tests/test_phase7b.py openimplant/tests/test_phase7b_page.py -q   # Phase 7b (mask-edge command, map in the page), about 1.5 min
 bash validation/phase7c/unchanged.sh DIR; python validation/phase7c/binding_energies.py; python validation/phase7c/binding_energies_split.py; python -m pytest openimplant/tests/test_phase7c.py openimplant/tests/test_phase7c_page.py -q   # Phase 7c (amorphous command and page; DIR: see the script)
 bash validation/phase7d/unchanged.sh DIR; python -m pytest openimplant/tests/test_phase7d.py openimplant/tests/test_phase7d_page.py -q   # Phase 7d (progress of a run in the page; DIR: see the script), about 3 min
+python -m pytest openimplant/tests/test_phase7e_page.py -q   # Phase 7e (a TRIM.IN file run from the page), about 20 s; python validation/phase7e/overlay_check.py TRIMIN_RUN AMORPHOUS_RUN compares two runs of the page
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

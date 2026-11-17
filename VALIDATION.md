@@ -4029,3 +4029,28 @@ Not done / not looked at: progress inside one compiled call (an amorphous specie
 map); the words "preparing (no step finished yet)" and the line of the pilot stage were not seen in the browser; with trajectory
 splitting (Python only) the function was never passed in a test, though the call sits at the end of the same loop; dark colours and phone width; no
 progress in the terminal. The file progress.log stays in the run's folder of a page run (step times), next to run.log.
+
+## Phase 7e - a TRIM.IN file run from the page (2026-11-17, branch phase7e-trimin-page)
+Criteria: validation/phase7e/METRIC.md (committed before building). No physics, no command and no engine file changed:
+openimplant/webui.py only. The page gets a third choice under Target; the server writes the bytes of the chosen file
+unchanged as TRIM.IN into the new run folder and starts the existing command `run` on it.
+| # | criterion | result |
+|---|---|---|
+| 1 | nothing else changes | PASS: the commits touch webui.py, one new test file, documents and logs only; pytest 162 passed (152 + 10 new), no earlier test file changed |
+| 2 | the file is the user's file | PASS: TRIM.IN in the run folder byte-identical to what was sent (reference files, Windows line ends); the browser's file name is not sent at all; in the browser a file named "my file (1).IN" arrived byte-identical to the reference file |
+| 3 | page run = terminal run | PASS: ArSi (type 1) with 1,280 ions and with the file's own 300; ArSiFC (type 2) with 640: profiles.csv and ions.csv byte-identical, summary.json equal but for 'seconds' (both sides run with 2 threads, because the thread count is written into summary.json) |
+| 4 | the curve is right | PASS: every value = range_ions x dose x 1e8 (to rounding of the product, 1e-12), depth = bin centre; integral of the curve = dose x stopped fraction from ions.csv to 1e-4; no dose -> no curve, numbers returned |
+| 5 | errors are not invented | PASS: 50 ions (one group): the files hold "nan", the reply is valid JSON with null errors, the page says no error could be formed; 200 ions: "from 4 groups", and the page adds that this is fewer than the usual 20; 6,400 ions: 20 groups |
+| 6 | three kinds | PASS: listed as kind 'trimin'; not offered as an earlier run of a second implant; in the map card it is marked "(TRIM.IN run)" and choosing it gives the sentence that maps are made from crystal runs only; the numbers card shows the 13 numbers with errors |
+| 7 | refusals | PASS with one remark: no file, more than 50,000 bytes, ions 0 or not whole, dose not positive, options typed into a field: plain sentences, nothing started. A calculation type that is not ported: the engine's own sentence. A file that is not a TRIM.IN: the message is the parser's ("ValueError: could not convert string to float: ''"), which is not a plain sentence; the page now adds one line saying that such a message means the file is probably not a TRIM.IN (added after the browser check; this added line was not seen in the browser afterwards) |
+| 8 | no stray files | PASS: a run of ArSi (all "Diskfiles" switches on) leaves the repository folder's listing unchanged |
+| 9 | progress wording | PASS: "a TRIM.IN run is one piece of work: there are no steps to report" (seen in the browser during a run) |
+| 10 | seen in a browser | PASS, with small pictures: the pane of the remote session was 335 pixels wide (page_trimin_over_amorphous_chart.jpg, page_trimin_over_amorphous_after_reload.png). So the agreement is also given in numbers (overlay_check.py, .log): |
+| quantity | TRIM.IN run (ArSi file, 20,000 ions) | amorphous run of the same implant (20,000 ions) | difference in standard errors |
+|---|---|---|---|
+| mean depth (A) | 580.5 +- 1.5 | 582.6 +- 2.2 | -0.80 |
+| straggling (A) | 222.1 +- 0.9 | 223.5 +- 0.9 | -1.12 |
+(one pair of runs; the two use different random numbers and different binding energies, which do not move ions.)
+Not done / not looked at: --sequential in the page (it gives no errors); other columns of profiles.csv (damage, energy
+loss) are not drawn; the ion is shown by its atomic number, not its symbol; dark colours and phone width; a type 3
+file was not run from the page (types 1 and 2 were); a TRIM.IN with several layers was not run from the page.

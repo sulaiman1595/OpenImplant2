@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-17 (git commit dates are the reference), after Phase 7d; before that Phases 7c, 7b, 7; before that Phases 6b, 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-17 (git commit dates are the reference), after Phase 7e; before that Phases 7d, 7c, 7b, 7; before that Phases 6b, 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -256,12 +256,12 @@ Saved 'before' outputs are in the session's scratch folder (lost with it: re-mak
 BUILT AND TESTED (commit 'Phase 7d: progress of a run'): openimplant/progress.py, the two arguments, the server's `progress` key, the bar
 in the page; unchanged.log ALL IDENTICAL, Gate 2 output identical, pytest 152. Seen in a browser during a crystal and an amorphous run (two screenshots); documents written; the estimate measured on one run
 (1-4 % too short; validation/phase7d/estimate_check.log).
-THE USER 2026-11-17 (after the report of Phase 7d): "Ok". IN PROGRESS: Phase 7e (branch phase7e-trimin-page; validation/phase7e/METRIC.md
+THE USER 2026-11-17 (after the report of Phase 7d): "Ok". DONE: Phase 7e (branch phase7e-trimin-page; validation/phase7e/METRIC.md
 committed first): a TRIM.IN file run from the page (third choice under Target; webui.py only; the dose is asked for the chart only).
 BUILT AND TESTED (commit 'Phase 7e: a TRIM.IN file run from the page'): webui.py only (trimin_request, trimin_curve, _kind, _no_nan; third
-choice under Target); test_phase7e_page.py (10); pytest 162. LEFT: see it in a browser (alone, over an amorphous run, after a reload;
-screenshot into validation/phase7e), documents (VALIDATION, STATUS, FILES, README, CLAUDE: 162 tests), review, merge, push.
-Candidates left after it that need no decision: Schmidt's adaptive splitting rule (larger, own gate); packaging. Not looked at for the new page parts: dark colours, phone width.
+choice under Target); test_phase7e_page.py (10); pytest 162. Seen in a browser (alone, over an amorphous run, after a reload; the
+pane was only 335 pixels wide, so the agreement is also in numbers: validation/phase7e/overlay_check.log); documents written.
+Candidates left that need no decision: Schmidt's adaptive splitting rule (larger, own gate); packaging. Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
 word (above) was to keep working, so take the next candidate of the list above that needs no decision of his, one
 short phase at a time; anything that is his to decide (defaults, presets, sources, scope such as full 2-D shapes): ask.
