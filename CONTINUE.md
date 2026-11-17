@@ -246,8 +246,10 @@ no new physics), and the same in the page (choice crystal / amorphous; both draw
 `run` and `crystal` unchanged, validation/phase7c/unchanged.log). FINDING: the target atom energies of validation/cases.py
 (lattice 3 eV for all, surface = heat of sublimation, 0 for oxygen) differ from SRIM's example file (Si lattice 2, O surface 2):
 ion end positions identical, full-cascade vacancies +2.5 %, sputtering +41-44 % (binding_energies.log); stated in the
-command's notes; NOT changed (it would change Gate 1 / Phase 2 results: his decision if ever). NEXT: the page (choice crystal /
-amorphous in webui.py, Jobs.result and draw() must branch on summary['kind']), then browser check, documents, merge. Saved before the change (scratch folder, may be gone): outputs of `run` and `crystal`; if gone, make
+command's notes; NOT changed (it would change Gate 1 / Phase 2 results: his decision if ever). THE PAGE is built too (webui.py: choice Target, fields a_*, build_amorphous_args, amorphous_defaults; tests/test_phase7c_page.py:
+5 passed, Phase 7 / 7b page tests untouched and passing). NEXT: look at it in the browser (criterion 8: amorphous run laid over
+the crystal run of the same implant; a refused material), full pytest, documents (VALIDATION, STATUS, README, FILES, CLAUDE,
+PROVENANCE, MISSING: the binding-energy finding), merge to master, push. Saved before the change (scratch folder, may be gone): outputs of `run` and `crystal`; if gone, make
 them again from master (commit 06c5b24) for criterion 1.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
 word (above) was to keep working, so take the next candidate of the list above that needs no decision of his, one

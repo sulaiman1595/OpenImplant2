@@ -70,10 +70,53 @@ def _number(name, v, kind):
     return repr(x)
 
 
+RE_MAT = re.compile(r'^[A-Za-z][A-Za-z0-9]{0,19}$')              # an element, a formula or one word of a compound name
+AMO_LAYERS = 3                                                   # layers on top of the substrate offered by the page
+
+
+def build_amorphous_args(form):
+    """checked form values -> argument list for `python -m openimplant amorphous` (Phase 7c), without the output folder"""
+    ion = str(form.get('a_ion', '')).strip()
+    if not RE_ION.match(ion):
+        raise FormError('ion: an element symbol such as B, P, As, or a molecule such as BF2')
+    args = ['amorphous', ion, _number('energy', form.get('a_kev'), 'pos'), _number('dose', form.get('a_dose'), 'pos')]
+    sub = str(form.get('a_substrate', '')).strip()
+    if not RE_MAT.match(sub):
+        raise FormError('substrate: a material such as Si, Ge, SiO2, Si3N4, W (letters and digits only)')
+    args.append('--substrate=' + sub)
+    for i in range(1, AMO_LAYERS + 1):
+        mat, w = str(form.get('a_mat%d' % i) or '').strip(), str(form.get('a_w%d' % i) or '').strip()
+        if not mat and not w:
+            continue
+        if not RE_MAT.match(mat):
+            raise FormError('layer %d: a material such as SiO2 (letters and digits only)' % i)
+        args.append('--layer=%s,%s' % (mat, _number('layer %d thickness' % i, w, 'pos')))
+    for name, flag, kind in (('a_width', '--width', 'pos'), ('a_tilt', '--tilt', 'num'), ('a_twist', '--twist', 'num'), ('a_ions', '--ions', 'int'),
+                             ('a_bins', '--bins', 'int'), ('a_threads', '--threads', 'int')):
+        v = form.get(name)
+        if v is not None and str(v).strip() != '':
+            args.append(flag + '=' + _number(name[2:], v, kind))
+    calc = form.get('a_calc')
+    if calc not in (None, ''):
+        if calc not in ('1', '2'):
+            raise FormError('damage calculation: 1 or 2')
+        args.append('--calc=' + calc)
+    s1, s2 = form.get('a_seed1'), form.get('a_seed2')
+    if (s1 not in (None, '')) or (s2 not in (None, '')):
+        try:
+            a, b = int(s1), int(s2)
+        except (TypeError, ValueError):
+            raise FormError('seed: two whole numbers')
+        args += ['--seed', str(a), str(b)]
+    return args
+
+
 def build_args(form, runs_dir):
     """checked form values -> argument list for `python -m openimplant crystal` (without the output folder).
     Every option is written as ONE token, --name=value: a value that starts with a minus sign (flat -1,1,0; a tilt of
     -1e-05) would otherwise be taken for an option by the command-line parser."""
+    if form.get('target') == 'amorphous':
+        return build_amorphous_args(form)
     ion = str(form.get('ion', '')).strip()
     if not RE_ION.match(ion):
         raise FormError('ion: an element symbol such as B, P, As, or BF2')
@@ -174,6 +217,13 @@ def cli_defaults():
     return {k: d[k] for k in ('tilt', 'twist', 'oxide', 'divergence', 'divergence_model', 'ions', 'bin', 'steps', 'seed')}
 
 
+def amorphous_defaults():
+    """the same for the amorphous command (Phase 7c)"""
+    from .__main__ import build_parser
+    a = vars(build_parser().parse_args(['amorphous', 'B', '1', '1', '--substrate', 'Si']))
+    return {k: a[k] for k in ('tilt', 'twist', 'calc', 'ions', 'bins', 'seed')}
+
+
 class Jobs(object):
     """one run at a time, as a separate process"""
 
@@ -191,7 +241,7 @@ class Jobs(object):
                 raise FormError('a run is still going on; wait for it or cancel it')
             args = build_args(form, self.runs_dir)
             os.makedirs(self.runs_dir, exist_ok=True)
-            base = datetime.datetime.now().strftime('%Y%m%d_%H%M%S') + '_%s_%skeV' % (args[1], re.sub(r'[^0-9A-Za-z]', '', ('%g' % float(args[2])).replace('.', 'p')))
+            base = datetime.datetime.now().strftime('%Y%m%d_%H%M%S') + '_%s_%skeV' % (args[1], re.sub(r'[^0-9A-Za-z]', '', ('%g' % float(args[2])).replace('.', 'p'))) + ('_amorphous' if args[0] == 'amorphous' else '')
             name, k = base, 1
             while os.path.exists(os.path.join(self.runs_dir, name)):
                 k += 1
@@ -270,19 +320,15 @@ class Jobs(object):
                 for name in sorted(os.listdir(self.runs_dir), reverse=True):
                     d = os.path.join(self.runs_dir, name)
                     if RE_RUN.match(name) and os.path.exists(os.path.join(d, 'summary.json')) and self.state.get(name, 'done') == 'done':
-                        out.append({'name': name, 'has_damage': os.path.exists(os.path.join(d, 'damage.npz')), 'has_ions': os.path.exists(os.path.join(d, 'ions.npz'))})
+                        kind = 'amorphous' if os.path.exists(os.path.join(d, 'vacancies.csv')) else 'crystal'
+                        out.append({'name': name, 'has_damage': os.path.exists(os.path.join(d, 'damage.npz')), 'has_ions': os.path.exists(os.path.join(d, 'ions.npz')), 'kind': kind})
             return out
 
     def result(self, name):
         d = os.path.join(self.runs_dir, name)
         with open(os.path.join(d, 'summary.json')) as fh:
             summ = json.load(fh)
-        cols = {'depth_A': [], 'concentration_cm3': [], 'stderr_cm3': [], 'ions_in_or_beyond_bin': []}
-        with open(os.path.join(d, 'profile.csv')) as fh:
-            head = fh.readline().strip().split(',')
-            for line in fh:
-                for k, v in zip(head, line.strip().split(',')):
-                    cols[k].append(float(v))
+        cols = _csv(os.path.join(d, 'profile.csv'))         # crystal: one concentration column; amorphous: one pair per species
         cmd = ''
         try:
             with open(os.path.join(d, 'command.txt')) as fh:
@@ -336,7 +382,7 @@ def make_handler(jobs, token, port_holder):
                 return
             try:
                 if u.path == '/api/defaults':
-                    return self._send(200, {'defaults': cli_defaults(), 'runs_dir': jobs.runs_dir})
+                    return self._send(200, {'defaults': cli_defaults(), 'amorphous_defaults': amorphous_defaults(), 'runs_dir': jobs.runs_dir})
                 if u.path == '/api/runs':
                     return self._send(200, {'runs': jobs.runs()})
                 name = (q.get('name') or [''])[0]
@@ -488,6 +534,8 @@ svg text { fill:var(--ink); font:12px system-ui, sans-serif; } .note { font-size
 <main><div>
 <form class="card" id="form" onsubmit="return false">
 <h2>The implant</h2>
+<label><b>Target</b></label><select id="target"><option value="crystal">silicon crystal (channeling and dose effects)</option><option value="amorphous">amorphous layers (SRIM-type physics, no channeling)</option></select>
+<div id="crystal_fields">
 <div class="row"><div><label><b>Ion</b></label><select id="ion"><option>B</option><option>P</option><option>As</option><option>BF2</option><option value="other">other&hellip;</option></select>
 <input id="ion_other" placeholder="element symbol, e.g. Sb" style="display:none;margin-top:4px"></div>
 <div><label><b>Energy</b> (keV)</label><input id="kev" inputmode="decimal" placeholder="e.g. 35"></div></div>
@@ -516,13 +564,34 @@ svg text { fill:var(--ink); font:12px system-ui, sans-serif; } .note { font-size
 <div class="row"><select id="prior_run"><option value="">no earlier run</option></select><select id="prior_rule"><option value="">rule: not given</option><option>continue</option><option>sum</option></select></div>
 <div class="hint">Same depth and oxide as the earlier run; use another random seed. Experimental (README.md).</div>
 </details>
+</div>
+<div id="amo_fields" style="display:none">
+<div class="hint">Every ion sees the same undamaged amorphous target: no channeling, no dose effect. In crystalline silicon real profiles reach deeper. Lay a run of each kind over the other to see the difference.</div>
+<div class="row"><div><label><b>Ion</b> (element symbol, or a molecule such as BF2)</label><input id="a_ion" placeholder="e.g. B"></div>
+<div><label><b>Energy</b> (keV)</label><input id="a_kev" inputmode="decimal" placeholder="e.g. 35"></div></div>
+<div class="row"><div><label><b>Dose</b> (ions per cm&sup2;)</label><input id="a_dose" placeholder="e.g. 1e13"></div>
+<div><label><b>Substrate material</b></label><input id="a_substrate" placeholder="required, e.g. Si"></div></div>
+<div class="hint">Materials: an element (Si, Ge, W), a formula with a known density (SiO2, Si3N4) or a compound name of the SRIM dictionary. Compared with the reference: Si, Ge, SiO2, Si3N4, W.</div>
+<label><b>Layers on top of the substrate</b>, from the surface down (leave empty for none)</label>
+<div class="row"><input id="a_mat1" placeholder="layer 1 material, e.g. SiO2" aria-label="layer 1 material"><input id="a_w1" placeholder="thickness in &Aring;" aria-label="layer 1 thickness in Angstrom"></div>
+<div class="row" style="margin-top:4px"><input id="a_mat2" placeholder="layer 2 material" aria-label="layer 2 material"><input id="a_w2" placeholder="thickness in &Aring;" aria-label="layer 2 thickness in Angstrom"></div>
+<div class="row" style="margin-top:4px"><input id="a_mat3" placeholder="layer 3 material" aria-label="layer 3 material"><input id="a_w3" placeholder="thickness in &Aring;" aria-label="layer 3 thickness in Angstrom"></div>
+<div class="row"><div><label><b>Tilt</b> (degrees)</label><input id="a_tilt"></div><div><label><b>Twist / rotation</b> (degrees)</label><input id="a_twist"></div></div>
+<div class="row"><div><label><b>Number of simulated ions</b> (per atom of a molecule)</label><input id="a_ions"></div>
+<div><label><b>Damage calculation</b></label><select id="a_calc"><option value="1">1: quick estimate (Kinchin-Pease)</option><option value="2">2: full cascades (slower)</option></select></div></div>
+<details><summary>More options</summary>
+<div class="row"><div><label>Substrate thickness (&Aring;)</label><input id="a_width" placeholder="chosen by the program"></div><div><label>Number of depth bins</label><input id="a_bins"></div></div>
+<div class="row"><div><label>Random seed, first number</label><input id="a_seed1"></div><div><label>Random seed, second number</label><input id="a_seed2"></div></div>
+<label>Threads</label><input id="a_threads" placeholder="all">
+</details>
+</div>
 <div style="margin-top:14px;display:flex;gap:10px;align-items:center"><button id="run">Run</button><button id="cancel" class="plain" disabled>Cancel</button><span id="clock" class="hint"></span></div>
 <div id="msg"></div>
 </form>
 <div class="card"><h2>Finished runs</h2><div class="hint">Tick runs to draw them together.</div><div id="runs"></div><div class="hint" id="where"></div></div>
 </div>
 <div><div class="card"><h2>Depth profile</h2><div id="chart"><div class="hint">No run shown yet.</div></div>
-<div class="hint">Concentration against depth, logarithmic scale. Vertical bars: statistical error (one standard error, from 20 groups of ions). Shaded: amorphous layer(s) of the last run shown.</div></div>
+<div class="hint">Concentration against depth, logarithmic scale. Vertical bars: statistical error (one standard error, from 20 groups of ions). Shaded: amorphous layer(s) of the last run shown (crystal runs).</div></div>
 <div class="card" id="numbers" style="display:none"><h2>Numbers of this run</h2><div id="tbl"></div><div id="notes"></div><div class="hint" id="cmd"></div></div>
 <div class="card"><h2>Two-dimensional map at a mask edge</h2>
 <div class="hint">Made from a finished run that kept its ion positions: the wafer is flat, a mask with a straight edge covers part of it, and the picture shows the dopant in the cross-section across that edge. Tilt, twist and dose are those of the run. Nothing is pre-filled: every value but the last is needed.</div>
@@ -555,6 +624,8 @@ async function api(path, body) {
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function say(text, cls) { $('msg').textContent = text; $('msg').className = cls || ''; }
+const AFIELDS = ['a_ion', 'a_kev', 'a_dose', 'a_substrate', 'a_mat1', 'a_w1', 'a_mat2', 'a_w2', 'a_mat3', 'a_w3', 'a_tilt', 'a_twist', 'a_ions', 'a_calc', 'a_width', 'a_bins', 'a_seed1', 'a_seed2', 'a_threads'];
+$('target').onchange = () => { const am = $('target').value === 'amorphous'; $('crystal_fields').style.display = am ? 'none' : ''; $('amo_fields').style.display = am ? '' : 'none'; };
 $('ion').onchange = () => { $('ion_other').style.display = $('ion').value === 'other' ? '' : 'none'; $('bf2box').style.display = $('ion').value === 'BF2' ? '' : 'none'; };
 // every label belongs to the field that follows it (for screen readers and for clicking the label)
 document.querySelectorAll('label').forEach(l => { const n = l.nextElementSibling; if (n && (n.tagName === 'INPUT' || n.tagName === 'SELECT') && n.id) l.htmlFor = n.id; });
@@ -563,7 +634,8 @@ async function init() {
   const d = await api('/api/defaults');
   for (const k of ['tilt','twist','oxide','divergence','ions','bin','steps']) $(k).value = d.defaults[k];
   $('divergence_model').value = d.defaults.divergence_model; $('seed1').value = d.defaults.seed[0]; $('seed2').value = d.defaults.seed[1];
-  $('where').textContent = 'Each run is kept as a folder in ' + d.runs_dir + ' (summary.json, profile.csv, damage.csv).';
+  const A = d.amorphous_defaults; for (const k of ['tilt', 'twist', 'ions', 'bins', 'calc']) $('a_' + k).value = A[k]; $('a_seed1').value = A.seed[0]; $('a_seed2').value = A.seed[1];
+  $('where').textContent = 'Each run is kept as a folder in ' + d.runs_dir + ' (summary.json, profile.csv, and damage.csv or vacancies.csv).';
   await listRuns();
 }
 async function listRuns() {
@@ -577,14 +649,14 @@ async function listRuns() {
   }
   sel.value = keep;
   mapRuns = r.runs; const ms = $('map_run'), mk = ms.value; ms.innerHTML = '<option value="">choose a finished run</option>';
-  for (const run of r.runs) { const o = document.createElement('option'); o.value = run.name; o.textContent = run.name + (run.has_ions ? '' : '  (no ion positions kept)'); ms.appendChild(o); }
+  for (const run of r.runs) { const o = document.createElement('option'); o.value = run.name; o.textContent = run.name + (run.kind === 'amorphous' ? '  (amorphous run)' : run.has_ions ? '' : '  (no ion positions kept)'); ms.appendChild(o); }
   ms.value = mk; mapPick();
 }
 let mapRuns = [];
 function mapPick() {
   const name = $('map_run').value, r = mapRuns.find(q => q.name === name);
   $('map_form').style.display = r && r.has_ions ? '' : 'none';
-  $('map_none').textContent = name && !(r && r.has_ions) ? 'This run did not keep its ion positions, so no map can be made from it. Run the implant again with the box "Keep the ion positions" ticked.' : '';
+  $('map_none').textContent = name && r && r.kind === 'amorphous' ? 'The map at a mask edge is made from silicon-crystal runs only; this is an amorphous run.' : name && !(r && r.has_ions) ? 'This run did not keep its ion positions, so no map can be made from it. Run the implant again with the box "Keep the ion positions" ticked.' : '';
 }
 $('map_run').onchange = mapPick;
 const MAPF = ['open_from', 'open_to', 'edge_angle', 'mask_thickness', 'lat_from', 'lat_to', 'lat_bin', 'dep_from', 'dep_to', 'dep_bin', 'lateral_damage', 'level'];
@@ -658,6 +730,7 @@ function drawMap(r) {
 $('run').onclick = async () => {
   const form = {ion: $('ion').value === 'other' ? $('ion_other').value : $('ion').value, no_damage: $('no_damage').checked, save_ions: $('save_ions').checked};
   for (const k of FIELDS) form[k] = $(k).value;
+  if ($('target').value === 'amorphous') { for (const k in form) delete form[k]; form.target = 'amorphous'; for (const k of AFIELDS) form[k] = $(k).value; }
   try { const r = await api('/api/run', form); current = r.name; say('Running: ' + r.name); $('run').disabled = true; $('cancel').disabled = false; poll(); }
   catch (e) { say(e.message, 'bad'); }
 };
@@ -677,8 +750,12 @@ const COLORS = ['#1f77b4', '#d62728', '#2ca02c', '#9467bd', '#ff7f0e', '#17becf'
 async function draw() {
   if (!shown.length) { $('chart').innerHTML = '<div class="hint">No run shown yet.</div>'; $('numbers').style.display = 'none'; return; }
   let data; try { data = await Promise.all(shown.map(get)); } catch (e) { say(e.message, 'bad'); return; }
-  let top = 0, xmax = 0;
-  for (const d of data) d.profile.concentration_cm3.forEach((c, i) => { if (c > 0) { top = Math.max(top, c); xmax = Math.max(xmax, d.profile.depth_A[i]); } });
+  let top = 0, xmax = 0; const curves = [];
+  for (const d of data) {
+    if (d.summary.kind === 'amorphous') for (const q of d.summary.species) curves.push({name: d.name + (d.summary.species.length > 1 ? ', ' + q.symbol : ''), x: d.profile.depth_A, c: d.profile[q.symbol + '_cm3'], e: d.profile[q.symbol + '_stderr_cm3']});
+    else curves.push({name: d.name, x: d.profile.depth_A, c: d.profile.concentration_cm3, e: d.profile.stderr_cm3});
+  }
+  for (const d of curves) d.c.forEach((c, i) => { if (c > 0) { top = Math.max(top, c); xmax = Math.max(xmax, d.x[i]); } });
   if (!(top > 0)) { $('chart').innerHTML = '<div class="hint">The profile is empty (no ion stopped in the crystal).</div>'; return; }
   const W = 900, H = 460, L = 70, R = 16, T = 14, B = 46; const hi = Math.ceil(Math.log10(top) + 0.05), lo = hi - 6; xmax = xmax / 10 * 1.03;
   const X = nm => L + (W - L - R) * nm / xmax, Y = lg => T + (H - T - B) * (hi - lg) / (hi - lo);
@@ -689,10 +766,10 @@ async function draw() {
   const step = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].find(v => xmax / v <= 10) || 5000;
   for (let v = 0; v <= xmax; v += step) s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--line)"/><text x="' + X(v) + '" y="' + (H - B + 16) + '" text-anchor="middle">' + v + '</text>';
   s += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 8) + '" text-anchor="middle">depth below the surface (nm)</text><text transform="translate(16,' + ((T + H - B) / 2) + ') rotate(-90)" text-anchor="middle">concentration (atoms per cm&#179;)</text>';
-  data.forEach((d, n) => {
+  curves.forEach((d, n) => {
     const col = COLORS[n % COLORS.length]; let path = '', pen = false, bars = '';
-    d.profile.concentration_cm3.forEach((c, i) => {
-      const nm = d.profile.depth_A[i] / 10, e = d.profile.stderr_cm3[i];
+    d.c.forEach((c, i) => {
+      const nm = d.x[i] / 10, e = d.e[i];
       if (!(c > 0) || Math.log10(c) < lo) { pen = false; return; }
       path += (pen ? 'L' : 'M') + X(nm).toFixed(1) + ' ' + Y(Math.log10(c)).toFixed(1); pen = true;
       const up = Math.min(hi, Math.log10(c + e)), dn = c - e > 0 ? Math.max(lo, Math.log10(c - e)) : lo;
@@ -704,6 +781,18 @@ async function draw() {
   s += '<rect x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="none" stroke="var(--dim)"/></svg>';
   $('chart').innerHTML = s;
   const m = last.summary, f = (v, p) => Number(v).toPrecision(p || 4);
+  if (m.kind === 'amorphous') {
+    let rows = [['Run', esc(last.name)], ['Implant', esc(m.ion) + ', ' + m.energy_keV + ' keV, ' + f(m.dose_cm2, 3) + ' per cm&sup2;, tilt ' + m.tilt_deg + '&deg;, twist ' + m.twist_deg + '&deg;'],
+      ['Target (amorphous), from the surface down', m.layers.map(l => esc(l.name) + ' ' + (l.width_A / 10) + ' nm (' + f(l.density_g_cm3) + ' g per cm&sup3;)').join(', ')],
+      ['Simulated ions, time', m.ions + ' per atomic species, ' + f(m.seconds, 3) + ' s'], ['Damage calculation', m.calculation_type === 1 ? 'quick estimate (Kinchin-Pease)' : m.calculation_type === 2 ? 'full cascades' : 'type ' + m.calculation_type]];
+    for (const q of m.species) { const o = q.moments, pm = (k, s) => (o[k].value * s).toFixed(2) + ' &plusmn; ' + (o[k].stderr * s).toFixed(2);
+      rows.push([esc(q.symbol) + ' (' + f(q.energy_keV_per_atom) + ' keV per atom, ' + f(q.dose_cm2, 3) + ' atoms per cm&sup2;)', 'mean depth ' + pm('Rp_A', 0.1) + ' nm, straggling ' + pm('sigma_A', 0.1) + ' nm, skewness ' + pm('skewness', 1) + ', kurtosis ' + pm('kurtosis', 1)
+        + '; stopped / scattered back / left through the back: ' + (100 * o.stopped_fraction.value).toFixed(2) + ' % / ' + (100 * o.backscattered_fraction.value).toFixed(2) + ' % / ' + (100 * o.transmitted_fraction.value).toFixed(2) + ' %']); }
+    rows.push(['Errors', esc(m.errors)], ['Files', esc(last.folder)]);
+    $('tbl').innerHTML = '<table>' + rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>';
+    $('notes').innerHTML = (m.notes || []).map(t => '<div class="note' + (t.startsWith('WARNING') ? ' bad' : '') + '">Note of the program: ' + esc(t) + '</div>').join('');
+    $('cmd').textContent = last.command ? 'The same run from a terminal: ' + last.command : ''; $('numbers').style.display = ''; return;
+  }
   let rows = [['Run', esc(last.name)], ['Implant', esc(m.ion) + ', ' + m.energy_keV + ' keV, ' + f(m.dose_cm2, 3) + ' per cm&sup2;, tilt ' + m.tilt_deg + '&deg;, twist ' + m.twist_deg + '&deg;, oxide ' + m.oxide_A + ' &Aring;'],
     ['Simulated ions, time', m.ions + ', ' + f(m.seconds, 3) + ' s'], ['Stopped / scattered back / left through the back', (100 * m.fraction_stopped).toFixed(2) + ' % / ' + (100 * m.fraction_backscattered).toFixed(2) + ' % / ' + (100 * m.fraction_transmitted).toFixed(2) + ' %'],
     ['Mean depth', (m.mean_depth_A.value / 10).toFixed(2) + ' &plusmn; ' + (m.mean_depth_A.stderr / 10).toFixed(2) + ' nm'], ['99 % of the ions are shallower than', (m.depth_99_percent_A / 10).toFixed(1) + ' nm'],
