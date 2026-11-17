@@ -14,7 +14,7 @@ def stats(d, extra=()):
 def compare(name, a, b, labels=('mean', '50 %', '90 %', '99 %')):
     global allok
     a = np.array(a); b = np.array(b); d = b.mean(0) - a.mean(0); se = np.sqrt(a.var(0, ddof=1) / NS + b.var(0, ddof=1) / NS)
-    ok = (np.abs(d) < 3 * se) | (np.abs(d) < 0.005 * np.abs(a.mean(0))); allok = allok and bool(ok.all()); log('   ' + name)
+    ok = (np.abs(d) <= 3 * se) | (np.abs(d) <= 0.005 * np.abs(a.mean(0))); allok = allok and bool(ok.all()); log('   ' + name)
     for q, x, y, dd, s, o in zip(labels, a.mean(0), b.mean(0), d, se, ok):
         log('      %-16s %9.1f | %9.1f | %+7.1f A = %+.2f %% = %.1f standard errors%s' % (q, x, y, dd, 100 * dd / x if x else 0.0, abs(dd) / s if s > 0 else 0.0, '' if o else '   NOT EQUIVALENT'))
 def perfect(seed, tilt, twist, **kw):

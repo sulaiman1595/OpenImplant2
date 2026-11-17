@@ -816,9 +816,11 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 
 ### Phase 5bh - wafer orientations other than (100) (opt-in; branch phase5bh-wafer-orientation)
 - `wafer='110' | '111' | (h, k, l)` with `flat=(u, v, w)` (required); the lattice is rotated in the kernel; default unchanged
-  (pytest 90; determinism, gate3, gate4, gate_cascades, gate_kadm and four cached runs reproduced).
+  (pytest 91; determinism, gate3, gate4, gate_cascades, gate_kadm and four cached runs reproduced).
 - The rotated path agrees with the default path for the same (100) wafer and with the (111) emulation; against the (110)
   emulation the fixed check FAILED (mean -2.1 %), and the diagnosis showed the emulation loses 4 % of the ions through
   its wrong (100) face; with those ions removed the two agree within 0.2 %. Merged with the failure reported.
 - KNOWN ISSUE: the emulated results of Phases 5ac and 5ah are biased deep by up to about 2 % in mean / median (not re-run).
-- Not done: the dose model on other wafers is unit-tested only; the kinetic model stays (100) only.
+- Further checks (same (100) wafer through the rotated path): permuted axes, the dose model with oxide, the interstitial mode: all
+  equivalent. stopping='density' refused on rotated wafers. The sign of `flat` matters (twist 0 tilts towards flat x normal).
+- Not done: comparison with measurements on other wafers; speed of the default path not re-measured; kinetic model (100) only.

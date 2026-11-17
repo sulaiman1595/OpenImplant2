@@ -3532,6 +3532,20 @@ So the failure is the emulation's, not the option's: the option is merged, with 
 CONSEQUENCE for earlier phases that used the emulation: Phase 5ah ((110) wafer, P 25 keV) and Phase 5ac ((111)) lost a few
 per cent of shallow ions and their stopped-ion statistics (mean, median, levels defined relative to the maximum) are
 biased deep by up to about 2 % at 7 deg off [110] and 0.5 % along [111] (measured here for boron 45 keV only); their
-deep edges are not affected (D2). Those phases were NOT re-run with the new option.
-Not checked: the dose model and oxide on a rotated wafer beyond a unit test (it runs, every ion is accounted for, damage
-appears); no comparison with measurements was made in this phase.
+deep edges are not shown to be affected (D2 passes; on (110) the deep counts differ by +0.2, +2.6, +4.0 % with rising depth,
+all under 2 standard errors: under about 1 % in depth). Those phases were NOT re-run with the new option.
+Second addendum (fixed before running; verify_more.py), the rotated path describing the SAME (100) wafer as the default:
+- E1, wafer=(0,1,0), flat=(1,0,1) (cubic axes permuted: the surface cut runs along another lattice axis), boron 45 keV,
+  perfect crystal, tilt 7 / twist 30 and tilt 0: EQUIVALENT (largest 0.28 %; at most 2.7 standard errors).
+- E2, dose model with 10 A oxide (As 50 keV, 5e14, 7 / 30, preset): EQUIVALENT (largest 0.86 % at the 99 % depth, 1.1
+  standard errors; amorphous layer to 640 A both ways).
+- E3, the same with dechanneling='interstitial', vacancy_sites='remove': EQUIVALENT (largest 0.49 %).
+  The first run of the script printed "NOT EQUIVALENT" for E3's amorphous depth, 0.0 against 0.0 (that mode reports no
+  layer): the script compared with "<" and two identical zeros failed it; corrected to "<=" and re-run (the first log is
+  kept as verify_more_first.log). No simulated number changed.
+stopping='density' is REFUSED with a rotated wafer (its rotated branch in the kernel is not exercised by any check).
+The sign of `flat` matters and is now documented and unit-tested: at twist 0 the beam tilts towards (flat x normal);
+(111) wafer with flat=(1,-1,0): tilt 54.74 deg at twist 0 is [001], tilt 35.26 deg at twist 180 is [110].
+pytest 91 passed. Not measured: the speed of the default path after the kernel change (two extra branches per site).
+summary.json: the 'engine' string no longer says "(100) Si"; a 'wafer' entry says which wafer was run.
+No comparison with measurements was made in this phase.

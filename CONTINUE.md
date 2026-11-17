@@ -163,7 +163,7 @@ For decision 3 (numbers only, do not re-ask): below 0.20 N every As / P edge get
 boron the limit is N_sat (a published MCIMPL value), not the criterion.
 LESSON: never chain a run after a patch step in one command: the patch failed and the run started before the commit.
 Phase 5bh (DONE; the user said "Start"): wafer orientations other than (100): `wafer=`, `flat=` (flat REQUIRED: R4), lattice
-rotated in the kernel; default unchanged (pytest 90, all gates, four cached runs). Equivalence with the default path and the
+rotated in the kernel; default unchanged (pytest 91, all gates, four cached runs). Sign of flat: twist 0 tilts towards flat x normal. Equivalence with the default path and the
 (111) emulation holds; the fixed check against the (110) emulation FAILED (mean -2.1 %): diagnosed: the emulation loses
 4 % of the ions through its wrong (100) face (with them removed: within 0.2 %). So the emulated Phases 5ac, 5ah are biased
 deep by up to about 2 % in mean / median: NOT re-run. Natural follow-up (not started): re-run Phase 5ah (Herzog (110) panels)
@@ -255,7 +255,7 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
   (Phase 5ak; same depth and oxide in both calls; give the second call another seed). No preset, no
   default, no command-line form.
 - Command line for the crystal engine: `python -m openimplant crystal ION KEV DOSE --depth A ...`
-  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 90 (since Phase 5bh).
+  (summary.json, profile.csv, damage.csv); README.md has examples. pytest: 91 (since Phase 5bh).
 - Speed on this PC (BENCHMARKS.md): amorphous engine x520-x804 lunasrim on 16 threads (2026-11-14);
   crystal engine 5,800-34,000 ions/s on 16 threads (benchmarks/bench_crystal.py, 2026-11-15).
 
