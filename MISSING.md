@@ -678,3 +678,11 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   there, no per-element lattice binding. Effect measured in one test case: none on ion profiles, 2.4 % on full-cascade
   vacancies (silicon lattice 3 against 2 eV), 45 % on sputtering (oxygen surface 4 against 2 eV)
   (validation/phase7c/binding_energies_split.log). Until the table is held: do not take sputtering yields from this path; for damage and sputtering use `run` with a TRIM.IN made by SRIM.
+
+## Phase 8a (packaging)
+- A licence for this code: not chosen (the user's decision). Until then no licence file and no licence field in
+  pyproject.toml; README.md and INSTALL.txt say so.
+- "Same numbers" on another PC / processor: never tried. `python -m openimplant.selfcheck` reports what a PC gives.
+- third_party/LunaSRIM-main is not byte-identical to lunasrim 1.0.0 on PyPI: three files of lunasrim's own web page
+  differ (lunasrim/web/static/app.js, index.html, style.css). Which of the two is "the" 1.0.0 was not looked into; all
+  Python code and SRIM data files are identical, and CLAUDE.md's sdist hash is PyPI's. No effect on any result.

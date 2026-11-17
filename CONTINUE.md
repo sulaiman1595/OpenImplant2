@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-17 (git commit dates are the reference), after Phase 7e; before that Phases 7d, 7c, 7b, 7; before that Phases 6b, 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-17 (git commit dates are the reference), after Phase 8a; before that Phases 7e, 7d, 7c, 7b, 7; before that Phases 6b, 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -265,8 +265,15 @@ THE USER 2026-11-17 (after Phase 7e, asked which of the two candidates): "Packag
 package, C standalone Windows program: "can i have both" = A and B now (Phase 8a), C after it (Phase 8b). NOT answered by him: who it
 is for; a licence for his code. So: instructions for someone who never used Python; no licence file; NOTHING published (no PyPI, no
 GitHub release; zip and wheel stay in dist/ on this PC).
-IN PROGRESS: Phase 8a (branch phase8a-packaging; validation/phase8a/METRIC.md committed first; outputs.py + same.py compare a
+DONE: Phase 8a (branch phase8a-packaging; validation/phase8a/METRIC.md committed first; outputs.py + same.py compare a
 copy of the program against outputs saved from master ccd0c9a in the session's scratch folder: re-make them there if lost).
+RESULT of 8a: zip (install_openimplant.bat) and wheel, each installed into a fresh folder, give byte-identical outputs to the
+repository on this PC; pytest 172; data tables now in openimplant/data/silicon_density. FINDING: lunasrim from PyPI differs from
+third_party/LunaSRIM-main in 3 files of its own web page (not used; MISSING.md). To rebuild: python tools/make_zip.py --wheel.
+NEXT: Phase 8b, the standalone Windows program (PyInstaller or similar, in a SEPARATE environment, never the project's .venv):
+FIRST a short trial (does a frozen program compile the numba kernels and finish a crystal run, on a first and a second start?);
+if it does not, tell him instead of pushing on. It will contain SRIM's data files: its README must carry the non-commercial
+terms; build locally only. STILL HIS: who it is for; a licence; any publishing.
 Candidate left after packaging that needs no decision: Schmidt's adaptive splitting rule (larger, own gate). Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
 word (above) was to keep working, so take the next candidate of the list above that needs no decision of his, one

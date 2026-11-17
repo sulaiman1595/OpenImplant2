@@ -938,3 +938,13 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   not in the run's files. Errors: from the run's own number of groups; none shown when the run is too small. The curve
   counts per incident ion (checked on files where a quarter to nine tenths of the ions do not stop); a plot window set
   in the file is reported. pytest 166.
+
+### Phase 8a - packaging, part 1 (branch phase8a-packaging, 2026-11-17)
+- install_openimplant.bat + start_openimplant.bat with the small zip (tools/make_zip.py; 165 kB), pyproject.toml (command
+  `openimplant`, wheel), requirements.txt, INSTALL.txt, `python -m openimplant.selfcheck`. The silicon density tables are
+  now inside the package (openimplant/data/silicon_density; files unchanged).
+- Both a fresh install of the zip and a fresh pip install of the wheel, in new folders outside the repository, give
+  byte-identical outputs to the repository on this PC. pytest 172. Nothing published; no licence chosen (his decision).
+- Finding: lunasrim 1.0.0 from PyPI differs from third_party/LunaSRIM-main in three files of lunasrim's own web page
+  (not used); all 29 code and data files are identical.
+- Next: Phase 8b, the standalone Windows program (a short trial first).

@@ -4076,3 +4076,28 @@ Still not looked at: the number of groups of a TRIM.IN run is shown only when it
 the chart says where to find it); no picture of a TRIM.IN run drawn alone was kept (it was seen); a file with a plot
 window was not looked at in the browser.
 pytest 166 passed (152 + 14), run on the final code (pytest.log).
+
+## Phase 8a - packaging, part 1: install script, pip package, small zip (2026-11-17, branch phase8a-packaging)
+Criteria: validation/phase8a/METRIC.md (committed before building). No physics. The user asked for both kinds of
+packaging: this phase is the install script and the pip package; the standalone program is Phase 8b. Not answered by
+him: who it is for, and a licence. Nothing was published; the zip and the wheel are in dist/ on this PC only.
+| # | criterion | result |
+|---|---|---|
+| 1 | the repository still gives the same | PASS: same_repository.log ALL IDENTICAL (run, crystal with damage, crystal with ion positions and a mask-edge map, amorphous BF2, a Python call with stopping='density'); the six data tables have the same sha256 after the move into the package; the four help texts are identical to those saved on 3ee1ead (no command was added) |
+| 2 | pytest | 172 passed (166 + 6 new); no earlier test changed |
+| 3 | the zip | PASS: 35 files, 165 kB, every file from git's list (the script refuses others); package without tests, two .bat files, README.md, INSTALL.txt, SCORECARD.md, requirements.txt, pyproject.toml; list in dist/OpenImplant2.zip.files.txt and in the first line of fresh_install.log |
+| 4 | fresh install from the zip (folder "fresh zip" outside the repository, own new environment) | PASS with one remark: install_openimplant.bat finished with exit code 0; the same runs = the repository's (ALL IDENTICAL), made by the copy in that folder; a run started through the page's server = the terminal run, kept in that folder's ui_runs. Installed size 360 MB. REMARK: the page was started through its server function, not by double-clicking start_openimplant.bat (that opens a browser window on the user's PC; the file is unchanged since Phase 7) |
+| 5 | fresh pip install of the wheel (new environment, used from an empty folder) | PASS: the wheel holds 28 files of the package incl. the data table, no tests; `openimplant --help` works; the same runs = the repository's (ALL IDENTICAL), made by the copy in site-packages; the page keeps its runs in "OpenImplant runs" in the (temporary) home folder, page run = terminal run; nothing left in the folder it was used from |
+| 6 | lunasrim from PyPI is the frozen reference | NOT as written; a FINDING: 29 of the 32 listed files have the listed hash (all Python code and all SRIM data files); 3 files of lunasrim's own web page (web/static/app.js, index.html, style.css) differ between third_party/LunaSRIM-main and lunasrim 1.0.0 as PyPI delivers it (its sdist has the sha256 recorded in CLAUDE.md). This program does not use that web page (tested: no import of lunasrim.web). The self-check knows the PyPI hashes of the three files and says so on every run; any other difference counts |
+| 7 | install script without Python 3.13 | PASS: plain sentence, exit code 1, no .venv made |
+| 8 | self-check | PASS: both fresh installs: versions as validated, "everything as on the reference PC", exit code 0; with one kept number changed on purpose, or another version: "DIFFERS", exit code 1 (test) |
+| 9 | nothing hidden | README.md and INSTALL.txt say: no licence chosen; SRIM's data files are for non-commercial use; "same numbers" shown on one PC only; the set-up needs the internet |
+| 10 | nothing published | dist/, build/, *.egg-info are ignored by git; no upload was made |
+What went wrong on the way (kept in the history of the log's script): the first fresh-install run did not start the
+.bat at all (the test called it without its full name), and its "refusal" test passed for that wrong reason; found
+by reading the log, fixed, run again. The first reading of the lunasrim result ("three files missing") was wrong:
+they are there with another content; looked at with the sdist and corrected before anything was written here.
+Not done / not known: another PC or another processor (never tried: "same numbers" is a statement about this PC);
+the double-click on the two .bat files by a person; a PC without the `py` launcher (the script then tries `python`;
+not tried); Windows 10; Linux / macOS (no script; the wheel is plain Python, untested there); an install without
+internet; the name "openimplant" on PyPI was not looked up (nothing is published).
