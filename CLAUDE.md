@@ -198,6 +198,7 @@ python validation/phase5bl/rule_scan.py; python validation/phase5bm/read_bands.p
 bash validation/phase6a/regress.sh; python validation/phase6a/gate6a.py; python validation/phase6a/addition.py   # Phase 6a (trajectory splitting, opt-in), about 30 min + 5 min + 3 min
 python validation/phase6b/read_hp91.py; python validation/phase6b/gate6b.py; python validation/phase6b/plot_maps.py   # Phase 6b (2-D profile at a mask edge), about 12 min; the reader needs the PDF in refs/IEEE
 bash validation/phase7/cli_unchanged.sh DIR   # Phase 7: command line unchanged (DIR holds the output saved before the change; see the script)
+powershell -File validation\phase7\stop_server.ps1   # Phase 7: a run in progress ends with the page's server (Windows)
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

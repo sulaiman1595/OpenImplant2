@@ -3878,3 +3878,22 @@ than the built-in one; the page with very long runs.
 NOT IN THE PAGE (available in Python or on the command line only): amorphous (TRIM.IN) runs, the 2-D mask-edge map,
 trajectory splitting, the kinetic damage model, the tcad outputs, other stopping options than the three presets. No
 progress bar (the engine reports nothing while it runs; the page shows the elapsed time).
+AFTER REVIEW (Phase 7, same day; three more faults, all found by checking a claim instead of trusting it):
+a. NEGATIVE VALUES were refused: the page passed "--flat" and "-1,1,0" as two words, and the command-line parser takes a
+   word that starts with a minus sign for an option ("expected one argument"); the same for a tilt such as -1e-05.
+   Every option is now passed as one word (--flat=-1,1,0); tested through the real parser (flat, tilt, twist, seed).
+   (Typed by hand in a terminal the same holds: write --flat=-1,1,0.)
+b. THE CANCEL TEST COULD NOT FAIL (a 40,000,000-ion run never writes its summary within the test). It now cancels a run
+   that finishes in under 25 s when left alone, waits 25 s and checks that no summary.json appeared, and runs the same
+   run to the end as the counter-check. PASS: Cancel does reach the process that does the work (the venv's python.exe
+   starts the real interpreter as a child).
+c. A RUN OUTLIVED THE PAGE'S SERVER: with the server ended (as the Task Manager does), the two processes of a run in
+   progress were left running unseen (seen in a first, ad-hoc trial: 2 python processes left). Corrected: on Windows the
+   server puts itself into a job object that the system closes when the server ends (rule: end every process of the
+   job), after the browser has been opened so that the browser is not part of it. validation/phase7/stop_server.ps1
+   (+ .log): 4 processes while the run is going, 0 six seconds after the server was ended, no summary.json. PASS.
+   NOT TESTED: the click on the X of the window itself (not possible from a script here); it ends the same server
+   process. Other operating systems: nothing is done.
+d. A second start while the page is running now prints one plain sentence (port in use) and opens the page that is
+   already there, instead of a traceback. Not tested by a script.
+The page was run once more in the browser after these changes (B 15 keV, tilt -7: finished and drawn). pytest 117.

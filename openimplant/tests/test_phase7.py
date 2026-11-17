@@ -50,7 +50,12 @@ def wait(url, token, name, limit=300):
 def test_arguments_are_checked():
     runs = os.path.join(ROOT, 'no_such_dir')
     a = webui.build_args(FORM, runs)
-    assert a[:6] == ['crystal', 'B', '15', '1e+13', '--depth', '3000'] and '--no-damage' in a and '--preset' in a
+    assert a[:5] == ['crystal', 'B', '15', '1e+13', '--depth=3000'] and '--no-damage' in a and '--preset=boron_imsil' in a
+    # values that start with a minus sign must reach the command-line parser as values (found in review: they did not)
+    from openimplant.__main__ import build_parser
+    b = webui.build_args(dict(FORM, wafer='110', flat='-1,1,0', tilt='-0.00001', twist='-30', seed1='-1', seed2='2', temperature='77'), runs)
+    ns = build_parser().parse_args(b + ['-o', 'out'])
+    assert ns.flat == '-1,1,0' and ns.tilt == -1e-05 and ns.twist == -30.0 and ns.seed == [-1, 2] and ns.temperature == 77.0 and ns.depth == 3000.0
     assert webui._number('x', '0.1', 'num') == '0.1' and float(webui._number('x', '1.2345678901234567e-5', 'num')) == 1.2345678901234567e-5
     for bad in (dict(ion='B; rm -rf'), dict(kev='abc'), dict(dose='-1'), dict(depth=''), dict(preset='mine'), dict(flat='0,0'), dict(ions='12.5'),
                 dict(wafer='110 & calc'), dict(seed1='x'), dict(prior_run='../..'), dict(prior_run='..'), dict(prior_run='.'), dict(tilt='nan')):
@@ -115,12 +120,19 @@ def test_refusal_of_the_program_is_shown_as_it_is(server):
 
 
 def test_cancel(server):
+    """a run that would finish in about 10 s by itself is cancelled after 2 s; if the cancel did not reach the process
+    that does the work (the venv's python.exe starts the real interpreter as a child), summary.json would appear"""
     srv, token, url, runs = server
-    name = json.loads(call(url, '/api/run', token, dict(FORM, ions='40000000', no_damage=False, dose='1e15'))[1])['name']
+    form = dict(FORM, ions='204800')
+    name = json.loads(call(url, '/api/run', token, form)[1])['name']
     time.sleep(2.0)
     assert json.loads(call(url, '/api/cancel', token, {})[1])['cancelled'] is True
     assert wait(url, token, name)['state'] == 'cancelled'
+    time.sleep(25.0)
     assert not os.path.exists(os.path.join(runs, name, 'summary.json'))
+    name2 = json.loads(call(url, '/api/run', token, form)[1])['name']          # the same run left alone does finish in that time
+    t0 = time.time()
+    assert wait(url, token, name2)['state'] == 'done' and time.time() - t0 < 25.0
 
 
 def test_page_script_has_no_broken_string():

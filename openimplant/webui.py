@@ -67,12 +67,14 @@ def _number(name, v, kind):
 
 
 def build_args(form, runs_dir):
-    """checked form values -> argument list for `python -m openimplant crystal` (without the output folder)"""
+    """checked form values -> argument list for `python -m openimplant crystal` (without the output folder).
+    Every option is written as ONE token, --name=value: a value that starts with a minus sign (flat -1,1,0; a tilt of
+    -1e-05) would otherwise be taken for an option by the command-line parser."""
     ion = str(form.get('ion', '')).strip()
     if not RE_ION.match(ion):
         raise FormError('ion: an element symbol such as B, P, As, or BF2')
     args = ['crystal', ion, _number('energy', form.get('kev'), 'pos'), _number('dose', form.get('dose'), 'pos'),
-            '--depth', _number('depth', form.get('depth'), 'pos')]
+            '--depth=' + _number('depth', form.get('depth'), 'pos')]
     for name, (flag, kind) in FIELDS.items():
         v = form.get(name)
         if v is None or str(v).strip() == '':
@@ -80,20 +82,20 @@ def build_args(form, runs_dir):
         if isinstance(kind, tuple):
             if v not in kind:
                 raise FormError('%s: one of %s' % (name, ', '.join(kind)))
-            args += [flag, v]
+            args.append(flag + '=' + v)
         else:
-            args += [flag, _number(name, v, kind)]
+            args.append(flag + '=' + _number(name, v, kind))
     if form.get('no_damage'):
         args.append('--no-damage')
     wafer, flat = str(form.get('wafer') or '').strip(), str(form.get('flat') or '').strip()
     if wafer:
         if wafer not in ('100', '110', '111') and not RE_VEC.match(wafer):
             raise FormError('wafer: 100, 110, 111 or three numbers h,k,l')
-        args += ['--wafer', wafer]
+        args.append('--wafer=' + wafer)
     if flat:
         if not RE_VEC.match(flat):
             raise FormError('flat: three numbers u,v,w separated by commas, e.g. 0,0,1')
-        args += ['--flat', flat]
+        args.append('--flat=' + flat)
     s1, s2 = form.get('seed1'), form.get('seed2')
     if (s1 not in (None, '')) or (s2 not in (None, '')):
         try:
@@ -105,7 +107,7 @@ def build_args(form, runs_dir):
     if prior:
         if not RE_RUN.match(prior) or not os.path.isdir(os.path.join(runs_dir, prior)):
             raise FormError('earlier run: not found')
-        args += ['--prior-damage', os.path.join(runs_dir, prior)]
+        args.append('--prior-damage=' + os.path.join(runs_dir, prior))
     return args
 
 
@@ -144,9 +146,8 @@ class Jobs(object):
             with open(os.path.join(out, 'command.txt'), 'w', newline='\n') as fh:
                 fh.write('python -m openimplant ' + ' '.join('"%s"' % a if ' ' in a else a for a in args + ['-o', out]) + '\n')
             log = open(os.path.join(out, 'run.log'), 'w')
-            flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
             env = dict(os.environ, NO_COLOR='1', PYTHON_COLORS='0', PYTHONUNBUFFERED='1')     # plain text in run.log
-            self.proc = subprocess.Popen(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, creationflags=flags, env=env)
+            self.proc = subprocess.Popen(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=env)     # same console as this server: closing its window stops the run too
             log.close()
             self.current = name
             self.state[name] = 'running'
@@ -316,10 +317,67 @@ def serve(port=8765, runs_dir=None, open_browser=True, token=None):
     return srv, token, th, url
 
 
+_JOB = None
+
+
+def tie_runs_to_this_process():
+    """Windows: put this process into a job object that the system closes when this process ends, with the rule 'end
+    every process of the job when the job is closed'.  Runs started afterwards belong to the job, so a run that is still
+    going is stopped whenever the page's server ends, in whatever way (window closed, task ended, crash).  Found
+    necessary by test: without it, ending the server left the run going unseen (validation/phase7/stop_server.ps1).
+    Called after the browser has been opened, so that the browser is not part of the job.  Other systems: nothing is
+    done (not needed for the Windows PC this was built for; stated in VALIDATION.md)."""
+    global _JOB
+    if os.name != 'nt':
+        return False
+    import ctypes
+    from ctypes import wintypes
+
+    class Basic(ctypes.Structure):
+        _fields_ = [('PerProcessUserTimeLimit', ctypes.c_int64), ('PerJobUserTimeLimit', ctypes.c_int64), ('LimitFlags', wintypes.DWORD),
+                    ('MinimumWorkingSetSize', ctypes.c_size_t), ('MaximumWorkingSetSize', ctypes.c_size_t), ('ActiveProcessLimit', wintypes.DWORD),
+                    ('Affinity', ctypes.c_size_t), ('PriorityClass', wintypes.DWORD), ('SchedulingClass', wintypes.DWORD)]
+
+    class Extended(ctypes.Structure):
+        _fields_ = [('BasicLimitInformation', Basic), ('IoInfo', ctypes.c_uint64 * 6), ('ProcessMemoryLimit', ctypes.c_size_t),
+                    ('JobMemoryLimit', ctypes.c_size_t), ('PeakProcessMemoryUsed', ctypes.c_size_t), ('PeakJobMemoryUsed', ctypes.c_size_t)]
+
+    k = ctypes.WinDLL('kernel32', use_last_error=True)
+    k.CreateJobObjectW.restype = wintypes.HANDLE
+    k.CreateJobObjectW.argtypes = [ctypes.c_void_p, wintypes.LPCWSTR]
+    k.SetInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
+    k.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
+    k.GetCurrentProcess.restype = wintypes.HANDLE
+    job = k.CreateJobObjectW(None, None)
+    if not job:
+        return False
+    info = Extended()
+    info.BasicLimitInformation.LimitFlags = 0x2000              # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+    if not k.SetInformationJobObject(job, 9, ctypes.byref(info), ctypes.sizeof(info)):      # 9 = extended limit information
+        return False
+    if not k.AssignProcessToJobObject(job, k.GetCurrentProcess()):
+        return False
+    _JOB = job                                                  # kept open until this process ends
+    return True
+
+
 def main(port=8765, runs_dir=None, open_browser=True):
-    srv, token, th, url = serve(port, runs_dir, open_browser)
+    try:
+        srv, token, th, url = serve(port, runs_dir, open_browser)
+        tied = tie_runs_to_this_process()
+    except OSError:
+        url = 'http://127.0.0.1:%d/' % port
+        print('Port %d on this computer is already in use: most likely the OpenImplant page is already running in another window.' % port)
+        print('Open %s in your browser, or start a second one with: python -m openimplant ui --port %d' % (url, port + 1))
+        if open_browser:
+            import webbrowser
+            webbrowser.open(url)
+        return 1
     print('OpenImplant page: %s   (this computer only; results go to %s)' % (url, srv.jobs.runs_dir))
     print('Leave this window open while you use the page.  Close it, or press Ctrl+C, to stop.')
+    if os.name == 'nt' and not tied:
+        print('NOTE: a run that is still going may keep running after this window is closed (the system refused the link); '
+              'use Cancel on the page first.')
     try:
         while th.is_alive():
             th.join(0.5)

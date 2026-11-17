@@ -227,7 +227,7 @@ No measured 2-D profile exists for an ideal mask. Not done: full shapes (trenche
 Phase 7 DONE (branch phase7-browser-page; validation/phase7/METRIC.md fixed before the first run): openimplant/webui.py,
 `python -m openimplant ui`, start_openimplant.bat. Standard library, 127.0.0.1, token + Host check, no shell; starts the
 crystal command as a process and draws its profile.csv; refusals shown as they are; runs kept in ui_runs/. Command line
-byte-identical before / after; page run = terminal run; pytest 117. Found and corrected: run name ".." accepted; a broken
+byte-identical before / after; page run = terminal run; pytest 117. Found and corrected: negative values refused; a run outliving the server (now a Windows job object, stop_server.ps1); run name ".." accepted; a broken
 string in the page's script. Not in the page: amorphous runs, 2-D map, splitting, KADM, tcad; no progress bar. Not
 verified: the .bat by double-click (ask him to try it), other browsers.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: do not

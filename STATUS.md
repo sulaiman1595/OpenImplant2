@@ -901,6 +901,8 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   keeps every run as an ordinary output folder in ui_runs/, and can draw several runs together.
 - Command line unchanged (byte-identical outputs before / after); a run from the page gives the same files as the same
   command from a terminal; the form's defaults are the parser's defaults. pytest 117.
-- Found and corrected on the way: a run name ".." passed the name check; a broken string in the page's script.
+- Found and corrected on the way: a run name ".." passed the name check; a broken string in the page's script; after
+  review: negative values (flat -1,1,0; a negative tilt) were refused by the parser; a run in progress outlived the
+  page's server (now tied to it by a Windows job object, tested); the cancel test could not fail (rewritten).
 - Not in the page: amorphous runs, the 2-D mask-edge map, splitting, KADM, tcad; no progress bar. Not verified: the .bat
   by double-click, other browsers.

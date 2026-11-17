@@ -130,7 +130,7 @@ model, B and As; only run, not validated, together with interstitial mode, tian1
 Double-click `start_openimplant.bat` (or type `python -m openimplant ui`). A page opens in your browser. Fill in the ion,
 energy, dose and the depth of the simulated crystal, press Run, and the depth profile is drawn when the run has finished,
 with its error bars, the main numbers and any note or warning of the program. Leave the black window open while you use
-the page; close it to stop.
+the page; close it to stop (a run that is still going is stopped with it).
 - It runs on this computer only (address 127.0.0.1); nothing is sent anywhere and nothing is loaded from the internet.
 - Every run is kept as a folder in `ui_runs/` (summary.json, profile.csv, damage.csv), exactly what the command line
   writes; the page shows the matching command under the numbers. Tick several finished runs to draw them together.

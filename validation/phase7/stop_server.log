@@ -1,0 +1,9 @@
+﻿run started: 20261117_081854_As_100keV
+python processes of this test while the run is going: 4
+   pid 42732 parent 43160  -m openimplant ui --no-browser --port 87
+   pid 41944 parent 42732  -m openimplant ui --no-browser --port 87
+   pid 16064 parent 41944  -m openimplant crystal As 100 1e+15 --de
+   pid 42216 parent 16064  -m openimplant crystal As 100 1e+15 --de
+python processes of this test 6 s after the server was ended: 0
+summary.json written: False
+-> PASS
