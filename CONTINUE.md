@@ -204,9 +204,9 @@ amorphisation threshold, so the thickness depends strongly on the threshold. pyt
 paper; ask him (decisions: BF2 model B; amorphisation criterion; papers: MISSING.md).
 DECIDED BY THE USER 2026-11-17 ("Do as recommended"): (b) the high-dose boron rule STAYS AS IT IS: no new preset, default
 rho_dechannel unchanged (reason: Phase 5bl, a preset would be a fit to one data set). Do not raise it again without new data.
-STILL OPEN from the questions after Phase 5bk: (a) add the paper's own stopping set as an opt-in table? (recommendation given: no)
+(a) ALSO DECIDED 2026-11-17 ("Skip it"): the stopping set of Hobler et al. 1995 is NOT added as a table. Both questions closed.
 EARLIER: the user said "stop here" (2026-11-16, after Phase 5bj); that stop was lifted for Phase 5bk only. In a new session: do not start
-work on your own; ask him what he wants. Waiting on him: question (a) after Phase 5bk (stopping table); decision 3
+work on your own; ask him what he wants. Waiting on him: decision 3
 (amorphisation criterion), BF2 model B.
 NEXT, in the order that makes sense: (i) DONE (Phase 5bf); (ii) Yang
 Figs. 3, 4 and Gupta Figs. 1, 2 only if a question needs them; (iii) a (111) / (110) wafer option is a larger piece: ask
