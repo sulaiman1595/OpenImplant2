@@ -208,7 +208,7 @@ rho_dechannel unchanged (reason: Phase 5bl, a preset would be a fit to one data 
 ALSO 2026-11-17 ("Let's leave as it is now"): decision 3 (amorphisation criterion stays 0.2 N_Si) and BF2 model B (not built)
 are LEFT AS THEY ARE for now. Not urgent; do not re-ask unless new data or a new need comes up. NOTHING is waiting on him.
 EARLIER: the user said "stop here" (2026-11-16, after Phase 5bj); that stop was lifted for Phase 5bk only. In a new session: do not start
-work on your own; ask him what he wants. Waiting on him: decision 3
+work on your own; ask him what he wants. Nothing is waiting on him (see above); earlier text: decision 3
 (amorphisation criterion), BF2 model B.
 NEXT, in the order that makes sense: (i) DONE (Phase 5bf); (ii) Yang
 Figs. 3, 4 and Gupta Figs. 1, 2 only if a question needs them; (iii) a (111) / (110) wafer option is a larger piece: ask
