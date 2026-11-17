@@ -41,6 +41,7 @@ C_NADDI = C_KADM + KD.NK + 3          # Phase 5u: added random interstitials met
 NCS = C_KADM + KD.NK + 4
 QCAP = 65536       # recoils waiting to be followed, per ion
 MAXC = 512         # candidate partners per step
+NPV = 16           # Phase 6a: partners of the last step kept in a split state (an ion with more is split a step later)
 
 
 # ---------------------------------------------------------------------------
@@ -198,7 +199,8 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e
                      lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
                      STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
                      emode, kse, a_scr, y_nl, q_nl, e_unit, f_var, ndens, EDEN,
-                     c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, rot, ROT, T, S, FIN):
+                     c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, rot, ROT, T, S, FIN,
+                     x_split, restart, RI, RP, SO, SP):
     reach = np.sqrt(lmax * lmax + pmax * pmax)
     pmax2 = pmax * pmax
     dmin2 = dmin * dmin
@@ -250,15 +252,31 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e
         lat0 = wk if kadm == 1 else a_lat     # ion enters anywhere in the implant window
         if rot == 1:
             lat0 = 1024.0 * a_lat             # the surface cell of a rotated lattice is not a_lat x a_lat: a wide window instead
-        py = lat0 * rnd(rs)
-        pz = lat0 * rnd(rs)
-        y0 = py
-        z0 = pz
+        if restart == 0:
+            py = lat0 * rnd(rs)
+            pz = lat0 * rnd(rs)
+            y0 = py
+            z0 = pz
+        else:
+            # Phase 6a (OFF by default): a copy of a split ion goes on from the recorded state (Yang et al. 1995)
+            px = RI[ion, 0]
+            py = RI[ion, 1]
+            pz = RI[ion, 2]
+            y0 = py - RI[ion, 3]
+            z0 = pz - RI[ion, 4]
         dx = DIR[ion, 0]
         dy = DIR[ion, 1]
         dz = DIR[ion, 2]
         nprev = 0
         small_angle = False
+        if restart == 1:
+            nprev = RP[ion, 0]
+            small_angle = RP[ion, 1] == 1
+            for k in range(nprev):
+                prev[k, 0] = RP[ion, 2 + 4 * k]
+                prev[k, 1] = RP[ion, 3 + 4 * k]
+                prev[k, 2] = RP[ion, 4 + 4 * k]
+                prev[k, 3] = RP[ion, 5 + 4 * k]
         spc = 0                 # 0 = the ion, 1 = a silicon recoil
         nq = 0
         nnv = 0
@@ -562,6 +580,9 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e
                     nprev = 0
                     if e <= e_stop:
                         break
+                    if spc == 0 and px >= x_split:
+                        status = 5          # Phase 6a: the ion is ended here and started again as copies by the caller
+                        break
                     continue
                 # ---------------- two unit vectors perpendicular to the motion
                 if abs(dx) < 0.9:
@@ -784,6 +805,9 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e
                         if kadm == 1 and iv_last >= 0:
                             NVOK[iv_last] = 0
                     break
+                if spc == 0 and px >= x_split and nprev <= NPV:
+                    status = 5              # Phase 6a: split at the end of a collision step
+                    break
             if spc == 1:
                 if status == 1 or status == 2:
                     S[C_NRECOUT] += 1
@@ -820,6 +844,19 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e
                 FIN[ion, 2] = pz - z0
                 FIN[ion, 3] = e
                 FIN[ion, 4] = status
+                if status == 5:
+                    SO[ion, 0] = py
+                    SO[ion, 1] = pz
+                    SO[ion, 2] = dx
+                    SO[ion, 3] = dy
+                    SO[ion, 4] = dz
+                    SP[ion, 0] = nprev
+                    SP[ion, 1] = 1 if small_angle else 0
+                    for k in range(nprev):
+                        SP[ion, 2 + 4 * k] = prev[k, 0]
+                        SP[ion, 3 + 4 * k] = prev[k, 1]
+                        SP[ion, 4 + 4 * k] = prev[k, 2]
+                        SP[ion, 5 + 4 * k] = prev[k, 3]
             if nq == 0:
                 break
             nq -= 1
@@ -882,7 +919,8 @@ def run_crystal_chunks(nchunk, chunk, n_total, seeds, jump1, jump2, DIR, E0A, PD
                        lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
                        STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
                        emode, kse, a_scr, y_nl, q_nl, e_unit, f_var, ndens, EDEN,
-                       c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, rot, ROT, T, S, FIN):
+                       c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, rot, ROT, T, S, FIN,
+                     x_split, restart, RI, RP, SO, SP):
     for c in prange(nchunk):
         i0 = c * chunk
         n = min(chunk, n_total - i0)
@@ -891,4 +929,5 @@ def run_crystal_chunks(nchunk, chunk, n_total, seeds, jump1, jump2, DIR, E0A, PD
                          lmin, lmax, pmax, dmin, dl_sim, cos_min_scat, sigma_vib, max_steps,
                          STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
                          emode, kse, a_scr, y_nl, q_nl, e_unit, f_var, ndens, EDEN,
-                         c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, rot, ROT, T[c], S[c], FIN[i0:i0 + n])
+                         c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, rot, ROT, T[c], S[c], FIN[i0:i0 + n],
+                         x_split, restart, RI[i0:i0 + n], RP[i0:i0 + n], SO[i0:i0 + n], SP[i0:i0 + n])

@@ -59,6 +59,12 @@ DETERMINISM: case 3 with 12,800 ions on 1, 4 and 16 threads: depths and weights 
 DEFAULT PATH (R6): validation/phase6a/regress.sh: pytest (91 tests + the new ones), the gates of Phases 1, 3, 4, and the
  four cached runs of the Phase 5bh script, bit for bit.
 
+## Amendment before the gate was run (2026-11-17, after a first 12,800-ion trial that only showed that the code runs)
+The split runs of the gate use seed (3, 4), not the default seed: with the default seed their primary ions would share
+the random streams of the first 102,400 ions of the cached reference, so the two would not be independent and the z values
+would be too small. The unsplit 102,400-ion runs keep the default seed (they serve the timing and the gain only).
+Subsets of the cached reference: every 8th stopped ion, as in the earlier phases.
+
 ## Not claimed
 No comparison with measurements (nothing physical changes). Energy balance of a split run is not reported. Speed
 numbers are for this PC (Ryzen 7 7700, 16 threads).

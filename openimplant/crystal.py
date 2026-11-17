@@ -445,10 +445,17 @@ class Setup(object):
                      'hobler': (kse, a_scr, y_nl, q_nl, e_unit), 'hobler_f_var': f_var, 'damage_constants': damage_constants,
                      'cascades': bool(cascades), 'e_disp_eV': e_disp, 'preset': preset, 'wafer': self.wafer}
 
-    def run(self, dirs_sim, energies, seed_state, first_ion, PD=None, threads=None, chunk=64, PV=None):
+    def run(self, dirs_sim, energies, seed_state, first_ion, PD=None, threads=None, chunk=64, PV=None,
+            x_split=None, restart=None):
         """dirs_sim[n,3]: directions in the simulation frame; energies[n] (eV, <= 0: ion skipped).
         first_ion: index of the first ion in the whole run (selects its random stream).
-        -> FIN (crystal frame converted to simulation frame), T[chunks,3,100], S[chunks,:]"""
+        -> FIN (crystal frame converted to simulation frame), T[chunks,3,100], S[chunks,:]
+        Phase 6a (trajectory splitting, OFF unless x_split or restart is given): x_split = depth in the crystal (A) at
+        which an ion is ended with status 5 and its state recorded; restart = (RI, RP, directions in the KERNEL frame):
+        the ions go on from recorded states (dirs_sim is not used then).  In this mode the lateral positions stay in
+        the kernel frame (see kernel_to_sim) and the call returns FIN, T, S, SO, SP."""
+        if restart is not None:
+            dirs_sim = np.zeros((len(energies), 3))
         n = len(energies)
         r2 = 1.0 / np.sqrt(2.0)
         ysim = np.array([0.0, r2, -r2])
@@ -457,6 +464,13 @@ class Setup(object):
         rot = self.rot_args[0] == 1
         if rot:                 # other wafer orientation: the kernel works in the wafer frame itself (x normal, y, z in the surface)
             DC = np.array(dirs_sim[:, :3], dtype=float)
+        splitting = x_split is not None or restart is not None
+        if restart is not None:
+            RI, RP, DC = restart
+        else:
+            RI, RP = np.zeros((1, 5)), np.zeros((1, 2 + 4 * CK.NPV), np.int64)
+        SO = np.zeros((n if splitting else 1, 5))
+        SP = np.zeros((n if splitting else 1, 2 + 4 * CK.NPV), np.int64)
         if threads is not None:
             numba.set_num_threads(int(threads))
         if first_ion % chunk:
@@ -481,13 +495,25 @@ class Setup(object):
         CK.run_crystal_chunks(nchunk, chunk, n, seeds, j1, j2, np.ascontiguousarray(DC),
                               np.ascontiguousarray(energies, dtype=np.float64), np.ascontiguousarray(PD),
                               dmode, np.ascontiguousarray(PV, dtype=np.float64),
-                              self.ga, self.gb, *self.args, *self.kadm_args, *self.rot_args, T, S, FIN)
+                              self.ga, self.gb, *self.args, *self.kadm_args, *self.rot_args, T, S, FIN,
+                              float(np.inf if x_split is None else x_split), int(restart is not None),
+                              np.ascontiguousarray(RI, dtype=np.float64), np.ascontiguousarray(RP, dtype=np.int64), SO, SP)
+        if splitting:
+            return FIN, T, S, SO, SP
         if rot:
             return FIN, T, S
         yc, zc = FIN[:, 1].copy(), FIN[:, 2].copy()
         FIN[:, 1] = r2 * (yc - zc)
         FIN[:, 2] = r2 * (yc + zc)
         return FIN, T, S
+
+
+def kernel_to_sim(yz, rot):
+    """lateral positions of the kernel frame -> simulation frame (what Setup.run does when it is not splitting)"""
+    if rot:
+        return np.array(yz, dtype=float)
+    r2 = 1.0 / np.sqrt(2.0)
+    return np.column_stack([r2 * (yz[:, 0] - yz[:, 1]), r2 * (yz[:, 0] + yz[:, 1])])
 
 
 def _concentration(FIN, groups, edges, dose):
@@ -653,11 +679,41 @@ class ImplantSiResult(object):
         return out
 
 
+class SplitImplantResult(ImplantSiResult):
+    """Result of implant_si with trajectory splitting (Phase 6a).  The entries are WEIGHTED: particles[i] = depth, y, z,
+    E, status of one end of a trajectory, weights[i] its weight (1 / split_factor^stage), parents[i] the index of the
+    primary ion it descends from.  The unit-weight list FIN is deliberately not offered."""
+
+    @property
+    def FIN(self):
+        raise AttributeError('this run used trajectory splitting: its entries carry weights. Use stopped_weighted() '
+                             '(depths, weights, parents) or concentration(edges); FIN would count every copy as one ion')
+
+    def stopped_depths(self):
+        raise AttributeError('this run used trajectory splitting: use stopped_weighted() (depths, weights, parents)')
+
+    def stopped_weighted(self):
+        """(depths A, weights, index of the primary ion) of the stopped entries; sum of weights / n_ions = stopped fraction"""
+        ok = self.particles[:, 4] == 0
+        return self.particles[ok, 0], self.weights[ok], self.parents[ok]
+
+    def concentration(self, edges, nb=20):
+        """as ImplantSiResult.concentration, with weights; the nb groups are groups of PRIMARY ions (index modulo nb):
+        the copies of one ion are correlated and stay together"""
+        edges = np.asarray(edges, dtype=np.float64)
+        w = np.diff(edges) * 1e-8
+        x, wt, par = self.stopped_weighted()
+        per = np.array([np.histogram(x[par % nb == i], edges, weights=wt[par % nb == i])[0] / len(np.arange(i, self.n_ions, nb))
+                        for i in range(nb)])
+        deeper = np.array([np.count_nonzero(x >= e) for e in edges[:-1]])
+        return self.dose * per.mean(axis=0) / w, self.dose * per.std(axis=0, ddof=1) / np.sqrt(nb) / w, deeper
+
+
 def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=None, oxide=0.0,
                damage=True, f_rec=None, n_sat=None, n_batches=400, threads=None, chunk=64, seed=(0, 0),
                divergence=0.0, damage_model='mcimpl', amorphous_at=None, rho_dechannel=None,
                dechanneling='partner', vacancy_sites=None, amorphous_density=None, prior_damage=None,
-               prior_rule=None, bf2_damage=None, divergence_model='gaussian', **kw):
+               prior_rule=None, bf2_damage=None, divergence_model='gaussian', split_depths=None, split_factor=None, **kw):
     """Implant `dose` (cm^-2) into (100) silicon, optionally through an amorphous SiO2 layer
     of thickness `oxide` (A), with damage accumulation (see RECOMB_SI above).
 
@@ -722,7 +778,28 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     source of the damage numbers must be named: bf2_damage='bohmayr' (f_rec 1.2, N_sat 5e22, see BF2_DAMAGE);
     f_rec / n_sat, damage_model other than 'mcimpl' and prior_damage are refused with it.  The result has
     molecule='BF2', molecule_kev and atom_kev.
+    split_depths, split_factor (Phase 6a; OFF by default): trajectory splitting, the "rare event" approach of Yang,
+    Lim, Morris, Tasch, Nucl. Instr. Meth. B 102, 242 (1995): an ion that reaches the depth split_depths[0] (A from
+    the top surface, inside the crystal) is ended there and started again split_factor times from the same state, each
+    copy with 1 / split_factor of the weight; the copies are split again at split_depths[1], and so on.  It does not
+    change the expected result, only where the computer time goes (more entries in the deep tail).  The paper gives
+    neither the depths nor the number of copies: both are REQUIRED inputs, there is no default.  Choices of this
+    code: the state is taken at the end of a collision step; the damage of a copy is counted with its weight within the
+    dose step of its ion; the copies use the random streams after those of the n_ions primaries.  The result is a
+    SplitImplantResult (weighted entries; no FIN).
     """
+    split = None
+    if split_depths is not None or split_factor is not None:
+        if split_depths is None or split_factor is None:
+            raise ValueError('trajectory splitting: give both split_depths and split_factor (Yang et al. 1995 state neither; '
+                             'there is no default)')
+        xs = [float(v) for v in np.atleast_1d(split_depths)]
+        if int(split_factor) != split_factor or split_factor < 2:
+            raise ValueError('split_factor: an integer of at least 2')
+        if depth is None or not xs or any(b <= a for a, b in zip(xs, xs[1:])) or xs[0] <= oxide or xs[-1] >= oxide + depth:
+            raise ValueError('split_depths: increasing depths (A from the top surface) inside the crystal '
+                             '(oxide < depth < oxide + crystal depth)')
+        split = ([v - float(oxide) for v in xs], int(split_factor))
     molecule = None
     if isinstance(ion, str) and ion.strip().upper() == 'BF2':
         from . import tcad
@@ -852,6 +929,15 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     hist = []
     t0 = time.perf_counter()
     Ts, Ss = [], []
+    if split is not None:
+        xsp, msp = split
+        rot_ = st.rot_args[0] == 1
+        stream = n                             # random streams of the copies: after those of the n primary ions
+        SPART, SWGT, SPAR = [], [], []
+        Tw = np.zeros((1, 9, 100))
+        Sw = np.zeros((1, CK.NCS))
+        if pre.any():                          # ions that ended in the oxide: entries of weight 1
+            SPART.append(FINALL[pre].copy()); SWGT.append(np.ones(int(pre.sum()))); SPAR.append(np.nonzero(pre)[0])
     for b in range(n_batches):
         sl = slice(b * nb, (b + 1) * nb)
         PV = None
@@ -863,15 +949,47 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
             PD = np.where(Ct >= amorphous_at * n_sat, 1.0, TIAN97_GAMMA * Ct / n_sat)
         else:
             PD = np.minimum(2 * Ct / rho_d, 1.0) if damage else np.zeros(100)
-        FIN, T, S = st.run(D[sl], E[sl], s, b * nb, PD=PD, threads=threads, chunk=chunk, PV=PV)
-        Ts.append(T)
-        Ss.append(S)
-        ent = FIN[:, 4] != 9
-        FIN[:, 0] += oxide
-        FIN[:, 1] += lat[sl, 0]
-        FIN[:, 2] += lat[sl, 1]
-        blk = FINALL[sl]
-        blk[ent] = FIN[ent]
+        if split is None:
+            FIN, T, S = st.run(D[sl], E[sl], s, b * nb, PD=PD, threads=threads, chunk=chunk, PV=PV)
+            Ts.append(T)
+            Ss.append(S)
+            ent = FIN[:, 4] != 9
+            FIN[:, 0] += oxide
+            FIN[:, 1] += lat[sl, 0]
+            FIN[:, 2] += lat[sl, 1]
+            blk = FINALL[sl]
+            blk[ent] = FIN[ent]
+        else:
+            # Phase 6a: stage 0 = the primary ions up to the first depth; stage k = the copies made at depth k
+            FIN, T, S, SO, SP = st.run(D[sl], E[sl], s, b * nb, PD=PD, threads=threads, chunk=chunk, PV=PV, x_split=xsp[0])
+            par = np.arange(b * nb, (b + 1) * nb)
+            wk_ = 1.0
+            T = T.sum(axis=0)
+            Tw[0] += T
+            Sw[0] += S.sum(axis=0)
+            for k in range(len(xsp) + 1):
+                done = (FIN[:, 4] != 9) & (FIN[:, 4] != 5)
+                if done.any():
+                    P = FIN[done].copy()
+                    P[:, 1:3] = kernel_to_sim(P[:, 1:3], rot_) + lat[par[done]]
+                    P[:, 0] += oxide
+                    SPART.append(P); SWGT.append(np.full(len(P), wk_)); SPAR.append(par[done])
+                go = np.nonzero(FIN[:, 4] == 5)[0]
+                if k == len(xsp) or len(go) == 0:
+                    break
+                go = np.repeat(go, msp)
+                RI = np.column_stack([FIN[go, 0], SO[go, 0], SO[go, 1], FIN[go, 1], FIN[go, 2]])
+                par = par[go]
+                wk_ /= msp
+                FIN, Tk, Sk, SO, SP = st.run(None, FIN[go, 3], s, stream, PD=PD, threads=threads, chunk=chunk, PV=PV,
+                                             x_split=(xsp[k + 1] if k + 1 < len(xsp) else None),
+                                             restart=(RI, SP[go], np.ascontiguousarray(SO[go, 2:5])))
+                stream += ((len(go) + chunk - 1) // chunk) * chunk
+                Tk = Tk.sum(axis=0) * wk_
+                T = T + Tk
+                Tw[0] += Tk
+                Sw[0] += Sk.sum(axis=0) * wk_
+            T = T[None]
         if damage:
             g = T[:, 2, :].sum(axis=0) * w
             gen += g
@@ -889,6 +1007,16 @@ def implant_si(ion, energy_kev, dose, tilt=7.0, twist=30.0, n_ions=6400, depth=N
     if molecule is not None:
         extra.update(molecule)
     extra.update(z1=int(z1), energy_kev=float(energy_kev), temperature=float(st.info['temperature_K']), e_displacement=15.0)
+    if split is not None:
+        return SplitImplantResult(particles=np.concatenate(SPART), weights=np.concatenate(SWGT), parents=np.concatenate(SPAR),
+                                  split_depths=tuple(v + float(oxide) for v in xsp), split_factor=msp, T=Tw, S=Sw,
+                                  dose=float(dose), n_ions=n, oxide=float(oxide), binw=binw,
+                                  depth_grid=oxide + binw * (np.arange(100) + 0.5), frenkel=C, generated=gen, history=hist,
+                                  info=st.info, f_rec=f_rec, n_sat=n_sat, seconds=time.perf_counter() - t0,
+                                  entered=int((~pre).sum()), damage_model=damage_model,
+                                  amorphous_pairs=(amorphous_density / 2 if amorphous_density is not None
+                                                   else np.inf if inter else amorphous_at * n_sat if tian else rho_d / 2),
+                                  dechanneling=dechanneling, vacancy_sites=vacancy_sites, **extra)
     return ImplantSiResult(FIN=FINALL, T=np.concatenate(Ts), S=np.concatenate(Ss), dose=float(dose), n_ions=n,
                            oxide=float(oxide), binw=binw, depth_grid=oxide + binw * (np.arange(100) + 0.5),
                            frenkel=C, generated=gen, history=hist, info=st.info, f_rec=f_rec, n_sat=n_sat,
