@@ -30,8 +30,8 @@ def test_one_set_of_versions_everywhere():
 def test_lunasrim_list_is_the_frozen_one_and_the_installed_files_match():
     a = open(selfcheck.LUNASRIM_LIST, 'rb').read()
     assert a == open(os.path.join(ROOT, 'third_party', 'lunasrim-1.0.0.files.sha256'), 'rb').read()
-    n, bad = selfcheck.lunasrim_files()
-    assert n == 32 and bad == []
+    n, bad, missing = selfcheck.lunasrim_files()
+    assert n == 32 and bad == [] and missing == []          # in the project's environment (installed from the source folder) all 32 are there
 
 
 def test_selfcheck_passes_here_and_can_fail(tmp_path, monkeypatch, capsys):

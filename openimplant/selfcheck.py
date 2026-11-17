@@ -32,10 +32,10 @@ def versions():
 
 
 def lunasrim_files():
-    """-> (number of files checked, list of files that are missing or differ)"""
+    """-> (number of files listed, files that differ, files that are not there)"""
     import lunasrim
     base = os.path.dirname(os.path.dirname(os.path.abspath(lunasrim.__file__)))
-    n, bad = 0, []
+    n, bad, missing = 0, [], []
     for line in open(LUNASRIM_LIST):
         h, name = line.split(None, 1)
         name = name.strip().lstrip('*')
@@ -43,9 +43,11 @@ def lunasrim_files():
             continue
         n += 1
         f = os.path.join(base, *name.split('/'))
-        if not os.path.exists(f) or hashlib.sha256(open(f, 'rb').read()).hexdigest() != h:
+        if not os.path.exists(f):
+            missing.append(name)
+        elif hashlib.sha256(open(f, 'rb').read()).hexdigest() != h:
             bad.append(name)
-    return n, bad
+    return n, bad, missing
 
 
 def runs():
@@ -78,9 +80,16 @@ def main(argv=None):
         ok = v[k] == want
         differs |= not ok
         print('%-9s %-8s %s' % (k, v[k], 'as validated' if ok else 'DIFFERENT from the validated %s' % want))
-    n, bad = lunasrim_files()
-    differs |= bool(bad) or n == 0
-    print('lunasrim files: %d checked against the hashes of lunasrim 1.0.0: %s' % (n, 'all the same' if not bad and n else 'DIFFERENT or missing: ' + ', '.join(bad[:5])))
+    n, bad, missing = lunasrim_files()
+    # Found in Phase 8a: installed from PyPI, lunasrim comes without the three files of its own web page
+    # (lunasrim/web/static/...), which this program does not use.  Their absence is said, and is not a difference;
+    # any other missing file, and any file with another content, is.
+    needed = [q for q in missing if not q.startswith('lunasrim/web/')]
+    differs |= bool(bad) or bool(needed) or n == 0
+    print('lunasrim files: %d of the %d files of lunasrim 1.0.0 are here and have the hashes of the reference: %s'
+          % (n - len(bad) - len(missing), n, 'all the same' if not bad and not needed and n else 'DIFFERENT: %s; MISSING: %s' % (', '.join(bad) or 'none', ', '.join(needed) or 'none')))
+    if missing and not needed:
+        print('   not installed (files of lunasrim\'s own web page, not used by this program): ' + ', '.join(missing))
     ref = json.load(open(REFERENCE))['runs']
     print('two short runs (the first start compiles the program: this takes a minute or two) ...')
     got = runs()
