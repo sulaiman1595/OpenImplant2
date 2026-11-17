@@ -89,3 +89,18 @@ DEFAULT PATH (R6): no existing module is edited; pytest (101 + the new tests) an
 ## Not claimed
 No comparison with a measurement (none exists for an ideal mask). Nothing about real mask shapes, side-wall
 scattering, transmission through the mask corner, or the lower damage under the mask at high dose.
+
+## Amendment before the gate was run (2026-11-17)
+Done before this amendment: one trial of 204,800 ions with the settings of Fig. 2 to see that the function runs and how
+long a run takes (6 s; it printed a reach of 115 +- 13 nm for the outermost contour), and the figure reading
+(read_hp91.py: 147, 114, 139, 162 nm for Figs. 2, 3, 4, 6). No gate part was run.
+1. Tests B and D: the lateral dose at a mask edge is a running sum over the ions (an ion displaced by d counts in every
+   bin up to d), so neighbouring bins are strongly correlated and a chi-square over the bins is not valid. Replaced by:
+   in every bin z = difference / error (errors from 50 groups of ions; in D both runs' errors combined); PASS if the
+   largest |z| over the bins is below 3.5 (with correlated bins this bound is on the safe side). D also keeps the dose
+   under the mask, |z| < 3. The expected value in B is the average of dose x 0.5 erfc over each bin.
+2. Test E, added reading: the depth of the same outermost contour far from the mask edge (the 1-D profile), read by
+   the same script, so that a difference of the one-dimensional range can be told from a difference of the sideways
+   spread. Printed for our runs as well (level 10 cm^-1 on the 1-D profile, 100 A bins).
+3. Test E, the sense of the beam for Fig. 3: the edge is along [011], the beam projection along [010] is at 45 deg to
+   the lateral axis; both senses (towards / away from the mask) are printed, as for Fig. 2.
