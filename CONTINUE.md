@@ -173,8 +173,8 @@ verdicts stand. Boron along [111]: edges -5.6 to +3.2 % with the preset (0.1-2.7
 Phase 5ac measured depth as x / cos 54.7 deg, not by projection: shown at 17 keV). Phosphorus on (110): mostly under 2
 points, up to 10 at single shoulder levels (not separated from noise).
 Phase 5bj (DONE): Cai's <110> boron figure on a real (110) wafer: THE EXCESS STAYS (preset +32 to +56 %; the emulation's numbers
-within 0.1-3.4 points; times cos 45: -7 to +10 %). Cause open (sample geometry or a real <110> excess): needs independent
-<110> boron data (Hobler, J. Appl. Phys. 77, 3697 (1995), or the NASECODE VII paper): BLOCKED on a paper.
+within 0.1-3.4 points; times cos 45: -7 to +10 %). SETTLED AS FAR AS IT CAN BE by Phase 5bk (below): the independent <110>
+data fit the preset, so the excess is a disagreement with Cai's Fig. 2 alone.
 The wafer option's follow-ups are finished. What is left needs data, papers or the user's decisions (list in "VALIDATION
 PHASE CLOSED" below and in SCORECARD "What this adds up to"); ask him before starting anything larger.
 SECOND BATCH OF PAPERS (2026-11-16, after the stop): six files supplied by the user, read and filed (refs/IEEE_PAPERS_NOTES.md,
@@ -191,8 +191,9 @@ axis (Yang 1996 Fig. 7), BF2 amorphous thicknesses (Tian 2004 Table 2), and a pu
 Phase 5bk (DONE, at the user's word): Hobler 1995 Figs. 3-7 digitised and run on real wafers. LOW DOSE: the preset fits the
 independent data in all four directions ([110] +1.2 / -3.4 %): the <110> excess is NOT confirmed; it is a disagreement
 with Cai's Fig. 2 only (cause unknown). 1e14: within 8.5 %. 1e15 / 1e16 on axis: NOT fitted with the default rule
-(channeled part 2.4-3 times too small); the weak rule and dechanneling='interstitial' (f_rec 1/8, N_sat 4e21) fit 16 of
-17 levels: the opposite of Klein's 15 keV series (Phase 5bd). Nothing adopted. Lessons: check every digitised curve on a
+(channeled part 2.4-3 times too small); dechanneling='interstitial' (f_rec 1/8, N_sat 4e21) fits 16 of 17 level depths, the weak rule 7 of 8 on two curves (the
+channeled share is then 1.2-1.7 times too large); Klein's 15 keV series (Phase 5bd) is mildly shallow with the default and
+8-27 % too deep with the weak rule: one rule does not fit both sets. Nothing adopted. Lessons: check every digitised curve on a
 close-up, not on a contact sheet (one curve had followed a dotted histogram; corrected openly after the result).
 QUESTIONS PUT TO THE USER after Phase 5bk: (a) add the paper's own stopping set as an opt-in table? (b) what to do about
 the high-dose boron rule, on which the two groups of data disagree (keep the default; or a named opt-in preset).
@@ -243,7 +244,8 @@ Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Wi
 - Boron in crystalline Si: preset='boron_imsil' (the user's choice) fits low-dose profiles within
   about 10 % at 15-150 keV on and off axis (Cai, Hobler 1990, Tian), and at 5 keV if the oxide was
   16 A (Phase 5x); slightly shallow at 15-17 keV (-6 to -14 %). High dose: the statistical dose model
-  with the preset is within 2-5 % RMS on the Tian curves (Phase 5s, 400 dose steps). Open: <110> is
+  with the preset is within 2-5 % RMS on the Tian curves (Phase 5s, 400 dose steps). SINCE PHASE 5bk: the independent <110>
+  data of Hobler 1995 (20 keV, real (110) wafer) fit the preset within 3.4 %; what follows is about Cai's Fig. 2 only: <110> is
   30-66 % too deep against Cai Fig. 2 with ALL THREE published boron sets (preset and the two
   Hobler-Poetzl 1991 sets, which were calibrated on <110> data; Phase 5ab), so it is not the
   choice among these sets (blocked on independent <110> boron data: Hobler et al., NASECODE VII

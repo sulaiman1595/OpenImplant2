@@ -249,6 +249,8 @@ models of Phases 4 and 5 are blocked until section A is supplied.
   (Hobler and Poetzl, IEDM 1991). Arsenic: still only in Simionescu et al., NIM B 100 (1995) 483.
 - <110> boron: Hobler's calibration data (17 and 150 keV, <100> and <110>; J. Appl. Phys. 77, 3697
   (1995), also MRS 279 (1993) 165) are still not held; they appear to disagree with Cai's <110> SIMS.
+  [UPDATE 2026-11-16: J. Appl. Phys. 77, 3697 is held and was used in Phase 5bk: 20 keV along <110> on a real (110) wafer;
+  it does disagree with Cai's figure and fits the preset.]
 - The Lim / Tasch paper "An accurate and efficient model for boron implants through thin oxide
   layers" is not held (the file of that name contains a different paper).
 
@@ -330,7 +332,8 @@ models of Phases 4 and 5 are blocked until section A is supplied.
 - The <110> boron channeling data on which Hobler and Poetzl calibrated (their ref. [7] = G. Hobler
   et al., NASECODE VII Proc., p. 85 (1991); 17 and 150 keV): not held. With their own parameters this engine is 31-66 % deeper than Cai's <110> SIMS;
   an independent <110> boron profile is the one thing that would tell whether the engine, the
-  emulation or Cai's data is off.
+  emulation or Cai's data is off. [UPDATE 2026-11-16, Phase 5bk: done with Hobler et al. 1995: the engine fits the
+  independent profile; the disagreement is with Cai's figure.]
 
 ## Phase 5ac (2026-11-16)
 - Geometry of the <110> boron samples of Cai et al., Fig. 2: the caption says "Zero tilt and rotation
@@ -633,7 +636,8 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 - NEW, open: why Cai's Fig. 2 (<110>, 15-80 keV) is about a factor sqrt 2 shallower than Hobler's <110> data and than this
   engine. Cai's paper does not state the wafer orientation of those samples; only its authors or the thesis could say.
 - NEW, open: the high-dose on-axis boron data disagree on the de-channeling rule: Hobler 1995 (20 keV, 1e15, 1e16; dose rate
-  below 0.1 uA/cm^2) wants the weak rule or the interstitial mechanism; Klein 1991 (15 keV) and Tian (1 / 0) the default.
+  below 0.1 uA/cm^2) lies between the default rule (too strong) and the weak rule / interstitial mechanism (level depths
+  fit, channeled share too large); Klein 1991 (15 keV) is mildly shallow with the default and too deep with the weak rule.
   No source read says which implant conditions decide this (dose rate is the obvious candidate; not stated by Klein).
 - Not stated in Hobler 1995: beam divergence; measured oxide thickness (10 A / 15 A are fitted); direction of the 1 deg
   misalignment assumed for [211]; what happens to the vacated lattice sites.

@@ -8,8 +8,8 @@ both directions in steps of 2 px: the next direction is the one (within +-28 deg
 along the next 14 px, with a penalty on turning; the position is then re-centred across the line.  The steep risers and
 flat treads of the histograms are crossed because they are not in the present direction; the risers (vertical dark runs of 26 px or more)
 are taken out of the image the follower sees.  Every traced curve was checked
-on an overlay at twice the scan size (validation/phase5bk/overlays); where the follower left the SIMS line the stretch
-is cut by hand (CUT below, with the reason) and never patched.
+on an overlay at twice the scan size (validation/phase5bk/overlays).  Where a trace left the SIMS line the seed was moved
+(seeds.json; once after the result: Fig. 4 at 1e15, recorded in VALIDATION.md); a seed may carry a box of data to keep.
 Each point carries a flag: 1 if other ink lies within 4 px of the line (SIMS line and histogram cannot be told apart
 to better than the local step of the histogram), else 0.
 Axes: frame lines; depth 0.0 at the left frame line and 0.7 um at the right one (checked on the minor ticks of the

@@ -1,5 +1,5 @@
 {
- "_note": "seeds of the line follower in overlay pixels (overlays/<fig>.png: x, y, direction in deg, 0 = right, 90 = down) and, optionally, the box of data kept from that trace [depth_min_um, depth_max_um, log10C_min, log10C_max]; set by looking at the overlays, before any simulation was run",
+ "_note": "seeds of the line follower in overlay pixels (overlays/<fig>.png: x, y, direction in deg, 0 = right, 90 = down) and, optionally, the box of data kept from that trace [depth_min_um, depth_max_um, log10C_min, log10C_max]; set by looking at the overlays before any simulation was run, EXCEPT the seeds of fig4 1e15, which were changed after the result (the first set had put part of the trace on the dotted histogram; see VALIDATION.md, Phase 5bk)",
  "fig3": {"1e13": [{"ov": [1020, 990, 70]}, {"ov": [70, 930, -70]}],
           "1e14": [{"ov": [1022, 768, 70]}, {"ov": [85, 650, -65]}, {"ov": [1110, 1050, 75]}],
           "1e15": [{"ov": [1150, 1050, 75]}, {"ov": [540, 362, 0]}, {"ov": [80, 345, -65]}]},

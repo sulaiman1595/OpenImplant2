@@ -843,7 +843,8 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   confirmed: it is a disagreement with Cai's Fig. 2 only (cause unknown; hypothesis: those samples were tilted (100) wafers).
 - 1e14: within 8.5 % at every level (819,200 ions).
 - 1e15 / 1e16 on axis: NOT fitted with the default rule (channeled part 2.4-3 times too small). The paper's mechanism
-  (dechanneling='interstitial', f_rec 1/8, N_sat 4e21) and the weak rule fit 16 of 17 levels within 10 %. This is the
-  opposite of Klein's 15 keV series (Phase 5bd): the high-dose on-axis boron data of the two groups do not agree on one
-  rule. Open; nothing changed.
+  (dechanneling='interstitial', f_rec 1/8, N_sat 4e21) fits 16 of 17 levels within 10 %, the weak rule 7 of 8 on the two
+  curves it was run on; with both the channeled share at 1e15 is then 1.2-1.7 times too large. Klein's 15 keV series
+  (Phase 5bd) sits mildly shallow with the default and 8-27 % too deep with the weak rule: one rule does not fit both
+  sets within 10 %. Open; nothing changed.
 - One digitisation error found after the result and corrected openly (Fig. 4, 1e15).

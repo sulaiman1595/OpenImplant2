@@ -3620,7 +3620,7 @@ the paper says). The share of the profile behind the valley does hang on the oxi
 0.46 at 20 A; SIMS 0.56). The shape of the simulated [110] edge is steeper than measured (levels 3, 4 at 1e14: -5, -7 %;
 the authors report the same of their simulation, "not understood").
 DOSE SERIES, preset with the default damage numbers and de-channeling rule (13 curves with the 1e13 ones):
-- 1e13 (4 curves): FITTED, as without damage (within 0.7 point).
+- 1e13 (4 curves): FITTED, as without damage (the levels differ by at most 2.2 points: Fig. 5 level 2, +4.1 against +6.3 %).
 - 1e14 (4 curves): every level with enough ions within 6.6 %; UNDECIDED as fixed (too few ions at the lowest levels).
   ADDITION with 819,200 ions: all levels of all four curves within 8.5 %.
 - 1e15 and 1e16 (5 curves): NOT fitted: 3 FAR, 2 MISSED. The lowest levels stay within 10 % (the edge is where it should
@@ -3636,11 +3636,21 @@ ADDITIONS AFTER THE RESULT (addition.py; no verdict changes):
   -0.9 / -2.7 %; [100] +14.8 / +5.4 / -1.4 / -3.5 % (level 1 outside 10 %). 16 of 17 levels
   within 10 %. The channeled share is then somewhat too LARGE at 1e15 ([110] 0.485 against 0.369; [100] 0.176 against
   0.134; [211] 0.225 against 0.131) and right at 1e16 (0.126 against 0.120).
-- A3, the weak rule (rho_dechannel = 2 N_Si): [110] 1e15 +1.3 to -7.6 %; [100] 1e15 +11.8 / +4.4 / -1.7 / -3.3 %: like A2.
-So for THESE high-dose on-axis boron implants (20 keV, dose rate below 0.1 uA/cm^2) the default rule is too strong and
-the weak rule / the interstitial mechanism fit; for Klein's 15 keV on-axis series (Phase 5bd) it was the other way round
-(default fitted 3 of 4, weak rule too deep), and Tian's 1 / 0 curves fit with the default (Phase 5p). The two groups of
-data do not agree on one rule; NOT explained (dose rate and implanter differ; not tested). Nothing adopted or changed.
+- A3, the weak rule (rho_dechannel = 2 N_Si), run on TWO curves only: [110] 1e15 +1.3 to -7.6 %; [100] 1e15 +11.8 / +4.4 /
+  -1.7 / -3.3 % (7 of 8 levels within 10 %; one level with too few ions): like A2 on these two curves.
+With A2 and A3 the level depths fit, but the channeled share at 1e15 is then 1.2 to 1.7 times too LARGE: the default rule
+shuts the channels too much, these two too little; the data lie between, nearer the weak side.
+AGAINST KLEIN'S 15 keV ON-AXIS SERIES (Phase 5bd), in the same terms (its three levels re-expressed from the cached runs:
+2.0 to 4.7 half-decades below the simulated maximum, i.e. the range of levels 2-5 here): there the default rule gave
+-0.7 to -8 % at 2e15 and -9 to -13 % at 8e15 (shallow, mostly inside 10 %), and the weak rule +8 to +27 % (too deep). Here
+at 1e15 the default gives -9 to -25 % ([100], levels 2-5) and the weak rule +4 to -3 %. So with the default both sets are
+on the shallow side, Klein's mildly and these strongly; the weak rule fits these and is too deep for Klein's. One rule
+does not fit both within 10 %; NOT explained (dose, dose rate and implanter differ; not tested). Tian's 1 / 0 curves fit
+with the default (Phase 5p). Nothing adopted or changed.
+CHECK OF THE DIGITISATION after the correction below: all 13 curves scanned for kinks (second difference above 0.05
+decades) and gaps: only small kinks away from the verdict levels (Fig. 3 1e14 at 0.374 um, 0.09 decades; curve ends);
+the upper and middle parts of the 1e15 / 1e16 curves of Figs. 3, 5, 6, 7 looked at on 1.6x close-ups of the overlays: on
+the SIMS lines.
 CORRECTION AFTER THE RESULT, stated openly: in Fig. 4 at 1e15 a stretch of the first reading (0.16-0.22 um) had followed
 the authors' dotted histogram instead of the SIMS line (seen on the comparison picture, confirmed on the overlay). Seed
 moved, curve re-read (first reading kept: fig4_1e15_first_reading.csv, compare_hobler95_first.log). Effect: SIMS level 1
