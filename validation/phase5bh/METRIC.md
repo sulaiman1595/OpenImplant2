@@ -33,3 +33,24 @@ angstroms (which face the ion enters), so the two must agree statistically.
 - Check 1 must show zero differing lines / identical arrays.
 - No comparison with measurements here: the emulations were compared with data in Phases 5ac, 5ah (their verdicts stand).
 - Not checked here: the dose model and oxide on a rotated wafer beyond a unit test that it runs and conserves ions.
+
+## Addendum after the first check run (2026-11-16), fixed BEFORE the diagnosis is run
+Results (regress.out, verify_wafer.log): check 1 clean (pytest 90; determinism, gate3, gate4 identical; gate_cascades and
+gate_kadm differ in one timing figure each; four cached runs reproduced exactly). Check 2 EQUIVALENT (all within 2.5
+standard errors and 0.72 %). Check 3 equivalent by the rule (mean -0.46 %, 4.2 standard errors: inside the 0.5 % clause).
+Check 4 NOT EQUIVALENT: the (110) wafer at tilt 7 gives a mean depth 2.1 % and a median 1.7 % below the emulation (18 and 13
+standard errors); the 90 % and 99 % depths agree (0.4 %, 0.1 %). By the rule fixed above the option is NOT merged as it is.
+Hypothesis: the premise of checks 3 and 4 ("the emulation differs only in the first few angstroms") was wrong. The
+emulated crystal ends at its (100) face; an ion that is scattered sideways across that face is counted as back-scattered
+and lost, although in the real wafer that place is inside the silicon. The emulation therefore loses shallow, sideways-
+scattered ions and its stopped ions are biased deep: the sign found in checks 3 and 4.
+Diagnosis fixed now (diagnose.py; new runs with the same settings, positions kept):
+- D1: the fraction of ions counted as back-scattered must be LARGER in the emulation than on the rotated wafer.
+- D2: the number of ions stopping deeper than d per INCIDENT ion, for d = 1500, 2500, 3500 A ((110), tilt 7) and 3000, 4000,
+  4500 A ((111)): ions that go deep are not the ones lost at the face, so the two ways must agree: within 3 standard errors
+  (seed scatter) or 0.5 %.
+- D3 (reported): the rotated-wafer sample with the ions removed whose resting place lies outside the emulated crystal
+  (in front of the (100) face through their entry point), against the emulation.
+If D1 has the predicted sign and D2 holds at every depth for both wafers, the failure of check 4 is attributed to the
+emulation (and noted as a bias of the emulated results of Phases 5ac, 5ah), and the option is merged with the failure
+reported. Otherwise it is not merged.

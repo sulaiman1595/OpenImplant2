@@ -1,0 +1,4 @@
+B 15 keV 1e13, 30 / 4, oxide 10 A, divergence 0.25 (Phase 5ax run): identical True
+B 15 keV 8e15 on axis, oxide 10 A, damage (Phase 5bd run): identical True
+BF2 35 keV 1e14, 8 / 30, model A, 253 K (Phase 5ay run): identical True
+As 180 keV 1e14, tilt 2 / rotation 22, preset (Phase 5ba run): identical True

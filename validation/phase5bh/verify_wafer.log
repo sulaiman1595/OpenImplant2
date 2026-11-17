@@ -1,0 +1,31 @@
+Phase 5bh: boron 45 keV, perfect crystal, 4 seeds x 51200 ions each; depth in A: first way | second way
+
+Check 2: default (100) path | rotated path with wafer=(1,0,0), flat=(0,1,1); tilt 7 / twist 30
+   (100), tilt 7 / twist 30
+      mean     1561.9 |    1561.2 | difference    -0.6 A = -0.04 % = 0.4 standard errors
+      50 %     1581.0 |    1577.6 | difference    -3.4 A = -0.22 % = 1.5 standard errors
+      90 %     2263.1 |    2267.3 | difference    +4.2 A = +0.19 % = 1.5 standard errors
+      99 %     3047.5 |    3069.3 | difference   +21.8 A = +0.72 % = 1.2 standard errors
+   (100), tilt 0
+      mean     3451.8 |    3458.2 | difference    +6.4 A = +0.19 % = 2.5 standard errors
+      50 %     3655.9 |    3666.6 | difference   +10.7 A = +0.29 % = 2.3 standard errors
+      90 %     4730.7 |    4730.7 | difference    +0.1 A = +0.00 % = 0.0 standard errors
+      99 %     5151.9 |    5153.9 | difference    +2.0 A = +0.04 % = 0.5 standard errors
+
+Check 3: (111) wafer, normal incidence: emulation on the (100) crystal (Phase 5ac) | wafer='111', flat=(1,-1,0)
+   (emulation: tilt 54.7356, twist 90.0)
+   (111), normal incidence
+      mean     3616.3 |    3599.7 | difference   -16.6 A = -0.46 % = 4.2 standard errors
+      50 %     3941.7 |    3933.3 | difference    -8.4 A = -0.21 % = 2.1 standard errors
+      90 %     4640.6 |    4640.1 | difference    -0.5 A = -0.01 % = 0.4 standard errors
+      99 %     4945.0 |    4941.0 | difference    -4.0 A = -0.08 % = 2.3 standard errors
+
+Check 4: (110) wafer, flat (0,0,1), tilt 7 / twist 0: emulation (Phase 5ah manner) | wafer='110', flat=(0,0,1)
+   (emulation: tilt 52.0000, twist 45.0000)
+   (110), tilt 7 / twist 0
+      mean     1679.5 |    1644.4 | difference   -35.1 A = -2.09 % = 18.0 standard errors   NOT EQUIVALENT
+      50 %     1673.7 |    1644.7 | difference   -29.1 A = -1.74 % = 13.0 standard errors   NOT EQUIVALENT
+      90 %     2354.1 |    2345.0 | difference    -9.1 A = -0.39 % = 2.3 standard errors
+      99 %     3474.0 |    3469.0 | difference    -5.0 A = -0.14 % = 0.3 standard errors
+
+-> NOT ALL EQUIVALENT: the option is not to be merged as it is
