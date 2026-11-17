@@ -3,6 +3,9 @@
   python -m openimplant run TRIM.IN [-n IONS] [-t THREADS] [-o DIR] [--sequential]
       amorphous targets, TRIM (SRIM-2013) physics
 
+  python -m openimplant ui
+      a page in the browser (this computer only) for the crystal command below
+
   python -m openimplant crystal ION KEV DOSE --depth A [--tilt 7 --twist 30 --oxide A ...] [-o DIR]
       (100) silicon crystal with channeling and the statistical dose model (crystal.implant_si)
       a second implant into the same wafer: add --prior-damage DIR_OF_THE_FIRST --prior-rule continue|sum --seed 1 2
@@ -133,7 +136,8 @@ def _crystal(a):
     print('written to', a.out, '(summary.json, profile.csv, damage.csv)')
 
 
-def main(argv=None):
+def build_parser():
+    """the command-line parser (also read by the browser page, webui.py, for the defaults it shows)"""
     p = argparse.ArgumentParser(prog='openimplant')
     sub = p.add_subparsers(dest='cmd', required=True)
     r = sub.add_parser('run', help='run a TRIM.IN file with the fast engine (amorphous targets)')
@@ -176,9 +180,20 @@ def main(argv=None):
     c.add_argument('--wafer', default=None, help="wafer orientation other than the default (100): 110, 111 or a normal h,k,l (Phase 5bh); needs --flat")
     c.add_argument('--flat', default=None, help='direction parallel to the primary flat in cubic axes, u,v,w, perpendicular to the wafer normal (e.g. 0,0,1); twist is measured from it and its sign matters: at twist 0 the beam tilts towards flat x normal')
     c.add_argument('--amorphous-density', dest='amorphous_density', type=float, default=None, help='cm^-3: criterion for the amorphous layers')
-    a = p.parse_args(argv)
+    u = sub.add_parser('ui', help='open the page in the browser (this computer only): fill in a crystal implant, run it, see the profile')
+    u.add_argument('--port', type=int, default=8765)
+    u.add_argument('--no-browser', dest='no_browser', action='store_true', help='do not open the browser; the address is printed')
+    u.add_argument('--runs', default=None, help='folder for the runs started from the page (default: ui_runs)')
+    return p
+
+
+def main(argv=None):
+    a = build_parser().parse_args(argv)
     if a.cmd == 'crystal':
         return _crystal(a)
+    if a.cmd == 'ui':
+        from . import webui
+        return webui.main(port=a.port, runs_dir=a.runs, open_browser=not a.no_browser)
     res = simulate(a.trim_in, n_ions=a.ions, threads=a.threads, chunk=a.chunk, sequential=a.sequential)
     io.write(res, a.out)
     s = io.summary(res)

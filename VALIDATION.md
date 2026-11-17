@@ -3843,3 +3843,38 @@ B 15 keV, oxide 300 A, tilt 30, 51,200 ions, twist 0 / 90: mean displacement alo
 that stop in the silicon (214 errors) and +255.9 / +255.8 A for those that stop in the oxide (82 errors); across the beam
 +0.7 to +1.8 A (|z| <= 0.83). Signs and frames are right for both twists. Also checked: the reader took the oxide / silicon
 interface as depth zero in Fig. 6 (surface_y of hp91_reach.json), so "174 in silicon against 167 nm" compares like with like.
+
+## Phase 7 - a local page in the browser (branch phase7-browser-page, 2026-11-17)
+`python -m openimplant ui` (or double-click start_openimplant.bat): a page on this computer only (127.0.0.1) with a form
+for the crystal implant command; it starts `python -m openimplant crystal ...` as a separate process and draws the
+profile.csv the command writes. No physics, no numbers of its own. Criteria: validation/phase7/METRIC.md, fixed before
+the page was first run.
+1. COMMAND LINE UNCHANGED (cli_unchanged.sh / .log): the parser moved into build_parser() and a `ui` sub-command was
+   added; the same crystal run before and after gives byte-identical profile.csv and damage.csv, identical summary.json
+   (but for 'seconds'), identical damage.npz arrays, identical printed text (but for time and folder), identical
+   `crystal --help`; the top-level help differs by the new sub-command only. PASS.
+2. SAME FILES AS THE COMMAND LINE: a run started through the page's server against the same arguments from a terminal:
+   profile.csv and damage.csv byte-identical, summary.json equal but for 'seconds'. PASS (test).
+3. NO DEFAULTS OF ITS OWN: the pre-filled values are read from the command-line parser at run time; empty fields are
+   not passed; an empty depth is refused. PASS (test).
+4. REFUSALS AS THEY ARE: preset boron_imsil with arsenic ends as "failed" and the page shows the program's sentence
+   "ValueError: preset 'boron_imsil' is a calibration for Z1 in (5,) only". PASS (test and by hand).
+5. SAFETY: listens on 127.0.0.1 only; wrong token or wrong Host header -> 403; no http(s) address in the page; form
+   values checked and passed as an argument list, never through a shell; 13 hostile inputs refused. PASS (test).
+   FOUND BY THE TEST ON ITS FIRST RUN and corrected: a run name of ".." was accepted by the name pattern (it could have
+   pointed one folder above the runs folder for reading a summary.json / profile.csv); names are now letters, digits,
+   "_" and "-" only.
+6. ONE RUN AT A TIME, CANCEL: PASS (test).
+7. SEEN IN A BROWSER (by hand, in the built-in browser of this session; page_run_finished.jpg, page_refusal_shown.jpg):
+   B 35 keV 1e13 on axis, oxide 16 A, no damage, preset boron_imsil: finished in 19 s, drawn with error bars, numbers
+   and the program's note shown; the refused run shows the program's sentence; dark colours readable; at phone width
+   (375 px) no sideways overflow after a correction (long folder names now wrap; the chart scrolls sideways).
+   SLIP FOUND THERE, stated: an edit of mine put a line break inside a quoted string of the page's script, which stopped
+   the whole script (the form came up empty); corrected, and a tripwire test added. The script of the page is otherwise
+   checked by hand only (no automated browser test).
+8. pytest: 117 passed (110 + 7 new).
+NOT VERIFIED: start_openimplant.bat was not double-clicked by me (the `ui` command it calls was run); other browsers
+than the built-in one; the page with very long runs.
+NOT IN THE PAGE (available in Python or on the command line only): amorphous (TRIM.IN) runs, the 2-D mask-edge map,
+trajectory splitting, the kinetic damage model, the tcad outputs, other stopping options than the three presets. No
+progress bar (the engine reports nothing while it runs; the page shows the elapsed time).

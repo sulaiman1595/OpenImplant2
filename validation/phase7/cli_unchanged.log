@@ -1,0 +1,20 @@
+profile.csv: identical
+damage.csv: identical
+summary.json but for seconds: identical
+damage.npz arrays: identical
+printed text but for time and folder: identical
+crystal --help: identical
+top-level help, changed lines:
+   -usage: openimplant [-h] {run,crystal} ...
+   +usage: openimplant [-h] {run,crystal,ui} ...
+   -  {run,crystal}
+   -    run          run a TRIM.IN file with the fast engine (amorphous targets)
+   -    crystal      implant into (100) silicon: channeling and dose effects
+   +  {run,crystal,ui}
+   +    run             run a TRIM.IN file with the fast engine (amorphous
+   +                    targets)
+   +    crystal         implant into (100) silicon: channeling and dose effects
+   +    ui              open the page in the browser (this computer only): fill in
+   +                    a crystal implant, run it, see the profile
+   -  -h, --help     show this help message and exit
+   +  -h, --help        show this help message and exit

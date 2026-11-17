@@ -126,6 +126,19 @@ times. The setting tested (a choice of this project, not from the paper): depths
 the ions of a short trial run lie deeper, 10 copies. Python only (no command line yet). Checked with the default dose
 model, B and As; only run, not validated, together with interstitial mode, tian1997, cascades, prior_damage, BF2.
 
+### The page in the browser (Phase 7): the easiest way to run an implant
+Double-click `start_openimplant.bat` (or type `python -m openimplant ui`). A page opens in your browser. Fill in the ion,
+energy, dose and the depth of the simulated crystal, press Run, and the depth profile is drawn when the run has finished,
+with its error bars, the main numbers and any note or warning of the program. Leave the black window open while you use
+the page; close it to stop.
+- It runs on this computer only (address 127.0.0.1); nothing is sent anywhere and nothing is loaded from the internet.
+- Every run is kept as a folder in `ui_runs/` (summary.json, profile.csv, damage.csv), exactly what the command line
+  writes; the page shows the matching command under the numbers. Tick several finished runs to draw them together.
+- The values already in the form are the program's own defaults; a field left empty is left to the program.
+- If the program refuses a combination, its own sentence is shown in red.
+- Not in the page (Python or command line only): amorphous targets, the 2-D mask-edge map, trajectory splitting, the
+  kinetic damage model. There is no progress bar, only the elapsed time.
+
 ### Two-dimensional profile at a mask edge (Phase 6b)
 ```python
 import numpy as np

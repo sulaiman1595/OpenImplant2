@@ -893,3 +893,14 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   an experiment in the sideways direction.
 - Not done: full 2-D shapes (trenches, steps), real mask edges, 2-D damage; splitting / KADM results; command line.
 - pytest after Phase 6b: 110 passed.
+
+### Phase 7 - a local page in the browser (branch phase7-browser-page, 2026-11-17; the user: "Ok do as you recommend")
+- New: openimplant/webui.py, `python -m openimplant ui`, start_openimplant.bat (double-click). Standard library only,
+  127.0.0.1 only, token + Host check, argument list (no shell). The page fills in a crystal implant, runs it as the
+  command-line program, draws the profile with error bars, shows numbers, notes and refusals of the program as they are,
+  keeps every run as an ordinary output folder in ui_runs/, and can draw several runs together.
+- Command line unchanged (byte-identical outputs before / after); a run from the page gives the same files as the same
+  command from a terminal; the form's defaults are the parser's defaults. pytest 117.
+- Found and corrected on the way: a run name ".." passed the name check; a broken string in the page's script.
+- Not in the page: amorphous runs, the 2-D mask-edge map, splitting, KADM, tcad; no progress bar. Not verified: the .bat
+  by double-click, other browsers.

@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-17 (git commit dates are the reference), after Phase 6b; before that Phase 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-17 (git commit dates are the reference), after Phase 7; before that Phases 6b, 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -224,7 +224,15 @@ Gate: identities exact, known answer, directions PASS; SRIM cross-check PASS onl
 FAIL on an empty bin (three logs kept, VALIDATION.md). Code against code (Hobler-Poetzl Figs. 2, 3, 4, 6, B 5 keV): 1-D
 depth of the outermost contour within 1-2 nm, sideways reach about 30 % shorter to 7 % longer than theirs depending on bin size (mostly shorter, +- 10-20 nm), their three trends reproduced.
 No measured 2-D profile exists for an ideal mask. Not done: full shapes (trenches), real masks, 2-D damage, command line.
-Phase 7 (local browser page) is NEXT: openimplant/webui.py, `python -m openimplant ui`.
+Phase 7 DONE (branch phase7-browser-page; validation/phase7/METRIC.md fixed before the first run): openimplant/webui.py,
+`python -m openimplant ui`, start_openimplant.bat. Standard library, 127.0.0.1, token + Host check, no shell; starts the
+crystal command as a process and draws its profile.csv; refusals shown as they are; runs kept in ui_runs/. Command line
+byte-identical before / after; page run = terminal run; pytest 117. Found and corrected: run name ".." accepted; a broken
+string in the page's script. Not in the page: amorphous runs, 2-D map, splitting, KADM, tcad; no progress bar. Not
+verified: the .bat by double-click (ask him to try it), other browsers.
+PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: do not
+start work on your own; ask him what he wants (candidates: the 2-D map and amorphous runs in the page; full 2-D shapes;
+Schmidt's adaptive splitting rule; packaging).
 EARLIER: the user said "stop here" (2026-11-16, after Phase 5bj); that stop was lifted for Phase 5bk only. In a new session: do not start
 work on your own; ask him what he wants. Nothing is waiting on him (see above); earlier text: decision 3
 (amorphisation criterion), BF2 model B.
