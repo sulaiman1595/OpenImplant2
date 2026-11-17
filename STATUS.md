@@ -807,8 +807,9 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - pytest 88; the command-line sequence equals the Python calls exactly. No physics touched.
 
 ### Phase 5bg - damage profile against RBS (Tian 1998; branch phase5bg-damage-rbs)
-- Verdict (presets, the code's criterion 0.20 N): 2 of 7 RBS edges fitted (As and P at 5e14 off axis, within 3 %); default 3 of 7.
+- Verdict (presets, the code's criterion 0.20 N): 2 of 7 RBS edges fitted (As and P at 5e14 off axis, about 3 %); default 3 of 7.
 - As at 1e14: 34 % too deep (too early in dose). P near axis: preset 13 % too deep, default 1 %.
-- KNOWN ISSUE made precise: boron damage cannot exceed N_sat = 0.08 N in the dose model (40 % of the criterion) while RBS
-  shows 85-90 % at 8e15; the kinetic model over-amorphises boron (100 %, 21-61 % too deep).
+- KNOWN ISSUE made more precise: boron damage cannot exceed N_sat = 0.08 N in the dose model (40 % of the criterion); the
+  RBS at 8e15 reads 85-90 % raw and 48-67 % above its background tail (how the background enters is not stated): too
+  low in sign, size open. Kinetic model (single runs, cell fraction): 100 %, edges 21-61 % deeper.
 - The METRIC and script were committed after the run had started (a slip; files unchanged from before the run).

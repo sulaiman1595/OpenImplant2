@@ -611,4 +611,5 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 ## Phase 5bg (2026-11-16)
 - Tian 1998: the "amorphous concentration" used to normalise the RBS / simulated percentages is not stated (0.20, 0.10 and
   0.05 N were all reported). RBS Figs. 1(b), 5(b), 7(b) are not digitised; Figs. 4(b), 9(b) were read by eye at one level.
-- No source held says how boron reaches 85-90 % RBS damage at 8e15 with a saturation of 0.08 N (the MCIMPL number for boron).
+- How the RBS background enters inside the damaged layer is not stated (only: ignore the flat tails): the boron maxima are
+  between 48 and 90 % depending on that. No source held reconciles this with a boron saturation of 0.08 N (the MCIMPL number).

@@ -157,8 +157,10 @@ engine.simulate and the crystal command line (summary.json records it); tcad.Imp
 Phase 5bf (DONE): command line `--seed A B`, `--prior-damage DIR --prior-rule continue|sum`, damage.npz; pytest 88.
 Phase 5bg (DONE; the user chose it: "1."): damage profile against RBS amorphisation edges (Tian 1998): presets with the code's
 criterion fit 2 of 7 edges (As, P at 5e14 off axis within 3 %); As 1e14 34 % too deep; BORON not reproducible: the dose model
-caps boron damage at N_sat = 0.08 N = 40 % of the criterion (RBS 85-90 % at 8e15); KADM over-amorphises boron. Bears on
-decision 3: the criterion cannot fix boron; the saturation number would have to change (a published MCIMPL value: his call).
+caps boron damage at N_sat = 0.08 N = 40 % of the criterion; RBS at 8e15 reads 85-90 % raw, 48-67 % above its background tail
+(treatment of the background not stated): too low in sign, size open; KADM (single runs) gives 100 % and deeper edges.
+For decision 3 (numbers only, do not re-ask): below 0.20 N every As / P edge gets worse; 0.4 N would help As at 1e14; for
+boron the limit is N_sat (a published MCIMPL value), not the criterion.
 LESSON: never chain a run after a patch step in one command: the patch failed and the run started before the commit.
 NEXT, in the order that makes sense: (i) DONE (Phase 5bf); (ii) Yang
 Figs. 3, 4 and Gupta Figs. 1, 2 only if a question needs them; (iii) a (111) / (110) wafer option is a larger piece: ask

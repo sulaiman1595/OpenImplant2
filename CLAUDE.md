@@ -185,7 +185,7 @@ python validation/phase5ba/digitise_yang.py; python validation/phase5ba/compare_
 python validation/phase5bb/read_fig4.py; python validation/phase5bb/compare_contours.py   # Phase 5bb (Gupta Fig. 4: concentration at fixed depth against tilt), 56 min of runs
 python validation/phase5bd/digitise_klein91.py; python validation/phase5bd/compare_klein91.py   # Phase 5bd (boron 15 keV on axis, dose series, Klein 1991), about 15 min; the digitiser needs the PDF in refs/uploaded_2026-11-16
 bash validation/phase5be/regress.sh; python validation/phase5be/compare_cone.py   # Phase 5be (cone model of the beam divergence, opt-in), about 15 min
-python validation/phase5bg/compare_rbs.py        # Phase 5bg (damage profile against RBS, Tian 1998), about 10 min
+python validation/phase5bg/compare_rbs.py        # Phase 5bg (damage profile against RBS, Tian 1998); then python validation/phase5bg/overlay_rbs.py
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

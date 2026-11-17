@@ -3472,18 +3472,33 @@ Edge at 75 %, simulated (deviation from RBS); seed differences 0-6 A:
 | B 35 keV 8e15, 1 / 0 | 1380 +- 80; max about 90 % | NO LAYER, max 40 % | no layer, max 40 % | 1687 (+22 %), max 80 % | 2105 (+53 %) |
 | B 80 keV 8e15, 1 / 0 | 2600 +- 100; max about 90 % | NO LAYER, max 40 % | no layer, max 40 % | 3248 (+25 %), max 79 % | 3812 (+47 %) |
 THE VERDICT (presets, A = 0.20): 2 of 7 edges fitted. Default: 3 of 7 (it also fits P at 1 / 0). A = 0.10: 1 of 7; A = 0.05: none.
-- Arsenic and phosphorus at 5e14: the damage edge is right within 3-6 % off axis (with the criterion the code uses); near
-  the axis the phosphorus preset (weak rule, IMSIL stopping) puts it 13 % too deep, the default 1 %.
-- Arsenic at 1e14: 34 % too deep: the model amorphises too early in dose (as in Phases 5z, 5c).
-- Boron at 8e15: the model CANNOT reproduce the RBS: its damage saturates at N_sat = 4e21 pairs = 0.08 N for boron (the
-  published MCIMPL number in RECOMB_SI), i.e. 40 % of the criterion, at every energy, while the RBS shows 85-90 %. With
-  the paper's possible normalisation 0.10 N the height comes out right (80 %) but the damaged zone is 22-71 % too deep.
-- Kinetic model, boron 8e15 (8 windows): fully amorphous (100 % against 85-90 %), edges 771 / 1681 / 3143 A: 61, 22, 21 % too deep.
-What this shows: the damage PROFILE of the dose model is usable for arsenic and phosphorus well above threshold
-(edge within about 5 % off axis); it is not usable for boron (height fixed by the saturation number, extent too deep with
-any normalisation), and too early for arsenic at 1e14. For the user's decision 3: lowering the criterion below 0.20 N
-makes every arsenic / phosphorus edge worse (deeper); raising it would help As at 1e14 (Phase 5z: 0.4 N) but cannot help
-boron, whose limit is N_sat, not the criterion.
+Heights for boron (pre-declared, raw readings 85 / 90 / 90 %): A = 0.20: NOT consistent (40 % at every energy); A = 0.10:
+consistent at all three (79-80 %); A = 0.05: 100 %.
+- Arsenic and phosphorus at 5e14: the damage edge is right within about 3 % off axis with the presets (default 3-6 %);
+  near the axis the phosphorus preset (weak rule, IMSIL stopping) puts it 13 % too deep, the default 1 %.
+- Arsenic at 1e14: 34 % too deep against a reading of 375 +- 70 A (19 % uncertain): the same sign as Phases 5z, 5c (too
+  early in dose).
+- Boron at 8e15: in the dose model the boron damage saturates at N_sat = 4e21 pairs = 0.08 N (the published MCIMPL number
+  in RECOMB_SI), i.e. 40 % of the criterion at every energy and dose; with the paper's possible normalisation 0.10 N the
+  height is 80 % and the damaged zone 22-71 % deeper than the RBS edge.
+- Kinetic model, boron 8e15: ONE run of 8 windows each (no statistical error), the default amorphous_is_si=False, measure
+  = fraction of amorphous cells (not the measure used for the dose model): 100 % at every energy, edges 771 / 1681 / 3143 A
+  (61, 22, 21 % deeper than the RBS edges).
+ADDITION after the result (overlay_rbs.py; not judged): the by-eye readings drawn back on Figs. 4(b), 9(b) and inspected
+(edges and maxima sit on the dashed curves; the 15 keV boron edge lies next to its maximum, the least certain reading).
+THE RBS BACKGROUND: the paper says only that "the flat tails ... are due to RBS background noise, and hence should be
+ignored"; how it enters inside the damaged layer is not said. Read here: tails of about 18 % (15 keV), 39 % (35 keV), 42 %
+(80 keV) behind the boron layers, while in front of the 35 and 80 keV layers the same curves are at 3-5 %: the background
+builds up through the layer (dechanneling), so the true damage at the maxima lies between the raw reading and the
+reading minus the tail: 67-85 %, 51-90 %, 48-90 %. The model's 40 % (criterion 0.20 N) is below even the lower bounds, by
+8 to 27 points; so "the dose model gives too little boron damage" stands in sign, but its size is not established, and the
+75 % boron edges (and the verdict on the kinetic model) carry the same doubt. Also on record: for boron the paper's
+thickness techniques (RBS, reflectometry, TGP; Fig. 11) disagree among themselves.
+What this shows: the damage PROFILE of the dose model is usable for arsenic and phosphorus well above threshold (edge
+within about 3-6 % off axis); for boron it is too low by an amount the RBS background leaves open, and its extent is
+too deep with any normalisation tried; arsenic at 1e14 comes out too deep. For the user's decision 3 (numbers only):
+lowering the criterion below 0.20 N makes every arsenic / phosphorus edge deeper (worse); raising it would help As at
+1e14 (Phase 5z: 0.4 N); for boron the limit in this model is N_sat, not the criterion.
 Limits: readings by eye for five of seven curves; RBS percentages carry a background of 20-45 % (ignored, as the paper
 says); the paper's own normalisation is not stated; oxide not stated; coarse damage grid for boron (up to 140 A).
 Nothing adopted or changed; no code change.

@@ -183,9 +183,10 @@ What each was checked against (run with exactly these options unless a note says
   10-28 % at 15-35 keV; right only at 65 keV and 2e15-8e15); with `amorphous_density=1e22` (0.1 of the atom density in
   pairs, Tian's criterion) nine of eleven measured points are within 10 %. Do not rely on the default there.
 - **damage profile** (Phase 5bg; RBS of Tian 1998): `r.frenkel` on `r.depth_grid` (damage.csv on the command line). For arsenic
-  and phosphorus at 5e14 the depth of the heavily damaged zone is right within about 5 % off axis; at 1e14 arsenic it is 34 %
-  too deep. For BORON do not use it: the model's boron damage saturates at 40 % of the amorphisation criterion whatever
-  the dose, while RBS shows 85-90 % at 8e15; the kinetic model overshoots instead (fully amorphous, 21-61 % too deep).
+  and phosphorus at 5e14 the depth of the heavily damaged zone is right within about 3-6 % off axis; at 1e14 arsenic it is 34 %
+  too deep (against a reading uncertain by 19 %). For BORON treat it with caution: the model's boron damage saturates at
+  40 % of the amorphisation criterion whatever the dose, while RBS at 8e15 shows more (between 48 and 90 %, depending on how
+  its background is subtracted); the kinetic model gives 100 % and a zone 21-61 % deeper (single runs).
 - **amorphous layers, optional energy criterion** (Phase 5au): `r.amorphous_layers(criterion='energy')` uses the published
   deposited-energy threshold (boron, silicon, phosphorus, arsenic; depends on wafer temperature). NOT recommended:
   against measured thicknesses it is 10-54 % too thin for arsenic and 24-29 % for phosphorus, worse than the default.

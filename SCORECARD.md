@@ -149,10 +149,10 @@ Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of
 ## Amorphous layers (dose model)
 | Data | Setting | Result | Where |
 |---|---|---|---|
-| RBS damage edge (75 %), As 50 keV and P 80 keV at 5e14, 7 / 30 (Tian Figs. 2b, 4b) | presets, the code's criterion | within 3 % (default: 3-6 %) | Phase 5bg |
+| RBS damage edge (75 %), As 50 keV and P 80 keV at 5e14, 7 / 30 (Tian Figs. 2b, 4b) | presets, the code's criterion | about 3 % (default: 3-6 %) | Phase 5bg |
 | the same, P 80 keV near axis (1 / 0) | preset / default | 13 % too deep / 1 % | Phase 5bg |
-| RBS damage edge, As 50 keV 1e14 | any | 34-37 % too deep (amorphises too early in dose) | Phase 5bg |
-| RBS damage profiles, B 15 / 35 / 80 keV at 8e15 (Tian Fig. 9b: 85-90 % damaged) | any | NOT reproduced: the model's boron damage saturates at 40 % of the criterion; kinetic model: 100 %, edges 21-61 % too deep | Phase 5bg |
+| RBS damage edge, As 50 keV 1e14 | any | 34-37 % too deep against a reading of 375 +- 70 A (too early in dose) | Phase 5bg |
+| RBS damage profiles, B 15 / 35 / 80 keV at 8e15 (Tian Fig. 9b: 85-90 % damaged) | any | too low: the model's boron damage saturates at 40 % of the criterion; the RBS, allowing for its background, shows between 48 and 90 %. Kinetic model (single runs): 100 %, edges 21-61 % deeper | Phase 5bg |
 
 | Data | Setting | Result | Where |
 |---|---|---|---|
