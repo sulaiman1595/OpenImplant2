@@ -185,10 +185,11 @@ digitise its Figs. 3-7 and run them with the wafer option (oxide 10 A / 15 A are
 published boron stopping set (q 0.12, y 0.16 eV^-0.12, f 0.6; checked on the page) could be added as an opt-in table. The
 IMSIL manual (sent again by him; chapter 3 now read in full) says IMSIL has TWO boron damage sets: default f_rec 0.3 with no
 saturation, and the 1995 values (1/8, 4e21) "if the dose dependence of [110] channeling is investigated". PROVENANCE
-QUESTION PUT TO HIM: the six files carried a download-site tag; whether they count as sources is his call. Also new: arsenic dose series on
+QUESTION PUT TO HIM (the six files carried a download-site tag): HE ANSWERED YES, they count as sources (2026-11-16). Also new: arsenic dose series on
 axis (Yang 1996 Fig. 7), BF2 amorphous thicknesses (Tian 2004 Table 2), and a published BF2 model with both atoms followed
 (Tian 2004: bears on his open decision "BF2 model B").
-THE USER SAID "STOP HERE" (2026-11-16, after Phase 5bj). Nothing is running or pending. In a new session: do not start
+THE USER THEN SAID YES TO THE HOBLER 1995 COMPARISON: Phase 5bk (branch phase5bk-hobler95, validation/phase5bk) is IN PROGRESS.
+EARLIER: the user said "stop here" (2026-11-16, after Phase 5bj); that stop is lifted for Phase 5bk only. In a new session: do not start
 work on your own; ask him what he wants. Waiting on him: whether to use the Hobler 1995 data now held; decision 3
 (amorphisation criterion), BF2 model B.
 NEXT, in the order that makes sense: (i) DONE (Phase 5bf); (ii) Yang

@@ -500,6 +500,7 @@ Austin group (Tasch) whose data and models are already used in this project.
 PROVENANCE AS KNOWN: the file names as supplied carry the tag of a download site (z-library); the user has stated that
 the copies he uploads are legitimate. This project cannot check that; whether these six count as sources under the
 project rule "paywalled papers are not taken from unauthorised copies" is the user's decision (put to him 2026-11-16).
+DECIDED BY THE USER 2026-11-16: yes, they count as sources.
 Read from the text layer; "in full" = every page of text; no figure was read for numbers. Equations are partly images.
 The numbers marked CHECKED ON THE PAGE were read again from a rendered image of the page (the text layer is damaged there).
 
