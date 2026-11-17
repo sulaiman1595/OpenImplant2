@@ -3915,7 +3915,7 @@ position, numbers, the program's notes).
 | 4 exact copy (mask2d.npz) | PASS (it is what criterion 3 compares) |
 | 5 nothing assumed: five required inputs each refused when left out; tilt / twist / dose cannot be typed; run without ions.npz refused in a plain sentence; ions.npz of another run refused | PASS |
 | 6 a damaged run read from disk is still refused unless --lateral-damage uniform; with it the output carries a note "not validated" | PASS |
-| 7 a stale ions.npz is removed by a run without --save-ions | PASS |
+| 7 a stale ions.npz is removed by a run without --save-ions | PASS. Added after review (not in the METRIC): a crystal run into a folder also removes the mask2d.* files of an earlier run there (tested) |
 | 8 the page: box unticked; map form not pre-filled; request checked and passed as an argument list (15 hostile or wrong inputs refused); token and Host rules hold for the new request; map through the page = map from the command, bit for bit; reach shown with its caution and the "other simulations only" note (both come from the program) | PASS |
 | 9 seen in the built-in browser | a run with the box ticked (B 15 keV 1e13, 102,400 ions, 9.8 s), the map of a 100 nm window under a 200 nm mask drawn (page_map_drawn.jpg): shadow 24.6 nm on the side the beam comes from (2000 A x tan 7 deg: as expected), 1e16 reaches 36 / 73 nm under the two edges; a run without positions: the plain sentence, no form; a damaged run: the program's refusal in red (page_damaged_run_refused.jpg) |
 | 10 pytest | 128 passed (117 + 11 new; validation/phase7b/pytest.log) |
@@ -3925,8 +3925,8 @@ Honest notes:
   labelled just "to"; a remark in the picture's legend ran out of the picture (moved below it).
 - In the browser the first map was made by filling the form field by field; for the two refusal cases and the final
   picture the map fields were set by a script and the real buttons pressed.
-- NOT checked for the new card: dark colours, phone width, other browsers. The picture is limited to 20,000 cells
+- NOT looked at for the new card: dark colours, phone width, other browsers (after review the picture got the same sideways-scroll rule as the profile chart; not seen at phone width). The picture is limited to 20,000 cells
   (the command line: 400,000); both are limits of the tools, not physics.
 - Single coloured cells far from the rest of a map are single simulated ions (about 2e14 cm^-3 each in the test).
 - Before this phase, `start_openimplant.bat` was started from a command prompt in another folder (not by mouse): the
-  page answered on port 8765 and no process was left after ending it. The double-click itself is still untried.
+  page answered on port 8765 and no process was left after ending it. The double-click itself is still untried. (That check opened a browser tab on the PC, which now points at a server that is no longer running.)

@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-17 (git commit dates are the reference), after Phase 7; before that Phases 6b, 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-17 (git commit dates are the reference), after Phase 7b; before that Phase 7; before that Phases 6b, 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -238,9 +238,9 @@ the page (box "Keep the ion positions", card "Two-dimensional map at a mask edge
 unchanged; command = Python bit for bit; pytest 128. start_openimplant.bat was started from a command prompt (works); the
 double-click is still for him to try. Candidates left that need no decision: amorphous (TRIM.IN) runs in the page; a
 progress display; Schmidt's adaptive splitting rule; packaging. Full 2-D shapes: he chose against them for now.
-PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: do not
-start work on your own; ask him what he wants (candidates: the 2-D map and amorphous runs in the page; full 2-D shapes;
-Schmidt's adaptive splitting rule; packaging).
+PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
+word (above) was to keep working, so take the next candidate of the list above that needs no decision of his, one
+short phase at a time; anything that is his to decide (defaults, presets, sources, scope such as full 2-D shapes): ask.
 EARLIER: the user said "stop here" (2026-11-16, after Phase 5bj); that stop was lifted for Phase 5bk only. In a new session: do not start
 work on your own; ask him what he wants. Nothing is waiting on him (see above); earlier text: decision 3
 (amorphisation criterion), BF2 model B.

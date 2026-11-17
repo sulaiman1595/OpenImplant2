@@ -145,6 +145,9 @@ def _crystal(a):
         print('ion positions written to', fi, '(for the mask-edge command)')
     elif os.path.exists(fi):
         os.remove(fi)                                    # left by an earlier run into this folder: it would not belong to this run
+    for name in ('mask2d.json', 'mask2d.csv', 'mask2d_lateral.csv', 'mask2d.npz'):   # a map of an earlier run in this folder: the same
+        if os.path.exists(os.path.join(a.out, name)):
+            os.remove(os.path.join(a.out, name))
 
 
 def grid_edges(name, text):

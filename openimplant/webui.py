@@ -479,7 +479,7 @@ details { margin-top:10px; } summary { cursor:pointer; color:var(--accent); font
 #msg { white-space:pre-wrap; font-size:13px; margin-top:10px; } .bad { color:var(--bad); } .ok { color:var(--ok); }
 pre { background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:8px 10px; font:12px/1.4 Consolas, monospace; white-space:pre-wrap; max-height:260px; overflow:auto; margin:6px 0 0; }
 table { border-collapse:collapse; font-size:14px; } td { padding:3px 14px 3px 0; vertical-align:top; overflow-wrap:anywhere; } td:first-child { color:var(--dim); overflow-wrap:normal; }
-main > div { min-width:0; } #chart { overflow-x:auto; } #chart svg { min-width:560px; } .hint, .note, #msg, #runs label { overflow-wrap:anywhere; }
+main > div { min-width:0; } #chart, #map { overflow-x:auto; } #chart svg, #map svg { min-width:560px; } .hint, .note, #msg, #runs label { overflow-wrap:anywhere; }
 svg text { fill:var(--ink); font:12px system-ui, sans-serif; } .note { font-size:13px; margin:4px 0; padding-left:10px; border-left:3px solid var(--line); }
 #runs label { display:flex; align-items:center; color:var(--ink); margin:3px 0; font-size:13px; }
 </style></head><body>

@@ -24,3 +24,10 @@ top-level help, changed lines:
    +                        fill in a crystal implant, run it, see the profile
    -  -h, --help        show this help message and exit
    +  -h, --help            show this help message and exit
+
+crystal --help, changed lines (diff before / after):
+15a16
+>                            [--save-ions]
+76a78,79
+>   --save-ions           also write ions.npz (end position of every ion), for
+>                         the mask-edge command

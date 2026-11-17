@@ -48,8 +48,11 @@ def test_stale_ions_file_is_removed(tmp_path, capsys):
     d = str(tmp_path / 'r')
     run(BASE + ['-o', d, '--save-ions'])
     assert os.path.exists(os.path.join(d, 'ions.npz'))
+    run(['mask-edge', d, '--opening=0,inf', '--edge-angle', '0', '--mask-thickness', '0'] + GRID)
+    assert os.path.exists(os.path.join(d, 'mask2d.json'))
     run(BASE + ['-o', d])
     assert not os.path.exists(os.path.join(d, 'ions.npz'))
+    assert not [f for f in os.listdir(d) if f.startswith('mask2d')]      # a map of the earlier run would not belong to the new one either
 
 
 def _python_result(wafer=None, flat=None, tilt=7.0, twist=30.0):
