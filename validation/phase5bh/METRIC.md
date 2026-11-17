@@ -54,3 +54,16 @@ Diagnosis fixed now (diagnose.py; new runs with the same settings, positions kep
 If D1 has the predicted sign and D2 holds at every depth for both wafers, the failure of check 4 is attributed to the
 emulation (and noted as a bias of the emulated results of Phases 5ac, 5ah), and the option is merged with the failure
 reported. Otherwise it is not merged.
+
+## Second addendum (2026-11-16), fixed BEFORE these runs: paths of the rotated kernel not exercised so far
+The checks above ran the perfect crystal with the preset only. Fixed now (verify_more.py), same rule as checks 2-4 (every
+quantity within 3 standard errors of the difference or 0.5 %; 4 seeds each way), the rotated path always describing the
+SAME (100) wafer as the default path (no emulation, hence no surface artefact):
+- E1: wafer=(0,1,0), flat=(1,0,1) (the default wafer with the cubic axes permuted, so that the surface cut runs along
+  another lattice axis) against the default: boron 45 keV, perfect crystal, tilt 7 / twist 30 and tilt 0; 51,200 ions.
+- E2: the dose model with oxide: implant_si As 50 keV, 5e14, tilt 7 / twist 30, oxide 10 A, preset arsenic_weak, 25,600 ions:
+  wafer=(1,0,0), flat=(0,1,1) against the default: mean and 50 / 90 / 99 % depths, and the depth of the amorphous layer.
+- E3: as E2 with dechanneling='interstitial', vacancy_sites='remove' (kernel dmode 1).
+stopping='density' (the electron-density stopping; its rotated branch is not exercised by any check) is REFUSED with a
+rotated wafer. Recoil cascades on a rotated wafer are used only by implant_kadm, which refuses other wafers.
+If E1-E3 hold the option is merged; a failure is reported and blocks the merge.

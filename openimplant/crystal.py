@@ -288,7 +288,10 @@ def wafer_rotation(wafer, flat):
     flat:  direction PARALLEL to the primary flat, (u, v, w) in cubic axes, perpendicular to the normal.  For any wafer
            other than the default it MUST be given: no source read by this project fixes the flat of (110) or (111)
            wafers (R4), and twist is measured from it (twist 0 tilts the beam in the plane through the normal that is
-           perpendicular to the flat, as for the (100) wafer, whose flat is along [011]).
+           perpendicular to the flat, as for the (100) wafer, whose flat is along [011]).  The SIGN of flat matters:
+           the in-surface axis the beam tilts towards at twist 0 is (flat x normal).  Example, (111) wafer with
+           flat=(1, -1, 0): tilt 54.74 deg at twist 0 puts the beam on [001]; tilt 35.26 deg at twist 180 on [110].
+           With flat=(-1, 1, 0) the two are exchanged (on a (110) wafer the two signs are mirror images).
     -> ((rot, ROT) for the kernel, description).  ROT columns: normal, in-surface axis perpendicular to the flat, flat
     direction, in cubic axes (lattice coordinates = ROT @ wafer coordinates)."""
     if wafer is None or (isinstance(wafer, str) and wafer.strip() == '100' and flat is None):
@@ -321,6 +324,8 @@ class Setup(object):
                  density_table=None, preset=None, wafer=None, flat=None):
         z1, m1 = lunasrim.resolve_ion(ion)
         self.rot_args, self.wafer = wafer_rotation(wafer, flat)
+        if self.rot_args[0] and stopping == 'density':
+            raise ValueError("stopping='density' has not been checked on wafers other than the default (100): not available with wafer=")
         if preset is not None:
             if preset not in PRESETS:
                 raise ValueError('unknown preset %r; available: %s' % (preset, sorted(PRESETS)))

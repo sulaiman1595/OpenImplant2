@@ -586,3 +586,17 @@ def test_command_line_wafer(tmp_path):
     assert s['wafer']['rotated'] and s['wafer']['normal'] == [1.0, 1.0, 0.0]
     with pytest.raises(SystemExit):
         main(['crystal', 'B', '15', '1e13', '--depth', '20000', '--wafer', '110', '-o', out])
+
+
+def test_wafer_flat_sign_convention():
+    """Phase 5bh: at twist 0 the beam tilts towards (flat x normal); geometry only."""
+    from openimplant.crystal import wafer_rotation
+    from openimplant.engine import beam_directions
+    (rot, R), _ = wafer_rotation('111', (1, -1, 0))
+    t001 = np.degrees(np.arccos(1 / np.sqrt(3))); t110 = 90.0 - t001
+    assert np.allclose(R @ beam_directions(1, t001, 0.0)[0, :3], [0, 0, 1], atol=1e-6)
+    assert np.allclose(R @ beam_directions(1, t110, 180.0)[0, :3], np.array([1, 1, 0]) / np.sqrt(2), atol=1e-6)
+    (rot, R2), _ = wafer_rotation('111', (-1, 1, 0))             # the other sign exchanges the two
+    assert np.allclose(R2 @ beam_directions(1, t110, 0.0)[0, :3], np.array([1, 1, 0]) / np.sqrt(2), atol=1e-6)
+    with pytest.raises(ValueError):
+        C.simulate_si('B', 15, n_ions=64, thickness=2000, wafer='110', flat=(0, 0, 1), stopping='density', density_correction='cai_G', density_charge='srim')

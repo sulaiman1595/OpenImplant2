@@ -174,7 +174,7 @@ def main(argv=None):
     c.add_argument('--prior-damage', dest='prior_damage', default=None, help='output folder of an EARLIER crystal run into the same wafer (same --depth and --oxide): this implant starts from its damage (Phase 5ak; experimental)')
     c.add_argument('--prior-rule', dest='prior_rule', default=None, choices=('continue', 'sum'), help='how the earlier damage and the new damage combine; required with --prior-damage')
     c.add_argument('--wafer', default=None, help="wafer orientation other than the default (100): 110, 111 or a normal h,k,l (Phase 5bh); needs --flat")
-    c.add_argument('--flat', default=None, help='direction parallel to the primary flat in cubic axes, u,v,w, perpendicular to the wafer normal (e.g. 0,0,1); twist is measured from it')
+    c.add_argument('--flat', default=None, help='direction parallel to the primary flat in cubic axes, u,v,w, perpendicular to the wafer normal (e.g. 0,0,1); twist is measured from it and its sign matters: at twist 0 the beam tilts towards flat x normal')
     c.add_argument('--amorphous-density', dest='amorphous_density', type=float, default=None, help='cm^-3: criterion for the amorphous layers')
     a = p.parse_args(argv)
     if a.cmd == 'crystal':
