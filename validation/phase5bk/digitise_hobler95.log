@@ -1,0 +1,19 @@
+PDF sha256 857cef53e2a930e1175724888cdded9307afbba0d138c887027a284c993218c1
+fig3 ([110], (110) wafer, tilt 0): frame x 409.0-1028.5, y 130.0-750.5 px; 36 bottom ticks (spacing 18.00 px = 0.0203 um); major ticks at ['314', '437', '562', '686'] -> decades [19, 18, 17, 16]; 124.2 px per decade, worst tick residual 0.003 decades
+  1e13: 282 points, depth 0.014-0.594 um, log10 C 15.86-17.38 (max at 0.088 um); integral 8.33e+12 cm^-2 = 0.83 of nominal; 74 % of points with other ink near; largest gap 0.004 um
+  1e14: 297 points, depth 0.022-0.628 um, log10 C 15.51-18.44 (max at 0.086 um); integral 8.78e+13 cm^-2 = 0.88 of nominal; 75 % of points with other ink near; largest gap 0.006 um
+  1e15: 318 points, depth 0.024-0.662 um, log10 C 15.51-19.66 (max at 0.096 um); integral 1.05e+15 cm^-2 = 1.05 of nominal; 58 % of points with other ink near; largest gap 0.004 um
+fig4 ([100], (100) wafer, tilt 0): frame x 1505.5-2125.0, y 138.5-757.5 px; 26 bottom ticks (spacing 18.00 px = 0.0203 um); major ticks at ['322', '445', '570', '694'] -> decades [19, 18, 17, 16]; 124.2 px per decade, worst tick residual 0.005 decades
+  1e13: 162 points, depth 0.012-0.354 um, log10 C 15.76-17.74 (max at 0.094 um); integral 9.78e+12 cm^-2 = 0.98 of nominal; 79 % of points with other ink near; largest gap 0.004 um
+  1e14: 142 points, depth 0.062-0.374 um, log10 C 16.03-18.78 (max at 0.096 um); integral 9.76e+13 cm^-2 = 0.98 of nominal; 76 % of points with other ink near; largest gap 0.006 um
+  1e15: 182 points, depth 0.024-0.408 um, log10 C 15.53-19.87 (max at 0.096 um); integral 1.09e+15 cm^-2 = 1.09 of nominal; 57 % of points with other ink near; largest gap 0.006 um
+fig5 ((111) plane, (110) wafer, tilt 10): frame x 1490.0-2110.0, y 2021.5-2630.5 px; 32 bottom ticks (spacing 18.00 px = 0.0203 um); major ticks at ['2200', '2322', '2446', '2570'] -> decades [19, 18, 17, 16]; 123.1 px per decade, worst tick residual 0.006 decades
+  1e13: 176 points, depth 0.012-0.378 um, log10 C 15.70-17.87 (max at 0.076 um); integral 9.14e+12 cm^-2 = 0.91 of nominal; 48 % of points with other ink near; largest gap 0.004 um
+  1e14: 225 points, depth 0.022-0.480 um, log10 C 15.56-18.86 (max at 0.078 um); integral 8.64e+13 cm^-2 = 0.86 of nominal; 63 % of points with other ink near; largest gap 0.004 um
+  1e15: 276 points, depth 0.024-0.574 um, log10 C 15.54-20.07 (max at 0.078 um); integral 1.31e+15 cm^-2 = 1.31 of nominal; 80 % of points with other ink near; largest gap 0.002 um
+fig6 ([211], (110) wafer, tilt 30): frame x 402.5-1025.5, y 141.5-757.0 px; 36 bottom ticks (spacing 18.00 px = 0.0202 um); major ticks at ['198', '323', '442', '566', '690'] -> decades [20, 19, 18, 17, 16]; 122.9 px per decade, worst tick residual 0.017 decades
+  1e13: 177 points, depth 0.022-0.400 um, log10 C 15.50-17.69 (max at 0.076 um); integral 8.23e+12 cm^-2 = 0.82 of nominal; 86 % of points with other ink near; largest gap 0.004 um
+  1e14: 190 points, depth 0.022-0.422 um, log10 C 15.51-18.75 (max at 0.084 um); integral 8.34e+13 cm^-2 = 0.83 of nominal; 74 % of points with other ink near; largest gap 0.006 um
+  1e15: 218 points, depth 0.022-0.466 um, log10 C 15.53-19.84 (max at 0.078 um); integral 8.76e+14 cm^-2 = 0.88 of nominal; 64 % of points with other ink near; largest gap 0.006 um
+fig7 ([110], (110) wafer, tilt 0, 1e16): frame x 1502.5-2122.5, y 141.5-757.0 px; 34 bottom ticks (spacing 17.50 px = 0.0198 um); major ticks at ['198', '321', '443', '565'] -> decades [21, 20, 19, 18]; 122.5 px per decade, worst tick residual 0.005 decades
+  1e16: 284 points, depth 0.022-0.600 um, log10 C 17.17-20.79 (max at 0.088 um); integral 8.8e+15 cm^-2 = 0.88 of nominal; 48 % of points with other ink near; largest gap 0.004 um
