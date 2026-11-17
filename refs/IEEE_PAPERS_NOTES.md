@@ -589,7 +589,8 @@ The numbers marked CHECKED ON THE PAGE were read again from a rendered image of 
 - For arsenic: the same group's 1996 simulations used 15 A oxide and a Gaussian with sigma = 0.167 deg, and measured 50 keV
   profiles with 6 keV Cs+ ("overall accuracy within 15 %"); not stated to be the wafers of Phase 5ba.
 - Data not yet used: arsenic dose series on axis (Yang 1996 Fig. 7); BF2 amorphous thicknesses at 5, 10, 20 keV (Tian 2004
-  Table 2, quoted values).
+  Table 2, quoted values). [UPDATE 2026-11-16: Fig. 7 turned out not to be digitisable (Phase 5bm); the table was used in
+  Phase 5bn; Hobler's Figs. 3-7 in Phase 5bk.]
 
 ## IMSIL manual 2021-09, sent again by the user on 2026-11-16 (file "index.php.pdf", 151 pages; no download-site tag)
 The same document as SOURCES.md already lists (G. Hobler, TU Wien, "printed November 2, 2021"; open PDF of the author's

@@ -850,12 +850,13 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - One digitisation error found after the result and corrected openly (Fig. 4, 1e15).
 
 ### Phases 5bl, 5bm, 5bn (branch phase5bl-boron-rule; the plan after Phase 5bk, steps 2-4)
-- 5bl, boron at high dose on axis: NO single strength of the de-channeling rule fits both Klein 1991 (wants 2e22-4e22)
-  and Hobler 1995 (wants about 7e22 at 1e15 and 1e23 or the paper's mechanism at 1e16); the paper's mechanism is 8-29 %
-  too deep for Klein. Within Hobler's data the needed strength changes with dose: the form of the rule, not only its
-  number. Not in the model: dose rate, implanter, wafer temperature. Nothing changed; a preset for "Hobler-like"
-  implants would be a fit to one data set.
+- 5bl, boron at high dose on axis: NO single strength of the de-channeling rule fits both Klein 1991 (only 4e22 fits
+  both of its curves; the default misses 8e15 by 10-13 %) and Hobler 1995 (4e22 and below fail; 7e22 fits 1e15 but not
+  1e16; the weak rule 1e23 comes closest, one level at +11.8 %); the paper's mechanism is 8-29 % too deep for Klein. The
+  two sets do not overlap (Klein at most 4e22, Hobler at least 7e22). Not in the model: dose rate, implanter, wafer
+  temperature. Nothing changed; a preset for "Hobler-like" implants would be a fit to one data set.
 - 5bm, arsenic on axis at high dose (Yang 1996 Fig. 7): the SIMS curves cannot be read; no comparison.
-- 5bn, BF2 layers at 5-20 keV: 1 of 3 new points fitted with the code's criterion; at 5e14 the simulated damage sits at
-  the amorphisation threshold, so the thickness is not a robust output there; at 1e15 it fits (-8 %).
+- 5bn, BF2 layers at 5-20 keV: 1 of 3 new points fitted with the code's criterion (20 keV 1e15: -8 %). At 5e14 the
+  simulated damage inside the measured layer lies at the threshold (median 0.17-0.23 N_Si at 5, 10, 35, 65 keV), so the
+  thickness read from it depends strongly on the threshold; shown on one seed.
 - pytest after Phase 5bk: 91 passed.

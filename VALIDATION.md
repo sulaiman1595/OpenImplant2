@@ -3672,12 +3672,17 @@ maximum, plus the channeled share at 1e15 relative to 1e13, simulated / measured
 | rule 2 N_Si = 1e23 (weak) | +27, +12, +8 NOT | +25, +25, +11 NOT | +12 ... -3 (1.20) NOT | +1 ... -8 (1.18) FITS | -6, +1 UNDECIDED (one level: too few ions) |
 | the paper's mechanism (interstitial, 1/8, 4e21) | +28, +13, +8 NOT | +29, +25, +12 NOT | +15 ... -4 (1.26) NOT | +2 ... -7 (1.26) NOT (share) | +9, +2, -1 FITS |
 By the rule fixed beforehand: NONE of the four strengths fits both data sets, and the paper's mechanism does not either.
-- Klein's series is fitted by 2e22 to 4e22 (4e22: every level of both curves within 9.3 %); it is 6-29 % too deep with
-  everything weaker, including the paper's mechanism (as Tian's 1 / 0 curves were in Phase 5v).
-- Hobler's 1e15 curves are fitted by about 7e22 (level depths within 6 %, channeled share right: 1.00, 1.03); at 1e16 even
-  7e22 is far too strong at the upper levels (-29 %), and only the weak rule or the mechanism fit. So within Hobler's own
-  data the strength needed changes with dose: the FORM of the rule (probability = defect density / rho, with the density
-  capped at N_sat) does not describe these implants, not only its one number.
+- Klein's series: only 4e22 fits both curves (every level within 9.3 %); the default 2e22 fits 2e15 and misses 8e15
+  (-10 to -13 %); everything weaker, including the paper's mechanism, is 6-29 % too deep (as Tian's 1 / 0 curves were in
+  Phase 5v).
+- Hobler's curves: 4e22 and below fail all three (channeled share 0.35-0.74 of the measured one). 7e22 fits both 1e15
+  curves (level depths within 6 %, share 1.00 and 1.03; one level short of ions) but is far too strong at 1e16 (-29 % at
+  the first level). The weak rule comes closest over the three curves: [110] 1e15 fits, [110] 1e16 -5.7 / +0.5 % with one
+  level short of ions, [100] 1e15 misses at one level (+11.8 +- 0.4 %). The paper's mechanism fits the level depths of
+  the [110] curves and misses the same [100] level (+14.8 %); its share ratios are 1.258 +- 0.008 and 1.264 +- 0.005
+  against the limit 1.25: BORDERLINE, counted NOT as fixed. (Whether the strength needed in Hobler's data changes with
+  dose cannot be said: only [110] has two high doses, and the weak rule is not excluded there.)
+- So the two sets do not overlap: Klein at most 4e22, Hobler at least 7e22.
 - The dose is not the reason (Klein's 5e14 and 2e15 bracket 1e15; METRIC). What differs and is NOT in the model: dose rate
   (below 0.1 uA/cm^2 for Hobler; not stated by Klein), implanter, wafer temperature during the implant. Not tested: no
   option of the statistical model depends on them.
@@ -3704,8 +3709,13 @@ Tian 2004 from other papers. The boron atom has 1.1 / 2.2 / 4.5 keV: below the v
 As fixed: 1 of 3 new points fitted with f = 0.2, 1 of 3 with f = 0.1. Row with 10 A oxide: 3.2 / 8.2 / 26.1 nm (f = 0.2).
 ADDITION after the result (addition.py): the 0.6 nm at 10 keV is an artefact of the fixed reading ("first region from the
 surface"): the simulated defect density is FLAT at 0.21-0.25 N_Si down to 9.4 nm, i.e. just above the threshold, and
-one bin at 0.7 nm dips to 0.185. The last bin above 0.2 N_Si is at 9.4 nm (measured 9.2); at 5 keV the plateau is at
-0.21-0.22 N_Si and ends at 3.7 nm. At 5e14 the simulated damage of a BF2 implant sits AT the threshold, so the
-thickness swings between nothing and the full range with a few per cent of damage: for 5e14 the thickness output is
-not a robust number at any energy (this is also why Phase 5as found 5e14 25-49 % too thin). At 1e15 (20 keV) it fits.
-Nothing adopted or changed.
+one bin at 0.7 nm dips to 0.185 (the same in all three seeds). The last bin above 0.2 N_Si is at 9.4 nm (measured 9.2);
+at 5 keV the plateau is at 0.21-0.22 N_Si and ends at 3.7 nm (too thin against 7.8).
+SECOND ADDITION (addition2.py; all five implants, seed 0): no cap is involved (the accumulation law saturates at
+N_sat = N_Si for BF2); the density is the free result. Within the MEASURED layer the simulated density is, median
+(maximum): 5 keV 0.20 (0.29), 10 keV 0.23 (0.31), 35 keV 0.20 (0.22), 65 keV 0.17 (0.21) N_Si at 5e14, and 0.38 (0.42)
+at 20 keV 1e15. So at 5e14 the simulated damage lies AT the threshold of 0.2 N_Si at all four energies, and the
+thickness read from it depends strongly on the threshold (65 keV: 54 nm at 0.2, 69 nm at 0.15, 84 nm at 0.10; measured
+75); at 1e15 it lies well above and the edge is firm (26 / 31 / 34 nm; measured 30). At the measured edges the simulated
+density is 0.11, 0.21, 0.15, 0.14 (5e14) and 0.16 (1e15) N_Si. This is a property of model A with these damage numbers
+at this dose, shown on seed 0 only. Nothing adopted or changed.

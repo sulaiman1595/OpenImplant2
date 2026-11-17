@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-16 (git commit dates are the reference), after Phases 5bl-5bn ( the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-16 (git commit dates are the reference), after Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -185,8 +185,8 @@ digitise its Figs. 3-7 and run them with the wafer option (oxide 10 A / 15 A are
 published boron stopping set (q 0.12, y 0.16 eV^-0.12, f 0.6; checked on the page) could be added as an opt-in table. The
 IMSIL manual (sent again by him; chapter 3 now read in full) says IMSIL has TWO boron damage sets: default f_rec 0.3 with no
 saturation, and the 1995 values (1/8, 4e21) "if the dose dependence of [110] channeling is investigated". PROVENANCE
-QUESTION PUT TO HIM (the six files carried a download-site tag): HE ANSWERED YES, they count as sources (2026-11-16). Also new: arsenic dose series on
-axis (Yang 1996 Fig. 7), BF2 amorphous thicknesses (Tian 2004 Table 2), and a published BF2 model with both atoms followed
+QUESTION PUT TO HIM (the six files carried a download-site tag): HE ANSWERED YES, they count as sources (2026-11-16). Since used: Yang 1996 Fig. 7 (not
+digitisable, Phase 5bm), Tian 2004 Table 2 (Phase 5bn). Still unused: a published BF2 model with both atoms followed
 (Tian 2004: bears on his open decision "BF2 model B").
 Phase 5bk (DONE, at the user's word): Hobler 1995 Figs. 3-7 digitised and run on real wafers. LOW DOSE: the preset fits the
 independent data in all four directions ([110] +1.2 / -3.4 %): the <110> excess is NOT confirmed; it is a disagreement
@@ -196,11 +196,11 @@ channeled share is then 1.2-1.7 times too large); Klein's 15 keV series (Phase 5
 8-27 % too deep with the weak rule: one rule does not fit both sets. Nothing adopted. Lessons: check every digitised curve on a
 close-up, not on a contact sheet (one curve had followed a dotted histogram; corrected openly after the result).
 Phases 5bl, 5bm, 5bn (DONE; the user said "start everything that's recommended without stopping"): 5bl: NO single
-de-channeling strength fits both Klein 1991 (2e22-4e22) and Hobler 1995 (7e22 at 1e15, 1e23 / the paper's mechanism at
-1e16); the paper's mechanism is 8-29 % too deep for Klein: so a "high-dose boron preset" would be a fit to ONE data set
+de-channeling strength fits both Klein 1991 (at most 4e22) and Hobler 1995 (at least 7e22; the weak rule comes closest);
+the paper's mechanism is 8-29 % too deep for Klein: so a "high-dose boron preset" would be a fit to ONE data set
 (tell him; recommendation: do not add it). 5bm: Yang 1996 Fig. 7 (arsenic on axis, high dose) cannot be digitised: no
-comparison. 5bn: BF2 layers at 5-20 keV: at 5e14 the simulated damage sits at the amorphisation threshold (thickness not
-robust); 20 keV 1e15 fits. pytest 91 passed. Nothing adopted. NEXT: nothing recommended is left that needs no decision or
+comparison. 5bn: BF2 layers at 5-20 keV: 1 of 3 new points fitted (20 keV 1e15); at 5e14 the simulated damage lies at the
+amorphisation threshold, so the thickness depends strongly on the threshold. pytest 91 passed. Nothing adopted. NEXT: nothing recommended is left that needs no decision or
 paper; ask him (decisions: BF2 model B; amorphisation criterion; papers: MISSING.md).
 QUESTIONS PUT TO THE USER after Phase 5bk: (a) add the paper's own stopping set as an opt-in table? (b) what to do about
 the high-dose boron rule, on which the two groups of data disagree (keep the default; or a named opt-in preset).

@@ -9,7 +9,8 @@ to highest dot of the upper cluster.  Dots hidden under the solid lines are miss
 line width (about 0.03 decades) at either side.
 Axes: frame lines; depth 0 to 0.5 um (b) / 1.5 um (c); 1e15 at the bottom frame line, 1e22 at the top one (checked on the
 decade ticks of the left frame: logged).
-Output: data/yang1996/fig7_bands.csv, overlay validation/phase5bm/overlay_fig7<panel>.png, log.
+Output: overlay validation/phase5bm/overlay_fig7<panel>.png and the log only; NO data file (the reading is too thin to
+be a measurement: see NOTE.md).
 usage: python validation/phase5bm/read_bands.py
 """
 import os, hashlib
@@ -62,5 +63,4 @@ for name, P in PAN.items():
     for px, py in dots:
         dr.point((2 * (px - int(xl) + 10), 2 * (py - int(yt) + 10)), fill=(220, 0, 0))
     ov.save(os.path.join(here, 'overlay_fig7%s.png' % name))
-np.savetxt(os.path.join(root, 'data', 'yang1996', 'fig7_bands.csv'), np.array(rows), fmt=['%d', '%.3f', '%d', '%.3f', '%.3f', '%.3f', '%.3f'], delimiter=',',
-           header='Yang et al., IEEE TSM 9, 49 (1996), Fig. 7(b), (c): band of the free SIMS dots in the channeling tail (all doses of 1e14 and more together; lower cluster = 1e13 where separated); validation/phase5bm/read_bands.py\nenergy_keV,depth_um,n_dots,log10C_low,log10C_high,lower_cluster_low,lower_cluster_high')
+# no data file is written: the reading is not a measurement (NOTE.md)
