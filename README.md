@@ -111,6 +111,18 @@ second = C.implant_si('As', 50, 1e13, tilt=0, twist=0, depth=12000, oxide=5, n_i
 ```
 The second implant starts from the damage of the first (same depth and oxide in both calls).
 
+### A cleaner deep tail for the same number of ions (Phase 6a; off by default)
+```python
+r = crystal.implant_si('B', 15, 1e13, tilt=4, twist=30, n_ions=102400, depth=5000, oxide=10, preset='boron_imsil',
+                       split_depths=[1240, 1960, 2380], split_factor=10)     # depths in A from the surface: your choice
+depths, weights, parents = r.stopped_weighted()       # every entry carries a weight; r.FIN is refused on purpose
+conc, err, entries = r.concentration(edges)           # atoms/cm^3 with errors (groups of primary ions)
+```
+An ion that reaches a split depth is restarted as `split_factor` copies of 1 / split_factor weight (Yang et al. 1995).
+The expected profile is unchanged (VALIDATION.md, Phase 6a); the run takes 2-3.5 times longer and the tail (from about
+two decades below the maximum) is 3-30 times better resolved; the top of the profile gains nothing. A workable choice
+of depths: where about 10 %, 1 % and 0.1 % of the ions of a short trial run lie deeper. Python only (no command line yet).
+
 ## Recommended settings for (100) silicon, and their known limits (2026-11-16)
 State at the close of the validation phase (2026-11-16, Phases 5a-5bb; one page: SCORECARD.md; every number: VALIDATION.md):
 - USABLE with the limits listed below: amorphous targets (the SRIM-2013 physics); boron with `boron_imsil` at 15-150 keV on

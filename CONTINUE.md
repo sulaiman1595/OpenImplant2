@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-16 (git commit dates are the reference), after Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-17 (git commit dates are the reference), after Phase 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -208,8 +208,11 @@ rho_dechannel unchanged (reason: Phase 5bl, a preset would be a fit to one data 
 ALSO 2026-11-17 ("Let's leave as it is now"): decision 3 (amorphisation criterion stays 0.2 N_Si) and BF2 model B (not built)
 are LEFT AS THEY ARE for now. Not urgent; do not re-ask unless new data or a new need comes up. NOTHING is waiting on him.
 NEW INSTRUCTION 2026-11-17: "Let's move to phase 6 and 7." Phase 6 of the original plan = (6a) rare-event enhancement /
-trajectory splitting, (6b) 2-D / 3-D structures; Phase 7 = user interface. 6a IN WORK on branch phase6a-splitting (source:
-Yang, Lim, Morris, Tasch, NIM B 102, 242 (1995), read in full 2026-11-17; validation/phase6a/METRIC.md). 6b and 7 need his
+trajectory splitting, (6b) 2-D / 3-D structures; Phase 7 = user interface. 6a DONE (branch phase6a-splitting; source:
+Yang, Lim, Morris, Tasch, NIM B 102, 242 (1995), read in full 2026-11-17; validation/phase6a/METRIC.md): opt-in
+implant_si(split_depths=, split_factor=), SplitImplantResult (weighted, FIN refused); default bit for bit, pytest 95;
+gate: unbiased (25 quantities, |z| <= 2.5; first run failed formally on a 0 / 0, VALIDATION.md), damage and threads
+PASS; gain 3-30x in the tail, none at the top, cost 2-3.5x time. Not done: command line, tcad, kadm. 6b and 7 need his
 scope answers first (which structure / which engine; what kind of interface): asked, build nothing of them before he answers.
 EARLIER: the user said "stop here" (2026-11-16, after Phase 5bj); that stop was lifted for Phase 5bk only. In a new session: do not start
 work on your own; ask him what he wants. Nothing is waiting on him (see above); earlier text: decision 3

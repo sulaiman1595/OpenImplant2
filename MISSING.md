@@ -599,6 +599,13 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   a depth scale better than 10 % at 5-10 keV boron and tilts of 4-10 deg (Bohmayr's 7 deg profiles fit, Phase 5ap; the
   Surrey wafers do not, Phase 5av; Gupta's map leans the same way as Surrey within its depth error).
 
+## Phase 6a (2026-11-17)
+- Yang et al. 1995 (trajectory splitting): how the depths are chosen, how many times an ion is restarted and how the damage
+  of restarted ions is counted are not stated. In the code: depths and number of copies are required inputs; the damage
+  rule is a labelled choice. The Crystal-TRIM manual names its splitting procedure (B. Schmidt) without the algorithm.
+- For Phase 6b: measured two-dimensional profiles are not held (the 2-D papers held show simulations and a few lateral
+  SIMS results; the Klein 2-D papers are not read).
+
 ## At the close of the validation phase (2026-11-16)
 - Held and not compared: Klein, Park, Tasch, NIM B 59/60, 60 (1991), Fig. 3(b) and Fig. 2 (Fig. 3(a) was compared in Phase 5bd;
   3(b): four chains on top of each other; Fig. 2: three of the same curves in absolute units); Klein, Park, Tasch, APL 57, 2701 (1990), Figs. 1-3 (overlap with Cai's Figs. 1, 3 not

@@ -770,4 +770,5 @@ Total files listed below: 589
 | `validation/phase5bl/METRIC.md`, `rule_scan.py` (+ log, json) | Phase 5bl: scan of the de-channeling strength on Klein 1991 and Hobler 1995 (boron, high dose, on axis) |
 | `validation/phase5bm/NOTE.md`, `read_bands.py` (+ log, `overlay_fig7b.png`, `overlay_fig7c.png`) | Phase 5bm: Yang 1996 Fig. 7 (arsenic on axis, dose series): not digitisable; the attempt |
 | `validation/phase5bn/METRIC.md`, `thickness_low.py` (+ log, json), `addition.py`, `addition2.py` (+ logs); `data/tian2004/table2_bf2_thickness.csv` | Phase 5bn: BF2 amorphous-layer thickness at 5, 10, 20 keV against the values quoted in Tian 2004 |
+| `validation/phase6a/METRIC.md`, `gate6a.py` (+ logs: `gate6a_unbiased.log`, `gate6a_unbiased_first.log`, `gate6a_damage_determinism.log`, json), `regress.sh` (+ `pytest.log`, `regress_*.log`); `openimplant/tests/test_phase6a.py` | Phase 6a: trajectory splitting (Yang et al. 1995), gate and default-path regression |
 | `data/klein1990/crossings.csv` | depths at which the SIMS curves of Klein 1990, Figs. 3, 4 fall through three levels |

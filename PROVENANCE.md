@@ -170,3 +170,5 @@ No CALIBRATION parameters exist yet.
 Phase 5be (2026-11-16): beam divergence, cone model (opt-in, divergence_model='cone'): Klein, Park, Tasch, IEEE TED 39, 1614 (1992); the default Gaussian spread remains a definition of this code's input, not taken from a source.
 
 Phase 5bh (2026-11-16): wafer orientation (opt-in, wafer= / flat=): a rotation of the same diamond lattice in the kernel; no new physics and no new parameter. The primary flat of non-(100) wafers is a required user input (no source).
+
+Phase 6a (2026-11-17): trajectory splitting (opt-in, split_depths= / split_factor=): the "rare event" approach of Yang, Lim, Morris, Tasch, Nucl. Instr. Meth. B 102, 242 (1995), read in full: ions recorded at preset depths and restarted several times, the stages combined by their weights. No physical parameter. The depths and the number of copies are required user inputs (the paper gives neither). Choices of this code: state taken at the end of a collision step (with the list of the last collision partners); damage of a copy counted with its weight inside the dose step of its ion; random streams of the copies after those of the primaries.

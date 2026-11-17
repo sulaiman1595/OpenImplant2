@@ -1,0 +1,41 @@
+Phase 6a gate: trajectory splitting (Yang et al. 1995); criteria in METRIC.md
+
+=== B15_8e15_axis: split depths [1030.0, 1520.0, 2270.0] A, 10 copies; reference 819200 ions; split and unsplit 102400 primary ions
+   time: unsplit 7 s, split 15 s (ratio 2.23); entries of the split run: 370918
+   quantity            reference          split              difference    z     | unsplit 102400: error, entries | split: entries | gain
+   stopped fraction       0.9833 +- 0.0001      0.9838 +- 0.0002    +0.04 %  +1.69 | 
+   mean depth (A)       670.9362 +- 0.2698    669.6272 +- 0.6465    -0.20 %  -1.87 | 
+   sd of depth (A)      298.8882 +- 0.2954    298.6726 +- 0.6301    -0.07 %  -0.31 | 
+   level 1 (A)         1077.0149 +- 1.0043   1078.6739 +- 2.3750    +0.15 %  +0.64 |      2.7   2233 |  22566 | 0.6
+   level 2 (A)         1249.1693 +- 0.8652   1249.7381 +- 2.2985    +0.05 %  +0.23 |      5.1    600 |   8373 | 2.2
+   level 3 (A)         1423.8581 +- 1.7579   1435.1740 +- 4.1969    +0.79 %  +2.49 |     12.1    251 |   2435 | 3.7
+   level 4 (A)         1747.0724 +- 14.9946  1756.5370 +- 8.6349    +0.54 %  +0.55 |     36.9     61 |   6689 | 8.2
+   level 5 (A)         2251.6487 +- 22.7517  2233.4719 +- 14.4672   -0.81 %  -0.67 |     54.4     31 |   2708 | 6.3
+   level 6 (A)         2550.0288 +- 16.6627  2542.4358 +- 11.2893   -0.30 %  -0.38 |     40.0      8 |   7693 | 5.6
+
+=== As180_1e14_t2: split depths [2060.0, 3670.0, 6650.0] A, 10 copies; reference 819200 ions; split and unsplit 102400 primary ions
+   time: unsplit 10 s, split 34 s (ratio 3.43); entries of the split run: 376450
+   quantity            reference          split              difference    z     | unsplit 102400: error, entries | split: entries | gain
+   stopped fraction       1.0000 +- 0.0000      1.0000 +- 0.0000    -0.00 %  +0.00 | equal to 1e-9 (difference -1.1e-16) 
+   mean depth (A)      1405.9842 +- 0.7952   1405.0049 +- 1.8108    -0.07 %  -0.50 | 
+   sd of depth (A)      636.3065 +- 1.7023    636.6781 +- 2.8650    +0.06 %  +0.11 | 
+   level 1 (A)         2023.3929 +- 3.8212   2027.1860 +- 10.2215   +0.19 %  +0.35 |      5.1   1373 |   1371 | 0.1
+   level 2 (A)         2443.1735 +- 7.0756   2432.9914 +- 7.8608    -0.42 %  -0.96 |      8.7    392 |   4294 | 0.4
+   level 3 (A)         2924.4472 +- 14.3419  2947.5458 +- 17.0344   +0.79 %  +1.04 |     23.2    152 |   1396 | 0.5
+   level 4 (A)         3705.6817 +- 31.8180  3747.6202 +- 17.3596   +1.13 %  +1.16 |    174.9     42 |   4377 | 29.6
+   level 5 (A)         5014.2234 +- 65.5739  5048.3996 +- 27.2906   +0.68 %  +0.48 |    150.5     16 |   1404 | 8.9
+
+=== B15_1e13_t4: split depths [1240.0, 1960.0, 2380.0] A, 10 copies; reference 409600 ions; split and unsplit 102400 primary ions
+   time: unsplit 7 s, split 15 s (ratio 2.29); entries of the split run: 394151
+   quantity            reference          split              difference    z     | unsplit 102400: error, entries | split: entries | gain
+   stopped fraction       0.9841 +- 0.0002      0.9842 +- 0.0004    +0.00 %  +0.06 | 
+   mean depth (A)       737.7456 +- 0.7539    737.0448 +- 0.7555    -0.09 %  -0.66 | 
+   sd of depth (A)      389.4187 +- 0.7139    390.5701 +- 1.1906    +0.30 %  +0.83 | 
+   level 1 (A)         1156.9997 +- 2.9817   1158.9712 +- 7.2284    +0.17 %  +0.25 |      4.5   1818 |   2416 | 0.2
+   level 2 (A)         1566.4255 +- 3.8578   1574.0767 +- 8.2138    +0.49 %  +0.84 |     16.2    614 |   5875 | 1.7
+   level 3 (A)         1977.5605 +- 13.4891  1990.1151 +- 7.9135    +0.63 %  +0.80 |     16.7    184 |  17479 | 2.0
+   level 4 (A)         2268.3827 +- 15.4441  2295.2029 +- 6.5617    +1.18 %  +1.60 |     19.4     63 |   6499 | 3.8
+   level 5 (A)         2495.3363 +- 15.1285  2506.7806 +- 8.3409    +0.46 %  +0.66 |     20.6     16 |  16462 | 2.7
+
+UNBIASED: 25 quantities; |z| > 3: 0 []; |z| > 4: 0
+   -> PASS

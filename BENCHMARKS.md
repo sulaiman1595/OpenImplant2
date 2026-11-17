@@ -80,3 +80,6 @@ bench_crystal_16.out has the new one): ions/s on 16 threads, old -> new:
 B 15 keV perfect srim 11,990 -> 11,907; preset 11,047 -> 10,742; B 80 keV 7/30 5,314 -> 5,259; As 50 keV 5e14 dose model
 28,818 -> 28,394; P 140 keV 5e15 7,129 -> 6,893; the same, interstitial mode 6,541 -> 6,447; B 15 keV 8e15 13,637 -> 13,557.
 The default path is 1-3 % slower. Both runs are 6-16 % below the table above (2026-11-15): the state of the machine that day.
+
+Phase 6a (2026-11-17, 16 threads, 102,400 primary ions, 400 dose steps): unsplit -> split (10 copies at 3 depths):
+B 15 keV 8e15 on axis 7 s -> 15 s; As 180 keV 1e14 10 s -> 34 s; B 15 keV 1e13 4/30 7 s -> 15 s. Gain in the tail: VALIDATION.md.

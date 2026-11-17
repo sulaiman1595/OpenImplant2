@@ -78,7 +78,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (91 tests)
+  tests/                pytest suite (95 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -115,7 +115,7 @@ Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
 
 ## Tests and gates
 ```
-python -m pytest openimplant/tests -q                    # 91 tests, about 1.5-2 min on 2 cores
+python -m pytest openimplant/tests -q                    # 95 tests, about 1.5-2 min on 2 cores
 python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
 python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
 python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
@@ -192,6 +192,7 @@ python validation/phase5bi/rerun_wafers.py      # Phase 5bi (Phases 5ac and 5ah 
 python validation/phase5bj/cai_110.py           # Phase 5bj (boron along <110> on a real (110) wafer); then python validation/phase5bj/addition.py
 python validation/phase5bk/digitise_hobler95.py; python validation/phase5bk/compare_hobler95.py geometry; python validation/phase5bk/compare_hobler95.py; python validation/phase5bk/addition.py; python validation/phase5bk/plot_hobler95.py   # Phase 5bk (boron 20 keV on real (110) / (100) wafers, Hobler 1995), about 35 min; the digitiser needs the PDF in refs/uploaded_2026-11-16
 python validation/phase5bl/rule_scan.py; python validation/phase5bm/read_bands.py; python validation/phase5bn/thickness_low.py; python validation/phase5bn/addition.py; python validation/phase5bn/addition2.py   # Phases 5bl (boron de-channeling strength on two data sets; needs the cached runs of 5bd and 5bk), 5bm (Yang 1996 Fig. 7: not digitisable), 5bn (BF2 thin layers), about 25 min
+bash validation/phase6a/regress.sh; python validation/phase6a/gate6a.py   # Phase 6a (trajectory splitting, opt-in), about 30 min + 5 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

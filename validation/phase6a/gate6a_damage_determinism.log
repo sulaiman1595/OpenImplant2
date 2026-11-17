@@ -1,0 +1,8 @@
+Phase 6a gate: trajectory splitting (Yang et al. 1995); criteria in METRIC.md
+
+DAMAGE (B15_8e15_axis, 8 seeds, 51,200 ions each; split / unsplit - 1):
+   total of generated defects: mean -0.0002 %, t = -0.03
+   maximum of the Frenkel-pair profile: mean -0.0021 %, t = -1.63
+   -> PASS
+
+DETERMINISM (B15_1e13_t4, 12,800 ions; 1, 4, 16 threads): depths, weights, parents, damage identical: True -> PASS

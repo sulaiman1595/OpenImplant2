@@ -3719,3 +3719,33 @@ thickness read from it depends strongly on the threshold (65 keV: 54 nm at 0.2, 
 75); at 1e15 it lies well above and the edge is firm (26 / 31 / 34 nm; measured 30). At the measured edges the simulated
 density is 0.11, 0.21, 0.15, 0.14 (5e14) and 0.16 (1e15) N_Si. This is a property of model A with these damage numbers
 at this dose, shown on seed 0 only. Nothing adopted or changed.
+
+## Phase 6a - trajectory splitting ("rare event" approach; branch phase6a-splitting, 2026-11-17)
+Option of implant_si, OFF by default: split_depths, split_factor (both required inputs; Yang, Lim, Morris, Tasch, NIM B
+102, 242 (1995), read in full, gives neither). METRIC.md fixed before the code was run; amended before the gate (seed).
+DEFAULT PATH (regress.sh): pytest 95 passed (91 + 4 new); determinism, gate3, gate4, gate_cascades, gate_kadm identical
+to the Phase 5bh logs but for run times; the four cached runs (B 15 keV 1e13 4/30; B 15 keV 8e15 on axis with damage;
+BF2 35 keV; As 180 keV) identical bit for bit.
+UNBIASED (gate6a.py; split run of 102,400 primary ions, 10 copies at the depths beyond which 10 %, 1 %, 0.1 % of the
+ions of the reference stop, seed (3, 4), against the cached unsplit runs of 819,200 / 819,200 / 409,600 ions): 25
+quantities (stopped fraction, mean, standard deviation, 5-6 level depths per case): largest |z| 2.49 (B 15 keV 8e15,
+level 3, +0.8 %); all level depths within 1.2 % of the reference. PASS.
+  FIRST RUN, stated openly (gate6a_unbiased_first.log): the rule as written gave FAIL through one line: As 180 keV,
+  stopped fraction, z = -7.5. In that case every ion stops in both runs (819,200 of 819,200; weights sum to 102,400):
+  both fractions are exactly 1, both errors zero, and the "difference" is rounding of the weight sum (1e-16). The script
+  now prints such a quantity as "equal" with z = 0; nothing else changed and the runs were not repeated.
+DAMAGE (B 15 keV 8e15 on axis, 8 seeds, 51,200 ions, split against unsplit with the same seed): total of generated
+defects -0.0002 % (t = -0.03), maximum of the Frenkel-pair profile -0.002 % (t = -1.6). PASS.
+DETERMINISM: 1, 4, 16 threads identical (depths, weights, parents, damage). PASS.
+GAIN at equal primaries, (error unsplit / error split)^2 x time ratio; errors from 8 subsets each, so a single gain is
+uncertain by about a factor 2:
+| case | time, split / unsplit | entries at the deepest level, unsplit -> split | gain, upper levels | gain, levels 4 and deeper |
+|---|---|---|---|---|
+| B 15 keV 8e15 on axis | 2.2 | 8 -> 7693 | 0.6, 2.2, 3.7 | 8.2, 6.3, 5.6 |
+| As 180 keV 1e14, 2 / 22 | 3.4 | 16 -> 1404 | 0.1, 0.4, 0.5 | 29.6, 8.9 |
+| B 15 keV 1e13, 4 / 30 | 2.3 | 16 -> 16462 | 0.2, 1.7, 2.0 | 3.8, 2.7 |
+So: the option costs 2-3.5 times the run time at equal primaries and does NOT help the top of the profile (gain below 1
+there: the time goes into the tail); from two decades below the maximum it gains 3-30 times, and levels that an unsplit
+run of the same size cannot resolve (fewer than 40 entries) have thousands of entries. Yang's 66x / 212x (another code,
+4 stages, tail only) were not a target and are not reached with these settings; other depths / factors were not tried.
+Not done: command line, tcad, implant_kadm; no energy balance for split runs.

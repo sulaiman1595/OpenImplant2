@@ -77,6 +77,11 @@ def unbiased():
         fs, es, cs = stats(s['x'], s['w'], s['p'] % NSUB, NP, depth, ks)
         fu, eu, cu = stats(u['x'], u['w'], u['p'] % NSUB, NP, depth, ks)
         z = (fs - fr) / np.sqrt(es ** 2 + er ** 2)
+        # ADDED AFTER THE FIRST RUN (gate6a_unbiased_first.log, kept): where both runs give the same value to 1e-9 the
+        # difference is rounding of the weight sums (As 180 keV: every ion stops in both, fraction exactly 1, errors zero)
+        # and z is 0 / 0; such a quantity is printed with z = 0 and marked 'equal'
+        same = np.abs(fs - fr) <= 1e-9 * np.abs(fr)
+        z = np.where(same, 0.0, z)
         log(''); log('=== %s: split depths %s A, %d copies; reference %d ions; split and unsplit %d primary ions' % (name, planes(xr), MFAC, nref, NP))
         log('   time: unsplit %.0f s, split %.0f s (ratio %.2f); entries of the split run: %d' % (u['seconds'], s['seconds'], s['seconds'] / u['seconds'], len(s['x'])))
         log('   quantity            reference          split              difference    z     | unsplit 102400: error, entries | split: entries | gain')
@@ -84,7 +89,7 @@ def unbiased():
         for i, nm in enumerate(names):
             gain = (eu[i] / es[i]) ** 2 * u['seconds'] / s['seconds'] if es[i] > 0 and np.isfinite(eu[i]) and np.isfinite(es[i]) else np.nan
             tail = '' if i < 3 else '%8.1f %6d | %6d | %s' % (eu[i], cu[i - 3], cs[i - 3], 'n/a' if not np.isfinite(gain) else '%.1f' % gain)
-            log('   %-18s %10.4f +- %-7.4f %10.4f +- %-7.4f %+7.2f %%  %+5.2f | %s' % (nm, fr[i], er[i], fs[i], es[i], 100 * (fs[i] / fr[i] - 1), z[i], tail))
+            log('   %-18s %10.4f +- %-7.4f %10.4f +- %-7.4f %+7.2f %%  %+5.2f | %s' % (nm, fr[i], er[i], fs[i], es[i], 100 * (fs[i] / fr[i] - 1), z[i], ('equal to 1e-9 (difference %.1e) ' % (fs[i] - fr[i]) if same[i] else '') + tail))
             zs.append((name, nm, float(z[i])))
         res[name] = dict(names=names, ref=fr.tolist(), ref_err=er.tolist(), split=fs.tolist(), split_err=es.tolist(), z=z.tolist(),
                          unsplit_err=eu.tolist(), t_unsplit=float(u['seconds']), t_split=float(s['seconds']), planes=planes(xr))

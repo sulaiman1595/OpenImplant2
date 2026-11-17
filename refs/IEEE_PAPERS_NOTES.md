@@ -578,6 +578,11 @@ The numbers marked CHECKED ON THE PAGE were read again from a rendered image of 
 6. **S.-H. Yang, D. Lim, S. J. Morris, A. F. Tasch, "Improved efficiency in Monte Carlo simulation of ion implanted impurity
    profiles in single-crystal materials", Nucl. Instr. Meth. B 102, 242-246 (1995).** READ IN PART (abstract, introduction):
    trajectory splitting at preset depths ("rare event"); a speed technique, not physics. Not used.
+   [UPDATE 2026-11-17: READ IN FULL (5 pages, text layer; the file name still says READ_IN_PART). Ions passing d1 are
+   recorded (position, energy, direction) and started again "several times"; same at d2, d3; the profiles of the N stages
+   are combined "according to the corresponding doses of the stages". Not stated: how the depths are chosen, the number
+   of restarts, how damage of the restarted ions is counted. Fig. 5: time savings against the number of stages (As 15 and
+   180 keV, 8 / 30). Used in Phase 6a (opt-in).]
 
 ### What this second batch changes
 - The <110> question is no longer blocked on a paper: Hobler 1995 has boron 20 keV on REAL (110) wafers along [110], plus

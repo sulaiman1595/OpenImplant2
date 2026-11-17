@@ -861,3 +861,14 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   simulated damage inside the measured layer lies at the threshold (median 0.17-0.23 N_Si at 5, 10, 35, 65 keV), so the
   thickness read from it depends strongly on the threshold; shown on one seed.
 - pytest after Phase 5bk: 91 passed.
+
+### Phase 6a - trajectory splitting (branch phase6a-splitting, 2026-11-17; the user: "Let's move to phase 6 and 7")
+- New option, OFF by default: implant_si(split_depths=..., split_factor=...) (Yang et al. 1995, read in full; depths and
+  number of copies are required inputs, no default). Result: SplitImplantResult with weighted entries; FIN refused.
+- Default path bit for bit (95 tests, gates of Phases 1, 3, 4, four cached runs).
+- Gate: unbiased on three cases against cached runs of 409,600-819,200 ions (25 quantities, largest |z| 2.5; the first
+  run failed formally on a 0 / 0, see VALIDATION.md); damage unchanged (8 seeds); 1 / 4 / 16 threads identical.
+- Gain: 3-30 times from two decades below the maximum, none at the top; cost 2-3.5 times the run time at equal primaries.
+- Not done: command line, tcad, implant_kadm; choice of depths is left to the user (no rule in the source).
+- Phase 6b (2-D / 3-D structures) and Phase 7 (user interface): NOT started; the user's scope answers are awaited.
+- pytest after Phase 6a: 95 passed.
