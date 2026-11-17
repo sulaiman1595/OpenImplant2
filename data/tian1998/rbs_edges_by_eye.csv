@@ -1,0 +1,9 @@
+# Tian et al. 1998, RBS amorphisation percentage: depth (A) where the falling edge passes 75 % and, for boron, the height of the maximum. Figs. 4(b), 9(b): read by eye on gridded crops (uncertainty as given); Fig. 2(b): interpolated from fig2b_rbs_*.csv. validation/phase5bg/compare_rbs.py
+curve,maximum_percent,edge75_A,uncertainty_A
+As 50 keV 1e14 7/30,,375,70
+As 50 keV 5e14 7/30,,644,24
+P 80 keV 5e14 7/30,,1440,60
+P 80 keV 5e14 1/0,,1590,60
+B 15 keV 8e15 1/0,85,480,60
+B 35 keV 8e15 1/0,90,1380,80
+B 80 keV 8e15 1/0,90,2600,100
