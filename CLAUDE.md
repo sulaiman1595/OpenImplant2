@@ -191,6 +191,7 @@ bash validation/phase5bh/regress.sh; python validation/phase5bh/verify_wafer.py;
 python validation/phase5bi/rerun_wafers.py      # Phase 5bi (Phases 5ac and 5ah with the real wafer option), 16 min of runs
 python validation/phase5bj/cai_110.py           # Phase 5bj (boron along <110> on a real (110) wafer); then python validation/phase5bj/addition.py
 python validation/phase5bk/digitise_hobler95.py; python validation/phase5bk/compare_hobler95.py geometry; python validation/phase5bk/compare_hobler95.py; python validation/phase5bk/addition.py; python validation/phase5bk/plot_hobler95.py   # Phase 5bk (boron 20 keV on real (110) / (100) wafers, Hobler 1995), about 35 min; the digitiser needs the PDF in refs/uploaded_2026-11-16
+python validation/phase5bl/rule_scan.py; python validation/phase5bm/read_bands.py; python validation/phase5bn/thickness_low.py; python validation/phase5bn/addition.py   # Phases 5bl (boron de-channeling strength on two data sets; needs the cached runs of 5bd and 5bk), 5bm (Yang 1996 Fig. 7: not digitisable), 5bn (BF2 thin layers), about 25 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

@@ -1,0 +1,47 @@
+Phase 5bl: one de-channeling strength for both data sets?  preset boron_imsil; deviations of the level depths from SIMS in %
+   Klein 1991, 15 keV (oxide 10 A, divergence 0.25): levels 10^18.5, 1e18, 10^17.5 of the profile normalised to 5e14
+   Hobler 1995, 20 keV (oxide 15 A / 10 A, no divergence): levels below the own maximum; ratio = channeled share at the dose / at 1e13, simulated / measured
+
+=== rule 2e22 (default)
+   Klein 2e15: -8.2 -6.5 -0.7   FITS
+   Klein 8e15: -10.4 -13.0 -8.6   NOT
+   Hobler [100] 1e15: -20.8 -24.9 -17.1 -10.3 -8.9 | share ratio sim / measured: 0.35   NOT
+   Hobler [110] 1e15: -43.1 -7.1 -7.2 -8.5 | share ratio sim / measured: 0.40   NOT
+   Hobler [110] 1e16: -60.8 -53.8 -6.5   NOT
+   -> DOES NOT FIT BOTH (Klein: FITS, NOT; Hobler: NOT, NOT, NOT)
+
+=== rule 4e22
+   Klein 2e15: +9.3 +3.7 +3.3   FITS
+   Klein 8e15: +1.0 +3.4 +1.0   FITS
+   Hobler [100] 1e15: -9.4 -9.1 -7.5 -6.6 -6.9 | share ratio sim / measured: 0.67   NOT
+   Hobler [110] 1e15: -2.4 -4.0 -6.3 too-few | share ratio sim / measured: 0.74   NOT
+   Hobler [110] 1e16: -52.6 -25.8 -3.9   NOT
+   -> DOES NOT FIT BOTH (Klein: FITS, FITS; Hobler: NOT, NOT, NOT)
+
+=== rule 7e22
+   Klein 2e15: +21.5 +8.8 +6.3   NOT
+   Klein 8e15: +14.6 +17.4 +8.8   NOT
+   Hobler [100] 1e15: +4.8 +0.5 -3.4 -3.9 -5.1 | share ratio sim / measured: 1.00   FITS
+   Hobler [110] 1e15: +0.5 -3.2 -5.9 too-few | share ratio sim / measured: 1.03   UNDECIDED
+   Hobler [110] 1e16: -29.4 -1.8 -2.4   NOT
+   -> DOES NOT FIT BOTH (Klein: NOT, NOT; Hobler: FITS, UNDECIDED, NOT)
+
+=== rule 2 N_Si (weak)
+   Klein 2e15: +26.9 +12.4 +8.1   NOT
+   Klein 8e15: +24.7 +24.5 +11.0   NOT
+   Hobler [100] 1e15: +11.8 +4.4 -1.7 -3.3 too-few | share ratio sim / measured: 1.20   NOT
+   Hobler [110] 1e15: +1.3 -2.8 -5.5 -7.6 | share ratio sim / measured: 1.18   FITS
+   Hobler [110] 1e16: -5.7 +0.5 too-few   UNDECIDED
+   -> DOES NOT FIT BOTH (Klein: NOT, NOT; Hobler: NOT, FITS, UNDECIDED)
+
+=== interstitial, 1/8, 4e21
+   Klein 2e15: +28.0 +12.5 +8.1   NOT
+   Klein 8e15: +29.3 +25.1 +12.0   NOT
+   Hobler [100] 1e15: +14.8 +5.4 -1.4 -3.5 too-few | share ratio sim / measured: 1.26   NOT
+   Hobler [110] 1e15: +1.8 -2.4 -5.3 -7.4 | share ratio sim / measured: 1.26   NOT
+   Hobler [110] 1e16: +9.4 +2.2 -1.3   FITS
+   -> DOES NOT FIT BOTH (Klein: NOT, NOT; Hobler: NOT, NOT, FITS)
+
+=== statement of METRIC.md
+rule strengths that fit both data sets: NONE of the four
+the paper's mechanism (interstitial, 1/8, 4e21): DOES NOT FIT BOTH

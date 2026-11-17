@@ -643,3 +643,12 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   misalignment assumed for [211]; what happens to the vacated lattice sites.
 - The paper's own boron stopping set (q 0.12, y 0.16 eV^-0.12, f 0.6) is not in the code; adding it as an opt-in table is
   the user's decision. (Today's IMSIL default, which the preset has, fits the same data.)
+
+## Phases 5bl-5bn (2026-11-16)
+- What decides the strength of de-channeling for boron at high dose on axis is in no source read: Klein 1991 and Hobler
+  1995 need different strengths, and Hobler's own data need a strength that changes with dose. Missing from the papers:
+  the dose rate and wafer temperature of Klein's implants. Missing from the model: any dependence on them.
+- Arsenic on axis at 5e14-8e15 (Yang 1996 Fig. 7): the figure cannot be digitised; the numbers would have to come from
+  Yang's thesis (UT Austin) or the authors.
+- BF2 at 5-20 keV: the XTEM papers quoted by Tian 2004 (Tamura et al.; Walker et al.) are not held: oxide, uncertainty
+  and wafer temperature of those points are not known.

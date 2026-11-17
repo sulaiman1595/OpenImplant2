@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-16 (git commit dates are the reference), after Phase 5bk ( the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-16 (git commit dates are the reference), after Phases 5bl-5bn ( the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -195,6 +195,13 @@ with Cai's Fig. 2 only (cause unknown). 1e14: within 8.5 %. 1e15 / 1e16 on axis:
 channeled share is then 1.2-1.7 times too large); Klein's 15 keV series (Phase 5bd) is mildly shallow with the default and
 8-27 % too deep with the weak rule: one rule does not fit both sets. Nothing adopted. Lessons: check every digitised curve on a
 close-up, not on a contact sheet (one curve had followed a dotted histogram; corrected openly after the result).
+Phases 5bl, 5bm, 5bn (DONE; the user said "start everything that's recommended without stopping"): 5bl: NO single
+de-channeling strength fits both Klein 1991 (2e22-4e22) and Hobler 1995 (7e22 at 1e15, 1e23 / the paper's mechanism at
+1e16); the paper's mechanism is 8-29 % too deep for Klein: so a "high-dose boron preset" would be a fit to ONE data set
+(tell him; recommendation: do not add it). 5bm: Yang 1996 Fig. 7 (arsenic on axis, high dose) cannot be digitised: no
+comparison. 5bn: BF2 layers at 5-20 keV: at 5e14 the simulated damage sits at the amorphisation threshold (thickness not
+robust); 20 keV 1e15 fits. pytest 91 passed. Nothing adopted. NEXT: nothing recommended is left that needs no decision or
+paper; ask him (decisions: BF2 model B; amorphisation criterion; papers: MISSING.md).
 QUESTIONS PUT TO THE USER after Phase 5bk: (a) add the paper's own stopping set as an opt-in table? (b) what to do about
 the high-dose boron rule, on which the two groups of data disagree (keep the default; or a named opt-in preset).
 EARLIER: the user said "stop here" (2026-11-16, after Phase 5bj); that stop was lifted for Phase 5bk only. In a new session: do not start

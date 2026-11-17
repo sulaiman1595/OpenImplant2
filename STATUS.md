@@ -848,3 +848,14 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   (Phase 5bd) sits mildly shallow with the default and 8-27 % too deep with the weak rule: one rule does not fit both
   sets within 10 %. Open; nothing changed.
 - One digitisation error found after the result and corrected openly (Fig. 4, 1e15).
+
+### Phases 5bl, 5bm, 5bn (branch phase5bl-boron-rule; the plan after Phase 5bk, steps 2-4)
+- 5bl, boron at high dose on axis: NO single strength of the de-channeling rule fits both Klein 1991 (wants 2e22-4e22)
+  and Hobler 1995 (wants about 7e22 at 1e15 and 1e23 or the paper's mechanism at 1e16); the paper's mechanism is 8-29 %
+  too deep for Klein. Within Hobler's data the needed strength changes with dose: the form of the rule, not only its
+  number. Not in the model: dose rate, implanter, wafer temperature. Nothing changed; a preset for "Hobler-like"
+  implants would be a fit to one data set.
+- 5bm, arsenic on axis at high dose (Yang 1996 Fig. 7): the SIMS curves cannot be read; no comparison.
+- 5bn, BF2 layers at 5-20 keV: 1 of 3 new points fitted with the code's criterion; at 5e14 the simulated damage sits at
+  the amorphisation threshold, so the thickness is not a robust output there; at 1e15 it fits (-8 %).
+- pytest after Phase 5bk: 91 passed.

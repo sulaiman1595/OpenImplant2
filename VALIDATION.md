@@ -3659,3 +3659,53 @@ Limits: the SIMS lines coincide with the authors' histograms over most of their 
 by about 0.03 decades there); the integral of Fig. 5 at 1e15 is 1.31 of the nominal dose (not explained; the quantity is
 relative to the own maximum); the paper's own stopping set (q 0.12, y 0.16, f 0.6) was NOT run (not in the code).
 Picture: validation/phase5bk/profiles.png.
+
+## Phase 5bl - boron at high dose on axis: one de-channeling strength for Klein 1991 and Hobler 1995? (2026-11-16)
+Branch phase5bl-boron-rule; METRIC.md and the script committed before any new run (1689e74). Preset boron_imsil; each data
+set read as in its own phase (Klein: 15 keV, depths at three normalised levels; Hobler: 20 keV, level depths below the own
+maximum, plus the channeled share at 1e15 relative to 1e13, simulated / measured, tolerance 0.80-1.25). Deviations in %:
+| setting | Klein 2e15 | Klein 8e15 | Hobler [100] 1e15 (share ratio) | Hobler [110] 1e15 (share ratio) | Hobler [110] 1e16 |
+|---|---|---|---|---|---|
+| rule 2e22 (default) | -8, -7, -1 FITS | -10, -13, -9 NOT | -21 ... -9 (0.35) NOT | -43, -7, -7, -9 (0.40) NOT | -61, -54, -7 NOT |
+| rule 4e22 (scan value) | +9, +4, +3 FITS | +1, +3, +1 FITS | -9 ... -7 (0.67) NOT | -2, -4, -6 (0.74) NOT | -53, -26, -4 NOT |
+| rule 7e22 (scan value) | +22, +9, +6 NOT | +15, +17, +9 NOT | +5 ... -5 (1.00) FITS | +1, -3, -6 (1.03) UNDECIDED (one level: too few ions) | -29, -2, -2 NOT |
+| rule 2 N_Si = 1e23 (weak) | +27, +12, +8 NOT | +25, +25, +11 NOT | +12 ... -3 (1.20) NOT | +1 ... -8 (1.18) FITS | -6, +1 UNDECIDED (one level: too few ions) |
+| the paper's mechanism (interstitial, 1/8, 4e21) | +28, +13, +8 NOT | +29, +25, +12 NOT | +15 ... -4 (1.26) NOT | +2 ... -7 (1.26) NOT (share) | +9, +2, -1 FITS |
+By the rule fixed beforehand: NONE of the four strengths fits both data sets, and the paper's mechanism does not either.
+- Klein's series is fitted by 2e22 to 4e22 (4e22: every level of both curves within 9.3 %); it is 6-29 % too deep with
+  everything weaker, including the paper's mechanism (as Tian's 1 / 0 curves were in Phase 5v).
+- Hobler's 1e15 curves are fitted by about 7e22 (level depths within 6 %, channeled share right: 1.00, 1.03); at 1e16 even
+  7e22 is far too strong at the upper levels (-29 %), and only the weak rule or the mechanism fit. So within Hobler's own
+  data the strength needed changes with dose: the FORM of the rule (probability = defect density / rho, with the density
+  capped at N_sat) does not describe these implants, not only its one number.
+- The dose is not the reason (Klein's 5e14 and 2e15 bracket 1e15; METRIC). What differs and is NOT in the model: dose rate
+  (below 0.1 uA/cm^2 for Hobler; not stated by Klein), implanter, wafer temperature during the implant. Not tested: no
+  option of the statistical model depends on them.
+- 4e22 and 7e22 are scan values of this project, not published values: diagnosis only. Nothing adopted or changed.
+CORRECTION of the plan given to the user: Fig. 2 of Hobler 1995 (35 keV, tilt 7) is NOT data of the same laboratory; its
+measured lines are from Tasch et al. 1989 (Texas). Not used.
+
+## Phase 5bm - arsenic on axis, dose series (Yang 1996, Fig. 7): not digitisable (2026-11-16)
+No comparison was made. The dotted SIMS curves lie on top of each other in the tails and under the solid model lines;
+a band reading at fixed depths was tried and gave 1-9 dots per window (validation/phase5bm/NOTE.md, read_bands.log). No
+data file kept. High-dose on-axis arsenic stays without data here.
+
+## Phase 5bn - BF2 amorphous-layer thickness at 5, 10, 20 keV (Tian 2004, Table 2) (2026-11-16)
+METRIC.md, data/tian2004/table2_bf2_thickness.csv and the script committed before any run. Model A (boron alone, damage
+numbers of the molecule), preset boron_imsil, no oxide, geometry as stated, 3 seeds; the measured values are QUOTED in
+Tian 2004 from other papers. The boron atom has 1.1 / 2.2 / 4.5 keV: below the validated range of the preset.
+| implant | measured | f = 0.2 (the code's criterion) | f = 0.1 | Tian 2004's simulator |
+|---|---|---|---|---|
+| 5 keV, 5e14, (4, 30) NEW | 7.8 nm | 4.2 +- 0.2 (-46 %) | 8.3 (+7 %) fits | 6.9 |
+| 10 keV, 5e14, (4, 30) NEW | 9.2 nm | 0.6 (-93 %) see below | 15.4 (+67 %) | 12.7 |
+| 20 keV, 1e15, (0, 0) NEW | 30.0 nm | 27.6 +- 0.1 (-8 %) fits | 34.6 (+15 %) | 30.8 |
+| 35 keV, 5e14, (0, 0) (known) | 40.0 nm | 30.3 +- 0.9 (-24 %) | 48.8 (+22 %) | 42.0 |
+| 65 keV, 5e14, (1, 0) (known; read as 80 in Phase 5as) | 75.0 nm | 53.9 +- 2.2 (-28 %) | 84.9 (+13 %) | 76.0 |
+As fixed: 1 of 3 new points fitted with f = 0.2, 1 of 3 with f = 0.1. Row with 10 A oxide: 3.2 / 8.2 / 26.1 nm (f = 0.2).
+ADDITION after the result (addition.py): the 0.6 nm at 10 keV is an artefact of the fixed reading ("first region from the
+surface"): the simulated defect density is FLAT at 0.21-0.25 N_Si down to 9.4 nm, i.e. just above the threshold, and
+one bin at 0.7 nm dips to 0.185. The last bin above 0.2 N_Si is at 9.4 nm (measured 9.2); at 5 keV the plateau is at
+0.21-0.22 N_Si and ends at 3.7 nm. At 5e14 the simulated damage of a BF2 implant sits AT the threshold, so the
+thickness swings between nothing and the full range with a few per cent of damage: for 5e14 the thickness output is
+not a robust number at any energy (this is also why Phase 5as found 5e14 25-49 % too thin). At 1e15 (20 keV) it fits.
+Nothing adopted or changed.
