@@ -918,7 +918,8 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 ### Phase 7c - amorphous implants from the command line and in the page (branch phase7c-amorphous-page, 2026-11-17)
 - `python -m openimplant amorphous ION KEV DOSE --substrate M [--layer M,A ...]`: a wrapper around tcad.run (no new
   physics); command = Python exactly; `run` and `crystal` unchanged. The page: choice of target, amorphous fields, both
-  kinds of run in one chart. pytest 140.
+  kinds of run in one chart. pytest 141.
 - Finding: binding energies of validation/cases.py differ from SRIM's example file (Si lattice 3 against 2 eV, O surface
-  0 against 2 eV): ion profiles identical, full-cascade vacancies 2.5 %, sputtering 41-44 % (VALIDATION.md). Not changed.
+  4 in effect against 2 eV): ion profiles identical; in the test case full-cascade vacancies 2.4 %, sputtering 45 %
+  (VALIDATION.md, with a correction after review). Not changed.
 - Not done: implant sequences and Pearson fits from the command line; `run TRIM.IN` in the page; per-layer densities.

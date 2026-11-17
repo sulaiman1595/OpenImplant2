@@ -320,7 +320,11 @@ class Jobs(object):
                 for name in sorted(os.listdir(self.runs_dir), reverse=True):
                     d = os.path.join(self.runs_dir, name)
                     if RE_RUN.match(name) and os.path.exists(os.path.join(d, 'summary.json')) and self.state.get(name, 'done') == 'done':
-                        kind = 'amorphous' if os.path.exists(os.path.join(d, 'vacancies.csv')) else 'crystal'
+                        try:
+                            with open(os.path.join(d, 'summary.json')) as fh:
+                                kind = 'amorphous' if json.load(fh).get('kind') == 'amorphous' else 'crystal'
+                        except (OSError, ValueError):
+                            continue
                         out.append({'name': name, 'has_damage': os.path.exists(os.path.join(d, 'damage.npz')), 'has_ions': os.path.exists(os.path.join(d, 'ions.npz')), 'kind': kind})
             return out
 

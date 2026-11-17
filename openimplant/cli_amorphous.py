@@ -57,8 +57,10 @@ def amorphous(a):
              'target atom energies in use are those of lunasrim.api (its values for the TRIM set-up window), not read from a SRIM file: '
              + '; '.join('%s: displacement %g eV, lattice binding %g eV, surface binding %g eV' % (e.symbol, d, la, s)
                          for e, d, la, s in zip(ti.elements, ti.ed, ti.lattice, ti.surface))
-             + '. They do not change where the ions stop (checked: identical end positions); with the values of the SRIM example file full-cascade vacancies came out 2.5 % higher and sputtering about 40 % higher (validation/phase7c/binding_energies.log); SRIM\'s own example files differ for some atoms (silicon: lattice '
-             'binding 2 eV; oxygen: surface binding 2 eV)',
+             + '. A surface binding of 0 eV is replaced by 4 eV in the engine (the rule of TRIM for a missing value). These energies do '
+             'not change where the ions stop (checked: identical end positions). They differ from an example file of SRIM (silicon: lattice '
+             'binding 2 eV; oxygen: surface binding 2 eV); in the test case (As 50 keV, SiO2 on Si, full cascades) that file gave 2.4 % more '
+             'vacancies and 45 % more sputtering (validation/phase7c/binding_energies_split.log): do not take sputtering yields from here',
              'densities in use (g/cm3): ' + ', '.join('%s %.4g' % (l.name, l.density) for l in ti.layers)
              + ' (elements and dictionary compounds: lunasrim\'s tables; SiO2: 2.32, the choice of openimplant/validation/cases.py)',
              'substrate thickness %g A: %s' % (r.width, 'as given' if a.width is not None else
@@ -67,9 +69,6 @@ def amorphous(a):
     if other:
         notes.append('not compared with the reference in Gate 1: %s (compared there: %s); the same code runs, the comparison was not made'
                      % (', '.join(other), ', '.join(GATE1_MATERIALS)))
-    if a.calc == 3 and any(s == 0 for s in ti.surface):
-        notes.append('WARNING: monolayer / sputtering mode with a surface binding energy of 0 eV for at least one atom: sputtering numbers '
-                     'are not meaningful')
     comps = []
     for c in r.components:
         m = c.moments()

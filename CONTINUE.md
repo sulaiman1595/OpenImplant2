@@ -242,10 +242,11 @@ THE USER 2026-11-17 (after Phase 7b): "Let's make [sure] we update continue md a
 So: update THIS FILE after every commit of a phase, not only at its end; and take the recommended candidate without asking.
 DONE: Phase 7c (branch phase7c-amorphous-page; validation/phase7c/METRIC.md): command `amorphous ION KEV DOSE --substrate M
 [--layer M,A ...]` = a thin wrapper around tcad.run (openimplant/cli_amorphous.py; no new physics; command = Python exactly;
-`run` and `crystal` unchanged), and amorphous runs in the page (choice Target; both kinds drawn in one chart). pytest 140.
+`run` and `crystal` unchanged), and amorphous runs in the page (choice Target; both kinds drawn in one chart). pytest 141.
 FINDING to remember: validation/cases.py targets use lattice binding 3 eV for all atoms and surface binding 0 for oxygen
-(lunasrim.api's values), SRIM's example file has Si 2 / O 2: no effect on ion profiles, 2.5 % on full-cascade vacancies,
-41-44 % on sputtering (MISSING.md). NOT changed: changing it alters Gate 1 / Phase 2 numbers, so it is HIS decision; told him.
+(lunasrim.api's values; the engine turns 0 into 4 eV), SRIM's example file has Si 2 / O 2: no effect on ion profiles; one test
+case: 2.4 % on full-cascade vacancies, 45 % on sputtering (MISSING.md; VALIDATION.md has a correction after review). NOT changed:
+changing it alters Gate 1 / Phase 2 numbers, so it is HIS decision; put to him in the report of 2026-11-17 (no answer yet; not urgent).
 Candidates left that need no decision: a progress display in the page; `run TRIM.IN` in the page; Schmidt's adaptive
 splitting rule (larger, own gate); packaging. Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last

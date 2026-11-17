@@ -60,8 +60,8 @@ The same for one implant from the command line (Phase 7c), without writing Pytho
 chosen by the program unless `--width` is given). Written: summary.json (moments with errors, every value in use),
 profile.csv (cm^-3 with errors, per atomic species), vacancies.csv. Compared with the reference in Gate 1: Si, Ge, SiO2,
 Si3N4, W; other materials run the same code uncompared (the output says so). The binding energies of the target atoms
-are lunasrim.api's, not SRIM's own per-element table: ion profiles do not depend on them, full-cascade damage by 2.5 %,
-sputtering by about 40 % (VALIDATION.md, Phase 7c): do not take sputtering yields from this command.
+are lunasrim.api's, not SRIM's own per-element table: ion profiles do not depend on them; in the one case tested full-cascade
+damage changed by 2.4 % and sputtering by 45 % (VALIDATION.md, Phase 7c): do not take sputtering yields from this command.
 
 Phase 3a (perfect (100) silicon crystal, channeling; no damage, no oxide yet):
 

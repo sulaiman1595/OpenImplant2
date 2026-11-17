@@ -672,8 +672,9 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 - BF2 at 5-20 keV: the XTEM papers quoted by Tian 2004 (Tamura et al.; Walker et al.) are not held: oxide, uncertainty
   and wafer temperature of those points are not known.
 - Target atom energies of the amorphous targets built by this code (validation/cases.py: Gate 1, tcad.run, the `amorphous`
-  command; Phase 7c): lattice binding 3 eV for every atom and surface binding = heat of sublimation (0 eV for oxygen), the
-  values of lunasrim.api. SRIM's example file ColFC2Lay/TRIM.IN has silicon 2 eV lattice, oxygen 2 eV surface. Not held:
-  the table the TRIM set-up window fills these fields from, per element. Effect measured: none on ion profiles, 2.5 % on
-  full-cascade vacancies, 41-44 % on sputtering (validation/phase7c/binding_energies.log). Until the table is held:
-  sputtering yields from this path are not to be trusted; for damage and sputtering use `run` with a TRIM.IN made by SRIM.
+  command; Phase 7c): lattice binding 3 eV for every atom and surface binding = heat of sublimation (0 for oxygen, which the engine replaces by
+  4 eV: TRIM's rule for a missing value), the values of lunasrim.api. SRIM's example file ColFC2Lay/TRIM.IN has silicon 2 eV lattice, oxygen 2 eV surface. Not held:
+  the table the TRIM set-up window fills these fields from, per element. Looked for in lunasrim (trim_setup.py, data/ATOMDATA): only the heat of sublimation and the rule for missing values are
+  there, no per-element lattice binding. Effect measured in one test case: none on ion profiles, 2.4 % on full-cascade
+  vacancies (silicon lattice 3 against 2 eV), 45 % on sputtering (oxygen surface 4 against 2 eV)
+  (validation/phase7c/binding_energies_split.log). Until the table is held: do not take sputtering yields from this path; for damage and sputtering use `run` with a TRIM.IN made by SRIM.

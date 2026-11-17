@@ -3974,3 +3974,24 @@ Honest notes:
   (tested through the server only).
 - The page offers damage calculations 1 and 2 only (3 is for sputtering: command line), three layers on top of the
   substrate (the command line: any number), no beam divergence for amorphous runs.
+AFTER REVIEW (Phase 7c, same day): one statement above is WRONG and is corrected here; two gaps closed.
+a. CORRECTION of the finding. "Surface binding 0 eV for oxygen" is what the target description holds, but the engine
+   (lunasrim/trim_setup.py, and so ours) replaces a surface binding of 0 by 4 eV: TRIM's rule for a missing value. Run
+   with 0 and with 4 eV: tallies identical. Each change alone (binding_energies_split.py, .log; As 50 keV, 100 A SiO2 on
+   Si, full cascades, 4,000 ions, same seed):
+   | Si lattice / O surface (eV) | vacancies per ion | sputtered atoms per ion |
+   |---|---|---|
+   | 3 / 0 (this code; = 3 / 4 in effect) | 1119.2 +- 0.7 | 2.95 +- 0.08 |
+   | 2 / 0 (silicon as in SRIM's example file) | 1146.2 +- 0.8 (+2.4 %) | 2.97 +- 0.07 |
+   | 3 / 2 (oxygen as in SRIM's example file) | 1120.6 +- 0.7 | 4.29 +- 0.10 (+45 %) |
+   | 2 / 2 (both) | 1147.4 +- 0.8 | 4.24 +- 0.09 |
+   So: the vacancy difference comes from silicon's lattice binding (3 against 2 eV), the sputtering difference from
+   oxygen's surface binding (4 in effect against 2 eV). These numbers are for this test case, not general. "Sputtering
+   yields are not meaningful with 0 eV", written in the program's first warning, was wrong and is removed; the note now
+   says what the engine does. Still true: ion end positions identical; nothing changed in the physics path.
+b. Criterion 7, the error hint: it is a FIXED text ("from 20 groups of ions"), not read from the run shown as the METRIC
+   said. It is true for both kinds of run (both use 20 groups). Reported as: not built as written, statement correct.
+c. `--calc 3` had never been run when the phase was called done. Now tested (argon 1 keV into SiO2, 400 ions: finishes,
+   vacancies.csv written, the note on the 4 eV rule present). The list of runs now reads the kind of a run from its
+   summary.json (it used the presence of vacancies.csv).
+pytest 141 passed (one test added).

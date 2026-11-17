@@ -78,6 +78,15 @@ def test_notes_for_other_materials_and_transmission(tmp_path, capsys):
     assert 'not compared' not in ' '.join(json.load(open(os.path.join(d, 'summary.json')))['notes'])
 
 
+def test_monolayer_mode_runs_and_zero_surface_binding_is_explained(tmp_path, capsys):
+    d = str(tmp_path / 'r')
+    M.main(['amorphous', 'Ar', '1', '1e15', '--substrate', 'SiO2', '--calc', '3', '-n', '400', '--width', '300', '-o', d])
+    s = json.load(open(os.path.join(d, 'summary.json')))
+    assert s['calculation_type'] == 3 and s['species'][0]['moments']['stopped_fraction']['value'] > 0.5
+    assert [a['surface_binding_eV'] for a in s['target_atoms'] if a['symbol'] == 'O'] == [0.0]
+    assert 'replaced by 4 eV' in ' '.join(s['notes']) and len(open(os.path.join(d, 'vacancies.csv')).read().splitlines()) == 101
+
+
 def test_refusals_in_plain_sentences(tmp_path, capsys):
     d = str(tmp_path / 'r')
     base = ['amorphous', 'B', '15', '1e13', '-o', d]

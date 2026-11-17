@@ -1,0 +1,6 @@
+addition 2 (after review): each change alone, and oxygen surface 0 against 4 eV; As 50 keV, 100 A SiO2 on Si, full cascades, 4000 ions, same seed
+   Si lattice 3 eV, O surface 0 eV: vacancies 1119.2 +- 0.72, sputtered 2.949 +- 0.075, tallies identical to (3, 0): True
+   Si lattice 3 eV, O surface 4 eV: vacancies 1119.2 +- 0.72, sputtered 2.949 +- 0.075, tallies identical to (3, 0): True
+   Si lattice 2 eV, O surface 0 eV: vacancies 1146.2 +- 0.78, sputtered 2.966 +- 0.071, tallies identical to (3, 0): False
+   Si lattice 3 eV, O surface 2 eV: vacancies 1120.6 +- 0.72, sputtered 4.287 +- 0.1, tallies identical to (3, 0): False
+   Si lattice 2 eV, O surface 2 eV: vacancies 1147.4 +- 0.78, sputtered 4.244 +- 0.093, tallies identical to (3, 0): False
