@@ -1,0 +1,16 @@
+Phase 5bj: boron 1e13 along <110>, wafer='110' at normal incidence, oxide 16 A, no damage, 102400 ions
+   depth (A) k half-decades below the own maximum: deviation from SIMS now (+- honest error) [then, emulation] | the same depth x cos 45
+
+=== B 15 keV | SIMS depth at levels [1, 2, 3]: 2920 3312 3488 A
+   srim    level 1: 2604 A, -10.8 +- 0.0 % | x cos 45: -37.0 % ; level 2: 2654 A, -19.8 +- 0.0 % | x cos 45: -43.3 % ; level 3: 2693 A, -22.8 +- 0.1 % | x cos 45: -45.4 %
+   preset  level 1: 4511 A, +54.5 +- 0.4 % [+57.9] | x cos 45: +9.2 % ; level 2: 4754 A, +43.5 +- 0.1 % [+44.2] | x cos 45: +1.5 % ; level 3: 4819 A, +38.1 +- 0.1 % | x cos 45: -2.3 %
+
+=== B 35 keV | SIMS depth at levels [1, 2, 3]: 4566 4786 5096 A
+   srim    level 1: 3995 A, -12.5 +- 0.0 % [-12.6] | x cos 45: -38.1 % ; level 2: 4055 A, -15.3 +- 0.0 % [-15.3] | x cos 45: -40.1 % ; level 3: 4102 A, -19.5 +- 0.0 % | x cos 45: -43.1 %
+   preset  level 1: 7120 A, +55.9 +- 0.1 % [+55.9] | x cos 45: +10.3 % ; level 2: 7199 A, +50.4 +- 0.1 % [+50.4] | x cos 45: +6.4 % ; level 3: no tail
+
+=== B 80 keV | SIMS depth at levels [1, 2]: 7459 7957 A
+   srim    level 1: 5919 A, -20.6 +- 0.0 % [-20.7] | x cos 45: -43.9 % ; level 2: 5991 A, -24.7 +- 0.0 % [-24.7] | x cos 45: -46.8 %
+   preset  level 1: 10438 A, +39.9 +- 0.0 % [+39.9] | x cos 45: -1.1 % ; level 2: 10515 A, +32.2 +- 0.0 % [+32.2] | x cos 45: -6.6 %
+
+preset, all levels: +32.2 to +55.9 % -> THE EXCESS STAYS

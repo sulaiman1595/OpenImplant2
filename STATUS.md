@@ -830,3 +830,7 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Shifts: boron along [111] 0.1-2.7 points shallower (cause: Phase 5ac measured depth along the beam's (100) plane, not by
   projection; shown at 17 keV); phosphorus on (110) mostly under 2 points, up to 10 points at single shoulder levels
   (not separated from noise).
+
+### Phase 5bj - boron along <110> on a real (110) wafer (branch phase5bj-cai-110)
+- The excess against Cai's Fig. 2 stays: preset +32 to +56 % (the emulation's numbers within 0.1-3.4 points); times cos 45
+  it is -7 to +10 %. Cause still open (sample geometry or a real <110> excess); needs independent <110> boron data.

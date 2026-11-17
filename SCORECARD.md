@@ -3,7 +3,7 @@
 One page for the reader who wants the result, not the method. Every line points to its section in
 VALIDATION.md, which has the numbers with their errors, the rule that was fixed before each
 comparison, and the caveats. "Fits" means within 10 % in depth unless stated. Nothing here is a
-default unless it says so. Last updated 2026-11-16 (after Phase 5bg; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
+default unless it says so. Last updated 2026-11-16 (after Phase 5bj; presets: boron_imsil, phosphorus_imsil, arsenic_weak, see README.md).
 Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of the depth; a result within about 4 % of the 10 % line is not decided. No dependence on the ion number was found (bounded at about 2 %); six borderline results re-run with 16 times the ions kept their state.
 
 ## How to read the settings
@@ -31,6 +31,7 @@ Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of
 | 150 keV, 0-1.2 deg off <111> (Hobler 1990 Fig. 4) | preset | peak-to-shoulder ratio within 0.1 decade up to 0.8 deg; 0.2 decades low at 1.2 deg at fixed depths (0.1 once the 3 % range deficit is allowed for) | Phase 5ad |
 | 5 keV, on axis and 7/7 (Cai Fig. 4) | preset | within 7 % IF the oxide was 16 A (not stated for these samples) | Phase 5x |
 | <110> direction, 15-80 keV (Cai Fig. 2) | preset, and the two Hobler-Poetzl 1991 sets | 31-66 % too deep with all three, by one factor close to sqrt 2: within about 10 % if those samples were (100) wafers tilted 45 deg (the caption says zero tilt). Open: coincidence or sample geometry | Phases 5l, 5ab, 5ac |
+| the same on a real (110) wafer (option of Phase 5bh) | preset | unchanged: +32 to +56 % too deep (times cos 45: -7 to +10 %); srim 11-25 % too shallow | Phase 5bj |
 | all of the <100> and off-axis boron data above, 5-150 keV | the two Hobler-Poetzl 1991 sets | same as the preset within about 4 points | Phase 5ab |
 | 5e14-8e15, 15 keV at 7/30 and 15-80 keV at 1/0 (Tian Figs. 9, 10) | preset + dose model, default rule | 2-5 % RMS on every curve | Phases 5p, 5s |
 | the same | preset + weak rule | off axis as good; near axis 9-31 % too deep on a bare surface (oxide not stated) | Phase 5v |

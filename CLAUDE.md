@@ -189,6 +189,7 @@ bash validation/phase5be/regress.sh; python validation/phase5be/compare_cone.py 
 python validation/phase5bg/compare_rbs.py        # Phase 5bg (damage profile against RBS, Tian 1998); then python validation/phase5bg/overlay_rbs.py
 bash validation/phase5bh/regress.sh; python validation/phase5bh/verify_wafer.py; python validation/phase5bh/diagnose.py; python validation/phase5bh/verify_more.py   # Phase 5bh (wafer orientation option), about 25 min
 python validation/phase5bi/rerun_wafers.py      # Phase 5bi (Phases 5ac and 5ah with the real wafer option), 16 min of runs
+python validation/phase5bj/cai_110.py           # Phase 5bj (boron along <110> on a real (110) wafer), about 3 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

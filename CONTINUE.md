@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5bi (2026-11-16; the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-15 (local date; git commit dates are the reference), after Phase 5bj (2026-11-16; the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -172,9 +172,11 @@ Phase 5bi (DONE): Phases 5ac and 5ah re-run with the real wafer option: 54 rows,
 verdicts stand. Boron along [111]: edges -5.6 to +3.2 % with the preset (0.1-2.7 points shallower than the emulation, because
 Phase 5ac measured depth as x / cos 54.7 deg, not by projection: shown at 17 keV). Phosphorus on (110): mostly under 2
 points, up to 10 at single shoulder levels (not separated from noise).
-NEXT (not started): Cai's <110> boron figure (the sqrt 2 puzzle of Phases 5l / 5ab / 5ac) on a real (110) wafer at normal
-incidence. Before its METRIC: check how Phases 5l / 5ab took the depth (x / cos 45 or projection), and disclose that the
-excess is expected to STAY (Phase 5bh bounds the emulation bias at about 2 %).
+Phase 5bj (DONE): Cai's <110> boron figure on a real (110) wafer: THE EXCESS STAYS (preset +32 to +56 %; the emulation's numbers
+within 0.1-3.4 points; times cos 45: -7 to +10 %). Cause open (sample geometry or a real <110> excess): needs independent
+<110> boron data (Hobler, J. Appl. Phys. 77, 3697 (1995), or the NASECODE VII paper): BLOCKED on a paper.
+The wafer option's follow-ups are finished. What is left needs data, papers or the user's decisions (list in "VALIDATION
+PHASE CLOSED" below and in SCORECARD "What this adds up to"); ask him before starting anything larger.
 NEXT, in the order that makes sense: (i) DONE (Phase 5bf); (ii) Yang
 Figs. 3, 4 and Gupta Figs. 1, 2 only if a question needs them; (iii) a (111) / (110) wafer option is a larger piece: ask
 him before starting it. Keep phases short.
@@ -199,8 +201,8 @@ Environment: `.venv` (Python 3.13; numpy, numba, scipy, lunasrim, pytest, pypdfi
 Run things with `.venv/Scripts/python.exe` from the repository root (this PC: Windows, Ryzen 7 7700).
 
 ## Git
-- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5bi, pushed with its phase
-  branches (latest: `phase5bi-rerun-wafers`). Start the next phase on a new branch from master.
+- GitHub (private): sulaiman1595/OpenImplant2. `master` = through Phase 5bj, pushed with its phase
+  branches (latest: `phase5bj-cai-110`). Start the next phase on a new branch from master.
 - Standing instructions from the user (2026-11-15): work fully autonomously, phase after phase,
   without asking "go" / "start X?"; at the end of each phase fast-forward master, push master and the
   phase branch, UPDATE THIS FILE, then go on. Decisions that are his (new defaults, presets, sources

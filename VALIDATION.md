@@ -3571,3 +3571,19 @@ commit message said 78: wrong).
 By the rule fixed beforehand: THE VERDICTS OF PHASES 5ac AND 5ah STAND. The emulation bias found in Phase 5bh is real but
 did not decide any of these rows. The flat of the (110) wafers is still not stated in the source: the "nominal" and
 "alternative" directions of Phase 5ah are the two readings, as then. Nothing adopted or changed; no code change.
+
+## Phase 5bj - boron along <110> (Cai et al., Fig. 2) on a real (110) wafer (2026-11-16)
+Branch phase5bj-cai-110; METRIC.md and the script committed before any run (9949b84). wafer='110' at normal incidence,
+oxide 16 A, no damage, 1e13, 102,400 ions; depth k half-decades below the profile's own maximum; errors from 8 subsets.
+Deviation from SIMS in % (in brackets: the emulation of Phase 5k, where a value was logged):
+| energy | preset boron_imsil, levels 1, 2, 3 | srim |
+|---|---|---|
+| 15 keV | +54.5 [+57.9], +43.5 [+44.2], +38.1 | -10.8, -19.8, -22.8 |
+| 35 keV | +55.9 [+55.9], +50.4 [+50.4], (level 3: no tail) | -12.5 [-12.6], -15.3 [-15.3], -19.5 |
+| 80 keV | +39.9 [+39.9], +32.2 [+32.2] | -20.6 [-20.7], -24.7 [-24.7] |
+By the rule fixed beforehand: THE EXCESS STAYS (preset: +32 to +56 % at every level). The real wafer gives the emulation's
+numbers within 0.1 point at 35 and 80 keV and within 3.4 points at 15 keV: at normal incidence the emulation was adequate.
+The same depths times cos 45 (the reading "as if (100) wafers had been tilted by 45 deg"): preset -6.6 to +10.3 %: the
+factor sqrt 2 still describes the excess, as in Phase 5ac. The cause remains OPEN: the sample geometry of Cai's Fig. 2
+(captioned zero tilt, i.e. (110) wafers) or a real excess of <110> channeling in this code with every published boron
+set; srim alone is 11-25 % too shallow. Needs independent <110> boron data (MISSING.md). Nothing adopted or changed.
