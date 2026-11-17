@@ -617,4 +617,4 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
 ## Phase 5bh (2026-11-16)
 - The orientation of the primary flat of (110) and (111) wafers is not taken from any source read here: `flat=` is a
   required input. The data sets on (110) wafers (Herzog 1995; Cai's <110> figure) do not state it either, as far as read.
-- Phases 5ac and 5ah used the emulation, now shown to lose shallow ions through the wrong face: not re-run.
+- Phases 5ac and 5ah used the emulation, now shown to lose shallow ions through the wrong face: re-run in Phase 5bi (verdicts stand).

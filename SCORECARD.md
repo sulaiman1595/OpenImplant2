@@ -165,7 +165,7 @@ Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of
 
 ## What this adds up to
 - Usable now, with stated limits: amorphous targets; boron at 15-150 keV on and off the <100> axis
-  with the preset (<111> checked by emulation only; a (111) / (110) wafer option exists since Phase 5bh, not yet compared with data), low and high dose (statistical dose model); at 5 keV only if the surface oxide
+  with the preset (<111>: checked with the (111) wafer option in Phase 5bi: edges within 6 %), low and high dose (statistical dose model); at 5 keV only if the surface oxide
   was about 16 A (not stated for that data set). BF2 with the opt-in damage numbers: within about 15 % at 35-65 keV from
   1e14 to 8e15 (Phases 5ar, 5ay). Arsenic with the preset off axis at 50 and 180 keV, 1e14 (Phase 5ba).
 - Close, awaiting a decision: phosphorus with the IMSIL stopping and the weak rule (needs a thin

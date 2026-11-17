@@ -132,7 +132,8 @@ State at the close of the validation phase (2026-11-16, Phases 5a-5bb; one page:
   and twist is measured from it: at twist 0 the beam tilts towards flat x normal, so the SIGN of flat matters, e.g. on a
   (111) wafer with flat=(1,-1,0) tilt 54.74 at twist 0 is [001]); `--wafer 110 --flat 0,0,1` on the command line. The lattice is rotated, so oxide, dose
   model and damage profile are those of that wafer. Checked against the default path and against beam-tilt emulations;
-  not yet compared with measurements. Not for implant_kadm, not with stopping='density'.
+  compared with measurements in Phase 5bi (boron along [111]: edges within 6 % with the preset; phosphorus on (110) wafers: the
+  earlier mixed result unchanged). Not for implant_kadm, not with stopping='density'.
 - BEAM DIVERGENCE: `divergence=` is by default the standard deviation of a Gaussian spread (degrees). If the implanter's
   half-angle divergence is known, use `divergence=half_angle, divergence_model='cone'` (Phase 5be; `--divergence-model cone`
   on the command line; available in the crystal functions and engine.simulate, not in tcad.run). Where tested (boron 15-35 keV,

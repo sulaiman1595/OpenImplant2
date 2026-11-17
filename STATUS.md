@@ -824,3 +824,8 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Further checks (same (100) wafer through the rotated path): permuted axes, the dose model with oxide, the interstitial mode: all
   equivalent. stopping='density' refused on rotated wafers. The sign of `flat` matters (twist 0 tilts towards flat x normal).
 - Not done: comparison with measurements on other wafers; speed of the default path not re-measured; kinetic model (100) only.
+
+### Phase 5bi - Phases 5ac and 5ah re-run with the real wafer option (branch phase5bi-rerun-wafers)
+- 78 rows, then (emulation) against now: no row changes between fits and not fits; the verdicts of both phases stand.
+- Shifts: boron along [111] 0.1-2.7 points shallower; phosphorus on (110) mostly under 2 points, up to 10 points at single
+  levels of runs with damage near [110].

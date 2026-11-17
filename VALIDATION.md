@@ -3549,3 +3549,18 @@ The sign of `flat` matters and is now documented and unit-tested: at twist 0 the
 pytest 91 passed. Not measured: the speed of the default path after the kernel change (two extra branches per site).
 summary.json: the 'engine' string no longer says "(100) Si"; a 'wafer' entry says which wafer was run.
 No comparison with measurements was made in this phase.
+
+## Phase 5bi - Phases 5ac and 5ah again with the real wafer option (2026-11-16)
+Branch phase5bi-rerun-wafers; METRIC.md and the script committed before any run (0a2e4ae). Every setting as then, except
+that the wafer is now really (111) or (110) (lattice rotated; oxide given as it is; damage binned along the true normal).
+102,400 ions per run; errors from 8 disjoint subsets. 78 rows (rerun_wafers.log gives each: then -> now).
+- Phase 5ac, boron along [111] at 17 / 45 / 100 / 150 keV, two oxides, three settings (24 rows): every deviation from the
+  SIMS edge moved to the shallow side by 0.1 to 2.7 points (preset and hobler1991: 0.1-1.3 points; srim at 17 keV up to 2.7).
+  Preset: -5.6 to +3.2 % (then -4.9 to +3.5 %). No row changes: the preset and hobler1991 fit all four energies, srim none.
+- Phase 5ah, phosphorus 25 keV on (110) wafers, panels b, e, f (54 rows): most levels move by under 2 points; the largest
+  changes are in runs with damage near the [110] axis (panel e, IMSIL stopping, default rule: -4.5 -> +5.1 % and -17.8 ->
+  -11.7 % at 1e17), where the damage is now binned along the true normal. No row changes between fits and not fits: panel b
+  with 10 A oxide fits with three of four models, panels e and f fit with none, as then.
+By the rule fixed beforehand: THE VERDICTS OF PHASES 5ac AND 5ah STAND. The emulation bias found in Phase 5bh is real but
+did not decide any of these rows. The flat of the (110) wafers is still not stated in the source: the "nominal" and
+"alternative" directions of Phase 5ah are the two readings, as then. Nothing adopted or changed; no code change.

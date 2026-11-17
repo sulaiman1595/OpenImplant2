@@ -1,0 +1,72 @@
+Phase 5bi, part 1 (Phase 5ac): boron along [111], 1e13, no damage, wafer='111' at normal incidence; 102400 ions
+   depth (A) where concentration / dose = 1e4 and 1e3 cm^-1: deviation from the SIMS edge THEN (emulation) -> NOW (+- honest error)
+
+=== oxide 20 A (nominal)
+   B  17 keV srim  1e+04: -17.0 -> -17.6 +- 0.1 % | 1e+03: -17.7 -> -20.4 +- 0.2 %   no fit -> no fit
+   B  17 keV K1    1e+04: -4.4 -> -4.9 +- 0.2 % | 1e+03: -4.9 -> -5.6 +- 0.2 %   fits -> fits
+   B  17 keV H91   1e+04: -3.5 -> -3.9 +- 0.1 % | 1e+03: -4.0 -> -4.7 +- 0.2 %   fits -> fits
+   B  45 keV srim  1e+04: -15.4 -> -15.8 +- 0.1 % | 1e+03: -16.5 -> -17.8 +- 0.1 %   no fit -> no fit
+   B  45 keV K1    1e+04: +2.1 -> +1.8 +- 0.1 % | 1e+03: +0.8 -> +0.5 +- 0.1 %   fits -> fits
+   B  45 keV H91   1e+04: +3.4 -> +3.1 +- 0.1 % | 1e+03: +2.6 -> +1.8 +- 0.1 %   fits -> fits
+   B 100 keV srim  1e+04: -20.5 -> -20.9 +- 0.0 % | 1e+03: -22.3 -> -23.1 +- 0.0 %   no fit -> no fit
+   B 100 keV K1    1e+04: -2.9 -> -3.0 +- 0.1 % | 1e+03: -4.5 -> -4.8 +- 0.1 %   fits -> fits
+   B 100 keV H91   1e+04: -1.5 -> -1.7 +- 0.1 % | 1e+03: -3.2 -> -3.5 +- 0.1 %   fits -> fits
+   B 150 keV srim  1e+04: -18.4 -> -18.7 +- 0.0 % | 1e+03: -20.0 -> -20.9 +- 0.1 %   no fit -> no fit
+   B 150 keV K1    1e+04: -1.8 -> -1.9 +- 0.1 % | 1e+03: -3.7 -> -3.8 +- 0.1 %   fits -> fits
+   B 150 keV H91   1e+04: -0.8 -> -1.0 +- 0.1 % | 1e+03: -2.6 -> -3.0 +- 0.1 %   fits -> fits
+
+=== oxide 10 A
+   B  17 keV srim  1e+04: -15.4 -> -16.1 +- 0.0 % | 1e+03: -17.8 -> -19.3 +- 0.1 %   no fit -> no fit
+   B  17 keV K1    1e+04: -1.1 -> -1.4 +- 0.1 % | 1e+03: -2.9 -> -4.2 +- 0.2 %   fits -> fits
+   B  17 keV H91   1e+04: -0.0 -> -0.6 +- 0.1 % | 1e+03: -2.6 -> -3.5 +- 0.1 %   fits -> fits
+   B  45 keV srim  1e+04: -14.8 -> -15.4 +- 0.0 % | 1e+03: -16.6 -> -17.6 +- 0.1 %   no fit -> no fit
+   B  45 keV K1    1e+04: +3.5 -> +3.2 +- 0.1 % | 1e+03: +1.7 -> +1.2 +- 0.0 %   fits -> fits
+   B  45 keV H91   1e+04: +5.1 -> +4.7 +- 0.1 % | 1e+03: +3.4 -> +2.7 +- 0.1 %   fits -> fits
+   B 100 keV srim  1e+04: -20.4 -> -20.6 +- 0.0 % | 1e+03: -22.3 -> -23.0 +- 0.0 %   no fit -> no fit
+   B 100 keV K1    1e+04: -2.1 -> -2.2 +- 0.0 % | 1e+03: -4.0 -> -4.4 +- 0.1 %   fits -> fits
+   B 100 keV H91   1e+04: -0.7 -> -0.9 +- 0.1 % | 1e+03: -2.8 -> -3.0 +- 0.1 %   fits -> fits
+   B 150 keV srim  1e+04: -18.3 -> -18.5 +- 0.0 % | 1e+03: -20.2 -> -20.8 +- 0.1 %   no fit -> no fit
+   B 150 keV K1    1e+04: -1.3 -> -1.4 +- 0.0 % | 1e+03: -3.2 -> -3.4 +- 0.1 %   fits -> fits
+   B 150 keV H91   1e+04: -0.2 -> -0.4 +- 0.0 % | 1e+03: -2.4 -> -2.6 +- 0.1 %   fits -> fits
+
+Phase 5bi, part 2 (Phase 5ah): phosphorus 25 keV, wafer='110', tilt = angle from [110] towards the direction used then; 102400 ions
+   depth (A, along the wafer normal) at the absolute levels: deviation from SIMS THEN (emulation) -> NOW (+- honest error)
+
+=== nominal beam directions, oxide 0 A
+   panel b (38 deg) P1 REF          1e+18: +2.6 -> +2.6 +- 0.2 % | 3e+17: -6.2 -> -6.3 +- 0.3 % | 1e+17: -15.0 -> -15.1 +- 0.6 %   no fit -> no fit
+   panel b (38 deg) P1 W            1e+18: +2.0 -> +1.5 +- 0.2 % | 3e+17: -6.7 -> -6.9 +- 0.4 % | 1e+17: -15.6 -> -16.1 +- 0.5 %   no fit -> no fit
+   panel b (38 deg) P1 no damage    1e+18: +1.5 -> +1.2 +- 0.2 % | 3e+17: -7.5 -> -7.1 +- 0.5 % | 1e+17: -17.0 -> -16.7 +- 0.4 %   no fit -> no fit
+   panel b (38 deg) srim no damage  1e+18: +5.6 -> +4.7 +- 0.3 % | 3e+17: -3.5 -> -4.1 +- 0.5 % | 1e+17: -14.6 -> -14.8 +- 0.5 %   no fit -> no fit
+   panel e (10 deg) P1 REF          1e+18: +14.4 -> +12.9 +- 0.4 % | 3e+17: +4.0 -> +7.5 +- 0.9 % | 1e+17: -4.5 -> +5.1 +- 2.8 %   no fit -> no fit
+   panel e (10 deg) P1 W            1e+18: +2.5 -> +1.9 +- 0.4 % | 3e+17: +13.9 -> +15.5 +- 0.8 % | 1e+17: +56.9 -> +60.6 +- 1.6 %   no fit -> no fit
+   panel e (10 deg) P1 no damage    1e+18: -4.9 -> -4.5 +- 0.9 % | 3e+17: +16.9 -> +9.1 +- 2.4 % | 1e+17: +78.5 -> +76.3 +- 0.8 %   no fit -> no fit
+   panel e (10 deg) srim no damage  1e+18: -0.5 -> +0.4 +- 0.5 % | 3e+17: +111.0 -> +107.4 +- 1.0 % | 1e+17: +38.5 -> +38.2 +- 0.3 %   no fit -> no fit
+   panel f (30 deg) P1 REF          3e+17: +33.7 -> +36.4 +- 1.2 % | 1e+17: +19.3 -> +25.2 +- 2.5 % | 3e+16: +0.2 -> +0.3 +- 0.4 %   no fit -> no fit
+   panel f (30 deg) P1 W            3e+17: +53.1 -> +54.0 +- 4.9 % | 1e+17: +58.7 -> +58.5 +- 0.6 % | 3e+16: +6.9 -> +7.4 +- 0.2 %   no fit -> no fit
+   panel f (30 deg) P1 no damage    3e+17: +51.4 -> +42.3 +- 17.0 % | 1e+17: +65.0 -> +64.8 +- 0.4 % | 3e+16: +8.8 -> +9.4 +- 0.2 %   no fit -> no fit
+   panel f (30 deg) srim no damage  3e+17: +136.3 -> +136.3 +- 0.3 % | 1e+17: +10.1 -> +10.1 +- 0.1 % | 3e+16: -30.1 -> -30.1 +- 0.1 %   no fit -> no fit
+
+=== nominal beam directions, oxide 10 A
+   panel b (38 deg) P1 REF          1e+18: +4.6 -> +4.5 +- 0.2 % | 3e+17: -3.5 -> -4.1 +- 0.3 % | 1e+17: -11.5 -> -13.1 +- 0.5 %   no fit -> no fit
+   panel b (38 deg) P1 W            1e+18: +3.6 -> +3.2 +- 0.1 % | 3e+17: -2.6 -> -2.4 +- 0.4 % | 1e+17: -8.0 -> -8.9 +- 0.5 %   FITS -> FITS
+   panel b (38 deg) P1 no damage    1e+18: +3.3 -> +2.9 +- 0.3 % | 3e+17: -3.0 -> -3.0 +- 0.4 % | 1e+17: -9.3 -> -8.1 +- 1.3 %   FITS -> FITS
+   panel b (38 deg) srim no damage  1e+18: +6.1 -> +6.8 +- 0.2 % | 3e+17: +0.7 -> +0.4 +- 0.4 % | 1e+17: -7.5 -> -7.0 +- 0.4 %   FITS -> FITS
+   panel e (10 deg) P1 REF          1e+18: +14.1 -> +12.5 +- 0.5 % | 3e+17: -1.9 -> +0.5 +- 0.6 % | 1e+17: -17.8 -> -11.7 +- 2.1 %   no fit -> no fit
+   panel e (10 deg) P1 W            1e+18: +8.8 -> +7.4 +- 0.3 % | 3e+17: +6.4 -> +5.2 +- 0.8 % | 1e+17: +17.9 -> +16.0 +- 2.2 %   no fit -> no fit
+   panel e (10 deg) P1 no damage    1e+18: +4.7 -> +3.9 +- 0.7 % | 3e+17: +7.0 -> +7.2 +- 0.5 % | 1e+17: +38.0 -> +30.9 +- 2.1 %   no fit -> no fit
+   panel e (10 deg) srim no damage  1e+18: +8.3 -> +9.0 +- 0.3 % | 3e+17: +18.5 -> +17.7 +- 1.2 % | 1e+17: +31.0 -> +30.6 +- 0.6 %   no fit -> no fit
+   panel f (30 deg) P1 REF          3e+17: +3.2 -> +4.0 +- 0.8 % | 1e+17: -20.0 -> -20.0 +- 1.5 % | 3e+16: -15.5 -> -16.0 +- 1.0 %   no fit -> no fit
+   panel f (30 deg) P1 W            3e+17: +17.6 -> +18.8 +- 1.6 % | 1e+17: +18.6 -> +21.0 +- 0.8 % | 3e+16: -2.3 -> -2.1 +- 0.6 %   no fit -> no fit
+   panel f (30 deg) P1 no damage    3e+17: +19.7 -> +20.5 +- 2.4 % | 1e+17: +32.3 -> +33.2 +- 1.2 % | 3e+16: +1.0 -> +1.2 +- 0.3 %   no fit -> no fit
+   panel f (30 deg) srim no damage  3e+17: +70.5 -> +61.5 +- 6.5 % | 1e+17: +6.3 -> +6.1 +- 0.2 % | 3e+16: -31.8 -> -31.7 +- 0.1 %   no fit -> no fit
+
+=== alternative beam directions, oxide 0 A
+   panel b (38 deg) P1 REF          1e+18: +8.8 -> +8.7 +- 0.3 % | 3e+17: -2.7 -> -3.0 +- 0.2 % | 1e+17: -14.6 -> -15.0 +- 0.4 %   no fit -> no fit
+   panel b (38 deg) P1 no damage    1e+18: +9.8 -> +10.1 +- 0.2 % | 3e+17: -0.0 -> -0.2 +- 0.2 % | 1e+17: -11.5 -> -12.0 +- 0.5 %   no fit -> no fit
+   panel e (10 deg) P1 REF          1e+18: +21.1 -> +22.9 +- 0.4 % | 3e+17: +1.4 -> +4.9 +- 0.6 % | 1e+17: -24.2 -> -22.2 +- 0.6 %   no fit -> no fit
+   panel e (10 deg) P1 no damage    1e+18: +26.5 -> +26.6 +- 0.3 % | 3e+17: +23.0 -> +23.9 +- 0.5 % | 1e+17: -11.2 -> -10.8 +- 0.4 %   no fit -> no fit
+   panel f (30 deg) P1 REF          3e+17: -16.3 -> -13.4 +- 0.3 % | 1e+17: -50.7 -> -49.1 +- 0.3 % | 3e+16: -60.1 -> -59.3 +- 0.3 %   no fit -> no fit
+   panel f (30 deg) P1 no damage    3e+17: -3.1 -> -2.5 +- 0.3 % | 1e+17: -43.1 -> -43.1 +- 0.3 % | 3e+16: -57.5 -> -56.9 +- 0.3 %   no fit -> no fit
+
+rows changing between fits and not fits: 0
+-> the verdicts of Phases 5ac and 5ah STAND
