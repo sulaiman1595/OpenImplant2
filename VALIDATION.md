@@ -3995,3 +3995,27 @@ c. `--calc 3` had never been run when the phase was called done. Now tested (arg
    vacancies.csv written, the note on the 4 eV rule present). The list of runs now reads the kind of a run from its
    summary.json (it used the presence of vacancies.csv).
 pytest 141 passed (one test added).
+
+## Phase 7d - progress of a run shown in the page (2026-11-17, branch phase7d-progress)
+Criteria: validation/phase7d/METRIC.md (committed before building). No physics. The user's decision of the same day is
+recorded there and in CONTINUE.md: the binding energies of the amorphous targets STAY as they are ("Do as recommended").
+What was built: crystal.implant_si and tcad.run take a named argument progress=None (a function called once per dose
+step / once per stage); openimplant/progress.py writes one line per call into a file and reads it back; the commands
+`crystal` and `amorphous` pass such a function ONLY when the environment variable OPENIMPLANT_PROGRESS is set, which
+the page's server does for the runs it starts. Nothing is printed in the terminal.
+| # | criterion | result |
+|---|---|---|
+| 1 | without the variable nothing changes | PASS: unchanged.log: `run`, `crystal` (damage + oxide; second implant with --prior-damage; --no-damage), `amorphous` BF2: every file and the printed text identical to the output saved on 3ee1ead (summary.json but for the run times); four help texts identical |
+| 2 | with the variable the results do not change | PASS (tests): the same four kinds of run, files and printed text equal with and without it |
+| 3 | what is reported is true | PASS: crystal: exactly --steps lines, done = 1 .. N, total = N; amorphous BF2: pilot B, pilot F, species B, species F (the order of tcad.run); width given: no pilot line |
+| 4 | a progress file that cannot be written does not stop a run | PASS: same results |
+| 5 | the server | PASS: during a real run (64,000 ions, 400 steps) the step count was seen at 3 or more values, never falling, total 400; null after done, after cancel, after a refused run, and for a run of an earlier start of the page; half-written last line ignored |
+| 6 | the time left is an estimate, not invented | PASS: (mean time per step after the first recorded) x (steps left); known answer with made-up files (30 s first step, 0.5 s per step, 300 steps left -> 150 s); nothing before 3 steps; amorphous: no fraction, no time; worded "about ... left (an estimate)" |
+| 7 | earlier tests untouched | PASS: pytest 152 passed (141 + 11 new), no earlier test file changed; Gate 2 output byte-identical before and after the change of tcad.run (gate2_same.log) |
+| 8 | seen in a browser during a run | PASS: page_crystal_run_in_progress.jpg (B 15 keV 5e14, 640,000 ions: "dose step 83 of 400, about 42 s left"), page_amorphous_run_in_progress.jpg (BF2: "main run, atom 1 of 2 (B); how far it is inside this step is not known") |
+How good the estimate was in the one run watched (no error bar: one run, one machine): at 12 s it said 42 s left, at 23 s
+32, at 33 s 22, at 43 s 11: the run ended near 55 s, so the estimate was right within about 1 s here. It will be worse
+when the steps change speed during a run (damage building up) and it does not count the work before the first step.
+Not done / not looked at: progress inside one compiled call (an amorphous species, the oxide pass of a crystal run, the
+map); the words "preparing (no step finished yet)" were not caught in a screenshot; dark colours and phone width; no
+progress in the terminal. The file progress.log stays in the run's folder of a page run (step times), next to run.log.

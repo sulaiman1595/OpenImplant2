@@ -60,6 +60,7 @@ openimplant/            the simulator (package)
   __init__.py           exports simulate, Target, Result
   __main__.py           command line: python -m openimplant run TRIM.IN ... | crystal ION KEV DOSE ... | amorphous ION KEV DOSE ... | mask-edge RUN_DIR ... | ui
   cli_amorphous.py      Phase 7c: the command `amorphous` (amorphous layers with a dose; a wrapper around tcad.run)
+  progress.py           Phase 7d: progress of a run for the page (one line per dose step / stage; only when OPENIMPLANT_PROGRESS is set)
   webui.py              Phase 7: local page in the browser for the crystal command (standard library only, 127.0.0.1)
   engine.py             amorphous (TRIM) engine wrapper: Target (arrays from lunasrim's
                         TrimTarget), Result (tallies, errors), beam_directions (tilt,
@@ -81,7 +82,7 @@ openimplant/            the simulator (package)
   validation/reference.py runs the untouched lunasrim engine and collects its tallies
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
-  tests/                pytest suite (141 tests)
+  tests/                pytest suite (152 tests)
 validation/             gate scripts and their logs, per phase (phase0 ... phase4)
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
@@ -121,7 +122,7 @@ Python API: see README.md (`openimplant.simulate`, `openimplant.tcad.run`,
 
 ## Tests and gates
 ```
-python -m pytest openimplant/tests -q                    # 141 tests, about 1.5-2 min on 2 cores
+python -m pytest openimplant/tests -q                    # 152 tests, about 1.5-2 min on 2 cores (5 min on the PC)
 python validation/phase0/compare.py As5_Si B100_SiO2     # lunasrim vs TRIM.exe files (cached runs)
 python validation/phase1/sequential_check_v2.py third_party/LunaSRIM-main/tests/reference/*/TRIM.IN
 python validation/phase1/make_refs.py 0 1 100            # reference runs (skips existing refs/*.npz)
@@ -204,6 +205,7 @@ bash validation/phase7/cli_unchanged.sh DIR   # Phase 7: command line unchanged 
 powershell -File validation\phase7\stop_server.ps1   # Phase 7: a run in progress ends with the page's server (Windows)
 bash validation/phase7/cli_unchanged.sh DIR > validation/phase7b/cli_unchanged.log; python -m pytest openimplant/tests/test_phase7b.py openimplant/tests/test_phase7b_page.py -q   # Phase 7b (mask-edge command, map in the page), about 1.5 min
 bash validation/phase7c/unchanged.sh DIR; python validation/phase7c/binding_energies.py; python validation/phase7c/binding_energies_split.py; python -m pytest openimplant/tests/test_phase7c.py openimplant/tests/test_phase7c_page.py -q   # Phase 7c (amorphous command and page; DIR: see the script)
+bash validation/phase7d/unchanged.sh DIR; python -m pytest openimplant/tests/test_phase7d.py openimplant/tests/test_phase7d_page.py -q   # Phase 7d (progress of a run in the page; DIR: see the script), about 3 min
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.

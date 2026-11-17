@@ -155,7 +155,12 @@ the page; close it to stop (a run that is still going is stopped with it).
   layers on top. The profile is drawn in the same chart, so a crystal run and an amorphous run of the same implant can
   be laid over each other (tick both under "Finished runs").
 - Not in the page (Python or command line only): running a TRIM.IN file, trajectory splitting, the kinetic damage model.
-  There is no progress bar, only the elapsed time.
+- Progress (Phase 7d): during a crystal run the page shows "dose step k of N" with a bar and an estimate of the time left
+  (from the steps done so far, the first one left out; it is an estimate). During an amorphous run only the stage is
+  shown (the short run that sizes the substrate, then atom k of m): how far the program is inside a stage is not known.
+  How it works: the page sets the environment variable OPENIMPLANT_PROGRESS to a file name (progress.log in the run's
+  folder) and the commands `crystal` and `amorphous` then append one line per step to it. In a terminal the variable
+  is not set and nothing is written; the results are the same either way.
 
 ### Two-dimensional profile at a mask edge (Phase 6b; command line since Phase 7b)
 From the command line (or from the page, see above): keep the ion positions of a run, then make the map from its folder.

@@ -5,7 +5,7 @@ and current: update it at the end of every phase and before any stop. Details li
 VALIDATION.md, MISSING.md; this file only says where we are and what to do next. SCORECARD.md is the
 one-page table of what fits what (for the user): keep it in step with VALIDATION.md.
 
-Last updated: 2026-11-17 (git commit dates are the reference), after Phase 7c; before that Phases 7b, 7; before that Phases 6b, 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
+Last updated: 2026-11-17 (git commit dates are the reference), after Phase 7d; before that Phases 7c, 7b, 7; before that Phases 6b, 6a; before that Phases 5bl-5bn (the validation phase was closed before Phase 5bd).
 
 ## DECISIONS (1 and 2 answered on 2026-11-16; 3 still the user's, not urgent; the "plan for what is left" in this block is DONE)
 - Decisions 1 and 2 (phosphorus setting; strength of the de-channeling rule): the user chose named,
@@ -249,13 +249,14 @@ case: 2.4 % on full-cascade vacancies, 45 % on sputtering (MISSING.md; VALIDATIO
 changing it alters Gate 1 / Phase 2 numbers, so it is HIS decision; put to him in the report of 2026-11-17 with the recommendation to leave them.
 DECIDED by the user 2026-11-17: "Do as recommended" = the binding energies STAY as they are (MISSING.md entry stays open: the
 per-element table is not held; sputtering yields from the amorphous command are not to be used).
-IN PROGRESS: Phase 7d (branch phase7d-progress; validation/phase7d/METRIC.md committed first): progress of a run in the page
+DONE: Phase 7d (branch phase7d-progress; validation/phase7d/METRIC.md committed first): progress of a run in the page
 (crystal: dose step k of N and an estimate of the time left; amorphous: the stage only). Design: named argument progress=None in
 crystal.implant_si and tcad.run; the page's server sets the environment variable OPENIMPLANT_PROGRESS; command line unchanged.
 Saved 'before' outputs are in the session's scratch folder (lost with it: re-make them on 3ee1ead if needed).
 BUILT AND TESTED (commit 'Phase 7d: progress of a run'): openimplant/progress.py, the two arguments, the server's `progress` key, the bar
-in the page; unchanged.log ALL IDENTICAL, Gate 2 output identical, pytest 152. LEFT: look at it in a browser during a run
-(screenshot into validation/phase7d), documents (VALIDATION, STATUS, FILES, README: the variable, CLAUDE: 152 tests), review, merge, push.
+in the page; unchanged.log ALL IDENTICAL, Gate 2 output identical, pytest 152. Seen in a browser during a crystal and an amorphous run (two screenshots); documents written.
+Candidates left that need no decision: `run TRIM.IN` in the page; Schmidt's adaptive splitting rule (larger, own gate); packaging.
+(The older line below still lists the progress display: it is done.)
 Candidates left that need no decision: a progress display in the page; `run TRIM.IN` in the page; Schmidt's adaptive
 splitting rule (larger, own gate); packaging. Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last

@@ -923,3 +923,10 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
   4 in effect against 2 eV): ion profiles identical; in the test case full-cascade vacancies 2.4 %, sputtering 45 %
   (VALIDATION.md, with a correction after review). Not changed.
 - Not done: implant sequences and Pearson fits from the command line; `run TRIM.IN` in the page; per-layer densities.
+
+### Phase 7d - progress of a run in the page (branch phase7d-progress, 2026-11-17)
+- The user decided: the binding energies of the amorphous targets stay ("Do as recommended").
+- The page shows, during a run: crystal: a bar, "dose step k of N" and an estimate of the time left; amorphous: the
+  stage (pilot run / atom k of m), no percentage (not known). Engine: named argument progress=None in
+  crystal.implant_si and tcad.run, used only when the page's server sets OPENIMPLANT_PROGRESS. Without it every command
+  gives the same files and text as before; Gate 2 output identical. pytest 152.
