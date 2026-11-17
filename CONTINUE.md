@@ -168,9 +168,13 @@ rotated in the kernel; default unchanged (pytest 91, all gates, four cached runs
 4 % of the ions through its wrong (100) face (with them removed: within 0.2 %). So the emulated Phases 5ac, 5ah are biased
 deep by up to about 2 % in mean / median: NOT re-run. Natural follow-up (not started): re-run Phase 5ah (Herzog (110) panels)
 and 5ac with the real option and the dose model; the flat of those wafers is not stated (two choices to run).
-Phase 5bi (DONE): Phases 5ac and 5ah re-run with the real wafer option: 78 rows, none changes between fits and not fits; the
-verdicts stand (shifts 0.1-2.7 points for boron along [111]; up to 10 points at single levels with damage near [110]).
-Cai's <110> boron figure (the sqrt 2 puzzle of Phases 5l / 5ab / 5ac) could now be re-run on a real (110) wafer: not done.
+Phase 5bi (DONE): Phases 5ac and 5ah re-run with the real wafer option: 54 rows, none changes between fits and not fits; the
+verdicts stand. Boron along [111]: edges -5.6 to +3.2 % with the preset (0.1-2.7 points shallower than the emulation, because
+Phase 5ac measured depth as x / cos 54.7 deg, not by projection: shown at 17 keV). Phosphorus on (110): mostly under 2
+points, up to 10 at single shoulder levels (not separated from noise).
+NEXT (not started): Cai's <110> boron figure (the sqrt 2 puzzle of Phases 5l / 5ab / 5ac) on a real (110) wafer at normal
+incidence. Before its METRIC: check how Phases 5l / 5ab took the depth (x / cos 45 or projection), and disclose that the
+excess is expected to STAY (Phase 5bh bounds the emulation bias at about 2 %).
 NEXT, in the order that makes sense: (i) DONE (Phase 5bf); (ii) Yang
 Figs. 3, 4 and Gupta Figs. 1, 2 only if a question needs them; (iii) a (111) / (110) wafer option is a larger piece: ask
 him before starting it. Keep phases short.

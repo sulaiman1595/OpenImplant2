@@ -1,0 +1,4 @@
+Phase 5bi ADDITION: boron 17 keV, emulated (111), preset, oxide 20 A (scaled as then), 102400 ions
+   edges at 1e4 / 1e3 cm^-1 with the depth of Phase 5ac (x / cos 54.74): 2632 / 2875 A
+   edges with the projection of the position on [111]:              2621 / 2853 A (-0.4 % / -0.8 %)
+   real (111) wafer (rerun_wafers.json): 2619 / 2855 A

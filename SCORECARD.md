@@ -27,7 +27,7 @@ Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of
 | 1e13, 15 / 35 / 80 keV, on axis and 7/30 (Cai Figs. 1, 3; oxide 16 A stated) | srim | off axis fits; on axis 11-22 % too shallow | Phase 5f |
 | the same | preset | every level of all six curves within 10 % | Phase 5k |
 | 1e13, 17-150 keV on axis (Hobler 1990) | preset | within 8 % at 45-150 keV; 12-14 % too shallow at 17 keV (oxide assumed 20 A) | Phase 5o |
-| 1e13, 17-150 keV along <111> (Hobler 1990 Fig. 5; same source as the <100> edges; (111) wafer emulated) | preset | edges within 5 % at all four energies (srim: 15-22 % too shallow) | Phase 5ac |
+| 1e13, 17-150 keV along <111> (Hobler 1990 Fig. 5; same source as the <100> edges) | preset | real (111) wafer (Phase 5bi): edges -5.6 to +3.2 % at all four energies (srim: 15-23 % too shallow); emulated then (Phase 5ac): within 5 % | Phases 5ac, 5bi |
 | 150 keV, 0-1.2 deg off <111> (Hobler 1990 Fig. 4) | preset | peak-to-shoulder ratio within 0.1 decade up to 0.8 deg; 0.2 decades low at 1.2 deg at fixed depths (0.1 once the 3 % range deficit is allowed for) | Phase 5ad |
 | 5 keV, on axis and 7/7 (Cai Fig. 4) | preset | within 7 % IF the oxide was 16 A (not stated for these samples) | Phase 5x |
 | <110> direction, 15-80 keV (Cai Fig. 2) | preset, and the two Hobler-Poetzl 1991 sets | 31-66 % too deep with all three, by one factor close to sqrt 2: within about 10 % if those samples were (100) wafers tilted 45 deg (the caption says zero tilt). Open: coincidence or sample geometry | Phases 5l, 5ab, 5ac |

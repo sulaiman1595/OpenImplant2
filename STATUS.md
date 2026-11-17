@@ -826,6 +826,7 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Not done: comparison with measurements on other wafers; speed of the default path not re-measured; kinetic model (100) only.
 
 ### Phase 5bi - Phases 5ac and 5ah re-run with the real wafer option (branch phase5bi-rerun-wafers)
-- 78 rows, then (emulation) against now: no row changes between fits and not fits; the verdicts of both phases stand.
-- Shifts: boron along [111] 0.1-2.7 points shallower; phosphorus on (110) mostly under 2 points, up to 10 points at single
-  levels of runs with damage near [110].
+- 54 rows, then (emulation) against now: no row changes between fits and not fits; the verdicts of both phases stand.
+- Shifts: boron along [111] 0.1-2.7 points shallower (cause: Phase 5ac measured depth along the beam's (100) plane, not by
+  projection; shown at 17 keV); phosphorus on (110) mostly under 2 points, up to 10 points at single shoulder levels
+  (not separated from noise).

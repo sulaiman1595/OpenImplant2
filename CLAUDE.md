@@ -188,7 +188,7 @@ python validation/phase5bd/digitise_klein91.py; python validation/phase5bd/compa
 bash validation/phase5be/regress.sh; python validation/phase5be/compare_cone.py   # Phase 5be (cone model of the beam divergence, opt-in), about 15 min
 python validation/phase5bg/compare_rbs.py        # Phase 5bg (damage profile against RBS, Tian 1998); then python validation/phase5bg/overlay_rbs.py
 bash validation/phase5bh/regress.sh; python validation/phase5bh/verify_wafer.py; python validation/phase5bh/diagnose.py; python validation/phase5bh/verify_more.py   # Phase 5bh (wafer orientation option), about 25 min
-python validation/phase5bi/rerun_wafers.py      # Phase 5bi (Phases 5ac and 5ah with the real wafer option), about 20 min
+python validation/phase5bi/rerun_wafers.py      # Phase 5bi (Phases 5ac and 5ah with the real wafer option), 16 min of runs
 ```
 After any change to a kernel: rerun pytest and the gates of all earlier phases; with the
 new option off they must give the same numbers / hashes as before.
