@@ -256,7 +256,9 @@ Saved 'before' outputs are in the session's scratch folder (lost with it: re-mak
 BUILT AND TESTED (commit 'Phase 7d: progress of a run'): openimplant/progress.py, the two arguments, the server's `progress` key, the bar
 in the page; unchanged.log ALL IDENTICAL, Gate 2 output identical, pytest 152. Seen in a browser during a crystal and an amorphous run (two screenshots); documents written; the estimate measured on one run
 (1-4 % too short; validation/phase7d/estimate_check.log).
-Candidates left that need no decision: `run TRIM.IN` in the page; Schmidt's adaptive splitting rule (larger, own gate); packaging. Not looked at for the new page parts: dark colours, phone width.
+THE USER 2026-11-17 (after the report of Phase 7d): "Ok". IN PROGRESS: Phase 7e (branch phase7e-trimin-page; validation/phase7e/METRIC.md
+committed first): a TRIM.IN file run from the page (third choice under Target; webui.py only; the dose is asked for the chart only).
+Candidates left after it that need no decision: Schmidt's adaptive splitting rule (larger, own gate); packaging. Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
 word (above) was to keep working, so take the next candidate of the list above that needs no decision of his, one
 short phase at a time; anything that is his to decide (defaults, presets, sources, scope such as full 2-D shapes): ask.
