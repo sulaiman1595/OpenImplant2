@@ -4165,3 +4165,6 @@ e. The portable start file was started with --no-browser only; the plain double-
    not done. Nor was any double-click by a person.
 f. Both zips and the wheel were rebuilt from the last commit; what differs from the tested zips is in
    after_review.log (text files only), and inspect_portable.py was run again on the final portable zip.
+g. Final zips (built from commit 6a5e1fa) against the tested ones: small zip: only README.md differs; portable zip: PORTABLE.txt,
+   README.md and two RECORD files (pip's own lists of installed files, for numpy and lunasrim; they are written anew at every
+   build and are not program code). The final portable zip, unzipped with Windows' own tool, passed the self-check.
