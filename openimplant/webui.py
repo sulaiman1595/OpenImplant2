@@ -202,6 +202,60 @@ def build_map_args(form, runs_dir):
     return args
 
 
+TRIMIN_MAX = 50000            # bytes; the files SRIM writes are 1-3 kB
+PAGE_FILE = 'page.json'       # what only the page knows about a run (the dose for the chart of a TRIM.IN run)
+
+
+def trimin_request(form):
+    """Phase 7e: checked form of a TRIM.IN run -> (the bytes of the file, options of `run`, dose for the chart or None).
+    The bytes are written unchanged into the run's folder; the name the file had in the browser is not used."""
+    import base64
+    import binascii
+    b64 = form.get('t_file')
+    if not isinstance(b64, str) or not b64.strip():
+        raise FormError('choose a TRIM.IN file')
+    try:
+        data = base64.b64decode(b64, validate=True)
+    except (binascii.Error, ValueError):
+        raise FormError('the file did not arrive whole; choose it again')
+    if len(data) > TRIMIN_MAX:
+        raise FormError('the file has more than %d bytes: this is not a TRIM.IN (they have a few thousand)' % TRIMIN_MAX)
+    if not data.strip() or b'\0' in data:
+        raise FormError('the file is empty or is not a text file: this is not a TRIM.IN')
+    args = []
+    for name, label, flag in (('t_ions', 'number of ions', '--ions'), ('t_threads', 'threads', '--threads')):
+        v = form.get(name)
+        if v is not None and str(v).strip() != '':
+            args.append(flag + '=' + _number(label, v, 'int'))
+    v = form.get('t_dose')
+    dose = None if v is None or str(v).strip() == '' else float(_number('dose for the chart', v, 'pos'))
+    return data, args, dose
+
+
+def _no_nan(o):
+    """NaN -> None, so that the reply is valid JSON (a run with fewer than 2 groups of ions has no errors: 'nan')"""
+    if isinstance(o, float):
+        return o if math.isfinite(o) else None
+    if isinstance(o, dict):
+        return {k: _no_nan(v) for k, v in o.items()}
+    return [_no_nan(v) for v in o] if isinstance(o, list) else o
+
+
+def trimin_curve(cols, dose):
+    """Phase 7e: the curve of a TRIM.IN run for the chart.  profiles.csv has the ions stopped per Angstrom and per ion in
+    TRIM's 100 bins, the depth column being the UPPER edge of a bin.  With a dose (ions per cm^2 of wafer surface, as
+    tcad takes it): concentration = that number x dose x 1e8 (1 A = 1e-8 cm), drawn at the bin centre."""
+    dep = cols['depth_A']
+    half = 0.5 * (dep[1] - dep[0])
+    f = dose * 1.0e8
+    return {'depth_A': [d - half for d in dep], 'concentration_cm3': [v * f for v in cols['range_ions_per_A_ion']],
+            'stderr_cm3': [v * f for v in cols['range_ions_stderr']]}
+
+
+def _kind(summ):
+    return 'amorphous' if summ.get('kind') == 'amorphous' else 'trimin' if 'results' in summ and 'kind' not in summ else 'crystal'
+
+
 def _csv(path):
     with open(path) as fh:
         head = fh.readline().strip().split(',')
@@ -244,15 +298,25 @@ class Jobs(object):
         with self.lock:
             if self.proc is not None and self.proc.poll() is None:
                 raise FormError('a run is still going on; wait for it or cancel it')
-            args = build_args(form, self.runs_dir)
+            trim = form.get('target') == 'trimin'
+            if trim:
+                data, targs, dose = trimin_request(form)
+            else:
+                args = build_args(form, self.runs_dir)
             os.makedirs(self.runs_dir, exist_ok=True)
-            base = datetime.datetime.now().strftime('%Y%m%d_%H%M%S') + '_%s_%skeV' % (args[1], re.sub(r'[^0-9A-Za-z]', '', ('%g' % float(args[2])).replace('.', 'p'))) + ('_amorphous' if args[0] == 'amorphous' else '')
+            base = datetime.datetime.now().strftime('%Y%m%d_%H%M%S') + ('_TRIMIN' if trim else '_%s_%skeV' % (args[1], re.sub(r'[^0-9A-Za-z]', '', ('%g' % float(args[2])).replace('.', 'p'))) + ('_amorphous' if args[0] == 'amorphous' else ''))
             name, k = base, 1
             while os.path.exists(os.path.join(self.runs_dir, name)):
                 k += 1
                 name = '%s_%d' % (base, k)
             out = os.path.join(self.runs_dir, name)
             os.makedirs(out)
+            if trim:                                  # Phase 7e: the file as it was sent, then the existing command `run` on it
+                with open(os.path.join(out, 'TRIM.IN'), 'wb') as fh:
+                    fh.write(data)
+                with open(os.path.join(out, PAGE_FILE), 'w', newline='\n') as fh:
+                    json.dump({'dose_for_the_chart_cm2': dose}, fh)
+                args = ['run', os.path.join(out, 'TRIM.IN')] + targs
             cmd = [sys.executable, '-m', 'openimplant'] + args + ['-o', out]
             with open(os.path.join(out, 'command.txt'), 'w', newline='\n') as fh:
                 fh.write('python -m openimplant ' + ' '.join('"%s"' % a if ' ' in a else a for a in args + ['-o', out]) + '\n')
@@ -329,7 +393,7 @@ class Jobs(object):
                     if RE_RUN.match(name) and os.path.exists(os.path.join(d, 'summary.json')) and self.state.get(name, 'done') == 'done':
                         try:
                             with open(os.path.join(d, 'summary.json')) as fh:
-                                kind = 'amorphous' if json.load(fh).get('kind') == 'amorphous' else 'crystal'
+                                kind = _kind(json.load(fh))
                         except (OSError, ValueError):
                             continue
                         out.append({'name': name, 'has_damage': os.path.exists(os.path.join(d, 'damage.npz')), 'has_ions': os.path.exists(os.path.join(d, 'ions.npz')), 'kind': kind})
@@ -339,13 +403,23 @@ class Jobs(object):
         d = os.path.join(self.runs_dir, name)
         with open(os.path.join(d, 'summary.json')) as fh:
             summ = json.load(fh)
-        cols = _csv(os.path.join(d, 'profile.csv'))         # crystal: one concentration column; amorphous: one pair per species
         cmd = ''
         try:
             with open(os.path.join(d, 'command.txt')) as fh:
                 cmd = fh.read().strip()
         except OSError:
             pass
+        if _kind(summ) == 'trimin':                          # Phase 7e: no dose in the files; the curve only with the page's dose
+            dose = None
+            try:
+                with open(os.path.join(d, PAGE_FILE)) as fh:
+                    dose = json.load(fh).get('dose_for_the_chart_cm2')
+            except (OSError, ValueError):
+                pass
+            curve = trimin_curve(_csv(os.path.join(d, 'profiles.csv')), dose) if dose else None
+            return _no_nan({'name': name, 'folder': d, 'kind': 'trimin', 'summary': summ, 'profile': curve, 'dose_cm2': dose,
+                            'groups': summ.get('batches_for_errors'), 'command': cmd})
+        cols = _csv(os.path.join(d, 'profile.csv'))         # crystal: one concentration column; amorphous: one pair per species
         return {'name': name, 'folder': d, 'summary': summ, 'profile': cols, 'command': cmd}
 
 
@@ -545,7 +619,7 @@ svg text { fill:var(--ink); font:12px system-ui, sans-serif; } .note { font-size
 <main><div>
 <form class="card" id="form" onsubmit="return false">
 <h2>The implant</h2>
-<label><b>Target</b></label><select id="target"><option value="crystal">silicon crystal (channeling and dose effects)</option><option value="amorphous">amorphous layers (SRIM-type physics, no channeling)</option></select>
+<label><b>Target</b></label><select id="target"><option value="crystal">silicon crystal (channeling and dose effects)</option><option value="amorphous">amorphous layers (SRIM-type physics, no channeling)</option><option value="trimin">a TRIM.IN file made by SRIM (amorphous, no channeling)</option></select>
 <div id="crystal_fields">
 <div class="row"><div><label><b>Ion</b></label><select id="ion"><option>B</option><option>P</option><option>As</option><option>BF2</option><option value="other">other&hellip;</option></select>
 <input id="ion_other" placeholder="element symbol, e.g. Sb" style="display:none;margin-top:4px"></div>
@@ -596,13 +670,21 @@ svg text { fill:var(--ink); font:12px system-ui, sans-serif; } .note { font-size
 <label>Threads</label><input id="a_threads" placeholder="all">
 </details>
 </div>
+<div id="trim_fields" style="display:none">
+<div class="hint">Runs an input file of SRIM as it is (calculation types 1, 2 and 3), with this program's fast engine. The target is amorphous: no channeling, no dose effect. The file is not changed and stays on this computer.</div>
+<label><b>The TRIM.IN file</b></label><input type="file" id="t_file">
+<div class="row"><div><label><b>Number of simulated ions</b></label><input id="t_ions" placeholder="the number in the file"></div>
+<div><label><b>Dose for the chart</b> (ions per cm&sup2;)</label><input id="t_dose" placeholder="e.g. 1e15"></div></div>
+<div class="hint">A TRIM.IN has no dose. The dose given here only scales the curve in the chart (stopped ions per &Aring; and ion &times; dose &times; 1e8); the files of the run do not contain it. Without a dose the run is made and its numbers are shown, but no curve is drawn.</div>
+<label>Threads</label><input id="t_threads" placeholder="all">
+</div>
 <div style="margin-top:14px;display:flex;gap:10px;align-items:center"><button id="run">Run</button><button id="cancel" class="plain" disabled>Cancel</button><progress id="bar" max="1" value="0" style="display:none;width:160px"></progress><span id="clock" class="hint"></span></div>
 <div id="msg"></div>
 </form>
 <div class="card"><h2>Finished runs</h2><div class="hint">Tick runs to draw them together.</div><div id="runs"></div><div class="hint" id="where"></div></div>
 </div>
 <div><div class="card"><h2>Depth profile</h2><div id="chart"><div class="hint">No run shown yet.</div></div>
-<div class="hint">Concentration against depth, logarithmic scale. Vertical bars: statistical error (one standard error, from 20 groups of ions). Shaded: amorphous layer(s) of the last run shown (crystal runs).</div></div>
+<div class="hint">Concentration against depth, logarithmic scale. Vertical bars: statistical error (one standard error, from 20 groups of ions; for a TRIM.IN run the number of groups is in its table). Shaded: amorphous layer(s) of the last run shown (crystal runs).</div></div>
 <div class="card" id="numbers" style="display:none"><h2>Numbers of this run</h2><div id="tbl"></div><div id="notes"></div><div class="hint" id="cmd"></div></div>
 <div class="card"><h2>Two-dimensional map at a mask edge</h2>
 <div class="hint">Made from a finished run that kept its ion positions: the wafer is flat, a mask with a straight edge covers part of it, and the picture shows the dopant in the cross-section across that edge. Tilt, twist and dose are those of the run. Nothing is pre-filled: every value but the last is needed.</div>
@@ -636,7 +718,7 @@ async function api(path, body) {
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function say(text, cls) { $('msg').textContent = text; $('msg').className = cls || ''; }
 const AFIELDS = ['a_ion', 'a_kev', 'a_dose', 'a_substrate', 'a_mat1', 'a_w1', 'a_mat2', 'a_w2', 'a_mat3', 'a_w3', 'a_tilt', 'a_twist', 'a_ions', 'a_calc', 'a_width', 'a_bins', 'a_seed1', 'a_seed2', 'a_threads'];
-$('target').onchange = () => { const am = $('target').value === 'amorphous'; $('crystal_fields').style.display = am ? 'none' : ''; $('amo_fields').style.display = am ? '' : 'none'; };
+$('target').onchange = () => { const t = $('target').value; $('crystal_fields').style.display = t === 'crystal' ? '' : 'none'; $('amo_fields').style.display = t === 'amorphous' ? '' : 'none'; $('trim_fields').style.display = t === 'trimin' ? '' : 'none'; };
 $('ion').onchange = () => { $('ion_other').style.display = $('ion').value === 'other' ? '' : 'none'; $('bf2box').style.display = $('ion').value === 'BF2' ? '' : 'none'; };
 // every label belongs to the field that follows it (for screen readers and for clicking the label)
 document.querySelectorAll('label').forEach(l => { const n = l.nextElementSibling; if (n && (n.tagName === 'INPUT' || n.tagName === 'SELECT') && n.id) l.htmlFor = n.id; });
@@ -660,14 +742,14 @@ async function listRuns() {
   }
   sel.value = keep;
   mapRuns = r.runs; const ms = $('map_run'), mk = ms.value; ms.innerHTML = '<option value="">choose a finished run</option>';
-  for (const run of r.runs) { const o = document.createElement('option'); o.value = run.name; o.textContent = run.name + (run.kind === 'amorphous' ? '  (amorphous run)' : run.has_ions ? '' : '  (no ion positions kept)'); ms.appendChild(o); }
+  for (const run of r.runs) { const o = document.createElement('option'); o.value = run.name; o.textContent = run.name + (run.kind === 'amorphous' ? '  (amorphous run)' : run.kind === 'trimin' ? '  (TRIM.IN run)' : run.has_ions ? '' : '  (no ion positions kept)'); ms.appendChild(o); }
   ms.value = mk; mapPick();
 }
 let mapRuns = [];
 function mapPick() {
   const name = $('map_run').value, r = mapRuns.find(q => q.name === name);
   $('map_form').style.display = r && r.has_ions ? '' : 'none';
-  $('map_none').textContent = name && r && r.kind === 'amorphous' ? 'The map at a mask edge is made from silicon-crystal runs only; this is an amorphous run.' : name && !(r && r.has_ions) ? 'This run did not keep its ion positions, so no map can be made from it. Run the implant again with the box "Keep the ion positions" ticked.' : '';
+  $('map_none').textContent = name && r && r.kind === 'amorphous' ? 'The map at a mask edge is made from silicon-crystal runs only; this is an amorphous run.' : name && r && r.kind === 'trimin' ? 'The map at a mask edge is made from silicon-crystal runs only; this is a run of a TRIM.IN file.' : name && !(r && r.has_ions) ? 'This run did not keep its ion positions, so no map can be made from it. Run the implant again with the box "Keep the ion positions" ticked.' : '';
 }
 $('map_run').onchange = mapPick;
 const MAPF = ['open_from', 'open_to', 'edge_angle', 'mask_thickness', 'lat_from', 'lat_to', 'lat_bin', 'dep_from', 'dep_to', 'dep_bin', 'lateral_damage', 'level'];
@@ -742,18 +824,27 @@ $('run').onclick = async () => {
   const form = {ion: $('ion').value === 'other' ? $('ion_other').value : $('ion').value, no_damage: $('no_damage').checked, save_ions: $('save_ions').checked};
   for (const k of FIELDS) form[k] = $(k).value;
   if ($('target').value === 'amorphous') { for (const k in form) delete form[k]; form.target = 'amorphous'; for (const k of AFIELDS) form[k] = $(k).value; }
+  if ($('target').value === 'trimin') {
+    const fl = $('t_file').files[0];
+    if (!fl) { say('Choose a TRIM.IN file first.', 'bad'); return; }
+    if (fl.size > 50000) { say('This file has ' + fl.size + ' bytes: it is not a TRIM.IN (they have a few thousand).', 'bad'); return; }
+    let bin = ''; for (const b of new Uint8Array(await fl.arrayBuffer())) bin += String.fromCharCode(b);
+    for (const k in form) delete form[k]; form.target = 'trimin'; form.t_file = btoa(bin); for (const k of ['t_ions', 't_dose', 't_threads']) form[k] = $(k).value;
+  }
+  currentKind = $('target').value;
   try { const r = await api('/api/run', form); current = r.name; say('Running: ' + r.name); $('run').disabled = true; $('cancel').disabled = false; poll(); }
   catch (e) { say(e.message, 'bad'); }
 };
 $('cancel').onclick = async () => { try { await api('/api/cancel', {}); } catch (e) { say(e.message, 'bad'); } };
 function dur(s) { return s < 90 ? Math.max(1, Math.round(s)) + ' s' : Math.round(s / 60) + ' min'; }
+let currentKind = '';
 function progressText(p) {
   const bar = $('bar');
   if (p && p.kind === 'steps') { bar.style.display = ''; bar.max = p.total; bar.value = p.done;
     return ' - dose step ' + p.done + ' of ' + p.total + (p.seconds_left === null ? '' : ', about ' + dur(p.seconds_left) + ' left (an estimate)'); }
   bar.style.display = 'none';
   if (p && p.kind === 'stage') return ' - ' + (p.stage === 'pilot' ? 'short run that sizes the substrate' : 'main run') + ', atom ' + p.k + ' of ' + p.m + ' (' + p.symbol + '); how far it is inside this step is not known';
-  return ' - preparing (no step finished yet)';
+  return currentKind === 'trimin' ? ' - a TRIM.IN run is one piece of work: there are no steps to report' : ' - preparing (no step finished yet)';
 }
 async function poll() {
   clearTimeout(timer); if (!current) return;
@@ -767,15 +858,34 @@ async function poll() {
 }
 async function get(name) { if (!cache[name]) cache[name] = await api('/api/result?name=' + encodeURIComponent(name)); return cache[name]; }
 const COLORS = ['#1f77b4', '#d62728', '#2ca02c', '#9467bd', '#ff7f0e', '#17becf', '#8c564b'];
+const TRIM_NAMES = {range: 'Mean depth of the stopped ions', straggling: 'Straggling in depth', lateral: 'Mean sideways distance', lateral_straggling: 'Sideways straggling', radial: 'Mean radial distance', radial_straggling: 'Radial straggling',
+  vacancies: 'Vacancies', displacements: 'Displacements', replacements: 'Replacement collisions', interstitials: 'Interstitials', sputtered: 'Sputtered atoms', backscattered: 'Ions scattered back', transmitted: 'Ions that left through the back'};
+function trimNumbers(d) {
+  const m = d.summary, f = v => Number(v).toPrecision(4), g = d.groups;
+  let rows = [['Run', esc(d.name)], ['Ion and energy, read from the file', 'atomic number ' + m.ion_z + ', mass ' + m.ion_mass + ' u, ' + m.energy_keV + ' keV, angle to the surface normal ' + m.angle_deg + '&deg;'],
+    ['Target', 'amorphous layers as described in the file: no channeling, no dose effect'],
+    ['Simulated ions, time', m.ions + ', ' + f(m.seconds) + ' s'], ['Damage calculation', m.calculation_type === 1 ? 'quick estimate (Kinchin-Pease)' : m.calculation_type === 2 ? 'full cascades' : m.calculation_type === 3 ? 'monolayer steps' : 'type ' + m.calculation_type]];
+  for (const k in m.results) { const q = m.results[k], u = q.unit === 'A' ? ' &Aring;' : q.unit === 'fraction' ? ' (fraction of the ions)' : q.unit === '/ion' ? ' per ion' : ' ' + esc(q.unit);
+    rows.push([TRIM_NAMES[k] || esc(k), f(q.value) + (q.stderr === null ? '' : ' &plusmn; ' + Number(q.stderr).toPrecision(2)) + u]); }
+  rows.push(['Dose for the chart', d.dose_cm2 ? f(d.dose_cm2) + ' per cm&sup2; (given in the page; it only scales the curve and is not in the files of the run)' : 'none given: no curve']);
+  rows.push(['Errors', g >= 2 ? 'one standard error, from ' + g + ' groups of ions' + (g < 20 ? ' (fewer than the usual 20, because the run has fewer than 1280 ions: the errors themselves are uncertain)' : '') : '<span class="bad">none: the run is too small to form an error (fewer than 2 groups of 64 ions). Run more ions.</span>']);
+  rows.push(['Files', esc(d.folder) + ' (summary.json, profiles.csv, ions.csv, and the TRIM.IN as it was given)']);
+  if (m.results.transmitted && m.results.transmitted.value > 0.001) rows.push(['<span class="bad">Note</span>', '<span class="bad">' + (100 * m.results.transmitted.value).toFixed(2) + ' % of the ions left through the back of the target described in the file.</span>']);
+  $('tbl').innerHTML = '<table>' + rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>';
+  $('notes').innerHTML = ''; $('cmd').textContent = d.command ? 'The same run from a terminal: ' + d.command : ''; $('numbers').style.display = '';
+}
 async function draw() {
   if (!shown.length) { $('chart').innerHTML = '<div class="hint">No run shown yet.</div>'; $('numbers').style.display = 'none'; return; }
   let data; try { data = await Promise.all(shown.map(get)); } catch (e) { say(e.message, 'bad'); return; }
   let top = 0, xmax = 0; const curves = [];
   for (const d of data) {
-    if (d.summary.kind === 'amorphous') for (const q of d.summary.species) curves.push({name: d.name + (d.summary.species.length > 1 ? ', ' + q.symbol : ''), x: d.profile.depth_A, c: d.profile[q.symbol + '_cm3'], e: d.profile[q.symbol + '_stderr_cm3']});
+    if (d.kind === 'trimin') { if (d.profile) curves.push({name: d.name, x: d.profile.depth_A, c: d.profile.concentration_cm3, e: d.profile.stderr_cm3.map(v => v || 0)}); }
+    else if (d.summary.kind === 'amorphous') for (const q of d.summary.species) curves.push({name: d.name + (d.summary.species.length > 1 ? ', ' + q.symbol : ''), x: d.profile.depth_A, c: d.profile[q.symbol + '_cm3'], e: d.profile[q.symbol + '_stderr_cm3']});
     else curves.push({name: d.name, x: d.profile.depth_A, c: d.profile.concentration_cm3, e: d.profile.stderr_cm3});
   }
   for (const d of curves) d.c.forEach((c, i) => { if (c > 0) { top = Math.max(top, c); xmax = Math.max(xmax, d.x[i]); } });
+  const lastRun = data[data.length - 1];
+  if (!(top > 0) && lastRun.kind === 'trimin') { $('chart').innerHTML = '<div class="hint">' + (lastRun.profile ? 'The profile is empty (no ion stopped in the target).' : 'No curve: this TRIM.IN run was made without a dose for the chart. Its numbers are below.') + '</div>'; trimNumbers(lastRun); return; }
   if (!(top > 0)) { $('chart').innerHTML = '<div class="hint">The profile is empty (no ion stopped in the crystal).</div>'; return; }
   const W = 900, H = 460, L = 70, R = 16, T = 14, B = 46; const hi = Math.ceil(Math.log10(top) + 0.05), lo = hi - 6; xmax = xmax / 10 * 1.03;
   const X = nm => L + (W - L - R) * nm / xmax, Y = lg => T + (H - T - B) * (hi - lg) / (hi - lo);
@@ -800,6 +910,7 @@ async function draw() {
   });
   s += '<rect x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="none" stroke="var(--dim)"/></svg>';
   $('chart').innerHTML = s;
+  if (last.kind === 'trimin') { trimNumbers(last); return; }
   const m = last.summary, f = (v, p) => Number(v).toPrecision(p || 4);
   if (m.kind === 'amorphous') {
     let rows = [['Run', esc(last.name)], ['Implant', esc(m.ion) + ', ' + m.energy_keV + ' keV, ' + f(m.dose_cm2, 3) + ' per cm&sup2;, tilt ' + m.tilt_deg + '&deg;, twist ' + m.twist_deg + '&deg;'],
