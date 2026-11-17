@@ -3581,9 +3581,18 @@ Deviation from SIMS in % (in brackets: the emulation of Phase 5k, where a value 
 | 15 keV | +54.5 [+57.9], +43.5 [+44.2], +38.1 | -10.8, -19.8, -22.8 |
 | 35 keV | +55.9 [+55.9], +50.4 [+50.4], (level 3: no tail) | -12.5 [-12.6], -15.3 [-15.3], -19.5 |
 | 80 keV | +39.9 [+39.9], +32.2 [+32.2] | -20.6 [-20.7], -24.7 [-24.7] |
-By the rule fixed beforehand: THE EXCESS STAYS (preset: +32 to +56 % at every level). The real wafer gives the emulation's
-numbers within 0.1 point at 35 and 80 keV and within 3.4 points at 15 keV: at normal incidence the emulation was adequate.
+By the rule fixed beforehand: THE EXCESS STAYS (preset: +32 to +56 % at every level reached; level 3 at 35 keV has no
+tail). The real wafer gives the emulation's numbers within 0.1 point at 35 and 80 keV; at 15 keV the emulation was 3.4
+points deeper at level 1 (error 0.4): the sign and energy trend of the depth-definition effect of Phase 5bi (x / cos
+instead of the projection), not tested here.
 The same depths times cos 45 (the reading "as if (100) wafers had been tilted by 45 deg"): preset -6.6 to +10.3 %: the
 factor sqrt 2 still describes the excess, as in Phase 5ac. The cause remains OPEN: the sample geometry of Cai's Fig. 2
 (captioned zero tilt, i.e. (110) wafers) or a real excess of <110> channeling in this code with every published boron
 set; srim alone is 11-25 % too shallow. Needs independent <110> boron data (MISSING.md). Nothing adopted or changed.
+ADDITION after the result (addition.py): the reading "(100) wafers tilted by 45 deg" run as its own geometry (default
+wafer, tilt 45 / twist 45, oxide 16 A, depth normal to the surface; preset): 15 keV -20.5 +- 1.9, -0.6, -3.3 %; 35 keV +9.3,
++6.0 %; 80 keV -1.3, -6.7 %: within 10 % at six of seven levels (the first 15 keV level, just below the maximum, is not).
+This is a real geometry, not an emulation; it does not say which geometry the samples had.
+SPEED of the default path after the kernel change of Phase 5bh (bench_crystal.py, 16 threads, old and new kernel run one
+after the other on the same day): new / old = 0.993, 0.972, 0.990, 0.985, 0.967, 0.986, 0.994 over the seven cases: 1-3 %
+slower. (Both are 6-16 % below the figures of 2026-11-15 in BENCHMARKS.md: the machine, not the code.)

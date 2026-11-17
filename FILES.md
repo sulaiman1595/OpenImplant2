@@ -765,5 +765,5 @@ Total files listed below: 589
 | `validation/phase5bg/METRIC.md`, `compare_rbs.py` (+ log, json), `overlay_rbs.py`; `data/tian1998/rbs_edges_by_eye.csv` | Phase 5bg: damage profile of the dose model (and the kinetic model for boron) against RBS amorphisation edges of Tian 1998 |
 | `validation/phase5bh/METRIC.md`, `regress.sh` (+ logs), `verify_wafer.py` (+ log, json), `diagnose.py` (+ log), `verify_more.py` (+ logs) | Phase 5bh: opt-in wafer orientation (rotated lattice in the kernel): default-path regression, equivalence checks against the default path and the earlier emulations, diagnosis of the failed (110) check |
 | `validation/phase5bi/METRIC.md`, `rerun_wafers.py` (+ log, json), `addition.py` (+ log) | Phase 5bi: Phases 5ac ((111), boron) and 5ah ((110), phosphorus) re-run with the real wafer option against the logged emulation results |
-| `validation/phase5bj/METRIC.md`, `cai_110.py` (+ log) | Phase 5bj: boron 15 / 35 / 80 keV along <110> (Cai Fig. 2) on a real (110) wafer against the emulated results |
+| `validation/phase5bj/METRIC.md`, `cai_110.py` (+ log), `addition.py` (+ log), `bench_crystal_16.out` | Phase 5bj: boron 15 / 35 / 80 keV along <110> (Cai Fig. 2) on a real (110) wafer against the emulated results |
 | `data/klein1990/crossings.csv` | depths at which the SIMS curves of Klein 1990, Figs. 3, 4 fall through three levels |

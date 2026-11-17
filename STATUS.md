@@ -834,3 +834,5 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 ### Phase 5bj - boron along <110> on a real (110) wafer (branch phase5bj-cai-110)
 - The excess against Cai's Fig. 2 stays: preset +32 to +56 % (the emulation's numbers within 0.1-3.4 points); times cos 45
   it is -7 to +10 %. Cause still open (sample geometry or a real <110> excess); needs independent <110> boron data.
+- Run as a (100) wafer tilted 45 deg (a real geometry): within 10 % at six of seven levels.
+- Speed of the default path after the Phase 5bh kernel change: 1-3 % slower (old and new kernel measured the same day).

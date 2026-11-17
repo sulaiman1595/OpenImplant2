@@ -73,3 +73,10 @@ rate, worst in brackets. The results were identical for 1, 8 and 16 threads in e
   rule.
 - Spread between repeats 0-4 %. "First call" is with the compiled code already cached on disk; a
   cold compile (after a kernel change) takes about 15 s more, once.
+
+## 2026-11-16, after the kernel change of Phase 5bh (rotated-lattice option, off by default)
+benchmarks/bench_crystal.py 16, old kernel (commit 8eeb9e8) and new kernel run one after the other (validation/phase5bj/
+bench_crystal_16.out has the new one): ions/s on 16 threads, old -> new:
+B 15 keV perfect srim 11,990 -> 11,907; preset 11,047 -> 10,742; B 80 keV 7/30 5,314 -> 5,259; As 50 keV 5e14 dose model
+28,818 -> 28,394; P 140 keV 5e15 7,129 -> 6,893; the same, interstitial mode 6,541 -> 6,447; B 15 keV 8e15 13,637 -> 13,557.
+The default path is 1-3 % slower. Both runs are 6-16 % below the table above (2026-11-15): the state of the machine that day.

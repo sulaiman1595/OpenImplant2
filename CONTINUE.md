@@ -181,8 +181,8 @@ NEXT, in the order that makes sense: (i) DONE (Phase 5bf); (ii) Yang
 Figs. 3, 4 and Gupta Figs. 1, 2 only if a question needs them; (iii) a (111) / (110) wafer option is a larger piece: ask
 him before starting it. Keep phases short.
 The candidates as put to him:
- a. speed / usability: speeds are measured for both engines (BENCHMARKS.md); packaging, a (111) / (110) wafer option,
-    a cone model for the beam divergence, command-line access to sequences are not built;
+ a. speed / usability: speeds are measured for both engines (BENCHMARKS.md). BUILT SINCE: the cone model of the beam
+    divergence (Phase 5be), command-line seed and sequences (5bf), the (111) / (110) wafer option (5bh). Not built: packaging;
  b. the open physics items, each blocked on data or papers: arsenic on axis and at 15 keV; boron below 15 keV off axis;
     boron along <110> (Hobler, J. Appl. Phys. 77, 3697 (1995) or the NASECODE VII paper); KADM for boron (Tian's thesis:
     the user could not find it, do not ask again);
