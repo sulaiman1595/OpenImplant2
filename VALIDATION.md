@@ -4013,9 +4013,19 @@ the page's server does for the runs it starts. Nothing is printed in the termina
 | 6 | the time left is an estimate, not invented | PASS: (mean time per step after the first recorded) x (steps left); known answer with made-up files (30 s first step, 0.5 s per step, 300 steps left -> 150 s); nothing before 3 steps; amorphous: no fraction, no time; worded "about ... left (an estimate)" |
 | 7 | earlier tests untouched | PASS: pytest 152 passed (141 + 11 new), no earlier test file changed; Gate 2 output byte-identical before and after the change of tcad.run (gate2_same.log) |
 | 8 | seen in a browser during a run | PASS: page_crystal_run_in_progress.jpg (B 15 keV 5e14, 640,000 ions: "dose step 83 of 400, about 42 s left"), page_amorphous_run_in_progress.jpg (BF2: "main run, atom 1 of 2 (B); how far it is inside this step is not known") |
-How good the estimate was in the one run watched (no error bar: one run, one machine): at 12 s it said 42 s left, at 23 s
-32, at 33 s 22, at 43 s 11: the run ended near 55 s, so the estimate was right within about 1 s here. It will be worse
-when the steps change speed during a run (damage building up) and it does not count the work before the first step.
+How good the estimate was in the one run watched (B 15 keV 5e14, 640,000 ions; one run, one machine: no error bar, it
+describes this run only). Measured afterwards from the run's own step times (estimate_check.py, .log): the estimate at
+step k against the true time from step k to the last step:
+| at step | estimate (s) | true (s) | estimate / true |
+|---|---|---|---|
+| 3 | 52.2 | 53.0 | 0.99 |
+| 40 | 46.7 | 48.2 | 0.97 |
+| 160 | 31.8 | 32.1 | 0.99 |
+| 315 | 11.3 | 11.5 | 0.98 |
+So 1 to 4 % too short in this run. Neither number holds the work before the first step or after the last one (writing
+the files). It will be worse when the steps change speed during a run. (A first version of this paragraph said "the run
+ended near 55 s, right within about 1 s": the end had not been observed; replaced by the table.)
 Not done / not looked at: progress inside one compiled call (an amorphous species, the oxide pass of a crystal run, the
-map); the words "preparing (no step finished yet)" were not caught in a screenshot; dark colours and phone width; no
+map); the words "preparing (no step finished yet)" and the line of the pilot stage were not seen in the browser; with trajectory
+splitting (Python only) the function was never passed in a test, though the call sits at the end of the same loop; dark colours and phone width; no
 progress in the terminal. The file progress.log stays in the run's folder of a page run (step times), next to run.log.

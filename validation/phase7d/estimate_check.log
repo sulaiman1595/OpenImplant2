@@ -1,0 +1,12 @@
+run: python -m openimplant crystal B 15 5e+14 --depth=3000 --tilt=7 --twist=30 --oxide=10 --divergence=0 --divergence-model=gaussian --ions=640000 --bin=50 --steps=400 --preset=boron_imsil --seed 0 0
+400 dose steps; step 1 ended at 0 s (the time before it is not in the file), the last step 53.2 s later
+| at step | estimate (s) | true time to the last step (s) | estimate / true |
+|---|---|---|---|
+| 3 | 52.2 | 53.0 | 0.99 |
+| 10 | 50.1 | 52.1 | 0.96 |
+| 40 | 46.7 | 48.2 | 0.97 |
+| 83 | 41.6 | 42.5 | 0.98 |
+| 160 | 31.8 | 32.1 | 0.99 |
+| 238 | 21.5 | 21.8 | 0.99 |
+| 315 | 11.3 | 11.5 | 0.98 |
+| 390 | 1.3 | 1.4 | 0.98 |
