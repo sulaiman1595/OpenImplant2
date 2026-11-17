@@ -57,7 +57,7 @@ def amorphous(a):
              'target atom energies in use are those of lunasrim.api (its values for the TRIM set-up window), not read from a SRIM file: '
              + '; '.join('%s: displacement %g eV, lattice binding %g eV, surface binding %g eV' % (e.symbol, d, la, s)
                          for e, d, la, s in zip(ti.elements, ti.ed, ti.lattice, ti.surface))
-             + '. They do not change where the ions stop (checked: identical end positions); with SRIM's example values full-cascade vacancies came out 2.5 % higher and sputtering about 40 % higher (validation/phase7c/binding_energies.log); SRIM\'s own example files differ for some atoms (silicon: lattice '
+             + '. They do not change where the ions stop (checked: identical end positions); with the values of the SRIM example file full-cascade vacancies came out 2.5 % higher and sputtering about 40 % higher (validation/phase7c/binding_energies.log); SRIM\'s own example files differ for some atoms (silicon: lattice '
              'binding 2 eV; oxygen: surface binding 2 eV)',
              'densities in use (g/cm3): ' + ', '.join('%s %.4g' % (l.name, l.density) for l in ti.layers)
              + ' (elements and dictionary compounds: lunasrim\'s tables; SiO2: 2.32, the choice of openimplant/validation/cases.py)',
