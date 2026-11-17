@@ -289,6 +289,10 @@ STILL HIS: who it is for; a licence; any publishing.
 THE USER 2026-11-17: tried the portable zip on a second PC: "it works on that PC" (his words; nothing more known). Asked him for
 the lines of the self-check from that PC and what it has installed; not needed to go on. All deliverables and the test steps are in
 dist/ (TRY_ON_SECOND_PC.txt; not in git). PACKAGING IS DONE. Nothing is waiting on him.
+THE USER 2026-11-17, asked whether to start Schmidt's splitting rule: "Yes, start it". IN PROGRESS: Phase 9a (branch
+phase9a-adaptive-splitting; validation/phase9a/METRIC.md committed first): implant_si(split_adaptive=N), Schmidt's criterion
+(FZR-212 pp. 26-29, read) on depth slabs, frozen per dose step; needs ONE kernel addition (path-length tally behind a switch), so
+the self-check and the regression of the default path come first. The zips in dist/ are from before this phase.
 Candidate left after packaging that needs no decision: Schmidt's adaptive splitting rule (larger, own gate). Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
 word (above) was to keep working, so take the next candidate of the list above that needs no decision of his, one
