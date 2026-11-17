@@ -692,3 +692,5 @@ Hoessinger (2000, already used); Hobler (1988) and Lorenz (2000) are listed with
   processor: never seen. The requirement was found by reading the import tables of the program files, not by a failure.
 - Whether msvcp140.dll may be put INTO the folder (Microsoft's terms for redistributing it) was not looked into; it is
   not included.
+- Update 2026-11-17: the user reports that the portable folder works on a second PC (his words only). Still missing:
+  the self-check lines from that PC (same numbers or not), and what that PC has installed (Python, the Redistributable).

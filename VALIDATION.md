@@ -4168,3 +4168,8 @@ f. Both zips and the wheel were rebuilt from the last commit; what differs from 
 g. Final zips (built from commit 6a5e1fa) against the tested ones: small zip: only README.md differs; portable zip: PORTABLE.txt,
    README.md and two RECORD files (pip's own lists of installed files, for numpy and lunasrim; they are written anew at every
    build and are not program code). The final portable zip, unzipped with Windows' own tool, passed the self-check.
+h. SECOND PC (the user's report, 2026-11-17): he tried the portable zip on another PC and wrote: "it works on that PC".
+   That is all that is known: his words. NOT known: whether that PC has Python or Microsoft's Visual C++ Redistributable,
+   its Windows version and processor, and whether the self-check there says "everything as on the reference PC" (the
+   lines of python\python.exe -m openimplant.selfcheck were asked for and are not in hand). So: the folder starts and
+   runs on a second PC; "same numbers on another PC" is still not shown.

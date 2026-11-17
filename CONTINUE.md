@@ -285,7 +285,10 @@ lost, that same file may be fetched again (his yes covers this one file), nothin
 RESULT of 8b: dist/OpenImplant2-portable.zip (108 MB) gives the repository's outputs byte for byte on this PC, also moved and with
 the PC's Python hidden. FINDING: numba needs Microsoft's Visual C++ Redistributable (msvcp140.dll is not in the folder): a
 requirement of ALL install ways; both .bat files check it. Never tried on another PC. PACKAGING IS DONE in the scope he asked for.
-STILL HIS: who it is for; a licence; any publishing; whether to try it on a second PC (the one test that is missing).
+STILL HIS: who it is for; a licence; any publishing.
+THE USER 2026-11-17: tried the portable zip on a second PC: "it works on that PC" (his words; nothing more known). Asked him for
+the lines of the self-check from that PC and what it has installed; not needed to go on. All deliverables and the test steps are in
+dist/ (TRY_ON_SECOND_PC.txt; not in git). PACKAGING IS DONE. Nothing is waiting on him.
 Candidate left after packaging that needs no decision: Schmidt's adaptive splitting rule (larger, own gate). Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
 word (above) was to keep working, so take the next candidate of the list above that needs no decision of his, one
