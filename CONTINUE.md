@@ -261,7 +261,13 @@ committed first): a TRIM.IN file run from the page (third choice under Target; w
 BUILT AND TESTED (commit 'Phase 7e: a TRIM.IN file run from the page'): webui.py only (trimin_request, trimin_curve, _kind, _no_nan; third
 choice under Target; trimin_window); test_phase7e_page.py (14); pytest 166. Seen in a browser (alone, over an amorphous run, after a reload; the
 pane was only 335 pixels wide, so the agreement is also in numbers: validation/phase7e/overlay_check.log); documents written.
-Candidates left that need no decision: Schmidt's adaptive splitting rule (larger, own gate); packaging. Not looked at for the new page parts: dark colours, phone width.
+THE USER 2026-11-17 (after Phase 7e, asked which of the two candidates): "Packaging"; then, to the options A install script, B pip
+package, C standalone Windows program: "can i have both" = A and B now (Phase 8a), C after it (Phase 8b). NOT answered by him: who it
+is for; a licence for his code. So: instructions for someone who never used Python; no licence file; NOTHING published (no PyPI, no
+GitHub release; zip and wheel stay in dist/ on this PC).
+IN PROGRESS: Phase 8a (branch phase8a-packaging; validation/phase8a/METRIC.md committed first; outputs.py + same.py compare a
+copy of the program against outputs saved from master ccd0c9a in the session's scratch folder: re-make them there if lost).
+Candidate left after packaging that needs no decision: Schmidt's adaptive splitting rule (larger, own gate). Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
 word (above) was to keep working, so take the next candidate of the list above that needs no decision of his, one
 short phase at a time; anything that is his to decide (defaults, presets, sources, scope such as full 2-D shapes): ask.
