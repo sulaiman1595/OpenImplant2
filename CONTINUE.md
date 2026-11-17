@@ -182,7 +182,10 @@ last section; SOURCES.md). The one that matters: Hobler et al., J. Appl. Phys. 7
 wafers along [110], and [100], (111), [211], 1e13-1e16: the independent <110> data this project was blocked on, and the
 conditions the boron damage numbers were fitted for. NOT digitised, nothing run. Natural next phase IF HE SAYS SO:
 digitise its Figs. 3-7 and run them with the wafer option (oxide 10 A / 15 A are the authors' fitted values); a fourth
-published boron stopping set (q 0.12, y 0.16, f 0.6) could be added as an opt-in table. Also new: arsenic dose series on
+published boron stopping set (q 0.12, y 0.16 eV^-0.12, f 0.6; checked on the page) could be added as an opt-in table. The
+IMSIL manual (sent again by him; chapter 3 now read in full) says IMSIL has TWO boron damage sets: default f_rec 0.3 with no
+saturation, and the 1995 values (1/8, 4e21) "if the dose dependence of [110] channeling is investigated". PROVENANCE
+QUESTION PUT TO HIM: the six files carried a download-site tag; whether they count as sources is his call. Also new: arsenic dose series on
 axis (Yang 1996 Fig. 7), BF2 amorphous thicknesses (Tian 2004 Table 2), and a published BF2 model with both atoms followed
 (Tian 2004: bears on his open decision "BF2 model B").
 THE USER SAID "STOP HERE" (2026-11-16, after Phase 5bj). Nothing is running or pending. In a new session: do not start
