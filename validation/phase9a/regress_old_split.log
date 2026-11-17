@@ -1,0 +1,2 @@
+   run B15_1e13_t4_split_n102400_s3_4.npz: 21 s
+Phase 6a split run of case 3 (fixed depths x 10, 102,400 primary ions, seed (3, 4)) made again: depths, weights, parents, damage identical True

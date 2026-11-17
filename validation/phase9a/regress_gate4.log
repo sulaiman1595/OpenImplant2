@@ -1,0 +1,32 @@
+PASS implant_si without oxide and damage = simulate_si | identical arrays
+PASS dose 1e8: same depth distribution as without damage | KS p = 0.758; largest damage 1.6e+17 cm^-3
+PASS all partners placed at random = amorphous TRIM engine | mean depth 392.8 vs 398.7 A (-1.5 +- 0.5 %), straggling 146.7 +- 1.8 vs 142.4 +- 0.8 A
+     As 50 keV 7/30: dose, amorphous layer(s) (A), mean depth, 99 % depth [ions deeper], 99.9 % depth [ions deeper], peak damage (rho_V+rho_I)/rho_a (no error: one damage profile per run)
+     1e+12  []                        386 +- 3     1302 +- 38 [64]   2140 +- 137 [7]   0.07   (1 s)
+     1e+13  []                        398 +- 4     1146 +- 44 [64]   2267 +- 102 [7]   0.58   (1 s)
+     5e+13  [(0, 360)]                398 +- 2      896 +- 28 [64]   1758 +- 122 [7]   2.03   (1 s)
+     1e+14  [(0, 480)]                397 +- 2      852 +- 21 [64]   1275 +- 206 [7]   3.19   (0 s)
+     2e+14  [(0, 560)]                396 +- 1      826 +- 15 [64]   1227 +- 99 [7]   4.33   (1 s)
+     5e+14  [(0, 640)]                394 +- 2      798 +- 11 [64]   1033 +- 26 [7]   4.97   (0 s)
+     2e+15  [(0, 760)]                393 +- 2      777 +- 6 [64]    948 +- 17 [7]   5.00   (0 s)
+PASS channeling tail shrinks with dose | 99.9 % depth 2140 A at 1e12, 948 A at 2e15 cm^-2
+PASS amorphous layer grows with dose | none at 1e13; [(0.0, 640.0)] at 5e14; [(0.0, 760.0)] at 2e15
+INFO Tian 1998 for comparison | As 50 keV: amorphisation threshold about 1e14 cm^-2; at 5e14 the layer is 600 A (their model), 650 A (differential reflectometry)
+INFO dose steps 25 / default (400; 50 until 2026-11-15) / 100 | amorphous layers [(0.0, 640.0)] / [(0.0, 640.0)] / [(0.0, 640.0)]; 99 % depth 796 +- 11 / 798 +- 11 / 798 +- 8 A
+     P 80 keV 7/30 and B 15 keV 7/30: dose, amorphous layer(s), 99 % depth [ions deeper]
+     P  1e+14  []                       2285 +- 35 [64]   peak damage 0.70 of rho_a
+     P  3e+14  [(0, 1200)]              2139 +- 29 [64]   peak damage 1.43 of rho_a
+     P  5e+14  [(0, 1440)]              2076 +- 28 [64]   peak damage 1.76 of rho_a
+     P  2e+15  [(0, 1760)]              2043 +- 11 [64]   peak damage 2.00 of rho_a
+     B  1e+13  []                       1414 +- 16 [62]   peak damage 0.00 of rho_a
+     B  2e+15  []                       1280 +- 20 [63]   peak damage 0.33 of rho_a
+     B  8e+15  []                       1214 +- 17 [63]   peak damage 0.40 of rho_a
+INFO Tian 1998 for comparison | P: threshold about 3e14 cm^-2; B: amorphous at about 7e15 cm^-2 (medium beam current)
+     B 15 keV on axis (tilt 0), oxide thickness (A): entered crystal, stopped in oxide, backscattered, mean depth below the oxide, 99 % depth [ions deeper] (counts exact)
+        0   6400     0    17    1382 +- 7     2196 +- 9 [64]  all ions accounted for
+       15   6393     0    77    1071 +- 6     2106 +- 9 [64]  all ions accounted for
+       50   6378     4   183     744 +- 5     1881 +- 14 [63]  all ions accounted for
+      200   6170   181   354     501 +- 4     1400 +- 39 [59]  all ions accounted for
+      600   3623  2731   403     247 +- 4      941 +- 31 [33]  all ions accounted for
+PASS oxide scatters ions out of the channel | mean depth in the crystal 1382 +- 7 A (bare), 744 +- 5 A (50 A oxide), 501 +- 4 A (200 A oxide)
+GATE 3b/4a PASSED

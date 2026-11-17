@@ -293,6 +293,9 @@ THE USER 2026-11-17, asked whether to start Schmidt's splitting rule: "Yes, star
 phase9a-adaptive-splitting; validation/phase9a/METRIC.md committed first): implant_si(split_adaptive=N), Schmidt's criterion
 (FZR-212 pp. 26-29, read) on depth slabs, frozen per dose step; needs ONE kernel addition (path-length tally behind a switch), so
 the self-check and the regression of the default path come first. The zips in dist/ are from before this phase.
+BUILT (commit 'Phase 9a: the build'): kernel tally behind a switch (regress.out: every earlier gate and four cached runs unchanged,
+old splitting bit for bit), openimplant/splitting.py (the rule, pure), implant_si(split_adaptive=N), test_phase9a.py; pytest 177.
+LEFT: python validation/phase9a/gate9a.py unbiased; ... damage; ... determinism (logs gate9a_*.log), then documents, review, merge.
 Candidate left after packaging that needs no decision: Schmidt's adaptive splitting rule (larger, own gate). Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
 word (above) was to keep working, so take the next candidate of the list above that needs no decision of his, one

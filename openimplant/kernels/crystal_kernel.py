@@ -200,7 +200,7 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e
                      STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
                      emode, kse, a_scr, y_nl, q_nl, e_unit, f_var, ndens, EDEN,
                      c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, rot, ROT, T, S, FIN,
-                     x_split, restart, RI, RP, SO, SP):
+                     x_split, restart, RI, RP, SO, SP, pl_on, PL):
     reach = np.sqrt(lmax * lmax + pmax * pmax)
     pmax2 = pmax * pmax
     dmin2 = dmin * dmin
@@ -506,6 +506,9 @@ def run_crystal_ions(n, rs, jump1, jump2, DIR, E0A, PD, dmode, PV, ga, gb, e0, e
                     ib = 99
                 T[0, ib] += de
                 S[C_EELEC_NL] += de
+                if pl_on == 1 and spc == 0:
+                    PL[ib] += l_used     # Phase 9a (only with the switch on): path length of the ion per depth slab,
+                    #                      the whole free-flight step counted in the slab it starts in
                 e -= de
                 ox = px
                 oy = py
@@ -920,7 +923,7 @@ def run_crystal_chunks(nchunk, chunk, n_total, seeds, jump1, jump2, DIR, E0A, PD
                        STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
                        emode, kse, a_scr, y_nl, q_nl, e_unit, f_var, ndens, EDEN,
                        c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, rot, ROT, T, S, FIN,
-                     x_split, restart, RI, RP, SO, SP):
+                     x_split, restart, RI, RP, SO, SP, pl_on, PL):
     for c in prange(nchunk):
         i0 = c * chunk
         n = min(chunk, n_total - i0)
@@ -930,4 +933,4 @@ def run_crystal_chunks(nchunk, chunk, n_total, seeds, jump1, jump2, DIR, E0A, PD
                          STOP, EA, LAY, M1000, grid_g, grid_eg, PEPS, PA, PM, PKIN,
                          emode, kse, a_scr, y_nl, q_nl, e_unit, f_var, ndens, EDEN,
                          c724, c728, ed, binw, fer, e_disp, kadm, KG, kcap, r_c, dt_ion, maxhops, rot, ROT, T[c], S[c], FIN[i0:i0 + n],
-                         x_split, restart, RI[i0:i0 + n], RP[i0:i0 + n], SO[i0:i0 + n], SP[i0:i0 + n])
+                         x_split, restart, RI[i0:i0 + n], RP[i0:i0 + n], SO[i0:i0 + n], SP[i0:i0 + n], pl_on, PL[c])
