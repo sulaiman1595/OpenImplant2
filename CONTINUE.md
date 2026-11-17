@@ -246,7 +246,13 @@ DONE: Phase 7c (branch phase7c-amorphous-page; validation/phase7c/METRIC.md): co
 FINDING to remember: validation/cases.py targets use lattice binding 3 eV for all atoms and surface binding 0 for oxygen
 (lunasrim.api's values; the engine turns 0 into 4 eV), SRIM's example file has Si 2 / O 2: no effect on ion profiles; one test
 case: 2.4 % on full-cascade vacancies, 45 % on sputtering (MISSING.md; VALIDATION.md has a correction after review). NOT changed:
-changing it alters Gate 1 / Phase 2 numbers, so it is HIS decision; put to him in the report of 2026-11-17 (no answer yet; not urgent).
+changing it alters Gate 1 / Phase 2 numbers, so it is HIS decision; put to him in the report of 2026-11-17 with the recommendation to leave them.
+DECIDED by the user 2026-11-17: "Do as recommended" = the binding energies STAY as they are (MISSING.md entry stays open: the
+per-element table is not held; sputtering yields from the amorphous command are not to be used).
+IN PROGRESS: Phase 7d (branch phase7d-progress; validation/phase7d/METRIC.md committed first): progress of a run in the page
+(crystal: dose step k of N and an estimate of the time left; amorphous: the stage only). Design: named argument progress=None in
+crystal.implant_si and tcad.run; the page's server sets the environment variable OPENIMPLANT_PROGRESS; command line unchanged.
+Saved 'before' outputs are in the session's scratch folder (lost with it: re-make them on 3ee1ead if needed).
 Candidates left that need no decision: a progress display in the page; `run TRIM.IN` in the page; Schmidt's adaptive
 splitting rule (larger, own gate); packaging. Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
