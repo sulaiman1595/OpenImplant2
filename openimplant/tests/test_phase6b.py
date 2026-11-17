@@ -46,6 +46,9 @@ def test_split_and_kadm_results_refused():
     r = C.implant_si('B', 15.0, 1e13, n_ions=800, depth=3000, damage=False, split_depths=[800.0], split_factor=2)
     with pytest.raises(ValueError, match='not supported'):
         M.mask_edge(r, opening=(-INF, 0.0), edge_angle=0.0, mask_thickness=0.0, lateral_edges=UE, depth_edges=XE)
+    k = C.KadmResult(FIN=np.zeros((10, 5)), dose=1e13)
+    with pytest.raises(ValueError, match='not supported'):
+        M.mask_edge(k, opening=(-INF, 0.0), edge_angle=0.0, mask_thickness=0.0, lateral_edges=UE, depth_edges=XE)
 
 
 def test_complementary_masks_give_the_1d_profile(run):

@@ -137,16 +137,18 @@ m = mask2d.mask_edge(r, opening=(-np.inf, 0),        # open for u <= 0, mask ove
                      lateral_edges=np.arange(-3000, 3001, 100.), depth_edges=np.arange(0, 5011, 100.))
 m.conc, m.err          # atoms/cm^3 and its error, [lateral bin, depth bin]; m.u, m.x: bin centres (A)
 m.lateral_dose         # atoms/cm^2 against u (the map summed over depth)
-m.reach(1e16, edge=0)  # how far under the mask the concentration is still 1e16 cm^-3 (A), with an error
+m.reach(1e16, edge=0)  # how far under the mask the concentration is still 1e16 cm^-3 (A), with an error (see below)
 ```
 The map is built from the ions of a normal run: every ion is placed at every entry point of the open region (Hobler and
 Poetzl 1991). u is the sideways axis perpendicular to the mask edge; a beam with twist = edge_angle is tilted towards +u.
-On the (100) wafer edge_angle 0 is an edge along <110> and 45 an edge along <100>. LIMITS: the mask is ideal (every ion
+On the (100) wafer edge_angle 0 is an edge along <110> and 45 an edge along <100>. The error of `reach` can be trusted
+only where the bins at the contour hold many ions (hundreds); at the edge of the statistics it is unreliable and the
+value itself moves with the bin size (10-20 nm in the test). LIMITS: the mask is ideal (every ion
 that meets it is removed: no scattering out of its wall, no ion through its corner), its walls are vertical; a run with
 damage build-up is refused unless `lateral_damage='uniform'` is given (the damage is then taken as if the mask were not
 there, which is wrong near the edge); results of trajectory splitting are not accepted. Checked: exact identities with
 the 1-D profile, SRIM for amorphous targets, and four published simulated maps (VALIDATION.md, Phase 6b: the sideways
-reach comes out 3-29 % shorter than in those figures). There is no measured 2-D profile to check against.
+reach comes out from about 30 % shorter to 7 % longer than in those figures depending on the bin size (mostly shorter; not resolved better than +- 10-20 nm)). There is no measured 2-D profile to check against.
 
 ## Recommended settings for (100) silicon, and their known limits (2026-11-16)
 State at the close of the validation phase (2026-11-16, Phases 5a-5bb; one page: SCORECARD.md; every number: VALIDATION.md):

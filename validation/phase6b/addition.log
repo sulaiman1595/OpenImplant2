@@ -1,0 +1,7 @@
+Phase 6b ADDITION after the gate (review point): direction of the sideways offset an ion picks up in a THICK oxide
+(part C used 10 A, where that offset is about 1 A and its sign untested).  B 15 keV, oxide 300 A, tilt 30, no damage,
+51,200 ions, twist 0 and 90: mean displacement along the beam azimuth must be positive, across it zero (mirror plane).
+twist  0, stopped in the oxide   (  6079 ions): along the beam  +255.9 A (  81.9 errors), across  +1.51 A (+0.50 errors); mean depth 168 A, depth x tan(30) = 97 A
+twist  0, stopped in the silicon ( 40226 ions): along the beam  +339.5 A ( 214.0 errors), across  +0.74 A (+0.49 errors); mean depth 675 A, depth x tan(30) = 390 A
+twist 90, stopped in the oxide   (  6081 ions): along the beam  +255.8 A (  81.8 errors), across  +1.78 A (+0.59 errors); mean depth 168 A, depth x tan(30) = 97 A
+twist 90, stopped in the silicon ( 40207 ions): along the beam  +339.9 A ( 215.5 errors), across  +1.25 A (+0.83 errors); mean depth 673 A, depth x tan(30) = 389 A

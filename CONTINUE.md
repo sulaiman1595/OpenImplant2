@@ -222,7 +222,7 @@ validation/phase6b/METRIC.md): new module openimplant/mask2d.py, mask_edge(...) 
 of a finished run (sum of point responses, ideal mask; Hobler and Poetzl 1991), no existing module changed, pytest 110.
 Gate: identities exact, known answer, directions PASS; SRIM cross-check PASS only under a 40-ion rule added after a formal
 FAIL on an empty bin (three logs kept, VALIDATION.md). Code against code (Hobler-Poetzl Figs. 2, 3, 4, 6, B 5 keV): 1-D
-depth of the outermost contour within 1-2 nm, sideways reach 3-29 % shorter than theirs, their three trends reproduced.
+depth of the outermost contour within 1-2 nm, sideways reach about 30 % shorter to 7 % longer than theirs depending on bin size (mostly shorter, +- 10-20 nm), their three trends reproduced.
 No measured 2-D profile exists for an ideal mask. Not done: full shapes (trenches), real masks, 2-D damage, command line.
 Phase 7 (local browser page) is NEXT: openimplant/webui.py, `python -m openimplant ui`.
 EARLIER: the user said "stop here" (2026-11-16, after Phase 5bj); that stop was lifted for Phase 5bk only. In a new session: do not start

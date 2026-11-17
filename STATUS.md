@@ -888,7 +888,7 @@ If the source cannot be obtained: item 3 (digitise Tian's figures) is the altern
 - Gate: identities exact (1e-15), known answer |z| <= 2.3, directions and the towards / away trend PASS, SRIM cross-check
   PASS only under a 40-ion rule added after a formal FAIL on an empty bin (VALIDATION.md, all three logs kept).
 - Against Hobler and Poetzl's figures (code against code, B 5 keV, their own stopping set): 1-D depth of the outermost
-  contour within 1-2 nm; sideways reach under the mask 3-29 % shorter than theirs; their three trends reproduced.
+  contour within 1-2 nm; sideways reach under the mask from about 30 % shorter to 7 % longer depending on the bin size (mostly shorter; not resolved better than +- 10-20 nm); their three trends reproduced.
 - No measured 2-D profile exists for an ideal mask (three Klein papers read in full): nothing here is checked against
   an experiment in the sideways direction.
 - Not done: full 2-D shapes (trenches, steps), real mask edges, 2-D damage; splitting / KADM results; command line.

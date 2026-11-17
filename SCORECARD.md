@@ -186,3 +186,9 @@ Errors (Phase 5az): the scatter of a level depth at 102,400 ions is 0.6-2.3 % of
   run in the older logs is unreliable one by one. Six borderline verdicts re-run with 16 times the ions did not change.
 - Blocked on papers: Hobler, J. Appl. Phys. 77, 3697 (1995); Simionescu et al., NIM B 100, 483 and
   B 106, 47 (1995); Tian's thesis.
+
+## Two-dimensional profiles (Phase 6b): SIMULATION AGAINST SIMULATION, not a measurement
+| what is compared | setting | how well | where |
+|---|---|---|---|
+| B 5 keV at a mask edge, four published simulated maps (Hobler and Poetzl 1991, Figs. 2, 3, 4, 6), outermost contour (four decades below the top) | their own stopping set (hobler1991), no damage, ideal mask | depth far from the edge within 1-2 nm (7 nm with the thick oxide); sideways reach under the mask about 30 % shorter to 7 % longer depending on bin size, mostly shorter, +- 10-20 nm; their three trends reproduced | Phase 6b |
+| measured 2-D profiles | - | none exists for an ideal mask; nothing sideways is checked against an experiment | Phase 6b |

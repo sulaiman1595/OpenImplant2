@@ -3821,7 +3821,7 @@ E. CODE AGAINST CODE, no pass mark: Hobler and Poetzl 1991, Figs. 2, 3, 4, 6 (B 
    | Fig. 4: tilt 0, edge along [001] | 98 | 139 | 0.71 | 165 / 167 |
    | Fig. 6: Fig. 2 with 11.6 nm oxide | 158 (away: 136) | 162 | 0.97 | 186 from the top of the oxide = 174 in silicon / 167 |
    So: the ONE-DIMENSIONAL depth of that contour agrees with theirs within 1-2 nm in three figures (7 nm with the thick
-   oxide), with their own stopping numbers; the SIDEWAYS reach under the mask is 3-29 % shorter than in their figures.
+   oxide), with their own stopping numbers; the SIDEWAYS reach under the mask is 3-29 % shorter than in their figures WITH 100 A BINS (with 50 A bins, below: 14 % shorter to 7 % longer).
    Their three statements hold in our runs with the right sign at every contour (reach, Fig. 2 - Fig. 3: +0.7, +0.7,
    +2.7, +16 nm at contours 4, 3, 2, 1, paper +33 at contour 1; tilt 7 - tilt 0: +4.2, +5.2, +10.7, +21, paper +8; thick
    oxide - thin: +2.3, +9.2, +33, +39, paper +15). With preset boron_imsil (another stopping set): reach 0.84 / 0.84 / 0.76
@@ -3830,9 +3830,16 @@ E. CODE AGAINST CODE, no pass mark: Hobler and Poetzl 1991, Figs. 2, 3, 4, 6 (B 
    jackknife gives 0.5 to 19 nm and is NOT reliable (the reach is the largest value over all depths of a crossing that
    rests on about 30 ions per bin: not a smooth quantity; the same lesson as Phase 6a). With 50 A bins (the picture
    maps_hp91.png) the same runs give 129 / 104 / 119 / 173 nm: the bin size alone moves contour 1 by up to 20 nm. A fair
-   statement is: ours 100-160 nm, +- 10-20 nm, against 114-162 nm, on the short side in all four.
+   statement is: ours 100-170 nm, +- 10-20 nm, against 114-162 nm: mostly shorter (ratios 0.71-0.97 with 100 A bins, 0.86-1.07
+   with 50 A bins; only Fig. 6 with 50 A bins comes out longer). [Corrected after review: the first text said "on the short
+   side in all four", which the 50 A numbers of this same paragraph contradict.]
    NOT KNOWN: their bin sizes, number of ions, Debye temperature and vibration amplitude, the sense of the beam along
    [010] (both senses are printed; "towards the mask" is the closer one), and how their contouring smooths.
 Not done: results of trajectory splitting and of implant_kadm (refused); command line; real mask shapes, side-wall
 scattering, transmission through the mask corner; the lower damage under the mask (a run with damage is refused unless
 lateral_damage='uniform' is given, and that mode is not validated).
+ADDITION after the gate (review point; addition.log): the sideways offset picked up in a THICK oxide (part C used 10 A).
+B 15 keV, oxide 300 A, tilt 30, 51,200 ions, twist 0 / 90: mean displacement along the beam +339.5 / +339.9 A for the ions
+that stop in the silicon (214 errors) and +255.9 / +255.8 A for those that stop in the oxide (82 errors); across the beam
++0.7 to +1.8 A (|z| <= 0.83). Signs and frames are right for both twists. Also checked: the reader took the oxide / silicon
+interface as depth zero in Fig. 6 (surface_y of hp91_reach.json), so "174 in silicon against 167 nm" compares like with like.

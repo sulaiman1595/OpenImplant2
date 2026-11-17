@@ -50,8 +50,12 @@ class Mask2DResult(object):
     def reach(self, level, edge, side=1):
         """largest lateral distance (A) from `edge` towards `side` (+1: increasing u, -1: decreasing u), at any depth, at
         which the concentration is still >= level (atoms/cm^3); -> (value, error).  The crossing is interpolated in the
-        logarithm between bin centres; the error is a delete-one-group jackknife over the groups of ions.  -inf if the
-        level is not reached anywhere on that side."""
+        logarithm between bin centres (if the next bin outwards is empty, it is taken as three decades lower: a choice
+        of this code); the error is a delete-one-group jackknife over the groups of ions.  -inf if the level is not
+        reached anywhere on that side.  CAUTION (VALIDATION.md, Phase 6b): the reach is a largest value over all depths
+        and not a smooth quantity; its error is trustworthy only where the bins at the contour hold many ions
+        (hundreds).  At the edge of the statistics (tens of ions per bin) the jackknife gave anything from 0.5 to 19 nm
+        for the same kind of contour, and the value itself moved by 10-20 nm with the bin size."""
         v = self._reach(self.conc, level, edge, side)
         g = self.group_conc
         nb = len(g)
