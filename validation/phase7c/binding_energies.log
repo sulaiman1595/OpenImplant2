@@ -1,0 +1,28 @@
+B 15 keV into SiO2 100 A on Si, quick (Kinchin-Pease), 20000 ions
+   energies (Si, O): displacement [15, 28], lattice [3, 3] -> [2, 3], surface [4.7, 0] -> [4.7, 2]
+   ion end positions identical: True
+   range       607.97 +- 1.7   ->   607.97 +- 1.7   (+0.00 %)
+   straggling  257.88 +- 1.3   ->   257.88 +- 1.3   (+0.00 %)
+   vacancies   161.07 +- 0.19   ->   161.07 +- 0.19   (+0.00 %)
+   sputtered   0 +- 0   ->   0 +- 0   (+0.00 %)
+As 50 keV into SiO2 100 A on Si, quick (Kinchin-Pease), 20000 ions
+   energies (Si, O): displacement [15, 28], lattice [3, 3] -> [2, 3], surface [4.7, 0] -> [4.7, 2]
+   ion end positions identical: True
+   range       395.19 +- 1   ->   395.19 +- 1   (+0.00 %)
+   straggling  138.37 +- 0.82   ->   138.37 +- 0.82   (+0.00 %)
+   vacancies   822.58 +- 0.51   ->   822.58 +- 0.51   (+0.00 %)
+   sputtered   0 +- 0   ->   0 +- 0   (+0.00 %)
+B 15 keV into SiO2 100 A on Si, full cascades, 4000 ions
+   energies (Si, O): displacement [15, 28], lattice [3, 3] -> [2, 3], surface [4.7, 0] -> [4.7, 2]
+   ion end positions identical: True
+   range       607.94 +- 5   ->   607.94 +- 5   (+0.00 %)
+   straggling  262.19 +- 3.3   ->   262.19 +- 3.3   (+0.00 %)
+   vacancies   222.83 +- 0.61   ->   228.36 +- 0.61   (+2.48 %)
+   sputtered   0.51075 +- 0.036   ->   0.72225 +- 0.058   (+41.41 %)
+As 50 keV into SiO2 100 A on Si, full cascades, 4000 ions
+   energies (Si, O): displacement [15, 28], lattice [3, 3] -> [2, 3], surface [4.7, 0] -> [4.7, 2]
+   ion end positions identical: True
+   range       396.1 +- 2.3   ->   396.1 +- 2.3   (+0.00 %)
+   straggling  137.05 +- 2   ->   137.05 +- 2   (+0.00 %)
+   vacancies   1119.2 +- 0.72   ->   1147.4 +- 0.78   (+2.52 %)
+   sputtered   2.9487 +- 0.075   ->   4.2443 +- 0.093   (+43.93 %)

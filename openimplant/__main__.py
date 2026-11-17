@@ -3,6 +3,9 @@
   python -m openimplant run TRIM.IN [-n IONS] [-t THREADS] [-o DIR] [--sequential]
       amorphous targets, TRIM (SRIM-2013) physics
 
+  python -m openimplant amorphous ION KEV DOSE --substrate Si [--layer SiO2,100 ...] [--tilt 0 --twist 0 ...] [-o DIR]
+      amorphous layers with a dose (concentration in cm^-3): a wrapper around openimplant.tcad.run (Phase 2)
+
   python -m openimplant ui
       a page in the browser (this computer only) for the crystal command below
 
@@ -318,6 +321,22 @@ def build_parser():
     m.add_argument('--lateral-damage', dest='lateral_damage', default=None, choices=('uniform',), help='needed for a run with damage: its 1-D damage profile is taken to hold everywhere (over-states the damage at the edge; not validated)')
     m.add_argument('--level', type=float, default=None, help='cm^-3: also report how far this concentration reaches under the mask')
     m.add_argument('-o', '--out', default=None, help='folder for the map (default: the run folder)')
+    am = sub.add_parser('amorphous', help='implant into amorphous layers (SRIM-type physics, no channeling) with a dose: concentration in cm^-3')
+    am.add_argument('ion', help='element symbol, or a molecule such as BF2 (each atom is followed with its share of the energy)')
+    am.add_argument('kev', type=float, help='energy in keV')
+    am.add_argument('dose', type=float, help='dose in cm^-2, e.g. 1e13')
+    am.add_argument('--substrate', required=True, help='material of the bottom layer: an element (Si), a formula or a compound name of the SRIM dictionary (Si3N4, quartz)')
+    am.add_argument('--layer', action='append', default=None, metavar='MATERIAL,A', help='a layer on top of the substrate, thickness in A; repeat from the surface down (--layer SiO2,100)')
+    am.add_argument('--width', type=float, default=None, help='thickness of the substrate in A (default: chosen by the program from a pilot run so that all ions stop inside)')
+    am.add_argument('--tilt', type=float, default=0.0)
+    am.add_argument('--twist', type=float, default=0.0)
+    am.add_argument('--divergence', type=float, default=0.0, help='beam divergence, degrees (standard deviation)')
+    am.add_argument('--calc', type=int, default=1, choices=(1, 2, 3), help='1 = quick damage estimate (Kinchin-Pease), 2 = full cascades, 3 = monolayer steps (sputtering)')
+    am.add_argument('-n', '--ions', type=int, default=20000, help='ions per atomic species')
+    am.add_argument('--seed', type=int, nargs=2, default=[0, 0], metavar=('A', 'B'))
+    am.add_argument('--bins', type=int, default=200, help='number of depth bins of profile.csv')
+    am.add_argument('-t', '--threads', type=int, default=None)
+    am.add_argument('-o', '--out', default='openimplant_out')
     u = sub.add_parser('ui', help='open the page in the browser (this computer only): fill in a crystal implant, run it, see the profile')
     u.add_argument('--port', type=int, default=8765)
     u.add_argument('--no-browser', dest='no_browser', action='store_true', help='do not open the browser; the address is printed')
@@ -329,6 +348,9 @@ def main(argv=None):
     a = build_parser().parse_args(argv)
     if a.cmd == 'crystal':
         return _crystal(a)
+    if a.cmd == 'amorphous':
+        from .cli_amorphous import amorphous
+        return amorphous(a)
     if a.cmd == 'mask-edge':
         return _mask_edge(a)
     if a.cmd == 'ui':

@@ -1,0 +1,19 @@
+run profiles.csv: identical
+run ions.csv: identical
+crystal profile.csv: identical
+crystal damage.csv: identical
+files of run: ions.csv profiles.csv summary.json  | files of crystal: damage.csv damage.npz profile.csv summary.json 
+run summary.json but for seconds: identical
+crystal summary.json but for seconds: identical
+crystal damage.npz arrays: identical
+run printed text but for time and folder: identical
+crystal printed text but for time and folder: identical
+crystal --help: identical
+run --help: identical
+top-level help, changed lines:
+   -usage: openimplant [-h] {run,crystal,mask-edge,ui} ...
+   +usage: openimplant [-h] {run,crystal,mask-edge,amorphous,ui} ...
+   -  {run,crystal,mask-edge,ui}
+   +  {run,crystal,mask-edge,amorphous,ui}
+   +    amorphous           implant into amorphous layers (SRIM-type physics, no
+   +                        channeling) with a dose: concentration in cm^-3
