@@ -207,6 +207,10 @@ rho_dechannel unchanged (reason: Phase 5bl, a preset would be a fit to one data 
 (a) ALSO DECIDED 2026-11-17 ("Skip it"): the stopping set of Hobler et al. 1995 is NOT added as a table. Both questions closed.
 ALSO 2026-11-17 ("Let's leave as it is now"): decision 3 (amorphisation criterion stays 0.2 N_Si) and BF2 model B (not built)
 are LEFT AS THEY ARE for now. Not urgent; do not re-ask unless new data or a new need comes up. NOTHING is waiting on him.
+NEW INSTRUCTION 2026-11-17: "Let's move to phase 6 and 7." Phase 6 of the original plan = (6a) rare-event enhancement /
+trajectory splitting, (6b) 2-D / 3-D structures; Phase 7 = user interface. 6a IN WORK on branch phase6a-splitting (source:
+Yang, Lim, Morris, Tasch, NIM B 102, 242 (1995), read in full 2026-11-17; validation/phase6a/METRIC.md). 6b and 7 need his
+scope answers first (which structure / which engine; what kind of interface): asked, build nothing of them before he answers.
 EARLIER: the user said "stop here" (2026-11-16, after Phase 5bj); that stop was lifted for Phase 5bk only. In a new session: do not start
 work on your own; ask him what he wants. Nothing is waiting on him (see above); earlier text: decision 3
 (amorphisation criterion), BF2 model B.
