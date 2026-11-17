@@ -278,7 +278,10 @@ terms; build locally only. STILL HIS: who it is for; a licence; any publishing.
 ASKED HIM 2026-11-17 before starting 8b (it needs a download, which is his to allow): (1, recommended) a PORTABLE FOLDER = python.org's
 official 'Windows embeddable package' python-3.13.17-embed-amd64.zip + the pinned packages + the program + a start .bat: real Python,
 so 'same numbers' can be proven as in 8a and numba's compile cache works; or (2) PyInstaller (pip install pyinstaller): one .exe folder,
-but numba's cache needs the .py files on disk and may not work frozen (not tried). WAIT for his answer; do not download before it.
+but numba's cache needs the .py files on disk and may not work frozen (not tried).
+HIS ANSWER 2026-11-17: "Yes, portable folder". IN PROGRESS: Phase 8b (branch phase8b-portable; validation/phase8b/METRIC.md committed
+first). The embeddable zip was downloaded once (sha256 = python.org's; in METRIC.md) into the session's scratch folder: if it is
+lost, that same file may be fetched again (his yes covers this one file), nothing else. A trial worked (self-check: same numbers).
 Candidate left after packaging that needs no decision: Schmidt's adaptive splitting rule (larger, own gate). Not looked at for the new page parts: dark colours, phone width.
 PHASES 6 AND 7 OF THE ORIGINAL PLAN ARE DONE in the scope he chose. Nothing is waiting on him. In a new session: his last
 word (above) was to keep working, so take the next candidate of the list above that needs no decision of his, one
