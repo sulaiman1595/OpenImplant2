@@ -15,6 +15,7 @@ from PIL import Image
 here = os.path.dirname(os.path.abspath(__file__))
 src = io.open(os.path.join(here, 'openimplant2.tex'), encoding='utf-8').read()
 body = src[src.index('\\begin{document}') + len('\\begin{document}'):src.index('\\end{document}')]
+body = body.replace('\\FloatBarrier', '')            # layout only
 title = re.search(r'\\title\{(.*)\}\n\\author', src, re.S).group(1)
 author = re.search(r'\\author\{(.*)\}\n\\date', src, re.S).group(1)
 date = re.search(r'\\date\{(.*)\}', src).group(1)
