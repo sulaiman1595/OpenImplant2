@@ -6,9 +6,16 @@ simulator, an input the user must give, or a choice of this code, it is said. Nu
 measurements are in SCORECARD.md (one page) and VALIDATION.md (everything); sources in SOURCES.md.
 Notation: energies in eV unless stated, lengths in Angstrom (A; 10 A = 1 nm), a = silicon lattice constant.
 
+What this report is: a description of the code AS BUILT. How well it agrees with measurements is in SCORECARD.md.
+What it rests on: read for it in full: SOURCES.md, PROVENANCE.md, the headers and parameter tables of crystal.py,
+the header of kernels/crystal_kernel.py and its partner search, collision step, entry of the ion and energy-loss
+branches; the scattering, energy-loss and free-flight routines of kernels/trim_kernel.py. Taken from the module
+headers and the two tables, not from reading the routines line by line: kernels/kadm.py, tcad.py, mask2d.py and the
+full-cascade routine of the amorphous kernel. Where a statement comes from a header only, the section says so.
+
 ## Contents
 1. What the software does
-2. How it is built
+2. How it is built, and what happens when a run is started
 3. Pieces both engines share (beam, random numbers, errors)
 4. The amorphous engine (SRIM-2013 / TRIM physics)
 5. From ions to concentrations (dose, moments, Pearson curves, molecules)
@@ -39,7 +46,7 @@ Carlo method), and from many ions builds the depth profile of the implanted atom
 
 Both are written in Python and compiled with numba; they run on all processor cores.
 
-## 2. How it is built
+## 2. How it is built, and what happens when a run is started
 ```
 openimplant/
   engine.py, kernels/trim_kernel.py     amorphous engine (a port of lunasrim's TRIM engine)
@@ -54,6 +61,18 @@ openimplant/
 The reference is lunasrim 1.0.0 (J. Skowronski), a Python port of TRIM.exe that this project showed to be
 byte-identical to TRIM.exe on 8 cases (27,262 of 27,262 output lines). It is kept untouched in `third_party/`.
 The amorphous engine is a line-by-line port of it; the stopping tables are built by lunasrim itself.
+
+What happens when a run is started:
+1. The page in the browser (`python -m openimplant ui`, or `start_openimplant.bat`) is served by a small program on
+   the same computer, at the address 127.0.0.1 only. Nothing is sent anywhere and nothing is loaded from the
+   internet. The page checks the values typed in and builds a command line from them.
+2. That command (`python -m openimplant crystal ...`, `amorphous ...`, `run TRIM.IN`, `mask-edge ...`) is started as
+   a separate process; it is exactly what a user would type in a terminal, and the page shows it.
+3. The command sets up the target (lattice or layers, stopping tables, parameters), compiles the kernel on its first
+   use, and runs the ions on all processor threads; for a crystal run with a dose it does so dose step by dose step.
+4. It writes a folder: `summary.json` (inputs, main numbers with errors, notes and warnings), `profile.csv`
+   (concentration in atoms per cm^3 with its error against depth) and `damage.csv` or `vacancies.csv`. The page
+   draws these files; several runs can be laid over each other.
 
 ## 3. Pieces both engines share
 
@@ -117,6 +136,8 @@ Energy given to the struck atom: `T = gamma E sin^2(theta/2)`, `gamma = 4 M1 M2 
 The laboratory angles of ion and recoil follow from theta and the mass ratio.
 
 ### 4.4 Electronic stopping and straggling
+(The formulas of the SRIM stopping itself are not repeated here: lunasrim's `docs/physics.md`, sect. 2, eqs. 3-10,
+has them; this engine only reads the tables lunasrim builds from them.)
 - Stopping: the SRIM-2013 stopping of the ion in each layer (proton, helium and lithium fits, heavy-ion scaling,
   Bethe formula with shell, Barkas and Bloch terms at high energy, phase factor, Bragg rule with compound
   correction), tabulated by lunasrim on 1000 logarithmically spaced energies from 1 eV to E0 + 1 eV and
@@ -129,7 +150,7 @@ The laboratory angles of ion and recoil follow from theta and the mass ratio.
 | Mode | What is done |
 |---|---|
 | 1, quick (Kinchin-Pease) | only the ion is followed. Each energy transfer T is turned into a damage energy by TRIM's partition function and into vacancies by the modified Kinchin-Pease rule (0 below Ed, 1 up to 2.5 Ed, then 0.8 E_nu / (2 Ed)) |
-| 2, full cascades | every atom that receives more than its displacement energy Ed leaves its site with T minus the lattice binding energy and is followed like an ion, down to 1 eV; TRIM's replacement rule (a recoil that stops where it has just displaced an atom can take that site) and its near-surface rules are kept |
+| 2, full cascades (from the module header and PROVENANCE.md) | every atom that receives more than its displacement energy Ed leaves its site with T minus the lattice binding energy and is followed like an ion, down to 1 eV; TRIM's replacement rule (a recoil that stops where it has just displaced an atom can take that site) and its near-surface rules are kept |
 | 3, monolayer steps | as 2 with a path of L0 per step, for sputtering |
 Sputtering: an atom reaching the surface leaves if `E cos^2 >= Es` (planar surface barrier), else it is
 reflected. Default energies when a TRIM.IN gives none: as in TRIM.
@@ -157,6 +178,7 @@ are identical; in one test case full-cascade vacancies differ by 2.4 % and sputt
 sputtering yields from that command.
 
 ## 5. From ions to concentrations (tcad.py)
+(From the module's function headers and PROVENANCE.md.)
 - A simulated ion stands for `dose / n_ions` real ions per cm^2. Concentration in a depth bin of width w:
   `C = dose x (fraction of ions stopped in the bin) / w`. The dose is per cm^2 of wafer surface (no cosine).
 - Moments of the stopped ions: projected range Rp (mean), straggling sigma (standard deviation), skewness gamma,
@@ -187,14 +209,21 @@ Theta_D = 490 K (the value of MCIMPL, Wittmann Table 3.1), giving 0.083 A at 300
 printed by Posselt et al. 2003 with the constant 12.06. The displacements of different atoms are independent
 (no correlation between neighbours).
 
+### 6.2a Where an ion enters
+An ion starts half a lattice constant above the surface, at a sideways position drawn uniformly at random within
+one lattice cell (a x a); the lattice is periodic, so this covers every entry point. (For other wafer orientations a
+wide window is used instead; in the kinetic model the whole implant window.) This is what makes some ions enter a
+channel and others hit an atom row.
+
 ### 6.3 Finding the collision partners
 At each step all lattice sites ahead of the ion are searched (Hoessinger sect. 4.4.1.2): a site counts if its
 distance along the flight direction l is between 0 and 0.95 a and its impact parameter is below
 `p_max = 2.35 A` (the value of Hobler et al. 1991 for boron in silicon; used here for every ion). The nearest
 such site defines the collision; all sites whose l lies within 0.10 a of it are treated in the same step
 (simultaneous collisions). The free flight is the largest l of the accepted partners. The partners of the
-previous step are excluded after a small-angle step, so that each atom is met once (checked: 1.004 +- 0.003
-collisions per atom passed). The further thresholds of the source (minimum path 0.05 a, minimum distance 0.15 a,
+previous step are always excluded in the default rule set, so that each atom is met once (a rule of this code;
+checked: 1.004 +- 0.003 collisions per atom passed, and the depth in a random direction within 1 % of the amorphous
+engine). p_max is a convergence parameter: results shift by a few per cent between 2.35 A and one lattice constant. The further thresholds of the source (minimum path 0.05 a, minimum distance 0.15 a,
 a 30 degree rule) are available but NOT the default: as read from the source they made the code miss most close
 collisions.
 
@@ -218,9 +247,9 @@ The choice matters most for channelled ions, which travel between the atom rows 
 
 | `stopping=` | Model | Status |
 |---|---|---|
-| `'srim'` (default) | the SRIM table of 4.4 along the whole path, with straggling | right off axis and in amorphous material; channelled tails come out too shallow (boron about 20 %) |
-| `'hobler'` | local / non-local split (below) | opt-in; with published parameter sets, see the presets |
-| `'hobler_srim'` | the same split applied to the SRIM stopping | a construction of this code (Phase 5k), opt-in |
+| `'srim'` (default) | the SRIM table of 4.4 along the whole path, with its straggling | right off axis and in amorphous material; channelled tails come out too shallow (boron about 20 %) |
+| `'hobler'` | local / non-local split (below); NO straggling term for the ion | opt-in; with published parameter sets, see the presets |
+| `'hobler_srim'` | the same split applied to the SRIM stopping, with straggling on the non-local share | a construction of this code (Phase 5k), opt-in |
 | `'density'` | stopping from the local electron density (Klein 1990, Cai 1999) | opt-in; no variant fitted the SIMS data; not recommended |
 
 ### 7.1 The local / non-local model (Hobler)
@@ -240,9 +269,11 @@ a = f a_U / 0.3,   a_U = 0.8854 x 0.529 A / (Z1^0.23 + Z2^0.23)
 ```
 (The term with p_max makes up for the local losses of the atoms beyond p_max, so that in a random direction the
 total is S_e.) A well-channelled ion keeps large impact parameters and so loses only little more than the
-non-local part.
+non-local part. In this mode the ion's electronic loss is deterministic (no straggling). Silicon recoils, when they
+are followed, always use the SRIM table with straggling, whatever the mode.
 
-Parameter sets held (all are CALIBRATIONS of the simulator IMSIL, valid for the ion they were fitted for):
+Parameter sets held (all are CALIBRATIONS, valid for the ion they were fitted for; the first three are IMSIL's,
+the two of 1991 are the earlier fit of Hobler and Poetzl to boron channeling experiments):
 | Set | k / k_L | f | x_nl | q | Source |
 |---|---|---|---|---|---|
 | boron, `hobler_table='imsil'` | 1.5 | 0.8 | 0.15 at 1 eV | 0.11 | Hobler and Murthy 2000 |
@@ -259,7 +290,8 @@ states both readings explicitly.
 ### 7.2 Local electron-density stopping (`'density'`)
 `S_e = (Z1*)^2 S_p(v, r_s)`, the proton stopping in an electron gas of the local density along the path, times an
 effective charge (Klein, Park, Tasch, IEDM 1990, eqs. 1-6; Cai et al. 1999, eqs. 3-16). The electron density of
-crystalline silicon was computed in this project: Hartree-Fock-Slater atoms superposed on the lattice, spherical
+crystalline silicon was computed in this project (the formulas as coded: `ed_stopping`, `ed_shape`, `ed_loss` in
+kernels/crystal_kernel.py; in the papers: Klein eqs. 1-6, Cai eqs. 3, 5-12, 14-16): Hartree-Fock-Slater atoms superposed on the lattice, spherical
 inside touching spheres of radius 1.1758 A, a uniform background of 0.1193 electrons per A^3 between them
 (reproduces Cai's 0.119). The two papers differ in three places (correction function, charge state from a mean
 or the local density, charge squared or linear); each must be chosen by the caller. As printed, the charge-state
@@ -281,7 +313,7 @@ This is the default way a dose acts in the crystal engine. It is the model of th
 For an energy transfer T to a silicon atom (Hoessinger eqs. 3.143-3.147; Wittmann):
 ```
 E_nu = T / (1 + k_d g(eps)),   g = 3.4008 eps^(1/6) + 0.40244 eps^(3/4) + eps
-k_d = 0.1337 Z^(2/3) / M^(1/2),   eps = 0.0115 Z^(-7/3) T          (Z, M of silicon; T in eV)
+k_d = 0.1337 Z^(2/3) / M^(1/2),   eps = 0.0115 Z^(-7/3) T          (Z, M of the silicon atom; T in eV)
 pairs = 0                      for E_nu < E_d
       = 1                      for E_d <= E_nu < 2.5 E_d
       = 0.8 E_nu / (2 E_d)     above,                 E_d = 15 eV
@@ -342,7 +374,8 @@ silicon, same collisions); where it stops is an interstitial (Hoessinger eqs. 3.
 this code: no binding energy is subtracted, recoils stop at 15 eV, and TRIM's replacement rule is used.
 
 ### 9.2 Kinetic accumulative damage model, KADM (crystal.implant_kadm, kernels/kadm.py)
-Source: Tian et al., IEEE Trans. Electron Devices 45, 1226 (1998), read in full. Here the defects are real
+Source: Tian et al., IEEE Trans. Electron Devices 45, 1226 (1998), read in full. (This section follows the module
+header, the driver function and PROVENANCE.md; the routines of kadm.py were not re-read line by line for it.) Here the defects are real
 objects in three dimensions, and time exists.
 - Geometry: implant windows of 10 a x 10 a, periodic sideways; a window receives `n = dose x area` ions, one
   after another.
@@ -356,12 +389,15 @@ objects in three dimensions, and time exists.
   like defects join into clusters, which do not move. The surface removes mobile defects.
 - Amorphisation: a cell whose point-defect concentration reaches 10 % of the atom density becomes amorphous;
   the rules above no longer apply inside it.
-- "Amorphous pocket" probability P_a: As 0.52, BF2 0.52, P 0.4, Si 0.4, B 0 (CALIBRATION).
+- "Amorphous pocket" probability P_a: As 0.52, P 0.4, Si 0.4, B 0 in the code (CALIBRATION; the paper's table also
+  gives BF2 0.52, which the code does not hold: other ions need the two numbers as inputs).
 - De-channeling: interstitials and clusters are extra collision partners, a cluster of n acting as a sphere of
   radius `n^(1/3) r_c`, r_c = 0.24 a (boron 0.20 a; CALIBRATION); atoms in an amorphous cell are random.
 Choices of this code where the paper is silent: hops go in a random direction (same d, so the same D);
 P_a immobilises a mobile defect where it meets one of the opposite kind; amorphisation cells are cubes of edge
-2 a; a mobile defect entering an amorphous cell stays there; dopant-defect complexes are not included.
+2 a; a mobile defect entering an amorphous cell stays there; dopant-defect complexes are not included; vacancies
+are not removed from the lattice seen by later ions; an interstitial that is struck is not set in motion; the
+paper's "shadow ions" are not done.
 Status: gates pass, but for boron the profiles are 7-13 % too shallow near the axis and the model amorphises
 where the statistical one does not. One step of the published procedure (the "quench") is in sources that are
 not held. It is not the recommended model.
@@ -435,7 +471,7 @@ written down before it was run.
 |---|---|---|
 | Amorphous targets against SRIM-2013 | default | statistically the same |
 | As 180 keV into amorphous Si (SIMS) | default | range +4.9 %, straggling -4 % |
-| Boron 15-150 keV, low dose, on and off the <100> axis | `boron_imsil` | within about 10 % (without the preset the on-axis tails are 11-22 % too shallow) |
+| Boron 15-150 keV, low dose, on and off the <100> axis | `boron_imsil` | within about 10 %, but 6-14 % too shallow at 15-17 keV (without the preset the on-axis tails are 11-22 % too shallow) |
 | Boron 80 keV through 10-40 nm thermal oxide | `boron_imsil` | all eight curves within 6 % |
 | Boron 5e14-8e15, 15-80 keV | `boron_imsil` + dose model | 2-5 % RMS on the Tian curves |
 | Boron along <111>, 17-150 keV | `boron_imsil`, (111) wafer | edges within -5.6 to +3.2 % |
@@ -457,12 +493,14 @@ Method
 2. One interatomic potential for all pairs (ZBL universal), with the MAGIC approximation of the scattering
    integral.
 3. Collisions are treated asymptotically in the crystal (positions unchanged).
-4. Electronic stopping is a continuous loss with a simple straggling term; no charge-state history of the ion.
+4. Electronic stopping is a continuous loss; no charge-state history of the ion. The SRIM table comes with a simple
+   straggling term; the channel stopping of the presets `boron_imsil` and `phosphorus_imsil` has none.
 Amorphous engine
 5. Atoms at random with the layer's density; no structure, so no channeling and no dose effect.
 6. Everything else is what TRIM does, including its known oddities.
 Crystal engine
-7. Perfect diamond lattice of silicon only; lattice constant fixed; no strain, no other crystal.
+7. Perfect diamond lattice of silicon only; lattice constant fixed; no strain, no other crystal. Ions enter at a
+   random point of the surface cell, half a lattice constant above it.
 8. Thermal vibrations independent from atom to atom, Gaussian, Debye amplitude with 490 K.
 9. Maximum impact parameter 2.35 A for every ion (a boron value); stop energy 15 eV.
 10. Default electronic stopping has no reduction in channels; the channel stopping is opt-in and its
