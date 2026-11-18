@@ -99,8 +99,10 @@ tools/make_portable.py, tools/portable/ (start_openimplant.bat and PORTABLE.txt 
 ```
 
 ## Environment used
-Python 3.13.18, numba 0.68.1, numpy 2.5.3, scipy 1.18.1, lunasrim 1.0.0 (PyPI sdist,
-sha256 9b2ac99b60380f3bad384208bdedacdfb991268e103f348e1976e344cb59afed).
+numba 0.68.1, numpy 2.5.3, scipy 1.18.1, lunasrim 1.0.0 (the PyPI sdist has sha256
+9b2ac99b60380f3bad384208bdedacdfb991268e103f348e1976e344cb59afed). Python: 3.13.18 on the cloud machine, 3.13.17 on the PC.
+On the PC lunasrim is installed from the frozen copy in third_party; PyPI's differs from it in three files of lunasrim's
+own web page only (all code and data files identical; STATUS.md 2026-11-14, VALIDATION.md Phase 8a).
 Phases 0-4 were developed on a 2-core Linux cloud machine (Intel); Phase 5 runs on the user's PC
 (Windows 11, Ryzen 7 7700, 32 GB; `.venv`, Python 3.13). BENCHMARKS.md has both machines.
 
@@ -226,5 +228,8 @@ After any change to a kernel: rerun pytest and the gates of all earlier phases; 
 new option off they must give the same numbers / hashes as before.
 
 ## How a phase was run in this project
-The user asks for a detailed prompt, sends it back, then says "go". Each phase ends with
-a gate, updated documents, a zip, and a STOP for review.
+Phases 0-4 (2026-11): the user asked for a detailed prompt, sent it back, then said "go"; each phase ended with a gate,
+updated documents, a zip, and a STOP for review.
+Since 2026-11-15 (the user's standing instruction; CONTINUE.md, section 3): phase after phase without waiting for "go";
+each phase: METRIC.md committed first, build, gate, a review, documents, fast-forward master, push. No zip per phase.
+Stop when the user says stop, and then ask before starting anything.

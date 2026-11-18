@@ -5,7 +5,7 @@
 > a statement that turned out wrong is corrected in a later block ("AFTER REVIEW", "CORRECTION") and stays visible.
 > So for any phase read to the END of its section. For the result in one page read SCORECARD.md; for where the
 > work stands read CONTINUE.md. Every phase from 5a on has its criteria in validation/phaseXX/METRIC.md.
-> Sections, in the order they stand in the file (93; a phase can have several):
+> Sections, in the order they stand in the file (94; a phase can have several):
 > - A. Ion-by-ion equivalence (sequential mode)
 > - B. Statistical equivalence (parallel mode, one random stream per ion)
 > - C. Determinism
@@ -99,6 +99,7 @@
 > - Phase 8a - packaging, part 1: install script, pip package, small zip (2026-11-17, branch phase8a-packaging)
 > - Phase 8b - packaging, part 2: the portable folder (2026-11-17, branch phase8b-portable)
 > - Phase 9a - adaptive trajectory splitting: Schmidt's criterion on depth slabs (2026-11-17, branch phase9a-adaptive-s...
+> - Correction to Phase 8a (2026-11-17): the lunasrim / PyPI difference was not new
 
 
 Reference = lunasrim 1.0.0, untouched (third_party/), itself byte-identical to TRIM.exe
@@ -4329,7 +4330,8 @@ d. One more case tried (not a gate): damage=False, boron 15 keV on axis through 
    NOT tried: adaptive splitting together with prior_damage, BF2, or another wafer orientation.
 e. The zips in dist/ were built before this phase and do not hold this option (it is Python only); they were not rebuilt.
 
-CORRECTION (2026-11-17, found while the documents were put in order): Phase 8a called it a FINDING that lunasrim from PyPI
+## Correction to Phase 8a (2026-11-17): the lunasrim / PyPI difference was not new
+Found while the documents were put in order: Phase 8a called it a FINDING that lunasrim from PyPI
 differs from third_party/LunaSRIM-main in three files of lunasrim's own web page. It was KNOWN: STATUS.md, in its section on
 the first run on the user's PC (2026-11-14), already says "lunasrim installed from the frozen copy (the PyPI wheel differs in
 3 web files)". Phase 8a found it again without having read that line, and its METRIC.md guessed the origin of the installed

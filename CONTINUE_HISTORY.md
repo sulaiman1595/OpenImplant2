@@ -1,4 +1,7 @@
-# CONTINUE - where the work stands (read this first in a new session)
+# CONTINUE_HISTORY - the running notes up to 2026-11-17 (formerly CONTINUE.md)
+
+NOTE (2026-11-17): this file is HISTORY and is no longer updated. Read CONTINUE.md first; come here for the details of a phase
+or for the user's own words. Everything below this note is unchanged.
 
 Purpose: lets a NEW session pick up the work without replaying the old conversation. Keep it short
 and current: update it at the end of every phase and before any stop. Details live in STATUS.md,
