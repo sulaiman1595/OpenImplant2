@@ -13,7 +13,7 @@ after every commit of a phase, not only at the end.
   built in `dist/` (not in git).
 - What is still open is the user's to decide (section 7) or needs a paper that is not held (section 9).
 - After the stop the user asked for three documents, all done (2026-11-17): this summary, PHYSICS_REPORT.md, and a draft
-  manuscript in `paper/` (LaTeX NOT compiled: no TeX program on the PC; reading copy checked in a browser; NOT submitted;
+  manuscript in `paper/` (compiled to openimplant2.pdf, 14 pages, with Tectonic, a download the user allowed; NOT submitted;
   its red TODO items are the user's: authors, journal, related work, licence, declarations). No code changed since Phase 9a.
 - To resume: open a new session in the repository folder and say "read CONTINUE.md". Do not resume an old conversation.
 

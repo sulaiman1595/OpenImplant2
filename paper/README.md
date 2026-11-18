@@ -4,7 +4,8 @@ Written 2026-11-17 at the user's request ("a research level paper for publicatio
 
 | File | What it is |
 |---|---|
-| `openimplant2.tex` | the manuscript, plain LaTeX `article` (amsmath, graphicx, booktabs, xcolor, url). NOT compiled here: no TeX engine is on the PC. Compile with pdflatex (twice) or upload the folder to Overleaf |
+| `openimplant2.tex` | the manuscript, plain LaTeX `article` (amsmath, graphicx, booktabs, xcolor, url, placeins) |
+| `openimplant2.pdf` | the compiled manuscript, 14 pages. Made with Tectonic 0.17.0 (a TeX program in one file, github.com/tectonic-typesetting/tectonic, release file tectonic-0.17.0-x86_64-pc-windows-msvc.zip, 20 MB, sha256 checked against the release page; the user allowed the download on 2026-11-17; it was kept in the session's scratch folder, not installed). No error, no undefined reference, no overfull line; pdflatex or Overleaf should work too |
 | `openimplant2.html` | reading copy made from the same source, equations rendered by KaTeX (needs the internet for KaTeX), figures embedded |
 | `figures/` | the seven figures as PNG (300 dpi) and PDF, and `figures/data/*.csv` with every plotted value |
 | `make_figures.py`, `figlib.py` | make the figures from stored runs and digitised data (no new simulation; Pillow only) |

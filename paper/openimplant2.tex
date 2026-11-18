@@ -1,5 +1,5 @@
 % OpenImplant 2 - manuscript (draft).  Plain article class; no journal style is assumed.
-% NOT COMPILED on the machine it was written on (no TeX engine there).  Compile with pdflatex (twice) or on Overleaf.
+% Compiled with Tectonic 0.17.0 on 2026-11-17 (openimplant2.pdf); pdflatex or Overleaf should work as well.
 % Red text marked TODO is for the authors to fill in; nothing in the results depends on it.
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
@@ -10,6 +10,7 @@
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{url}
+\usepackage[section]{placeins}
 \graphicspath{{figures/}}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
@@ -33,7 +34,7 @@ This paper documents a code that was built under three rules. (i) Nothing is mad
 \section{Methods}\label{sec:methods}
 Figure~\ref{fig:structure} shows the parts of the program. Lengths are in \AA{} and energies in eV unless stated; $a = 5.4307$~\AA{} is the lattice constant of silicon \cite{hoessinger2000}.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{fig1_structure}
 \caption{Structure of the program. An implant into crystalline silicon with a surface oxide uses both engines: the amorphous engine carries the ions through the oxide and hands those that leave its back to the crystal engine. With a dose, the crystal engine and the damage model alternate, dose step by dose step.}
@@ -87,7 +88,7 @@ x_{nl} &= \min\!\left(y_{nl}\,E^{\,q},\ 1\right), \label{eq:xnl}\\
 \end{align}
 The bracket in Eq.~(\ref{eq:nonlocal}) adds the mean local loss to atoms beyond $p_{\max}$, so that in a random direction the total equals $S_e$. In this mode the electronic loss of the ion has no straggling term. Table~\ref{tab:stopping} lists the parameter sets used (the arsenic set is taken from a secondary source, the table of \cite{bohmayr1996}; the primary paper was not available to us). They are calibrations of the simulator IMSIL to channeling profiles; we use them unchanged and only for the ion they were fitted for. At energies where the Bethe--Bloch branch of \cite{hoblermurthy2000} would matter the code refuses to run.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Parameter sets of the local/non-local stopping model used in this work (energies in eV). All are calibrations published for the simulator IMSIL.}
 \label{tab:stopping}
@@ -135,7 +136,7 @@ Deep channeling tails can be populated by trajectory splitting \cite{yang1995,sc
 \subsection{Amorphous engine against SRIM-2013}
 The reference port lunasrim reproduces the output files of TRIM.exe line for line on 8 cases (27\,262 of 27\,262 lines). With the random numbers used in the same order, our engine gives the same ions one after another as the reference for all 46 inputs tested. In parallel mode the two were compared on 47 cases (single and layered targets, the three damage modes) by 1430 statistical tests of ranges, damage and sputtering numbers and depth distributions: none differed by more than four standard errors and four by more than three. Figure~\ref{fig:amorphous}(a) shows the distribution of the 758 normalised differences $z$ of scalar quantities; its mean is $-0.09$ and its standard deviation 1.11. On a desktop processor with 8 cores (16 threads) the engine runs 58 to 77 times faster than the reference on one thread and 520 to 804 times faster on 16 threads (Fig.~\ref{fig:amorphous}(b)).
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{fig2_amorphous}
 \caption{Amorphous engine against the reference port of TRIM. (a) Distribution of $z$ = (this code $-$ reference)/(combined standard error) for 758 scalar comparisons on 47 cases, with the standard normal density. (b) Ions per second for five cases: reference on one core, this code on 1, 8 and 16 threads of the same 8-core processor.}
@@ -154,7 +155,7 @@ We distinguish data on which a setting was chosen from independent data. The bor
 \subsection{Boron at low dose, on and off axis}\label{sec:lowdose}
 Figure~\ref{fig:lowdose} compares boron profiles at $10^{13}$~cm$^{-2}$ with the SIMS data shown in \cite{cai1999}. Off axis (tilt $7^\circ$, rotation $30^\circ$) the default stopping fits. On the $\langle100\rangle$ axis it gives tails that are 11 to 22\,\% too shallow; with the local/non-local stopping every level of all six curves is within 10\,\%. A screen oxide of 16~\AA{} is stated for these simulations in \cite{cai1999}. On an independent set of on-axis boron profiles \cite{hobler1990} the same setting is within 8\,\% at 45 to 150~keV and 12 to 14\,\% too shallow at 17~keV, with an assumed oxide of 20~\AA.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{fig3_boron_low_dose}
 \caption{Boron, $10^{13}$~cm$^{-2}$, into $(100)$ silicon through 16~\AA{} of oxide, without damage accumulation; top row on the $\langle100\rangle$ axis, bottom row at tilt $7^\circ$, rotation $30^\circ$. Black: SIMS as shown in \cite{cai1999}. Blue dashed: default (SRIM) stopping. Red: local/non-local stopping with the boron set of Table~\ref{tab:stopping}. 51\,200 ions per curve, 50~\AA{} bins; each simulated curve is shifted to the measured maximum. The stopping set was chosen on these data.}
@@ -164,7 +165,7 @@ Figure~\ref{fig:lowdose} compares boron profiles at $10^{13}$~cm$^{-2}$ with the
 \subsection{Boron through thermal oxide}\label{sec:oxide}
 Park \textit{et al.} \cite{park1991} implanted boron at 80~keV and $10^{14}$~cm$^{-2}$ through thermal oxides of 0, 10, 20 and 40~nm; the oxide thickness is stated, which makes this the cleanest test of the surface treatment. Figure~\ref{fig:oxide} shows the depth at $10^{17}$~cm$^{-3}$. On axis the oxide scatters ions out of the channel and the profile becomes shallower; off axis it becomes deeper. With the channel stopping all eight curves are within 6\,\% at both levels compared ($3\times10^{17}$ and $10^{17}$~cm$^{-3}$); with the default stopping one of eight is.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.95\textwidth]{fig4_screen_oxide}
 \caption{Boron 80~keV, $10^{14}$~cm$^{-2}$, through thermal oxide: depth (from the top surface) at which the concentration falls to $10^{17}$~cm$^{-3}$, absolute scale. Circles: SIMS \cite{park1991} with the half-width of the drawn line as error bar. Triangles: channel stopping. Squares: default stopping. 102\,400 ions per point, statistical dose model, no beam divergence; the statistical errors of the simulation (20 subsets of ions) are at most 4~nm, about the size of the symbols.}
@@ -174,7 +175,7 @@ Park \textit{et al.} \cite{park1991} implanted boron at 80~keV and $10^{14}$~cm$
 \subsection{Other channels and wafer orientations}\label{sec:wafers}
 Hobler \textit{et al.} \cite{hobler1995} measured boron at 20~keV along $[110]$ on $(110)$ wafers, along $[100]$ on $(100)$ wafers, in a $(111)$ plane and along $[211]$, from $10^{13}$ to $10^{16}$~cm$^{-2}$. Figure~\ref{fig:wafers} shows the comparison with the wafer orientation set in the code and the oxide thicknesses fitted by those authors. At $10^{13}$ and $10^{14}$~cm$^{-2}$ every level is within 8.5\,\% in all four directions. At $10^{15}$~cm$^{-2}$ the model fails: the channelled part of the profile is 2.4 to 3 times too small, that is, the de-channeling of Eq.~(\ref{eq:dechannel}) with the MCIMPL parameters is too strong for boron on axis at high dose. A weaker de-channeling fits these curves but then misses a 15~keV on-axis dose series \cite{klein1991}; no single strength fits both, and we did not adopt one.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{fig5_boron_wafers}
 \caption{Boron 20~keV in four directions on $(110)$ and $(100)$ wafers. Black: SIMS \cite{hobler1995}. Colours: simulation with the channel stopping and the statistical dose model at $10^{13}$ (red), $10^{14}$ (green) and $10^{15}$~cm$^{-2}$ (blue); 102\,400 ions per curve, 50~\AA{} bins, each simulated curve shifted to the measured maximum. The two lower doses are reproduced; at $10^{15}$~cm$^{-2}$ the simulated channelled part is too small.}
@@ -184,7 +185,7 @@ Hobler \textit{et al.} \cite{hobler1995} measured boron at 20~keV along $[110]$ 
 \subsection{Dose dependence off axis}
 Off axis the same model does better at high dose. Figure~\ref{fig:dose} shows boron at 15~keV, tilt $7^\circ$, rotation $30^\circ$, from $5\times10^{14}$ to $8\times10^{15}$~cm$^{-2}$ \cite{tian1998}. Over the high-dose boron curves of that source (15~keV at $7^\circ/30^\circ$ and 15 to 80~keV at $1^\circ/0^\circ$) the statistical model deviates by 2 to 5\,\% (root mean square over the levels of a curve). For the near-axis curves of the same source (not shown) the kinetic model is 7 to 13\,\% too shallow.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.62\textwidth]{fig6_boron_dose}
 \caption{Boron 15~keV, tilt $7^\circ$, rotation $30^\circ$, at $5\times10^{14}$ (red), $2\times10^{15}$ (green) and $8\times10^{15}$~cm$^{-2}$ (blue). Black: SIMS \cite{tian1998} (digitised points, joined). Solid: statistical dose model (64\,000 ions, 50 dose steps as run at the time); dashed: kinetic model. Each simulated curve is shifted to the measured maximum.}
@@ -194,7 +195,7 @@ Off axis the same model does better at high dose. Figure~\ref{fig:dose} shows bo
 \subsection{Summary of all comparisons}
 Table~\ref{tab:summary} lists the comparisons by ion, each with the verdict under the rule that was fixed before it was run; where a reading was made afterwards it is marked as such. For phosphorus and arsenic the de-channeling had to be weakened by a factor of five ($\rho_a = 2N$) to come near the data. This value has no source; it was selected on the data it is compared with, and those rows are therefore not independent tests.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Summary of the comparisons with measured profiles, with the verdict under the rule fixed beforehand (``fits'': every level depth within 10\,\%). ``CS'': local/non-local channel stopping of Table~\ref{tab:stopping}; ``weak'': $\rho_a = 2N$ in Eq.~(\ref{eq:dechannel}).}
 \label{tab:summary}
@@ -222,7 +223,7 @@ BF$_2$ 65 keV, $5\times10^{14}$, $2\times10^{15}$ \cite{tian1998} & CS (B atom) 
 \subsection{Two-dimensional profile}
 Figure~\ref{fig:mask} shows the map at a mask edge for boron at 5~keV. No measured two-dimensional profile for an ideal mask was available to us. Against the simulated contours of \cite{hobler1991iedm} for the same four implants, and with the stopping parameters of that paper, the one-dimensional depth of the outermost contour agrees within 1 to 2~nm in three cases (7~nm in the case with a thick oxide), and the lateral reach under the mask is 3 to 29\,\% shorter with 100~\AA{} bins and between 14\,\% shorter and 7\,\% longer with 50~\AA{} bins. The three trends stated in that paper (edge direction, tilt, oxide thickness) are reproduced in sign. Figure~\ref{fig:mask} itself uses the boron set of Table~\ref{tab:stopping}. This is a comparison of two codes, not a validation.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.8\textwidth]{fig7_mask_edge}
 \caption{Boron 5~keV, tilt $7^\circ$, rotation $45^\circ$, through 15~\AA{} of oxide at an ideal mask edge along $[001]$: concentration per unit dose in a cross-section perpendicular to the edge, from $3.2\times10^{6}$ ions of a run without damage accumulation, 50~\AA{} bins. The lowest band begins at the equivalent of 16 ions per bin.}
@@ -237,6 +238,7 @@ Not reproduced, in summary: boron channeling at $10^{15}$ to $10^{16}$~cm$^{-2}$
 \section{Conclusions}
 An open implementation of TRIM's physics for amorphous targets can be made several hundred times faster than a bit-exact reference without a statistically detectable change of its results. For crystalline silicon, published models of lattice collisions, impact-parameter dependent stopping and statistical damage accumulation, implemented from their sources without adjustment, reproduce boron profiles within about 10\,\% in depth over a wide range of energies, orientations and screen oxides at low and medium dose and off axis at high dose. They do not reproduce on-axis boron at the highest doses nor arsenic on axis, and the parameters for phosphorus and arsenic required a de-channeling strength for which we have no source. Keeping the criteria, the logs and the failures with the code is, in our experience, what makes such statements checkable.
 
+\FloatBarrier
 \section*{Code and data availability}
 \todo{the authors must state where the code is available and under which licence; at the time of this draft the repository is private and no licence has been chosen. The reference port lunasrim is under the MIT licence; the SRIM data files it contains are for personal, non-commercial use.} All figures were produced by the script \texttt{paper/make\_figures.py} from stored runs; the plotted values are in \texttt{paper/figures/data}. The source of every number in this paper is listed in \texttt{paper/CLAIMS.md}.
 

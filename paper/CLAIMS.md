@@ -69,8 +69,9 @@ file of this repository; SCORECARD.md and VALIDATION.md point on to the per-phas
 - Related work: no literature search was made.
 - The classic works (universal potential, Lindhard-Scharff, Kinchin-Pease, binary collision approximation) were not
   read; they are named for the authors to add.
-- The LaTeX file was not compiled (no TeX engine on the PC). The equations were rendered in a browser from the same
-  source (`openimplant2.html`): 186 formulas, no rendering error, no LaTeX command left in the text. After the review corrections the
+- The LaTeX file is compiled (openimplant2.pdf, 14 pages, Tectonic 0.17.0; see README.md): no error, no undefined
+  reference; all pages looked at as small images, not read line by line in the PDF. The equations were also rendered in
+  a browser from the same source (`openimplant2.html`): no rendering error, no LaTeX command left in the text. After the review corrections the
   page was rebuilt and looked at in a browser: 204 formulas, no rendering error, no command left, no broken
   cross-reference; title, abstract, Eqs. 6-8 and Table 2 seen on screenshots. Not looked at: every page in full, dark colours.
 - Dissertation years were taken from the title pages on 2026-11-17: Hoessinger 2000, Wittmann 2007, Bohmayr 1996
