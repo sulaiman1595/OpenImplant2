@@ -182,6 +182,7 @@ What the validation adds up to (README.md, "Recommended settings"; SCORECARD.md)
 | CONTINUE.md | This summary |
 | CONTINUE_HISTORY.md | The running notes of all sessions up to 2026-11-17, unchanged but for one line added at its top |
 | README.md | How to install and use; examples; recommended settings and their limits |
+| PHYSICS_REPORT.md | The physics in one document: every model with its equations, parameters, sources, assumptions and limits (written 2026-11-17; keep it in step when a model changes) |
 | SCORECARD.md | One page: every measured data set, the setting, how well it fits |
 | STATUS.md | Done / not done, phase by phase |
 | VALIDATION.md | Every gate result with its numbers, errors and corrections |

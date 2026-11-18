@@ -1,6 +1,7 @@
 # OpenImplant 2
 
 Start with SCORECARD.md (one page: what has been checked against measurements and how well it fits),
+PHYSICS_REPORT.md (how the physics works: models, equations, assumptions, limits),
 CLAUDE.md (project, rules, commands), CONTINUE.md (where the work stands: a summary; CONTINUE_HISTORY.md has the long notes), STATUS.md,
 SOURCES.md (every equation and parameter and its source) and FILES.md (file list).
 
