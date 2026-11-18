@@ -1,5 +1,106 @@
 # VALIDATION - Phase 1 (fast SRIM-equivalent engine)
 
+> HOW TO READ THIS FILE (added 2026-11-17)
+> This is a LOG in the order of time: the oldest phase is at the top, the newest at the end. Nothing is rewritten;
+> a statement that turned out wrong is corrected in a later block ("AFTER REVIEW", "CORRECTION") and stays visible.
+> So for any phase read to the END of its section. For the result in one page read SCORECARD.md; for where the
+> work stands read CONTINUE.md. Every phase from 5a on has its criteria in validation/phaseXX/METRIC.md.
+> Sections, in the order they stand in the file (93; a phase can have several):
+> - A. Ion-by-ion equivalence (sequential mode)
+> - B. Statistical equivalence (parallel mode, one random stream per ion)
+> - C. Determinism
+> - D. Unit tests
+> - Where this falls short of the Phase 1 prompt - stated plainly
+> - Phase 2 (TCAD outputs, amorphous)
+> - Phase 3a (perfect silicon crystal, no damage accumulation)
+> - Phase 3b / 4a (oxide on the crystal, dose-dependent damage)
+> - Phase 4b (recoil cascades in the crystal)
+> - Phase 4c (kinetic accumulative damage model, Tian et al. 1998)
+> - run on the user's PC (2026-11-14)
+> - Errors added to the crystal gates (rule R7), 2026-11-14 (PC)
+> - Phase 5a (SIMS comparison), steps 1-3 (2026-11-14, in progress)
+> - Phase 5a result (2026-11-14): comparison with the SIMS curves, Gate 5a PASSED
+> - Phase 5b (why implant_kadm profiles were too shallow at high dose), 2026-11-14
+> - Phase 5c (amorphisation measured as in Tian et al., against RBS), 2026-11-14
+> - Phase 5d (what could explain the too-thick arsenic amorphous layer), 2026-11-15
+> - Phase 5e (UT-MARLOWE's 1997 statistical damage model as an option), 2026-11-15
+> - Phase 5f (channel stopping against the Cai et al. boron SIMS curves), 2026-11-15
+> - Phase 5g step 1 (electron density of crystalline silicon), 2026-11-15
+> - Phase 5g step 2 (local electron-density stopping against the Cai boron SIMS), 2026-11-15
+> - Phase 5h (why the printed charge-state formulas give too little boron stopping), 2026-11-15
+> - Phase 5i (screen-oxide trends against Park et al., IEDM 1991), Gate 5i PASSED, 2026-11-15
+> - Phase 5j (SRIM textbook heavy-ion recipe for boron; fitted screening length read), 2026-11-16
+> - Phase 5k (Hobler-Murthy channel stopping against the Cai boron SIMS), 2026-11-16
+> - Phase 5l (diagnosis of the <110> case), 2026-11-16
+> - Phase 5m (phosphorus with the IMSIL set against the Cai phosphorus SIMS), 2026-11-16
+> - Phase 5n (phosphorus 25 keV against the Herzog et al. SIMS), 2026-11-16
+> - Phase 5o (independent boron check: Hobler et al., ESSDERC 90, <100> channeling), 2026-11-16
+> - Phase 5p (dose-dependent comparisons re-run with the boron preset), 2026-11-16
+> - Phase 5q (why KADM is too shallow for boron at high dose), 2026-11-16
+> - Phase 5r (phosphorus dose dependence against Herzog et al.; IMSIL damage numbers), 2026-11-15
+> - Phase 5s (dose-step convergence of the earlier implant_si results), 2026-11-15
+> - default number of dose steps raised from 50 to 400 (the user's decision, 2026-11-15)
+> - Phase 5t (the Phase 5e test of damage_model='tian1997' with 400 dose steps), 2026-11-15
+> - Phase 5u (defects as added random interstitials; phosphorus dose dependence), 2026-11-15
+> - Phase 5v (the added-interstitial mode on the Tian 1998 SIMS curves), 2026-11-15
+> - Phase 5w (phosphorus 140 keV against Posselt et al. 2003), 2026-11-15
+> - Phase 5x (arsenic and 5 keV boron against Cai et al., Figs. 4-6), 2026-11-15
+> - Phase 5y (amorphous-layer thickness of the dose model against stated values), 2026-11-15
+> - Phase 5z (arsenic amorphous-layer thickness against Tian's measured points), 2026-11-15
+> - Phase 5aa (arsenic into amorphous Si, and arsenic 5 keV, against Cai et al. Figs. 7, 8), 2026-11-15
+> - implant_si(amorphous_density=...): the amorphisation criterion as its own input, 2026-11-15
+> - Phase 5ab (the boron sets of Hobler and Poetzl, IEDM 1991), 2026-11-15
+> - Phase 5ac (boron along <111>: Hobler et al. ESSDERC 90, Fig. 5), 2026-11-15
+> - Phase 5ad (boron 150 keV near <111>: tilt series of Hobler et al. ESSDERC 90, Fig. 4), 2026-11-16
+> - Phase 5ae (boron 80 keV on axis at 2e15 and 5e15: Tian 1998, Fig. 10(b)), 2026-11-16
+> - Phase 5af (boron 80 keV through screen oxides, magnitudes: Park et al. IEDM 1991, Figs. 2, 3), 2026-11-16
+> - Phase 5ag (boron 35 keV: bare, through 40 nm oxide, preamorphised; Park et al. 1991, Figs. 6, 8), 2026-11-16
+> - Phase 5ah - phosphorus 25 keV into (110) wafers off the [110] axis: Herzog et al. 1995, panels b, e, f (2026-11-16)
+> - Phase 5ai - Herzog et al. 1995: wafer rotation of the 7 deg panel; SIMS scale against the stated dose (2026-11-16)
+> - Phase 5aj - boron 35 keV and arsenic 50 keV along [001], HF-cleaned surface: Posselt et al., FZR-448 (2005) (2026-1...
+> - Phase 5ak - implant sequences in the crystal: B 35 keV then As 50 keV, As then B, along [001] (Posselt et al., FZR-...
+> - Phase 5al - the arsenic stopping-table readings against Posselt's low-dose on-axis arsenic curves (2026-11-16)
+> - Phase 5am - arsenic stopping candidates WITH the dose model against Cai's arsenic curves, absolute levels (2026-11-16)
+> - Phase 5an - presets 'phosphorus_imsil' and 'arsenic_weak' (the user's decision, 2026-11-16)
+> - Phase 5ao - arsenic channel stopping: figure readings, then the set found printed (2026-11-16)
+> - Phase 5ap - the SIMS profiles of Bohmayr's dissertation: stated oxide, tilt and twist (2026-11-16)
+> - Phase 5aq - range against tilt angle: SIMS tables of Claudio's thesis against the amorphous engine (2026-11-16)
+> - Phase 5ar - BF2 in the crystal engine, model A "boron with BF2 damage numbers" (2026-11-16)
+> - Phase 5as - BF2 amorphous-layer thickness against Tian's measured points (2026-11-16)
+> - Phase 5at - junction depth against tilt angle, 0-60 deg (Claudio 2004) (2026-11-16)
+> - Phase 5au - amorphous layers from deposited energy (CED criterion of Bohmayr's chapter 5), opt-in (2026-11-16)
+> - Phase 5av - diagnosis: boron 10 keV at 15-30 deg tilt too shallow in the crystal (2026-11-16)
+> - Phase 5aw - boron at tilt 0, 4, 9 deg with stated rotation (Klein, Park, Tasch 1990) (2026-11-16)
+> - Phase 5ax - the Klein boron curves with the stated divergence and an inferred 10 A oxide (2026-11-16)
+> - Phase 5ay - BF2 35 keV dose series at 0 / 0 and 8 / 30 (Gupta et al. 1992, Fig. 3a) (2026-11-16)
+> - Phase 5az - why small and large runs differ; screening of earlier verdicts (2026-11-16)
+> - Phase 5ba - arsenic 15 / 50 / 180 keV, 1e14, against tilt and rotation (Yang et al. 1992, Fig. 1) (2026-11-16)
+> - Phase 5bb - boron from BF2 at 1e13: concentration at a fixed depth against tilt and rotation (Gupta et al. 1992, Fi...
+> - Close of the validation phase (2026-11-16)
+> - Phase 5bd - boron 15 keV on axis, dose series 1e13 to 8e15 (Klein, Park, Tasch 1991, Fig. 3a) (2026-11-16; after th...
+> - Correction (2026-11-16): the package's own error estimates WERE examined earlier
+> - Phase 5be - a cone model for the beam divergence (opt-in) and what it changes (2026-11-16)
+> - Phase 5bf - command line: random seed and implant sequences (2026-11-16)
+> - Phase 5bg - the damage profile of the dose model against RBS amorphisation profiles (Tian et al. 1998) (2026-11-16)
+> - Phase 5bh - wafer orientations other than (100) (opt-in) (2026-11-16)
+> - Phase 5bi - Phases 5ac and 5ah again with the real wafer option (2026-11-16)
+> - Phase 5bj - boron along <110> (Cai et al., Fig. 2) on a real (110) wafer (2026-11-16)
+> - Phase 5bk - boron 20 keV on real (110) and (100) wafers: Hobler et al. 1995, Figs. 3-7 (2026-11-16)
+> - Phase 5bl - boron at high dose on axis: one de-channeling strength for Klein 1991 and Hobler 1995? (2026-11-16)
+> - Phase 5bm - arsenic on axis, dose series (Yang 1996, Fig. 7): not digitisable (2026-11-16)
+> - Phase 5bn - BF2 amorphous-layer thickness at 5, 10, 20 keV (Tian 2004, Table 2) (2026-11-16)
+> - Phase 6a - trajectory splitting ("rare event" approach; branch phase6a-splitting, 2026-11-17)
+> - Phase 6b - two-dimensional profile at a mask edge on a flat wafer (branch phase6b-mask-edge, 2026-11-17)
+> - Phase 7 - a local page in the browser (branch phase7-browser-page, 2026-11-17)
+> - Phase 7b - the mask-edge map from the command line and in the page (2026-11-17, branch phase7b-mask-edge-cli)
+> - Phase 7c - amorphous (SRIM-type) implants from the command line and in the page (2026-11-17, branch phase7c-amorpho...
+> - Phase 7d - progress of a run shown in the page (2026-11-17, branch phase7d-progress)
+> - Phase 7e - a TRIM.IN file run from the page (2026-11-17, branch phase7e-trimin-page)
+> - Phase 8a - packaging, part 1: install script, pip package, small zip (2026-11-17, branch phase8a-packaging)
+> - Phase 8b - packaging, part 2: the portable folder (2026-11-17, branch phase8b-portable)
+> - Phase 9a - adaptive trajectory splitting: Schmidt's criterion on depth slabs (2026-11-17, branch phase9a-adaptive-s...
+
+
 Reference = lunasrim 1.0.0, untouched (third_party/), itself byte-identical to TRIM.exe
 (SRIM-2013) on 8 cases (Phase 0). All logs and per-test numbers are in validation/phase1/.
 
@@ -4227,3 +4328,9 @@ d. One more case tried (not a gate): damage=False, boron 15 keV on axis through 
    mean depth 1223.6 +- 3.9 A against 1220.0 +- 3.6 A unsplit; splitting in 399 of 400 dose steps.
    NOT tried: adaptive splitting together with prior_damage, BF2, or another wafer orientation.
 e. The zips in dist/ were built before this phase and do not hold this option (it is Python only); they were not rebuilt.
+
+CORRECTION (2026-11-17, found while the documents were put in order): Phase 8a called it a FINDING that lunasrim from PyPI
+differs from third_party/LunaSRIM-main in three files of lunasrim's own web page. It was KNOWN: STATUS.md, in its section on
+the first run on the user's PC (2026-11-14), already says "lunasrim installed from the frozen copy (the PyPI wheel differs in
+3 web files)". Phase 8a found it again without having read that line, and its METRIC.md guessed the origin of the installed
+copy wrongly for the same reason. The facts stand as stated; only "new" was wrong.

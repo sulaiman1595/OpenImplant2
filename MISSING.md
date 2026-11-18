@@ -1,5 +1,88 @@
 # MISSING
 
+> HOW TO READ THIS FILE (added 2026-11-17)
+> This is a LOG in the order of time: what was missing when each phase was done, the newest at the END. An entry
+> is not removed when the paper is found later: a later entry says "FOUND" or "NOW HELD". The short list of what
+> is wanted most today is in CONTINUE.md, section 9.
+> Sections, in the order they stand in the file (76):
+> - A. Needs library or publisher access (full text required by rule R3)
+> - B. Not yet read (free; reading is the first task of the phase that needs them)
+> - C. Open technical items for Phase 1
+> - D. Consequence for the plan
+> - Added in Phase 1
+> - Added in Phase 2
+> - Added in Phase 3a
+> - Added in Phase 3b / 4a
+> - Added in Phase 4c
+> - Added after the PC run (2026-11-14)
+> - Channel electronic stopping, after reading the equation images (2026-11-14)
+> - Phase 5a (2026-11-14, in progress)
+> - Phase 5b (2026-11-14)
+> - Phase 5c (2026-11-14)
+> - Phase 5d (2026-11-15)
+> - Source search of 2026-11-15
+> - Phase 5e (2026-11-15)
+> - After the two papers supplied on 2026-11-15
+> - Phase 5f (2026-11-15)
+> - After the first pass through refs/IEEE (2026-11-15)
+> - After reading Klein, Park, Tasch 1990 in full (2026-11-15)
+> - After reading the SRIM textbook pages on solid-state charge distributions (2026-11-15)
+> - Phase 5g step 1 (2026-11-15)
+> - Phase 5g step 2 (2026-11-15)
+> - Phase 5h (2026-11-15)
+> - Phase 5j (2026-11-16)
+> - Phase 5k (2026-11-16)
+> - Phase 5l (2026-11-16)
+> - After the 14 files of 2026-11-15 late
+> - Phase 5m (2026-11-16)
+> - Phase 5n (2026-11-16)
+> - Phase 5o (2026-11-16)
+> - Phase 5q (2026-11-16)
+> - Phase 5r (2026-11-15)
+> - Phase 5u (2026-11-15)
+> - Phase 5v (2026-11-15)
+> - Phase 5w (2026-11-15)
+> - Phase 5x (2026-11-15)
+> - Phase 5ab (2026-11-15)
+> - Phase 5ac (2026-11-16)
+> - Phase 5ag (2026-11-16)
+> - Phase 5ah (2026-11-16)
+> - Phase 5ai (2026-11-16)
+> - Phase 5aj (2026-11-16)
+> - Phase 5ak (2026-11-16)
+> - Web search of 2026-11-16 (asked by the user)
+> - Phase 5am (2026-11-16)
+> - Phase 5ao (2026-11-16)
+> - Survey of the open TU Wien dissertations (2026-11-16, after Phase 5ao; nothing changed in the code)
+> - Phase 5ap (2026-11-16)
+> - Search for a second large-tilt profile (2026-11-16)
+> - Phase 5aq (2026-11-16)
+> - Phase 5ar (2026-11-16)
+> - Phase 5as (2026-11-16)
+> - Phase 5at (2026-11-16)
+> - Carter and Grant 1976 (read in part, 2026-11-16)
+> - Phase 5au (2026-11-16)
+> - Phase 5av (2026-11-16)
+> - Phase 5aw (2026-11-16)
+> - Papers read on 2026-11-16 (refs/IEEE_PAPERS_NOTES.md, last section)
+> - Phase 5ax (2026-11-16)
+> - Phase 5ay (2026-11-16)
+> - Phase 5ba (2026-11-16)
+> - Phase 5bb (2026-11-16)
+> - Phase 6a (2026-11-17)
+> - Phase 6b (2026-11-17)
+> - At the close of the validation phase (2026-11-16)
+> - Phase 5be (2026-11-16)
+> - Phase 5bg (2026-11-16)
+> - Phase 5bh (2026-11-16)
+> - Second batch of papers, 2026-11-16
+> - Phase 5bk (2026-11-16)
+> - Phases 5bl-5bn (2026-11-16)
+> - Phase 8a (packaging)
+> - Phase 8b (portable folder)
+> - Phase 9a (adaptive splitting)
+
+
 ## A. Needs library or publisher access (full text required by rule R3)
 UT-MARLOWE:
 - Klein, Park, Tasch, Appl. Phys. Lett. 57, 2701 (1990)

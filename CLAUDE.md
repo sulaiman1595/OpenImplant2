@@ -44,7 +44,8 @@ Goals, in order:
 ## Folder structure
 ```
 CLAUDE.md               this file
-CONTINUE.md             where the work stands, what to do next (read first in a new session)
+CONTINUE.md             where the work stands, what to do next (read first in a new session; a summary since 2026-11-17)
+CONTINUE_HISTORY.md     the running notes of all sessions up to 2026-11-17 (details of single phases)
 STATUS.md               done / not done / known issues / next milestone
 SOURCES.md              source table (model -> code -> reference -> read? -> values)
 SOURCES_SEARCH_LOG.md   earlier search notes (Phase 0-3), URLs, what was reachable (partly stale)
@@ -86,7 +87,8 @@ openimplant/            the simulator (package)
   validation/compare.py statistical two-sample tests (z, permutation chi2, KS); single-run
                         errors for the crystal gates (jackknife, order statistics)
   tests/                pytest suite (177 tests)
-validation/             gate scripts and their logs, per phase (phase0 ... phase4)
+validation/             gate scripts and their logs, per phase (phase0 ... phase9a); each phase from 5a on has a METRIC.md written before it was built
+tools/                  make_zip.py, make_portable.py, portable/ (packaging, Phases 8a, 8b); dist/ (their output) is not in git
 benchmarks/bench.py     speed vs lunasrim
 examples/               Phase 2 demo script and its outputs
 refs/                   PDFs and notes we hold (Tian 1998 full text, Crystal-TRIM manual,

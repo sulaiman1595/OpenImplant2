@@ -1,5 +1,110 @@
 # STATUS (2026-11-14)
 
+> HOW TO READ THIS FILE (added 2026-11-17)
+> This is a LOG in the order of time. The date in the title and the first sections are from 2026-11-14 (the first
+> run on the user's PC); the section "Next milestone" in the middle is from that time and is HISTORY. Each later
+> phase added a short "### Phase ..." block; the newest is at the END. For where the work stands now read
+> CONTINUE.md; for the numbers behind a phase read its section in VALIDATION.md.
+> Sections, in the order they stand in the file (97):
+> - Run on the user's PC (AMD Ryzen 7 7700, Windows 11) - 2026-11-14
+> - Done
+> - Phase 0 - reference (lunasrim) verified
+> - Phase 1 - fast amorphous engine (TRIM physics, numba, multi-core)
+> - Phase 2 - TCAD outputs (amorphous)
+> - Phase 3a - perfect (100) silicon crystal, channeling
+> - Phase 3b / 4a - oxide on the crystal, statistical dose model (TU Wien MCIMPL style)
+> - Phase 4b - recoil cascades in the crystal
+> - Phase 4c - kinetic accumulative damage model (Tian et al. 1998)
+> - Phase 5a - SIMS comparison with Tian 1998 (branch phase5a-sims), Gate 5a PASSED
+> - Phase 5b - KADM profiles too shallow at high dose (branch phase5b-kadm)
+> - Phase 5c - amorphisation by Tian's own measure against RBS (branch phase5c-rbs)
+> - Phase 5d - sensitivity of the arsenic amorphous layer (branch phase5d-retention)
+> - Source search, 2026-11-15
+> - Phase 5e - UT-MARLOWE's 1997 statistical damage model as an option (branch phase5e-tian1997)
+> - Two papers supplied by the user, 2026-11-15 (read in full; notes refs/CAI1999_POSSELT2003_NOTES.md)
+> - Phase 5f - channel stopping against the Cai et al. boron SIMS curves (branch phase5f-cai-sims)
+> - Papers supplied in refs/IEEE, first pass 2026-11-15 (notes refs/IEEE_PAPERS_NOTES.md)
+> - Klein, Park, Tasch, IEDM 1990 read in full (2026-11-15)
+> - SRIM textbook pages read (2026-11-15)
+> - Phase 5g step 1 - electron density of crystalline silicon (branch phase5g-density-stopping)
+> - Not done (in the order it should be tackled)
+> - Known bugs, approximations, shortcuts, unverified items
+> - Open questions
+> - Next milestone
+> - Phase 5g step 2 - local electron-density stopping (branch phase5g-density-stopping)
+> - Phase 5h - diagnosis of the boron effective charge (branch phase5h-charge-diagnosis)
+> - Phase 5i - screen-oxide trends (Park et al. IEDM 1991), Gate 5i PASSED
+> - Phase 5j - SRIM textbook heavy-ion recipe for boron (branch phase5j-book-charge)
+> - Phase 5k - Hobler-Murthy channel stopping (branch phase5k-hobler-murthy)
+> - Phase 5l - <110> diagnosis (branch phase5l-110-diagnosis)
+> - Phase 5m - phosphorus with the IMSIL set (branch phase5m-phosphorus)
+> - Phase 5n - phosphorus 25 keV against Herzog et al. (branch phase5n-herzog-phosphorus)
+> - Phase 5o - independent boron check (Hobler et al. ESSDERC 90), branch phase5o-hobler90-boron
+> - Phase 5p - dose-dependent re-runs with the boron preset (branch phase5p-dose-reruns)
+> - Phase 5q - KADM boron diagnosis (branch phase5q-kadm-dechanneling)
+> - Phase 5r - phosphorus dose dependence, IMSIL damage numbers (branch phase5r-imsil-damage)
+> - Phase 5s - dose-step convergence of the earlier results (branch phase5s-dose-steps)
+> - Phase 5t - 'tian1997' damage model with 400 dose steps (branch phase5t-tian1997-steps)
+> - Phase 5u - defects as added random interstitials (branch phase5u-interstitials)
+> - Phase 5v - the interstitial mode on the Tian 1998 curves (branch phase5v-interstitial-tian)
+> - Phase 5w - phosphorus 140 keV against Posselt et al. 2003 (branch phase5w-posselt2003)
+> - Phase 5x - arsenic and 5 keV boron against Cai et al. Figs. 4-6 (branch phase5x-cai-arsenic)
+> - Phase 5y - amorphous-layer thickness of the dose model (branch phase5y-amorphous-layers)
+> - Phase 5z - arsenic amorphous-layer thickness against Tian's measured points (branch phase5z-thickness-points)
+> - Phase 5aa - arsenic into amorphous Si and arsenic 5 keV against Cai Figs. 7, 8 (branch phase5aa-cai-p11)
+> - amorphous_density input (branch amorphous-criterion)
+> - Command line for the crystal engine (branch cli-crystal)
+> - Phase 5ab - the Hobler-Poetzl 1991 boron sets (branch phase5ab-hobler-poetzl)
+> - Phase 5ac - boron along <111> (Hobler et al. ESSDERC 90, Fig. 5) (branch phase5ac-hobler90-111)
+> - Phase 5ad - tilt series near <111> (Hobler et al. ESSDERC 90, Fig. 4) (branch phase5ad-tilt-series)
+> - Phase 5ae - boron 80 keV on axis at 2e15 / 5e15, Tian Fig. 10(b) (branch phase5ae-fig10b-hidose)
+> - Phase 5af - boron through screen oxides, magnitudes (Park et al. 1991) (branch phase5af-park-magnitudes)
+> - Phase 5ag - boron 35 keV: bare, 40 nm oxide, preamorphised (Park et al. 1991, Figs. 6, 8) (branch phase5ag-park-35kev)
+> - Phase 5ah - phosphorus 25 keV, (110) wafers off axis (Herzog et al. 1995, panels b, e, f) (branch phase5ah-herzog-p...
+> - Phase 5ai - Herzog 1995: wafer rotation of the 7 deg panel; SIMS scale against the dose (branch phase5ai-herzog-twi...
+> - Phase 5aj - B 35 keV and As 50 keV along [001], HF-cleaned (Posselt et al., FZR-448, 2005) (branch phase5aj-fzr448)
+> - Phase 5ak - implant sequences in the crystal (branch phase5ak-implant-sequence)
+> - Phase 5al - arsenic table readings against Posselt's low-dose arsenic (branch phase5al-arsenic-tables)
+> - Phase 5am - arsenic candidates with the dose model against Cai's curves (branch phase5am-arsenic-cai-damage)
+> - Phase 5an - presets for phosphorus and arsenic (branch phase5an-presets)
+> - Phase 5ao - arsenic channel stopping (branch phase5ao-arsenic-hobler-murthy)
+> - Phase 5ap - Bohmayr's SIMS profiles with stated 10 nm oxide (branch phase5ap-bohmayr-sims)
+> - Phase 5aq - range against tilt angle (branch phase5aq-tilt-range)
+> - Phase 5ar - BF2, model A (branch phase5ar-bf2)
+> - Phase 5as - BF2 amorphous-layer thickness (branch phase5as-bf2-thickness)
+> - Phase 5at - junction depth against tilt angle, 0-60 deg (branch phase5at-tilt-junction)
+> - Phase 5au - amorphous layers from deposited energy (branch phase5au-energy-criterion)
+> - Phase 5av - diagnosis: boron 10 keV at 15-30 deg tilt (branch phase5av-tilt-diagnosis)
+> - Phase 5aw - boron at tilt 0, 4, 9 deg with stated rotation (branch phase5aw-klein-tilt)
+> - Sources read on 2026-11-16 (sixteen files supplied by the user)
+> - Phase 5ax - the Klein boron curves with the stated divergence and an inferred 10 A oxide (branch phase5ax-klein-con...
+> - Phase 5ay - BF2 35 keV dose series (Gupta et al. 1992, Fig. 3a; branch phase5ay-gupta-bf2-dose)
+> - Phase 5az - errors of level depths; screening of earlier verdicts (branch phase5az-error-check)
+> - Phase 5ba - arsenic against tilt and rotation (Yang et al. 1992, Fig. 1; branch phase5ba-yang-arsenic-tilt)
+> - Phase 5bb - boron from BF2 at 1e13: concentration at fixed depth against tilt (Gupta 1992, Fig. 4; branch phase5bb-...
+> - VALIDATION PHASE CLOSED (2026-11-16, after Phase 5bb; branch phase5bc-close-validation)
+> - Phase 5bd - boron 15 keV on axis, dose series (Klein 1991, Fig. 3a; branch phase5bd-klein91-boron-dose; after the c...
+> - Correction (2026-11-16): package error estimates
+> - Phase 5be - cone model for the beam divergence (opt-in; branch phase5be-cone-divergence)
+> - Phase 5bf - command line: seed and implant sequences (branch phase5bf-cli-sequence)
+> - Phase 5bg - damage profile against RBS (Tian 1998; branch phase5bg-damage-rbs)
+> - Phase 5bh - wafer orientations other than (100) (opt-in; branch phase5bh-wafer-orientation)
+> - Phase 5bi - Phases 5ac and 5ah re-run with the real wafer option (branch phase5bi-rerun-wafers)
+> - Phase 5bj - boron along <110> on a real (110) wafer (branch phase5bj-cai-110)
+> - Phase 5bk - boron 20 keV on real (110) and (100) wafers, Hobler et al. 1995 (branch phase5bk-hobler95)
+> - Phases 5bl, 5bm, 5bn (branch phase5bl-boron-rule; the plan after Phase 5bk, steps 2-4)
+> - Phase 6a - trajectory splitting (branch phase6a-splitting, 2026-11-17; the user: "Let's move to phase 6 and 7")
+> - Phase 6b - two-dimensional profile at a mask edge (branch phase6b-mask-edge, 2026-11-17; the user: "Ok do as you re...
+> - Phase 7 - a local page in the browser (branch phase7-browser-page, 2026-11-17; the user: "Ok do as you recommend")
+> - Phase 7b - mask-edge map from the command line and in the page (branch phase7b-mask-edge-cli, 2026-11-17; the user:...
+> - Phase 7c - amorphous implants from the command line and in the page (branch phase7c-amorphous-page, 2026-11-17)
+> - Phase 7d - progress of a run in the page (branch phase7d-progress, 2026-11-17)
+> - Phase 7e - a TRIM.IN file run from the page (branch phase7e-trimin-page, 2026-11-17)
+> - Phase 8a - packaging, part 1 (branch phase8a-packaging, 2026-11-17)
+> - Phase 8b - packaging, part 2: the portable folder (branch phase8b-portable, 2026-11-17)
+> - Phase 9a - adaptive trajectory splitting (branch phase9a-adaptive-splitting, 2026-11-17)
+
+
 All numbers below come from the gate logs in validation/ (details in VALIDATION.md).
 Machine: 2-core Linux cloud container. Re-run on the user's PC on 2026-11-14 (next section).
 
@@ -244,6 +349,7 @@ Unverified:
   developer; the notice itself is UNKNOWN / not decided).
 
 ## Next milestone
+(HISTORY: written on 2026-11-14 / 15. The work has moved on; see the phase blocks below and CONTINUE.md.)
 After Phase 5a: (1) find why implant_kadm profiles are too shallow at high dose; (2) channel
 stopping needs Hobler 1995 or SIMS data with stated beam conditions.  Earlier text:
 Channel electronic stopping from a source that can be read in full (item 1), then re-run
