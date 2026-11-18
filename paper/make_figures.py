@@ -84,11 +84,11 @@ def fig1():
 
 # ------------------------------------------------------------------------- Fig. 2: amorphous engine against lunasrim
 def fig2():
-    zs = []
+    zs = []; kinds = {}
     for f in sorted(glob.glob(os.path.join(V, 'pc_run', 'gate1_json', '*.json'))):
         for t in json.load(open(f)).get('tests', []):
             if t.get('tested') and t.get('z') is not None and math.isfinite(t['z']):
-                zs.append(t['z'])
+                zs.append(t['z']); kinds[t.get('kind')] = kinds.get(t.get('kind'), 0) + 1
     zs = np.array(zs)
     edges = np.arange(-5.0, 5.01, 0.5)
     h = np.histogram(zs, edges)[0]
@@ -116,6 +116,7 @@ def fig2():
     ax2.legend([('lunasrim, 1 core', F.GREY, 's', None), ('this code, 1 thread', F.BLUE, 's', None), ('8 threads', F.GREEN, 's', None), ('16 threads', F.RED, 's', None)],
                xy=(2060, 150), size=28)
     F.save(img, os.path.join(OUT, 'fig2_amorphous.png'))
+    print('   kinds of the tests with a z value:', kinds)
     print('   tests %d; |z| > 3: %d; |z| > 4: %d; mean %.3f; sd %.3f' % (len(zs), int((np.abs(zs) > 3).sum()), int((np.abs(zs) > 4).sum()), zs.mean(), zs.std(ddof=1)))
 
 
@@ -162,8 +163,10 @@ def fig4():
                 y = np.log10(np.histogram(xx, edges)[0] * 1e14 / (nn * BIN * 1e-8))
             y[~np.isfinite(y)] = -30.0
             return M.deepest_crossing(c, y, 17.0)[0]
-        sub = np.array([one(x[grp % 8 == g], IONS / 8.0) for g in range(8)])
-        return one(x, IONS) / 10.0, sub.std(ddof=1) / math.sqrt(8) / 10.0
+        # error: the 20 stored groups of ions (interleaved, 5,120 ions each) as 20 disjoint subsets
+        ng = int(grp.max()) + 1
+        sub = np.array([one(x[grp == g], IONS / float(ng)) for g in range(ng)])
+        return one(x, IONS) / 10.0, sub.std(ddof=1) / math.sqrt(ng) / 10.0
 
     img = F.canvas(2500, 1050); rows = []
     for c, (fg, lab) in enumerate((('fig2', 'tilt 0^{o}'), ('fig3', 'tilt 7^{o}, rotation 30^{o}'))):
@@ -273,6 +276,7 @@ def fig7():
     F.text(dr, (1830, 195), 'C in cm^{-3}, dose in cm^{-2}', 22)
     write_csv('fig7_mask_edge.csv', ['lateral_nm', 'depth_nm', 'conc_per_dose_cm-1', 'error'], rows)
     F.save(img, os.path.join(OUT, 'fig7_mask_edge.png'))
+    print('   one ion in a depth bin of the open region = %.3g cm^-1 per unit dose; the lowest band (10 cm^-1) = %.1f ions' % (1.0 / (len(r.FIN) * BIN * 1e-8), 10.0 * len(r.FIN) * BIN * 1e-8))
     v, e = m.reach(1e14, 0.0, 1)
     print('   ions %d; reach of 1e14 cm^-3 under the mask at dose 1e13: %s +- %s A' % (len(r.FIN), v, e))
 

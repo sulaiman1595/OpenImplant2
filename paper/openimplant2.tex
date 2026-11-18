@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-We describe OpenImplant~2, a Monte Carlo simulator of ion implantation written in Python and compiled with numba. It has two engines. The first reproduces the physics of SRIM-2013 (TRIM) for amorphous targets on many processor cores: it gives the same ions one by one as a bit-exact reference port when the random numbers are used in the same order, and it is statistically indistinguishable from that reference in parallel mode (1430 tests on 47 cases, none beyond four standard errors), at 520 to 804 times its speed on 16 threads. The second engine follows ions through the diamond lattice of silicon with thermal vibrations, simultaneous binary collisions, an impact-parameter dependent electronic stopping, a surface oxide, and a statistical model of damage build-up with dose. Every equation and parameter of the code is traced to a source that was read, and every comparison with measured profiles was made under a rule fixed before the run. With a published channel-stopping parameter set, boron profiles are reproduced within about 10\,\% in depth from 15 to 150~keV on and off the $\langle 100\rangle$ axis, through thermal oxides of 10 to 40~nm, and along $[110]$, $[100]$ and $[211]$ on $(110)$ and $(100)$ wafers at doses up to $10^{14}$~cm$^{-2}$. We report with the same weight what is not reproduced: boron channeling at $10^{15}$ to $10^{16}$~cm$^{-2}$, arsenic on axis, and the kinetic damage model for boron. The software, its tests and the logs of all comparisons are kept together so that each number in this paper can be reproduced.
+We describe OpenImplant~2, a Monte Carlo simulator of ion implantation written in Python and compiled with numba. It has two engines. The first reproduces the physics of SRIM-2013 (TRIM) for amorphous targets on many processor cores: it gives the same ions one by one as a bit-exact reference port when the random numbers are used in the same order, and it is statistically indistinguishable from that reference in parallel mode (1430 tests on 47 cases, none beyond four standard errors), at 520 to 804 times its speed on 16 threads. The second engine follows ions through the diamond lattice of silicon with thermal vibrations, simultaneous binary collisions, an impact-parameter dependent electronic stopping, a surface oxide, and a statistical model of damage build-up with dose. Every equation and parameter of the code is traced to a source that was read, and every comparison with measured profiles was made under a rule fixed before the run. With a published channel-stopping parameter set, boron profiles are reproduced within about 10\,\% in depth from 15 to 150~keV on and off the $\langle 100\rangle$ axis (one independent set at 17~keV is 12 to 14\,\% too shallow), through thermal oxides of 10 to 40~nm, and along $[110]$, $[100]$ and $[211]$ on $(110)$ and $(100)$ wafers at doses up to $10^{14}$~cm$^{-2}$. We report with the same weight what is not reproduced: boron channeling at $10^{15}$ to $10^{16}$~cm$^{-2}$, arsenic on axis, and the kinetic damage model for boron. The software, its tests and the logs of all comparisons are kept together so that each number in this paper can be reproduced.
 \end{abstract}
 
 \section{Introduction}
@@ -85,7 +85,7 @@ x_{nl} &= \min\!\left(y_{nl}\,E^{\,q},\ 1\right), \label{eq:xnl}\\
 \Delta E_{nl} &= N\,k\sqrt{E}\;L\left[x_{nl} + (1 - x_{nl})\left(1 + \frac{p_{\max}}{a_s}\right)e^{-p_{\max}/a_s}\right], \label{eq:nonlocal}\\
 \Delta E_{loc} &= (1 - x_{nl})\,\frac{k\sqrt{E}}{2\pi a_s^2}\;e^{-p/a_s}, \qquad a_s = \frac{f\,a_u}{0.3}. \label{eq:local}
 \end{align}
-The bracket in Eq.~(\ref{eq:nonlocal}) adds the mean local loss to atoms beyond $p_{\max}$, so that in a random direction the total equals $S_e$. In this mode the electronic loss of the ion has no straggling term. Table~\ref{tab:stopping} lists the parameter sets used. They are calibrations of the simulator IMSIL to channeling profiles; we use them unchanged and only for the ion they were fitted for. At energies where the Bethe--Bloch branch of \cite{hoblermurthy2000} would matter the code refuses to run.
+The bracket in Eq.~(\ref{eq:nonlocal}) adds the mean local loss to atoms beyond $p_{\max}$, so that in a random direction the total equals $S_e$. In this mode the electronic loss of the ion has no straggling term. Table~\ref{tab:stopping} lists the parameter sets used (the arsenic set is taken from a secondary source, the table of \cite{bohmayr1996}; the primary paper was not available to us). They are calibrations of the simulator IMSIL to channeling profiles; we use them unchanged and only for the ion they were fitted for. At energies where the Bethe--Bloch branch of \cite{hoblermurthy2000} would matter the code refuses to run.
 
 \begin{table}[t]
 \centering
@@ -107,11 +107,11 @@ The default model of dose effects is the statistical model of MCIMPL \cite{hoess
 \begin{equation}
 E_\nu = \frac{T}{1 + k_d\,g(\epsilon)}, \quad g(\epsilon) = 3.4008\,\epsilon^{1/6} + 0.40244\,\epsilon^{3/4} + \epsilon, \quad k_d = \frac{0.1337\,Z^{2/3}}{M^{1/2}}, \quad \epsilon = 0.0115\,Z^{-7/3}\,T, \label{eq:enu}
 \end{equation}
-and $\nu = 0$ Frenkel pairs for $E_\nu < E_d$, one pair up to $2.5\,E_d$ and $\nu = 0.8\,E_\nu/(2E_d)$ above, with $E_d = 15$~eV. Only a part of the generated pairs survives:
+where $Z$ and $M$ are the atomic number and mass of the struck (silicon) atom and $T$ is in eV, and $\nu = 0$ Frenkel pairs for $E_\nu < E_d$, one pair up to $2.5\,E_d$ and $\nu = 0.8\,E_\nu/(2E_d)$ above, with $E_d = 15$~eV. Only a part of the generated pairs survives:
 \begin{equation}
 \frac{dC}{dG} = f_{rec}\left(1 - \frac{C}{N_{sat}}\right), \label{eq:recomb}
 \end{equation}
-where $G$ is the density of generated pairs and $C$ that of stable pairs at a depth. The values of $(f_{rec}, N_{sat})$ are $(0.139,\ 4\times10^{21}~\text{cm}^{-3})$ for boron, $(1.0,\ 2\times10^{22})$ for phosphorus and $(2.1,\ 5\times10^{22})$ for arsenic \cite{wittmann2007}; they are calibrations of MCIMPL. The dose is applied in steps (400 by default). Within a step every ion sees the same damage, and after a step in which the pair density $\Delta G$ was generated Eq.~(\ref{eq:recomb}) is integrated exactly on 100 depth bins,
+where $G$ is the density of generated pairs and $C$ that of stable pairs at a depth. The values of $(f_{rec}, N_{sat})$ are $(0.139,\ 4\times10^{21}~\text{cm}^{-3})$ for boron, $(1.0,\ 2\times10^{22})$ for phosphorus and $(2.1,\ 5\times10^{22})$ for arsenic \cite{wittmann2007}; they are calibrations of MCIMPL. Two other published sets are used where named: for phosphorus with the channel stopping, $f_{rec} = 0.8$ and $N_{sat} = N$ (the atomic density of silicon), the values of IMSIL \cite{herzog1995}; and for BF$_2$, of which only the boron atom is followed with the energy $E_0\,m_{\mathrm{B}}/m_{\mathrm{BF_2}}$ \cite{tian1998}, $f_{rec} = 1.2$ and $N_{sat} = 5\times10^{22}$~cm$^{-3}$ \cite{bohmayr1996}, numbers fitted for the molecule that stand for the damage of the two fluorine atoms. The dose is applied in steps (400 by default). Within a step every ion sees the same damage, and after a step in which the pair density $\Delta G$ was generated Eq.~(\ref{eq:recomb}) is integrated exactly on 100 depth bins,
 \begin{equation}
 C \leftarrow N_{sat} - (N_{sat} - C)\,\exp\!\left(-\frac{f_{rec}\,\Delta G}{N_{sat}}\right). \label{eq:step}
 \end{equation}
@@ -133,7 +133,7 @@ Deep channeling tails can be populated by trajectory splitting \cite{yang1995,sc
 
 \section{Verification}\label{sec:verification}
 \subsection{Amorphous engine against SRIM-2013}
-The reference port lunasrim reproduces the output files of TRIM.exe line for line on 8 cases (27\,262 of 27\,262 lines). With the random numbers used in the same order, our engine gives the same ions one after another as the reference for all 46 inputs tested. In parallel mode the two were compared on 47 cases (single and layered targets, the three damage modes) by 1430 statistical tests of ranges, damage and sputtering numbers and depth distributions: none differed by more than four standard errors and four by more than three. Figure~\ref{fig:amorphous}(a) shows the distribution of the 758 normalised differences of scalar quantities; its standard deviation is 1.11. On a desktop processor with 8 cores (16 threads) the engine runs 58 to 77 times faster than the reference on one thread and 520 to 804 times faster on 16 threads (Fig.~\ref{fig:amorphous}(b)).
+The reference port lunasrim reproduces the output files of TRIM.exe line for line on 8 cases (27\,262 of 27\,262 lines). With the random numbers used in the same order, our engine gives the same ions one after another as the reference for all 46 inputs tested. In parallel mode the two were compared on 47 cases (single and layered targets, the three damage modes) by 1430 statistical tests of ranges, damage and sputtering numbers and depth distributions: none differed by more than four standard errors and four by more than three. Figure~\ref{fig:amorphous}(a) shows the distribution of the 758 normalised differences $z$ of scalar quantities; its mean is $-0.09$ and its standard deviation 1.11. On a desktop processor with 8 cores (16 threads) the engine runs 58 to 77 times faster than the reference on one thread and 520 to 804 times faster on 16 threads (Fig.~\ref{fig:amorphous}(b)).
 
 \begin{figure}[t]
 \centering
@@ -143,7 +143,7 @@ The reference port lunasrim reproduces the output files of TRIM.exe line for lin
 \end{figure}
 
 \subsection{Crystal engine}
-The crystal engine was tested against known answers: in a random direction the collision rate and the range agree with the amorphous engine (Section~\ref{sec:crystal}); results are identical on 1, 4 and 16 threads; with every option off the stored runs are reproduced bit for bit after each change; a dose split into two implants reproduces the single implant. The test suite has 177 tests.
+The crystal engine was tested against known answers: in a random direction the collision rate and the range agree with the amorphous engine (Section~\ref{sec:crystal}); results are identical on 1, 4 and 16 threads; with every option off the stored runs are reproduced bit for bit after each change. The test suite has 177 tests.
 
 \section{Comparison with measured profiles}\label{sec:validation}
 \subsection{Procedure}
@@ -167,7 +167,7 @@ Park \textit{et al.} \cite{park1991} implanted boron at 80~keV and $10^{14}$~cm$
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.95\textwidth]{fig4_screen_oxide}
-\caption{Boron 80~keV, $10^{14}$~cm$^{-2}$, through thermal oxide: depth (from the top surface) at which the concentration falls to $10^{17}$~cm$^{-3}$, absolute scale. Circles: SIMS \cite{park1991} with the half-width of the drawn line as error bar. Triangles: channel stopping. Squares: default stopping. 102\,400 ions per point, statistical dose model, no beam divergence; error bars of the simulation (8 subsets) are smaller than the symbols.}
+\caption{Boron 80~keV, $10^{14}$~cm$^{-2}$, through thermal oxide: depth (from the top surface) at which the concentration falls to $10^{17}$~cm$^{-3}$, absolute scale. Circles: SIMS \cite{park1991} with the half-width of the drawn line as error bar. Triangles: channel stopping. Squares: default stopping. 102\,400 ions per point, statistical dose model, no beam divergence; the statistical errors of the simulation (20 subsets of ions) are at most 4~nm, about the size of the symbols.}
 \label{fig:oxide}
 \end{figure}
 
@@ -182,7 +182,7 @@ Hobler \textit{et al.} \cite{hobler1995} measured boron at 20~keV along $[110]$ 
 \end{figure}
 
 \subsection{Dose dependence off axis}
-Off axis the same model does better at high dose. Figure~\ref{fig:dose} shows boron at 15~keV, tilt $7^\circ$, rotation $30^\circ$, from $5\times10^{14}$ to $8\times10^{15}$~cm$^{-2}$ \cite{tian1998}. Over the high-dose boron curves of that source (15~keV at $7^\circ/30^\circ$ and 15 to 80~keV at $1^\circ/0^\circ$) the statistical model deviates by 2 to 5\,\% (root mean square over the levels of a curve). The kinetic model is 7 to 13\,\% too shallow for the near-axis curves.
+Off axis the same model does better at high dose. Figure~\ref{fig:dose} shows boron at 15~keV, tilt $7^\circ$, rotation $30^\circ$, from $5\times10^{14}$ to $8\times10^{15}$~cm$^{-2}$ \cite{tian1998}. Over the high-dose boron curves of that source (15~keV at $7^\circ/30^\circ$ and 15 to 80~keV at $1^\circ/0^\circ$) the statistical model deviates by 2 to 5\,\% (root mean square over the levels of a curve). For the near-axis curves of the same source (not shown) the kinetic model is 7 to 13\,\% too shallow.
 
 \begin{figure}[t]
 \centering
@@ -192,27 +192,29 @@ Off axis the same model does better at high dose. Figure~\ref{fig:dose} shows bo
 \end{figure}
 
 \subsection{Summary of all comparisons}
-Table~\ref{tab:summary} lists the comparisons by ion. For phosphorus and arsenic the de-channeling had to be weakened by a factor of five ($\rho_a = 2N$, with $N$ the atomic density of silicon) to come near the data. This value has no source; it was selected on the data it is compared with, and those rows are therefore not independent tests.
+Table~\ref{tab:summary} lists the comparisons by ion, each with the verdict under the rule that was fixed before it was run; where a reading was made afterwards it is marked as such. For phosphorus and arsenic the de-channeling had to be weakened by a factor of five ($\rho_a = 2N$) to come near the data. This value has no source; it was selected on the data it is compared with, and those rows are therefore not independent tests.
 
 \begin{table}[t]
 \centering
-\caption{Summary of the comparisons with measured profiles. ``CS'': local/non-local channel stopping of Table~\ref{tab:stopping}; ``weak'': $\rho_a = 2N$ in Eq.~(\ref{eq:dechannel}).}
+\caption{Summary of the comparisons with measured profiles, with the verdict under the rule fixed beforehand (``fits'': every level depth within 10\,\%). ``CS'': local/non-local channel stopping of Table~\ref{tab:stopping}; ``weak'': $\rho_a = 2N$ in Eq.~(\ref{eq:dechannel}).}
 \label{tab:summary}
-\begin{tabular}{p{5.2cm}p{2.3cm}p{6.6cm}}
+\begin{tabular}{p{5.0cm}p{2.2cm}p{7.0cm}}
 \toprule
-Data & Setting & Result (depth at fixed levels) \\
+Data & Setting & Result \\
 \midrule
 As 180 keV into amorphous Si \cite{cai1999} & default & range $+4.9$\,\%, straggling $-4$\,\% \\
-B 15--80 keV, $10^{13}$, on axis and 7/30 \cite{cai1999} & CS & within 10\,\% (setting chosen here) \\
-B 17--150 keV, on axis \cite{hobler1990} & CS & within 8\,\% at 45--150 keV; 12--14\,\% shallow at 17 keV \\
-B 80 keV through 0--40 nm oxide \cite{park1991} & CS & all eight curves within 6\,\% \\
-B 20 keV, four directions, $10^{13}$--$10^{14}$ \cite{hobler1995} & CS & within 8.5\,\% \\
-B 20 keV, $10^{15}$--$10^{16}$, on axis \cite{hobler1995} & CS & \textbf{not reproduced} (channelled part 2.4--3 times too small) \\
-B 15--80 keV, $5\times10^{14}$--$8\times10^{15}$ \cite{tian1998} & CS & 2--5\,\% r.m.s. \\
-P 25 and 140 keV \cite{herzog1995,posselt2003} & CS, weak & within 10--13\,\% with an assumed thin oxide \\
-As 50 and 180 keV, off axis \cite{yang1992} & default, weak & fits \\
-As 50 and 180 keV, on axis \cite{yang1992} & default, weak & \textbf{9--20\,\% too shallow} \\
-BF$_2$ 35--65 keV, $10^{14}$--$8\times10^{15}$ \cite{tian1998,gupta1992} & CS (B atom only) & within about 15\,\% \\
+B 15--80 keV, $10^{13}$, on axis and 7/30 \cite{cai1999} & CS & all six curves fit (the setting was chosen here) \\
+B 17--150 keV, on axis \cite{hobler1990} & CS & within 8\,\% at 45--150 keV; 12--14\,\% too shallow at 17 keV (oxide assumed) \\
+B 15, 35 keV, tilt 4, 9$^\circ$ \cite{klein1990} & CS & 7 of 8 curves fit, 1 undecided (oxide inferred, divergence stated); 4 of 8 on a bare surface \\
+B 80 keV through 0--40 nm oxide \cite{park1991} & CS & 8 of 8 curves fit (within 6\,\%) \\
+B 20 keV, four directions, $10^{13}$--$10^{14}$ \cite{hobler1995} & CS & fits (within 8.5\,\%) \\
+B 20 keV, $10^{15}$--$10^{16}$, on axis \cite{hobler1995} & CS & \textbf{does not fit} (channelled part 2.4--3 times too small) \\
+B 15--80 keV, $5\times10^{14}$--$8\times10^{15}$ \cite{tian1998} & CS & 2--5\,\% r.m.s. on every curve \\
+P 25 keV, $10^{14}$, $10^{15}$ \cite{herzog1995} & CS, weak & 15 of 18 depth ratios fit, three miss by 10--13\,\% (oxide assumed); with the unweakened de-channeling 15--27\,\% too shallow \\
+P 140 keV, on axis \cite{posselt2003} & CS, weak & all 12 levels within 10.3\,\% (oxide assumed by those authors) \\
+As 15, 50, 180 keV, tilt 0--10$^\circ$ \cite{yang1992} & default, weak & \textbf{5 of 12 curves fit}, 1 undecided, 6 miss. Read afterwards by energy: off axis at 50 and 180 keV fits; on axis 9--20\,\% too shallow; nothing fits at 15 keV \\
+BF$_2$ 35 keV, $10^{14}$, $8\times10^{15}$ \cite{gupta1992} & CS (B atom) & \textbf{0 of 4 curves fit} with the ion number fixed beforehand (two for lack of ions). Added afterwards with 16 times the ions: 2 fit, 1 on the line, 1 is 9--15\,\% too deep \\
+BF$_2$ 65 keV, $5\times10^{14}$, $2\times10^{15}$ \cite{tian1998} & CS (B atom) & 3--10\,\% too deep (a marginal fit) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -223,7 +225,7 @@ Figure~\ref{fig:mask} shows the map at a mask edge for boron at 5~keV. No measur
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.8\textwidth]{fig7_mask_edge}
-\caption{Boron 5~keV, tilt $7^\circ$, rotation $45^\circ$, through 15~\AA{} of oxide at an ideal mask edge along $[001]$: concentration per unit dose in a cross-section perpendicular to the edge, from $3.2\times10^{6}$ ions of a run without damage accumulation, 50~\AA{} bins.}
+\caption{Boron 5~keV, tilt $7^\circ$, rotation $45^\circ$, through 15~\AA{} of oxide at an ideal mask edge along $[001]$: concentration per unit dose in a cross-section perpendicular to the edge, from $3.2\times10^{6}$ ions of a run without damage accumulation, 50~\AA{} bins. The lowest band begins at the equivalent of 16 ions per bin.}
 \label{fig:mask}
 \end{figure}
 

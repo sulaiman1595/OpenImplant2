@@ -42,9 +42,13 @@ file of this repository; SCORECARD.md and VALIDATION.md point on to the per-phas
 | Hobler 1995: within 8.5 % at 1e13 and 1e14; at 1e15-1e16 channelled part 2.4-3 times too small; no single strength fits this and Klein 1991 | SCORECARD.md, Phases 5bk, 5bl |
 | Tian 1998: 2-5 % r.m.s.; kinetic model 7-13 % too shallow near axis | SCORECARD.md, Phases 5p, 5s, 5q |
 | As 180 keV amorphous: range +4.9 %, straggling -4 % | SCORECARD.md, Phase 5aa |
-| phosphorus within 10-13 % with a thin oxide | SCORECARD.md; README.md "Recommended settings" |
-| arsenic: fits off axis at 50 and 180 keV; on axis 9-20 % too shallow | SCORECARD.md, Phase 5ba; CONTINUE_HISTORY.md, Phase 5ba |
-| BF2 within about 15 % | SCORECARD.md, "What this adds up to" (Phases 5ar, 5ay) |
+| arsenic (Yang 1992): by the fixed rule 5 of 12 fitted, 1 undecided, 3 missed within 20 %, 3 missed; read by energy afterwards: off axis at 50 and 180 keV holds, on axis 9-20 % too shallow, nothing fits at 15 keV | CONTINUE_HISTORY.md, item 4 (Phase 5ba); VALIDATION.md, Phase 5ba |
+| Klein 1990: 7 of 8 off-axis curves fitted, 1 undecided (10 A oxide inferred, divergence stated); 4 of 8 bare | SCORECARD.md, Phases 5aw, 5ax |
+| phosphorus 25 keV (Herzog): 15 of 18 depth ratios fit, three misses of 10-13 %; default rule 15-27 % too shallow; 140 keV (Posselt 2003): all 12 levels within 10.3 % | SCORECARD.md, Phases 5r, 5u, 5w |
+| BF2 35 keV (Gupta): 0 of 4 by the rule as fixed, two for lack of ions; addition with 1.6 million ions | SCORECARD.md, Phase 5ay |
+| BF2 65 keV (Tian Fig. 7a): 3-10 % too deep | SCORECARD.md, Phase 5ar |
+| lowest band of Fig. 7 = 16 ions per bin | printed by `paper/make_figures.py fig7` |
+| mean of z -0.09; all 758 tests of kind 'scalar' | printed by `paper/make_figures.py fig2` |
 | Cai <110>: 31-66 % | SCORECARD.md, boron table |
 | 2-D: 1-2 nm in three cases, 7 nm with the thick oxide; reach 3-29 % shorter (100 A bins), 14 % shorter to 7 % longer (50 A bins); trends in sign | VALIDATION.md, Phase 6b, part E |
 | rho_a = 2 N for P and As has no source and was selected on the data | PROVENANCE.md (presets); SOURCES.md |
@@ -55,7 +59,7 @@ file of this repository; SCORECARD.md and VALIDATION.md point on to the per-phas
 | 1 | drawn | schematic |
 | 2 | validation/pc_run/gate1_json; BENCHMARKS.md | |
 | 3 | data/cai1999 (SIMS); validation/phase5k/runs (51,200 ions, no damage, 16 A oxide) | shifted to the measured maximum |
-| 4 | data/park1991; validation/phase5af/runs (102,400 ions, divergence 0) | absolute |
+| 4 | data/park1991; validation/phase5af/runs (102,400 ions, divergence 0) | absolute; simulation errors from the 20 stored groups of ions as disjoint subsets, largest 3.9 nm (figures/data/fig4_screen_oxide.csv) |
 | 5 | data/hobler1995; validation/phase5bk/runs (`*_preset_damage`, 102,400 ions) | shifted to the measured maximum |
 | 6 | data/tian1998; validation/phase5p/runs (64,000 ions; 50 dose steps; kinetic model 32 windows) | shifted to the measured maximum |
 | 7 | validation/phase6b/runs (3.2 million ions, boron_imsil), openimplant/mask2d.py | |
@@ -66,6 +70,7 @@ file of this repository; SCORECARD.md and VALIDATION.md point on to the per-phas
 - The classic works (universal potential, Lindhard-Scharff, Kinchin-Pease, binary collision approximation) were not
   read; they are named for the authors to add.
 - The LaTeX file was not compiled (no TeX engine on the PC). The equations were rendered in a browser from the same
-  source (`openimplant2.html`).
+  source (`openimplant2.html`): 186 formulas, no rendering error, no LaTeX command left in the text. The page itself was
+  NOT seen (the browser pane was hidden): only its structure was checked.
 - Dissertation years were taken from the title pages on 2026-11-17: Hoessinger 2000, Wittmann 2007, Bohmayr 1996
   (the project's notes say 1995 for Bohmayr in several places).
