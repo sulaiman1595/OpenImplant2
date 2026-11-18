@@ -298,6 +298,8 @@ old splitting bit for bit), openimplant/splitting.py (the rule, pure), implant_s
 GATE: unbiased PASS (25 quantities, largest |z| 2.31), damage and path length PASS, threads PASS. A number outside the criteria
 (total path length, t = -3.31 over 8 seeds) was followed up over 64 seeds: chance (t = -1.24). GAIN at N = 10: about 1-4 against
 unsplit (median 1.7), mostly NOT better than hand-chosen fixed depths (median 0.8); its use is that only N is given. Not the rule as published (per cell).
+THE USER 2026-11-17, after the report of Phase 9a: "Stop here". So: STOPPED. In a new session do NOT start work on your own: ask him
+what he wants. Everything is merged and pushed (master = origin/master); nothing is running; nothing is waiting on him.
 THE LIST OF CANDIDATES THAT NEED NO DECISION IS NOW EMPTY. In a new session: ask him what he wants. Open on his side: licence and
 audience; the self-check lines from the second PC; the full Schmidt paper (Comp. Mat. Sci., not held) if he wants the rule per cell.
 Candidate left after packaging that needs no decision: Schmidt's adaptive splitting rule (larger, own gate). Not looked at for the new page parts: dark colours, phone width.
