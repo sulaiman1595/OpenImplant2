@@ -633,6 +633,7 @@ Total files listed below: 589
 | `refs/Phenomenological electronic stopping power model.pdf` | Cai et al., arXiv physics/9901056 (supplied by the user) |
 | `refs/crystal-trim results for P channeling.pdf` | Posselt et al., Appl. Phys. Lett. 83, 545 (2003) (supplied by the user; copyrighted) |
 | `refs/CAI1999_POSSELT2003_NOTES.md` | notes on both papers |
+| `paper/` (`openimplant2.tex`, `openimplant2.html`, `figures/`, `make_figures.py`, `figlib.py`, `tex2html.py`, `CLAIMS.md`, `README.md`) | draft manuscript for a journal (2026-11-17): LaTeX source (not compiled here), a reading copy with rendered equations, seven figures made from stored runs with their plotted values, and the table of where every number comes from |
 | `PHYSICS_REPORT.md` | report for the reader: what the software is and how its physics works (models, equations, parameters with their sources, assumptions, limits), written 2026-11-17 from the code and the documents |
 | `CONTINUE.md` | current state and next steps, for resuming in a new session (rewritten as a summary on 2026-11-17) |
 | `CONTINUE_HISTORY.md` | the running notes of all sessions up to 2026-11-17, unchanged (the former CONTINUE.md) |

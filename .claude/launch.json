@@ -4,8 +4,29 @@
     {
       "name": "openimplant-ui",
       "runtimeExecutable": ".venv/Scripts/python.exe",
-      "runtimeArgs": ["-m", "openimplant", "ui", "--no-browser", "--port", "8765"],
+      "runtimeArgs": [
+        "-m",
+        "openimplant",
+        "ui",
+        "--no-browser",
+        "--port",
+        "8765"
+      ],
       "port": 8765
+    },
+    {
+      "name": "paper-preview",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8766",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "paper"
+      ],
+      "port": 8766
     }
   ]
 }

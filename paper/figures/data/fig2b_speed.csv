@@ -1,0 +1,6 @@
+case,lunasrim_ions_per_s,threads1,threads8,threads16
+B 30 keV, quick,546,39090,266493,398211
+As 50 keV 7 deg, quick,504,37192,243950,378449
+P 20 keV, full cascades,19.9,1454,10176,15031
+As 100 keV, full cascades,4.3,330,2278,3452
+Ar 2 keV 45 deg, monolayer,112,6532,40652,58346

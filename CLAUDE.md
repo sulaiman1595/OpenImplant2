@@ -51,6 +51,7 @@ SOURCES.md              source table (model -> code -> reference -> read? -> val
 SOURCES_SEARCH_LOG.md   earlier search notes (Phase 0-3), URLs, what was reachable (partly stale)
 FILES.md                every file in the project with a one-line description
 README.md               short usage examples
+paper/                  draft manuscript (LaTeX source, reading copy, figures, CLAIMS.md); see paper/README.md
 PHYSICS_REPORT.md       the physics in one document: every model, its equations, parameters, sources, assumptions and limits
 INVENTORY.md            Phase 0 report (what lunasrim / SRIM contain, sha256 of the inputs)
 PROVENANCE.md           every physics item -> source -> status, deliberate differences
